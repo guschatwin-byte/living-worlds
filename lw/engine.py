@@ -51,6 +51,7 @@ class Engine:
         self.timeline: dict[str, list] | None = defaultdict(list) if record_timeline else None
         self.daily: list[dict] = []
         self._day_counts: dict[str, int] = defaultdict(int)
+        self._day_minutes: dict[str, int] = defaultdict(int)
         self.violations: list[str] = []
         self._started = False
 
@@ -67,13 +68,12 @@ class Engine:
             r = self._rng(a, salt=99)
             if a.wage:                               # day one is the morning after payday
                 lo, hi = w.number("start.cash_weeks_min"), w.number("start.cash_weeks_max")
-                start_cash = int(a.wage * (lo + (hi - lo) * r.random()))
+                kept = a.wage - self.housekeeping_due(a)      # what is theirs after housekeeping
+                start_cash = int(kept * (lo + (hi - lo) * r.random()))
             else:
                 start_cash = r.randrange(0, w.amount("start.cash_unwaged") + 1)
             if start_cash:
                 self.transfer(0, EXTERNAL, a.id, start_cash, "cash in hand at the start")
-            if a.wage:
-                self._housekeeping(a, 0)
             wake = a.wake_default
             nxt = w.shifts.next_opening(a.shift, 0) if a.employed and a.shift else None
             if nxt is not None:
@@ -176,6 +176,7 @@ class Engine:
     def _begin(self, a: Agent, t: int, kind: str, place: str, until: int, **extra) -> None:
         until = max(int(until), t + 1)
         a.act = {"kind": kind, "t0": t, "t1": until, "place": place, **extra}
+        self._day_minutes[kind] += until - t
         if self.timeline is not None:
             self.timeline[a.id].append((t, until, kind, extra.get("from", place), place))
         self._push(until, "agent", a.id)
@@ -438,9 +439,12 @@ class Engine:
             "very_hungry": sum(1 for a in persons if a.hunger >= 90),
             "in_arrears": sum(1 for a in persons if a.arrears > 0),
             "late_for_work": self._day_counts.get("late_for_work", 0),
+            "sleep_hours_per_person": round(self._day_minutes.get("sleep", 0) / 60 / max(1, len(persons)), 2),
+            "work_hours_per_worker": round(self._day_minutes.get("work", 0) / 60 / max(1, sum(1 for a in persons if a.employed)), 2),
         }
         self.daily.append(stats)
         self._day_counts = defaultdict(int)
+        self._day_minutes = defaultdict(int)
         self.flush()
 
     def flush(self) -> None:

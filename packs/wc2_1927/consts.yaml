@@ -1,5 +1,10 @@
-# Every number the rules use lives here, with a grade and a source.
-# Nothing is hidden in the code. u = unverified (general knowledge, in the queue to check).
+# Prices, wages, opening hours, working shifts, jobs and kinds of premises live
+# here, each with a grade and a source.
+#
+# Not here yet: about fifteen behaviour numbers (how fast hunger and tiredness
+# build, how often people go to the pub, walking pace). They still sit in
+# lw/brain.py, lw/engine.py and lw/world.py, are unvalidated, and move into this
+# file with grades in the next pass.
 #
 # Format: key: [value, grade, source, optional note]
 
@@ -67,8 +72,8 @@ wage.casual_day:        ["6s", unverified, general-knowledge, "A morning's casua
 # ---------------------------------------------------------------- numbers
 chance.casual_work_market: [0.35, unverified, general-knowledge, "Chance a man without work is taken on at the market on a given morning."]
 casual.shift_hours:     [6, unverified, general-knowledge, "Length of a morning's casual work at the market."]
-start.cash_weeks_min:   [0.75, synthetic, popsynth, "The run opens on a Saturday, the morning after payday: people hold between this many"]
-start.cash_weeks_max:   [1.25, synthetic, popsynth, "and this many weeks' wages."]
+start.cash_weeks_min:   [0.75, synthetic, popsynth, "The run opens on a Saturday, the morning after payday. People hold between this many"]
+start.cash_weeks_max:   [1.25, synthetic, popsynth, "and this many weeks of what is left of their wage after housekeeping."]
 start.cash_unwaged:     ["5s", synthetic, popsynth, "People without work start with up to this much."]
 # Households and dependants are not modelled yet. Until they are, part of each
 # week's wages leaves the purse on payday to stand in for them: a share of what

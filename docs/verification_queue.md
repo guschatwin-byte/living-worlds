@@ -1,0 +1,289 @@
+# Verification queue
+
+Generated from the world database by `tools/queue.py`. Do not edit by hand.
+
+Premises: 215. Documented 107, not yet checked 87, placeholder 21.
+
+Rule constants: 165. Documented 8, not yet checked 144, stand-in 13.
+
+## Premises to check: did it exist at this address in January 1927?
+
+- [ ] British Broadcasting Corporation, Savoy Hill (broadcaster), 2 Savoy Hill
+- [ ] Corpus Christi Church (church), Maiden Lane
+- [ ] St Clement Danes (church), Strand
+- [ ] St Giles-in-the-Fields (church), High Street, St Giles
+- [ ] St Martin-in-the-Fields (church), Trafalgar Square
+- [ ] St Mary le Strand (church), Strand
+- [ ] St Paul's Church, Covent Garden (church), Covent Garden
+- [ ] Bow Street Police Court (court), Bow Street
+- [ ] Royal Courts of Justice (court), Strand
+- [ ] Peabody Buildings, Bedfordbury (dwelling), Bedfordbury
+- [ ] Peabody Buildings, Wild Street (dwelling), Wild Street
+- [ ] Sandringham Buildings (dwelling), Charing Cross Road
+- [ ] Charing Cross Hospital (hospital), Agar Street
+- [ ] Charing Cross Hotel (hotel), Strand
+- [ ] Grand Hotel (hotel), Northumberland Avenue
+- [ ] Hotel Cecil (hotel), Strand
+- [ ] Morley's Hotel (hotel), Trafalgar Square
+- [ ] Savoy Hotel (hotel), Strand
+- [ ] Strand Palace Hotel (hotel), 372 Strand
+- [ ] Waldorf Hotel (hotel), Aldwych
+- [ ] Bruce House (London County Council lodging house) (lodging house), Kemble Street
+- [ ] Covent Garden Market (market), Covent Garden
+- [ ] National Gallery (museum), Trafalgar Square
+- [ ] National Portrait Gallery (museum), St Martin's Place
+- [ ] Australia House (office), Strand
+- [ ] Bush House (office), Aldwych
+- [ ] Coutts and Co (office), 440 Strand
+- [ ] King's College London (office), Strand
+- [ ] Somerset House (office), Strand
+- [ ] Bow Street Police Station (police station), Bow Street
+- [ ] Odhams Press (press), Long Acre
+- [ ] Gatti's Adelaide Gallery (restaurant), Strand
+- [ ] Kettner's (restaurant), Romilly Street
+- [ ] Romano's (restaurant), 399 Strand
+- [ ] Rules (restaurant), 35 Maiden Lane
+- [ ] Simpson's-in-the-Strand (restaurant), 100 Strand
+- [ ] The Ivy (restaurant), West Street
+- [ ] Trocadero Restaurant (restaurant), Shaftesbury Avenue
+- [ ] St Martin-in-the-Fields crypt shelter (shelter), Trafalgar Square
+- [ ] Foyles (shop), Charing Cross Road
+- [ ] Moss Bros (shop), King Street
+- [ ] Stanfords (shop), Long Acre
+- [ ] Charing Cross Station (station), Strand
+- [ ] Adelphi Theatre (theatre), Strand
+- [ ] Aldwych Theatre (theatre), Aldwych
+- [ ] Alhambra Theatre (theatre), Leicester Square
+- [ ] Ambassadors Theatre (theatre), West Street
+- [ ] Apollo Theatre (theatre), Shaftesbury Avenue
+- [ ] Comedy Theatre (theatre), Panton Street
+- [ ] Criterion Theatre (theatre), Piccadilly Circus
+- [ ] Daly's Theatre (theatre), Cranbourn Street
+- [ ] Duke of York's Theatre (theatre), St Martin's Lane
+- [ ] Fortune Theatre (theatre), Russell Street
+- [ ] Gaiety Theatre (theatre), Aldwych
+- [ ] Garrick Theatre (theatre), Charing Cross Road
+- [ ] Globe Theatre (theatre), Shaftesbury Avenue
+- [ ] Kingsway Theatre (theatre), Great Queen Street
+- [ ] Little Theatre (theatre), John Street, Adelphi
+- [ ] London Coliseum (theatre), St Martin's Lane
+- [ ] London Hippodrome (theatre), Cranbourn Street
+- [ ] London Pavilion (theatre), Piccadilly Circus
+- [ ] Lyceum Theatre (theatre), Wellington Street
+- [ ] Lyric Theatre (theatre), Shaftesbury Avenue
+- [ ] New Theatre (theatre), St Martin's Lane
+- [ ] Palace Theatre (theatre), Cambridge Circus
+- [ ] Playhouse Theatre (theatre), Northumberland Avenue
+- [ ] Prince of Wales Theatre (theatre), Coventry Street
+- [ ] Queen's Theatre (theatre), Shaftesbury Avenue
+- [ ] Royal Opera House (theatre), Bow Street
+- [ ] Savoy Theatre (theatre), Strand
+- [ ] Shaftesbury Theatre (theatre), Shaftesbury Avenue
+- [ ] St Martin's Theatre (theatre), West Street
+- [ ] Stoll Picture Theatre (theatre), Kingsway
+- [ ] Strand Theatre (theatre), Aldwych
+- [ ] Theatre Royal Drury Lane (theatre), Catherine Street
+- [ ] Vaudeville Theatre (theatre), Strand
+- [ ] Winter Garden Theatre (theatre), Drury Lane
+- [ ] Wyndham's Theatre (theatre), Charing Cross Road
+- [ ] Aldwych Underground Station (tube station), Strand
+- [ ] Charing Cross Underground Station (tube station), Victoria Embankment
+- [ ] Covent Garden Underground Station (tube station), Long Acre
+- [ ] Holborn Underground Station (tube station), Kingsway
+- [ ] Leicester Square Underground Station (tube station), Cranbourn Street
+- [ ] Piccadilly Circus Underground Station (tube station), Piccadilly Circus
+- [ ] Strand Underground Station (tube station), Strand
+- [ ] Tottenham Court Road Underground Station (tube station), Oxford Street
+- [ ] Trafalgar Square Underground Station (tube station), Trafalgar Square
+
+## Placeholders to replace with real premises from the street directory
+
+- [ ] Dining rooms, Bedfordbury (placeholder) (cafe)
+- [ ] Dining rooms, Covent Garden (placeholder) (cafe)
+- [ ] Dining rooms, Drury Lane (placeholder) (cafe)
+- [ ] Dining rooms, Kingsway (placeholder) (cafe)
+- [ ] Dining rooms, Old Compton Street (placeholder) (cafe)
+- [ ] Dining rooms, Seven Dials (placeholder) (cafe)
+- [ ] Dining rooms, St Giles (placeholder) (cafe)
+- [ ] Dining rooms, Strand (placeholder) (cafe)
+- [ ] Coffee stall, Charing Cross (placeholder) (coffee stall)
+- [ ] Coffee stall, Covent Garden (placeholder) (coffee stall)
+- [ ] Rooms over shops, Drury Lane (placeholder) (rooms)
+- [ ] Rooms, Old Compton Street (placeholder) (rooms)
+- [ ] Rooms, Seven Dials (placeholder) (rooms)
+- [ ] Rooms, St Giles High Street (placeholder) (rooms)
+
+## Prices, wages and chances to check
+
+- [ ] `casual.shift_hours` = 6  (Length of a morning's casual work at the market.)
+- [ ] `chance.casual_work_market` = 0.35  (Chance a man without work is taken on at the market on a given morning.)
+- [ ] `pop.churchgoer` = 0.25
+- [ ] `pop.live_in_district` = 0.3  (Share of workers who also live in the district. To be replaced by census figures.)
+- [ ] `price.cafe_meal` = "8d"
+- [ ] `price.coffee_stall` = "3d"  (Tea and something to eat at a stall.)
+- [ ] `price.fare_return` = "4d"  (There and back by bus, tram or Tube.)
+- [ ] `price.lodging_bed` = "1s"  (The research doc gives 'about 1s' and marks it Unsure.)
+- [ ] `price.meal_home` = "4d"  (One plain meal cooked at home, per adult.)
+- [ ] `price.newspaper` = "1d"
+- [ ] `price.pub_meal` = "1s"
+- [ ] `price.rent_room` = "7s"  (The research doc gives 'several shillings to over 10s' and marks it Unsure.)
+- [ ] `price.rent_tenement` = "9s"  (A week, block dwelling.)
+- [ ] `price.restaurant_meal` = "4s"
+- [ ] `price.staff_meal` = "2d"  (Stand-in for meals provided with a catering job.)
+- [ ] `price.teashop_meal` = "1s"
+- [ ] `price.theatre_gallery` = "1s"
+- [ ] `wage.attendant` = "50s"
+- [ ] `wage.barmaid` = "25s"  (Living in.)
+- [ ] `wage.barman` = "35s"  (Living in.)
+- [ ] `wage.booking_clerk` = "55s"
+- [ ] `wage.box_office` = "45s"
+- [ ] `wage.cashier` = "35s"
+- [ ] `wage.casual_day` = "6s"  (A morning's casual portering at the market.)
+- [ ] `wage.chambermaid` = "15s"  (Living in.)
+- [ ] `wage.clerk` = "55s"  (The research doc gives 'roughly two to three pounds' and marks it Unsure.)
+- [ ] `wage.compositor` = "89s"
+- [ ] `wage.constable` = "70s"
+- [ ] `wage.cook` = "60s"
+- [ ] `wage.doctor` = "200s"
+- [ ] `wage.engineer` = "80s"
+- [ ] `wage.hall_porter` = "40s"
+- [ ] `wage.hospital_porter` = "45s"
+- [ ] `wage.hotel_clerk` = "50s"
+- [ ] `wage.kitchen_porter` = "30s"
+- [ ] `wage.liftman` = "50s"
+- [ ] `wage.lodging_keeper` = "45s"
+- [ ] `wage.machine_minder` = "80s"
+- [ ] `wage.market_porter` = "55s"
+- [ ] `wage.market_trader` = "70s"
+- [ ] `wage.messenger` = "25s"
+- [ ] `wage.musician` = "80s"
+- [ ] `wage.nippy` = "28s"
+- [ ] `wage.nurse` = "20s"  (Living in.)
+- [ ] `wage.publican` = "80s"
+- [ ] `wage.railway_porter` = "46s"
+- [ ] `wage.sergeant` = "100s"
+- [ ] `wage.shop_assistant` = "45s"
+- [ ] `wage.stagehand` = "55s"
+- [ ] `wage.typist` = "38s"
+- [ ] `wage.usher` = "22s"
+- [ ] `wage.verger` = "40s"
+- [ ] `wage.waiter` = "30s"  (Tips not yet modelled.)
+- [ ] `wage.waitress` = "22s"
+
+## Opening hours and working shifts to check
+
+- [ ] `hours.cafe`
+- [ ] `hours.church`
+- [ ] `hours.market`
+- [ ] `hours.office`
+- [ ] `hours.pub`  (London permitted hours under the 1921 Licensing Act, as remembered. Market pubs had early licences; not yet modelled.)
+- [ ] `hours.restaurant`
+- [ ] `hours.shop`
+- [ ] `hours.teashop_long`
+- [ ] `hours.theatre`
+- [ ] `hours.tube`
+- [ ] `shift.bbc_evening`
+- [ ] `shift.cafe`
+- [ ] `shift.cafe_late`
+- [ ] `shift.cater_early`
+- [ ] `shift.cater_late`
+- [ ] `shift.cater_night`
+- [ ] `shift.church`
+- [ ] `shift.hospital_day`
+- [ ] `shift.hospital_night`
+- [ ] `shift.market`
+- [ ] `shift.office`
+- [ ] `shift.police_early`
+- [ ] `shift.police_late`
+- [ ] `shift.police_night`
+- [ ] `shift.print_night`
+- [ ] `shift.pub`
+- [ ] `shift.restaurant`
+- [ ] `shift.shop`
+- [ ] `shift.station_early`
+- [ ] `shift.station_late`
+- [ ] `shift.theatre`
+
+## Job and premises templates to replace with sourced figures
+
+- [ ] `job.attendant`
+- [ ] `job.barmaid`
+- [ ] `job.barman`
+- [ ] `job.booking_clerk`
+- [ ] `job.box_office`
+- [ ] `job.cafe_cook`
+- [ ] `job.cashier`
+- [ ] `job.chambermaid`
+- [ ] `job.clerk`
+- [ ] `job.compositor`
+- [ ] `job.constable`
+- [ ] `job.cook`
+- [ ] `job.doctor`
+- [ ] `job.engineer`
+- [ ] `job.hall_porter`
+- [ ] `job.hospital_porter`
+- [ ] `job.hotel_clerk`
+- [ ] `job.kitchen_porter`
+- [ ] `job.liftman`
+- [ ] `job.lodging_keeper`
+- [ ] `job.machine_minder`
+- [ ] `job.market_porter`
+- [ ] `job.market_trader`
+- [ ] `job.messenger`
+- [ ] `job.musician`
+- [ ] `job.night_cook`
+- [ ] `job.night_nippy`
+- [ ] `job.nippy`
+- [ ] `job.nurse`
+- [ ] `job.publican`
+- [ ] `job.railway_porter`
+- [ ] `job.sergeant`
+- [ ] `job.shop_assistant`
+- [ ] `job.stagehand`
+- [ ] `job.typist`
+- [ ] `job.usher`
+- [ ] `job.verger`
+- [ ] `job.waiter`
+- [ ] `job.waitress`
+- [ ] `type.broadcaster`
+- [ ] `type.church`
+- [ ] `type.corner_house`  (Staff numbers are placeholders.)
+- [ ] `type.court`
+- [ ] `type.dwelling`
+- [ ] `type.hospital`
+- [ ] `type.hotel`  (Staff numbers are placeholders, far below the real size of a grand hotel.)
+- [ ] `type.lodging_house`
+- [ ] `type.market`  (Staff numbers are placeholders.)
+- [ ] `type.museum`
+- [ ] `type.office`
+- [ ] `type.police_station`
+- [ ] `type.press`
+- [ ] `type.pub`
+- [ ] `type.restaurant`
+- [ ] `type.shelter`
+- [ ] `type.shop`
+- [ ] `type.station`
+- [ ] `type.theatre`  (Staff numbers are placeholders.)
+- [ ] `type.tube_station`
+
+## Stand-ins to retire once the real thing is modelled
+
+- [ ] `hours.always`
+- [ ] `pop.unemployed_residents`  (Men without regular work living in the district. To be replaced by census figures.)
+- [ ] `share.household_live_in`  (Lives in at work with board. Share of wages sent home or put by.)
+- [ ] `share.household_renter`  (Rents in the district. Share of wages left after own rent and food.)
+- [ ] `share.keep_commuter`  (Lives outside the district. Share of wages left after fares; covers rent, family and meals at home.)
+- [ ] `start.cash_unwaged`  (People without work start with up to this much.)
+- [ ] `start.cash_weeks_max`  (and this many weeks of what is left of their wage after housekeeping.)
+- [ ] `start.cash_weeks_min`  (The run opens on a Saturday, the morning after payday. People hold between this many)
+- [ ] `travel.away_minutes`  (Stand-in for the journey between the edge of the district and a home outside it.)
+- [ ] `type.cafe`
+- [ ] `type.coffee_stall`
+- [ ] `type.gateway`  (A way out of the district: where commuters go home to.)
+- [ ] `type.rooms`
+
+## Known gaps in the 1927 pub list
+
+- [ ] Letter D after "Duke of Clarence" and letter P after "Plume of Feathers" were not reachable.
+- [ ] The reading was a single automated pass. A second pass against the page source is needed (for example, the Coal Hole in the Strand is absent and should be looked for).
+- [ ] Street positions: every pub is pinned to its nearest junction by hand; replace with positions from a period map.

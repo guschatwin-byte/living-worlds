@@ -97,13 +97,22 @@ def cmd_soak(args) -> int:
         "books_balance": sum(eng.bal.values()) == 0,
         "same_seed_same_history": same, "different_seed_different_history": differs,
         "log_fingerprint": h1[:16],
+        "averages_over_the_run": {
+            "sleep_hours_per_person_per_day": round(sum(d["sleep_hours_per_person"] for d in eng.daily) / len(eng.daily), 2),
+            "work_hours_per_worker_per_week": round(7 * sum(d["work_hours_per_worker"] for d in eng.daily) / len(eng.daily), 1),
+            "meals_per_person_per_day": round(sum(d["events"].get("meal", 0) for d in eng.daily) / len(eng.daily) / len(eng.agents), 2),
+            "pub_visits_per_day": round(sum(d["events"].get("pub_visit", 0) for d in eng.daily) / len(eng.daily), 1),
+            "times_someone_went_without_a_meal_per_day": round(sum(d["events"].get("went_without", 0) for d in eng.daily) / len(eng.daily), 1),
+            "late_arrivals_at_work": sum(d["late_for_work"] for d in eng.daily),
+        },
         "last_day": eng.daily[-1] if eng.daily else {},
     }
     print(json.dumps(report, indent=2, ensure_ascii=False))
     if args.out:
         with open(args.out, "w") as f:
             json.dump(report, f, indent=2, ensure_ascii=False)
-    ok = not eng.violations and same and differs and report["books_balance"] and stuck == 0
+    ok = (not eng.violations and same and differs and report["books_balance"] and stuck == 0
+          and report["averages_over_the_run"]["late_arrivals_at_work"] == 0)
     print("SOAK PASSED" if ok else "SOAK FAILED")
     return 0 if ok else 1
 
@@ -112,9 +121,9 @@ def cmd_export(args) -> int:
     from .export import export_days
     last = max(args.days) + 1
     store, world, eng, status, secs = _run(last, args.seed, timeline=True)
+    from .export import write_viewer_file
     data = export_days(store, world, eng, args.days)
-    with open(args.out, "w") as f:
-        json.dump(data, f, separators=(",", ":"), ensure_ascii=False)
+    write_viewer_file(data, store, eng, args.out)
     print(f"wrote {args.out}: {len(data['people'])} people, {len(data['premises'])} premises, "
           f"days {args.days}, violations {len(eng.violations)}")
     return 1 if eng.violations else 0

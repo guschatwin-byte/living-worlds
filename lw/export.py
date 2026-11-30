@@ -87,3 +87,25 @@ def export_days(store, world, engine, days: list[int]) -> dict:
         "grades": GRADES, "premises_by_grade": dict(grade_counts),
         "farthings_per_penny": money.F_PER_D,
     }
+
+
+def write_viewer_file(data: dict, store, engine, path: str) -> None:
+    """Write the export as a JSON array with one record per line: one line of
+    world-level facts, then a line per place and a line per person."""
+    import json
+    meta = {"k": "meta", "title": data["title"], "seed": data["seed"],
+            "centre_lat": store.meta("pack")["centre"]["lat"],
+            "junctions": data["junctions"], "streets": data["streets"],
+            "grades": data["grades"], "premises_by_grade": data["premises_by_grade"],
+            "consts_by_grade": store.grade_counts("const"),
+            "rule_violations": len(engine.violations),
+            "books_balance": sum(engine.bal.values()) == 0,
+            "days": [{k: d[k] for k in ("day", "label", "t0", "sunrise", "sunset", "stats")} for d in data["days"]]}
+    lines = [json.dumps(meta, separators=(",", ":"), ensure_ascii=False)]
+    for p in data["premises"]:
+        lines.append(json.dumps({"k": "place", **p}, separators=(",", ":"), ensure_ascii=False))
+    for i, person in enumerate(data["people"]):
+        per_day = {str(d["day"]): {"s": d["segs"][i], "m": d["money"].get(str(i), [])} for d in data["days"]}
+        lines.append(json.dumps({"k": "person", **person, "d": per_day}, separators=(",", ":"), ensure_ascii=False))
+    with open(path, "w") as f:
+        f.write("[\n" + ",\n".join(lines) + "\n]\n")
