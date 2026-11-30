@@ -1,0 +1,35 @@
+{
+  "days": 30,
+  "seed": 1927,
+  "people": 1438,
+  "premises": 215,
+  "events": 336783,
+  "payments": 90061,
+  "seconds": 13.6,
+  "rule_violations": 0,
+  "first_violations": [],
+  "times_someone_could_not_decide": 0,
+  "books_balance": true,
+  "same_seed_same_history": true,
+  "different_seed_different_history": true,
+  "log_fingerprint": "12194536911727db",
+  "last_day": {
+    "day": 29,
+    "events": {
+      "arrive": 652,
+      "attend": 78,
+      "depart": 622,
+      "meal": 3746,
+      "pub_visit": 96,
+      "settle": 1,
+      "sleep": 1517,
+      "went_without": 8
+    },
+    "median_cash": 1638,
+    "broke": 2,
+    "people": 1438,
+    "very_hungry": 2,
+    "in_arrears": 35,
+    "late_for_work": 0
+  }
+}

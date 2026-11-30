@@ -1,0 +1,24 @@
+# Name pools for invented residents. Common English names for people born
+# between about 1865 and 1910. Grade: unverified (general knowledge); to be
+# replaced with frequencies from period birth registers, and widened to reflect
+# the district's Italian, French, Irish and Jewish communities once the census
+# birthplace tables are loaded.
+male:
+  [John, William, George, Thomas, James, Arthur, Frederick, Albert, Charles, Henry,
+   Alfred, Ernest, Harry, Walter, Joseph, Edward, Frank, Herbert, Sidney, Percy,
+   Robert, Richard, Samuel, Leonard, Stanley, Reginald, Harold, Horace, Cecil, Bertie,
+   Daniel, Edwin, Francis, Leslie, Victor, Norman, Wilfred, Cyril, Archibald, Jack]
+female:
+  [Mary, Florence, Annie, Edith, Elizabeth, Alice, Ethel, Doris, Elsie, Lilian,
+   Ada, Emily, Dorothy, Gladys, Rose, Nellie, Ivy, Winifred, Margaret, Hilda,
+   Violet, Mabel, Daisy, Beatrice, Kathleen, Ellen, Gertrude, Maud, Louisa, Jessie,
+   Irene, Phyllis, Vera, Olive, Agnes, Sarah, Harriet, Minnie, Clara, Eva]
+surname:
+  [Smith, Jones, Taylor, Brown, Williams, Wilson, Johnson, Davies, Robinson, Wright,
+   Thompson, Evans, Walker, White, Roberts, Green, Hall, Wood, Jackson, Clarke,
+   Harris, Cooper, King, Baker, Turner, Hill, Ward, Morris, Moore, Clark,
+   Lee, Allen, Parker, Bennett, Cook, Carter, Shaw, Price, Watson, Hughes,
+   Edwards, Collins, Richardson, Marshall, Webb, Mitchell, Bailey, Barker, Gray, Chapman,
+   Mason, Knight, Palmer, Ellis, Foster, Rogers, Simpson, Holmes, Hunt, Mills,
+   Barnes, Fisher, Day, Payne, Pearce, Lawrence, Fletcher, Dixon, Gibson, Burton,
+   Newman, Saunders, Harvey, Reeves, Tucker, Hawkins, Sutton, Barrett, Bishop, Porter]

@@ -1,0 +1,139 @@
+"""Invent the people.
+
+Real places, invented residents. Every premises that employs people gets
+its staff; each person gets a name, an age, a wage, somewhere to sleep,
+a local, and a few people they know. None of them is a real individual.
+
+This is a first cut: head counts come from per-premises templates, not
+yet from the census. The world database marks every person 'synthetic'.
+"""
+from __future__ import annotations
+
+import random
+from collections import defaultdict
+
+from .agents import Agent
+from .store import Store
+from .world import World
+
+HOME_TYPES = ("dwelling", "rooms", "lodging_house")
+
+
+def populate(store: Store, world: World, seed: int = 1927) -> tuple[list[Agent], dict[str, set[str]]]:
+    rng = random.Random(seed * 31 + 5)
+    names = store.meta("names")
+    agents: list[Agent] = []
+    free = {pid: int(world.premises[pid].attrs.get("capacity", 0)) for pid in world.of_type(*HOME_TYPES)}
+    gateways = sorted(world.of_type("gateway"))
+    pubs = sorted(world.of_type("pub"))
+    live_share = world.number("pop.live_in_district")
+    church_share = world.number("pop.churchgoer")
+    used_names: set[str] = set()
+
+    def new_name(sex: str) -> str:
+        for _ in range(50):
+            n = f"{rng.choice(names['male' if sex == 'm' else 'female'])} {rng.choice(names['surname'])}"
+            if n not in used_names:
+                break
+        used_names.add(n)
+        return n
+
+    def rent_for(home: str) -> int:
+        p = world.premises[home]
+        cfg = world.types.get(p.type, {})
+        if not cfg.get("rent"):
+            return 0
+        return world.amount(cfg["rent"]) * (7 if cfg.get("rent_nightly") else 1)
+
+    def find_home(near: str, in_district: bool) -> str:
+        if in_district:
+            options = [h for h in sorted(free) if free[h] > 0]
+            if options:
+                pick = min(rng.sample(options, min(3, len(options))),
+                           key=lambda h: (world.walk_minutes(near, h), h))
+                free[pick] -= 1
+                return pick
+        return rng.choice(gateways)
+
+    def pick_local(base: str) -> str | None:
+        if not pubs:
+            return None
+        return rng.choice(world.nearest(base, pubs)[:3])
+
+    def add(name, sex, age, home, job=None, employer=None, shift=None, wage=0, wake=420, local=True):
+        idx = len(agents)
+        in_district = world.premises[home].type != "gateway"
+        base = home if in_district else (employer or home)
+        a = Agent(id=f"p{idx:05d}", idx=idx, name=name, sex=sex, age=age, home=home, job=job,
+                  employer=employer, shift=shift, wage=wage,
+                  rent=0 if home == employer else rent_for(home),
+                  local_pub=pick_local(base) if local else None,
+                  churchgoer=rng.random() < church_share,
+                  wake_default=wake + rng.randrange(0, 41))
+        agents.append(a)
+        return a
+
+    # ---- staff for every premises that employs people
+    for pid in sorted(world.premises):
+        p = world.premises[pid]
+        cfg = world.types.get(p.type, {})
+        scale = float(p.attrs.get("staff_scale", 1))
+        for job, count in cfg.get("staff", []):
+            jcfg = world.jobs[job]
+            for k in range(int(round(count * scale))):
+                sex = jcfg["sex"] if jcfg["sex"] in ("m", "f") else rng.choice("mf")
+                home = pid if jcfg.get("live_in") else find_home(pid, rng.random() < live_share)
+                add(new_name(sex), sex, rng.randint(*jcfg["age"]), home, job=job, employer=pid,
+                    shift=jcfg["shifts"][k % len(jcfg["shifts"])], wage=world.amount(jcfg["wage"]),
+                    wake=int(jcfg.get("wake", 420)), local=p.type != "pub")
+
+    # ---- men in the district without regular work
+    for _ in range(int(world.number("pop.unemployed_residents"))):
+        options = [h for h in sorted(free) if free[h] > 0]
+        if not options:
+            break
+        home = rng.choice(options)
+        free[home] -= 1
+        add(new_name("m"), "m", rng.randint(18, 60), home, wake=195)
+
+    # ---- who knows whom
+    knows: dict[str, set[str]] = defaultdict(set)
+
+    def link(group: list[Agent], each: int) -> None:
+        if len(group) < 2:
+            return
+        for a in group:
+            for b in rng.sample(group, min(each + 1, len(group))):
+                if b.id != a.id:
+                    knows[a.id].add(b.id)
+                    knows[b.id].add(a.id)
+
+    by_employer, by_home, by_pub = defaultdict(list), defaultdict(list), defaultdict(list)
+    for a in agents:
+        if a.employer:
+            by_employer[a.employer].append(a)
+        if world.premises[a.home].type != "gateway":
+            by_home[a.home].append(a)
+        if a.local_pub:
+            by_pub[a.local_pub].append(a)
+    for key in sorted(by_employer):
+        link(by_employer[key], 5)
+    for key in sorted(by_home):
+        link(by_home[key], 3)
+    for key in sorted(by_pub):
+        link(by_pub[key], 2)
+
+    # ---- write them into the world database
+    for a in agents:
+        store.add_node(a.id, "person", a.name, "synthetic", "popsynth", a.card())
+        store.add_edge(a.id, a.home, "lives_at", "synthetic", "popsynth")
+        if a.employer:
+            store.add_edge(a.id, a.employer, "works_at", "synthetic", "popsynth", {"job": a.job})
+        if a.local_pub:
+            store.add_edge(a.id, a.local_pub, "drinks_at", "synthetic", "popsynth")
+    for a_id in sorted(knows):
+        for b_id in sorted(knows[a_id]):
+            if a_id < b_id:
+                store.add_edge(a_id, b_id, "knows", "synthetic", "popsynth")
+    store.commit()
+    return agents, knows

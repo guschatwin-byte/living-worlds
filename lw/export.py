@@ -1,0 +1,89 @@
+"""Turn a run into something a person can watch.
+
+Everything in the export comes out of the engine's own records: where
+each person was, minute by minute, and every payment they made. Nothing
+is written up or embellished here.
+"""
+from __future__ import annotations
+
+from collections import defaultdict
+
+from . import money
+from .clock import DAY, fmt, sun_times, to_datetime
+from .store import GRADES
+
+CODES = {"sleep": 0, "work": 1, "walk": 2, "eat": 3, "drink": 4, "idle": 5, "attend": 6}
+
+
+def export_days(store, world, engine, days: list[int]) -> dict:
+    """A compact record of the chosen days (0 = 1 January 1927)."""
+    assert engine.timeline is not None, "build the engine with record_timeline=True"
+    meta = store.meta("pack")
+    lat0, lon0 = meta["centre"]["lat"], meta["centre"]["lon"]
+
+    def xy(lat: float, lon: float) -> list[int]:
+        return [round((lon - lon0) * 1e5), round((lat - lat0) * 1e5)]
+
+    j_ids = sorted(world.street.junctions)
+    j_index = {j: i for i, j in enumerate(j_ids)}
+    p_ids = sorted(world.premises)
+    p_index = {p: i for i, p in enumerate(p_ids)}
+    sources = {r["id"]: dict(r) for r in store.db.execute("SELECT * FROM source")}
+
+    premises = []
+    for pid in p_ids:
+        p = world.premises[pid]
+        premises.append({"n": p.name, "t": p.type, "a": p.address, "xy": xy(p.lat, p.lon),
+                         "j": j_index[p.junction], "g": p.grade, "s": sources[p.source]["title"],
+                         "h": world.hours_rule(pid)})
+
+    agents = sorted(engine.agents.values(), key=lambda a: a.idx)
+    people = []
+    for a in agents:
+        people.append({"n": a.name, "x": a.sex, "a": a.age, "j": (a.job or "no regular work").replace("_", " "),
+                       "e": p_index[a.employer] if a.employer else -1, "h": p_index[a.home],
+                       "w": money.fmt(a.wage) if a.wage else "", "r": money.fmt(a.rent) if a.rent else "",
+                       "p": p_index[a.local_pub] if a.local_pub else -1})
+
+    out_days = []
+    for d in days:
+        t0, t1 = d * DAY, (d + 1) * DAY
+        segs = []
+        for a in agents:
+            mine = []
+            for (s0, s1, kind, p_from, p_to) in engine.timeline[a.id]:
+                if s1 <= t0 or s0 >= t1:
+                    continue
+                if kind == "walk":
+                    path = world.street.route(world.premises[p_from].junction, world.premises[p_to].junction)
+                    mine.append([s0, s1, 2, p_index[p_from], p_index[p_to], [j_index[j] for j in path]])
+                else:
+                    mine.append([s0, s1, CODES[kind], p_index[p_to]])
+            segs.append(mine)
+        spend = defaultdict(list)
+        id_to_idx = {a.id: a.idx for a in agents}
+        rows = store.db.execute(
+            "SELECT t,payer,payee,amount,reason FROM ledger WHERE t>=? AND t<? ORDER BY seq", (t0, t1))
+        for t, payer, payee, amount, reason in rows:
+            if payer in id_to_idx:
+                where = payee[4:] if payee.startswith("biz:") else ""
+                spend[id_to_idx[payer]].append([t, -amount, reason, p_index.get(where, -1)])
+            if payee in id_to_idx:
+                spend[id_to_idx[payee]].append([t, amount, reason, -1])
+        date = to_datetime(t0).date()
+        rise, sett = sun_times(date, lat0, lon0)
+        stats = next((s for s in engine.daily if s["day"] == d), {})
+        out_days.append({"day": d, "label": fmt(t0)[:-6], "t0": t0, "sunrise": rise, "sunset": sett,
+                         "segs": segs, "money": {str(k): v for k, v in spend.items()}, "stats": stats})
+
+    grade_counts = defaultdict(int)
+    for p in world.premises.values():
+        grade_counts[p.grade] += 1
+    return {
+        "title": meta["title"], "seed": engine.seed,
+        "junctions": [xy(*world.street.junctions[j]) for j in j_ids],
+        "streets": [[j_index[a], j_index[b], name] for a, b, name in world.street.segments],
+        "premises": premises, "people": people, "days": out_days,
+        "grades": GRADES, "premises_by_grade": dict(grade_counts),
+        "farthings_per_penny": money.F_PER_D,
+    }

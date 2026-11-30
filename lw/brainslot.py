@@ -1,0 +1,75 @@
+"""The slot an AI mind plugs into.
+
+When a person with an external mind needs to decide what to do, the
+engine stops the clock and writes a request. The request holds only
+what that person could perceive at that moment: where they are, who is
+in the room, what is open nearby, what is in their purse. Nothing else
+about the world is in it, so a mind cannot use what its character
+could not know.
+
+The mind answers with a short list of intents. The engine's referee
+then decides what actually happens.
+"""
+from __future__ import annotations
+
+from . import money
+from .clock import fmt, is_dark
+
+INTENT_GUIDE = [
+    {"do": "move", "to": "<premises id>"},
+    {"do": "eat", "at": "<premises id you are in>", "meal": "<price key>"},
+    {"do": "drink", "at": "<pub id you are in>", "minutes": 60},
+    {"do": "work", "until": "<minute>"},
+    {"do": "sleep", "until": "<minute>"},
+    {"do": "idle", "until": "<minute>", "why": "<a few words>"},
+    {"do": "seek_work", "at": "<market id you are in>"},
+    {"do": "attend", "at": "<premises id you are in>", "until": "<minute>", "what": "church | show"},
+]
+
+
+def _word(value: float, words: list[str]) -> str:
+    return words[min(len(words) - 1, int(value // (100 / len(words))))]
+
+
+def build_request(eng, a, t: int) -> dict:
+    w = eng.world
+    here = w.premises[a.loc]
+    knows = getattr(eng, "knows", {}).get(a.id, set())
+    people = []
+    for other in eng.agents.values():
+        if other.id == a.id or other.loc != a.loc or other.act.get("kind") in ("walk", "sleep"):
+            continue
+        known = other.id in knows
+        people.append({"id": other.id, "known": known,
+                       "name": other.name if known else None,
+                       "seems": ("a " + (other.job or "man out of work").replace("_", " "))
+                       if other.act.get("kind") == "work" else ("a woman" if other.sex == "f" else "a man"),
+                       "doing": other.act.get("kind", "")})
+    people.sort(key=lambda p: (not p["known"], p["id"]))
+    nearby = []
+    for pid, p in w.premises.items():
+        if pid == a.loc or p.type == "gateway":
+            continue
+        walk = w.walk_minutes(a.loc, pid)
+        if walk <= 6:
+            nearby.append({"id": pid, "name": p.name, "type": p.type, "walk_minutes": walk,
+                           "open": w.is_open(pid, t)})
+    nearby.sort(key=lambda n: (n["walk_minutes"], n["id"]))
+    centre_lat, centre_lon = here.lat, here.lon
+    return {
+        "agent": a.id,
+        "t": t,
+        "clock": fmt(t),
+        "dark": is_dark(t, centre_lat, centre_lon),
+        "you": {
+            "hunger": _word(a.hunger, ["full", "comfortable", "peckish", "hungry", "famished"]),
+            "tiredness": _word(a.fatigue, ["fresh", "fine", "flagging", "tired", "dead on your feet"]),
+            "purse": money.fmt(eng.balance(a.id)),
+            "home": a.home, "employer": a.employer, "job": a.job,
+        },
+        "here": {"id": here.id, "name": here.name, "type": here.type, "open": w.is_open(here.id, t)},
+        "people_here": people[:12],
+        "more_people_here": max(0, len(people) - 12),
+        "nearby": nearby[:20],
+        "intents": INTENT_GUIDE,
+    }

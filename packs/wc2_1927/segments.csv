@@ -1,0 +1,95 @@
+a,b,street
+J01,J02,Strand
+J02,J03,Strand
+J03,J05,Strand
+J05,J06,Strand
+J06,J07,Strand
+J07,J08,Strand
+J08,J10,Strand
+J10,J12,Strand
+J12,J50,Strand
+J02,J35,Duncannon Street
+J01,J35,Trafalgar Square (east side)
+J03,J04,Villiers Street
+J01,J48,Northumberland Avenue
+J48,J02,Northumberland Street
+J48,J04,Northumberland Avenue
+J05,J33,Bedford Street
+J33,J27,Bedford Street
+J06,J32,Southampton Street
+J07,J09,Savoy Court
+J09,J49,Savoy Hill
+J08,J49,Lancaster Place
+J04,J49,Victoria Embankment
+J08,J31,Wellington Street
+J31,J28,Wellington Street
+J28,J16,Bow Street
+J10,J30,Aldwych
+J30,J39,Aldwych
+J39,J11,Aldwych
+J11,J12,Aldwych
+J11,J51,Kingsway
+J51,J13,Kingsway
+J13,J14,Kingsway
+J38,J51,Kemble Street
+J15,J13,Great Queen Street
+J13,J47,Great Queen Street
+J47,J51,Sardinia Street
+J47,J50,Serle Street and Carey Street
+J39,J29,Drury Lane
+J29,J38,Drury Lane
+J38,J15,Drury Lane
+J15,J46,Drury Lane
+J28,J29,Russell Street
+J26,J28,Russell Street
+J30,J29,Catherine Street
+J32,J31,Tavistock Street
+J31,J30,Tavistock Street
+J32,J33,Maiden Lane
+J26,J32,Henrietta Street and the Piazza
+J26,J27,King Street
+J26,J17,James Street
+J18,J17,Long Acre
+J17,J16,Long Acre
+J16,J15,Long Acre
+J18,J27,Garrick Street
+J27,J36,New Street (New Row)
+J35,J36,St Martin's Lane
+J36,J18,St Martin's Lane
+J18,J24,Upper St Martin's Lane
+J18,J19,Cranbourn Street
+J19,J20,Cranbourn Street
+J35,J37,Charing Cross Road
+J37,J19,Charing Cross Road
+J19,J23,Charing Cross Road
+J23,J42,Charing Cross Road
+J42,J25,Charing Cross Road
+J37,J20,Irving Street
+J20,J21,Coventry Street
+J21,J22,Coventry Street
+J21,J01,Whitcomb Street
+J21,J40,Wardour Street
+J40,J41,Wardour Street
+J41,J44,Wardour Street
+J22,J40,Shaftesbury Avenue
+J40,J23,Shaftesbury Avenue
+J23,J45,Shaftesbury Avenue
+J41,J52,Old Compton Street
+J52,J42,Old Compton Street
+J43,J52,Frith Street
+J43,J25,Sutton Street
+J44,J25,Oxford Street
+J23,J24,Earl Street (Earlham Street)
+J24,J45,Great St Andrew Street
+J24,J16,Castle Street (Shelton Street)
+J17,J45,Neal Street
+J16,J45,Endell Street
+J25,J45,High Street and Broad Street (St Giles)
+J45,J46,High Holborn
+J46,J14,High Holborn
+J14,J53,High Holborn
+J53,J50,Chancery Lane
+J34,J05,Agar Street
+J34,J35,King William Street
+J34,J33,Chandos Street
+J34,J36,Bedfordbury

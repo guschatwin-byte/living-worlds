@@ -1,0 +1,192 @@
+"""The district pack and the running world: the bars it has to clear."""
+import json
+
+import pytest
+
+from lw import money
+from lw.build import build
+from lw.clock import DAY, tmin
+from lw.store import GRADES, Store
+
+
+@pytest.fixture(scope="module")
+def built():
+    return build()
+
+
+@pytest.fixture(scope="module")
+def week():
+    store, world, eng = build()
+    status = eng.run_until(7 * DAY)
+    eng.flush()
+    return store, world, eng, status
+
+
+# ------------------------------------------------------------- the pack
+def test_nothing_enters_without_a_source_and_grade():
+    s = Store()
+    with pytest.raises(ValueError):
+        s.add_node("x", "premises", "X", "documented", "no-such-source")
+    s.add_source("src", "A source")
+    with pytest.raises(ValueError):
+        s.add_node("x", "premises", "X", "probably", "src")
+    s.add_node("x", "premises", "X", "documented", "src")
+
+
+def test_every_row_is_graded_and_sourced(built):
+    store, world, eng = built
+    for table in ("node", "edge", "const"):
+        rows = store.db.execute(
+            f"SELECT COUNT(*) FROM {table} WHERE grade NOT IN ({','.join('?' * len(GRADES))}) "
+            f"OR source_id NOT IN (SELECT id FROM source)", tuple(GRADES)).fetchone()[0]
+        assert rows == 0, table
+
+
+def test_pubs_come_from_the_1927_directory(built):
+    store, world, eng = built
+    pubs = [world.premises[p] for p in world.of_type("pub")]
+    assert len(pubs) == 105
+    assert all(p.grade == "documented" and p.source == "po-directory-1927-pubs" for p in pubs)
+    assert all(p.address.strip() for p in pubs)
+    assert any(p.name == "Lamb & Flag" and "Rose st" in p.address for p in pubs)
+
+
+def test_streets_join_up_and_every_door_is_on_one(built):
+    store, world, eng = built
+    assert world.street.is_connected()
+    for p in world.premises.values():
+        assert p.junction in world.street.junctions
+        assert world.walk_minutes(p.id, next(iter(world.premises))) < 60
+
+
+def test_pack_refers_only_to_things_that_exist(built):
+    store, world, eng = built
+    for p in world.premises.values():
+        assert p.type in world.types, p.type
+        assert world.hours_rule(p.id) in world.hours.rules
+    for name, cfg in world.types.items():
+        for job, _count in cfg.get("staff", []):
+            assert job in world.jobs, job
+        for key in ("meal", "rent"):
+            if cfg.get(key):
+                assert world.amount(cfg[key]) > 0
+    for job, cfg in world.jobs.items():
+        assert world.amount(cfg["wage"]) > 0
+        for shift in cfg["shifts"]:
+            assert shift in world.shifts.rules, shift
+    for key in world.c:
+        if key.startswith(("price.", "wage.")):
+            assert world.amount(key) > 0
+
+
+def test_people_are_invented_and_complete(built):
+    store, world, eng = built
+    assert len(eng.agents) > 1000
+    grades = {r[0] for r in store.db.execute("SELECT DISTINCT grade FROM node WHERE kind='person'")}
+    assert grades == {"synthetic"}
+    for a in eng.agents.values():
+        assert a.home in world.premises
+        assert (a.employer is None) or (a.employer in world.premises and a.wage > 0 and a.shift)
+    assert len({a.name for a in eng.agents.values()}) > 0.9 * len(eng.agents)
+
+
+# ------------------------------------------------------- the running world
+def test_a_week_runs_clean(week):
+    store, world, eng, status = week
+    assert status == "done"
+    assert eng.violations == []
+    assert sum(eng.bal.values()) == 0                                  # every farthing accounted for
+    assert all(eng.bal[a.id] >= 0 for a in eng.agents.values())
+    kinds = dict(store.db.execute("SELECT kind, COUNT(*) FROM event GROUP BY kind").fetchall())
+    assert kinds.get("stuck", 0) == 0
+    assert kinds.get("late_for_work", 0) == 0
+    assert kinds["meal"] > 2.0 * len(eng.agents) * 7                   # people eat
+    assert kinds["sleep"] > 0.9 * len(eng.agents) * 7                  # and sleep
+    assert kinds["pub_visit"] > 100
+
+
+def test_the_ledger_matches_the_purses(week):
+    store, world, eng, status = week
+    from collections import defaultdict
+    bal = defaultdict(int)
+    for payer, payee, amount in store.db.execute("SELECT payer, payee, amount FROM ledger"):
+        bal[payer] -= amount
+        bal[payee] += amount
+    for a in eng.agents.values():
+        assert bal[a.id] == eng.bal[a.id]
+
+
+def test_wages_are_paid_on_friday(week):
+    store, world, eng, status = week
+    friday_6pm = tmin(1927, 1, 7, 18, 0)
+    paid = store.db.execute("SELECT COUNT(*) FROM ledger WHERE reason=? AND t=?",
+                            ("week's wages", friday_6pm)).fetchone()[0]
+    assert paid == sum(1 for a in eng.agents.values() if a.employed)
+
+
+def test_same_seed_same_history_and_different_seed_differs():
+    def fingerprint(seed):
+        store, world, eng = build(seed=seed)
+        eng.run_until(2 * DAY)
+        eng.flush()
+        return store.log_hash()
+    assert fingerprint(1927) == fingerprint(1927)
+    assert fingerprint(1927) != fingerprint(1928)
+
+
+def test_nobody_drinks_after_time_or_on_tick():
+    store, world, eng = build()
+    eng.start()
+    pub = world.of_type("pub")[0]
+    a = next(x for x in eng.agents.values() if x.employer != pub)
+    monday_late = tmin(1927, 1, 3, 22, 30)
+    a.loc, a.act = pub, {}
+    eng.bal[a.id] += 0                                                 # purse as dealt
+    eng.transfer(monday_late, "EXTERNAL", a.id, money.lsd(shillings=5), "test float")
+    assert eng._apply(a, {"do": "drink", "at": pub, "minutes": 120}, monday_late)
+    assert a.act["t1"] == tmin(1927, 1, 3, 23, 0)                      # put out at closing time
+    b = next(x for x in eng.agents.values() if x.id != a.id and x.employer != pub)
+    b.loc, b.act = pub, {}
+    eng.transfer(monday_late, b.id, "EXTERNAL", eng.bal[b.id], "test: empty the purse")
+    assert not eng._apply(b, {"do": "drink", "at": pub, "minutes": 60}, monday_late)      # no money, no beer
+    c = next(x for x in eng.agents.values() if x.id not in (a.id, b.id) and x.employer != pub)
+    c.loc, c.act = pub, {}
+    sunday_early = tmin(1927, 1, 2, 9, 0)
+    assert not eng._apply(c, {"do": "drink", "at": pub, "minutes": 60}, sunday_early)     # shut
+
+
+# ----------------------------------------------------- the slot for AI minds
+def test_an_outside_mind_sees_only_what_its_person_could():
+    store, world, eng = build()
+    walker = next(a for a in eng.agents.values()
+                  if a.job == "clerk" and world.premises[a.home].type != "gateway")
+    walker.mind = "external"
+    assert eng.run_until(DAY) == "waiting"                             # the clock stops for the mind
+    req = eng.pending[walker.id]
+    assert req["agent"] == walker.id and req["here"]["id"] == walker.loc
+    assert all(n["walk_minutes"] <= 6 for n in req["nearby"])          # nothing beyond a short walk
+    known = eng.knows.get(walker.id, set())
+    for person in req["people_here"]:
+        assert (person["name"] is None) == (person["id"] not in known)  # strangers have no names
+    text = json.dumps(req)
+    assert "wage" not in text and "seed" not in text                   # no ledgers, no engine internals
+    stopped_at = eng.t
+    assert eng.run_until(DAY) == "waiting" and eng.t == stopped_at     # still waiting
+    eng.submit(walker.id, [{"do": "idle", "until": req["t"] + 30, "why": "getting my bearings"}])
+    assert walker.id not in eng.pending and walker.act["kind"] == "idle"
+
+
+def test_the_referee_overrules_an_impossible_intent():
+    store, world, eng = build()
+    a = next(x for x in eng.agents.values()
+             if x.job == "clerk" and world.premises[x.home].type != "gateway")
+    a.mind = "external"
+    eng.run_until(DAY)
+    req = eng.pending[a.id]
+    pub = world.of_type("pub")[0]
+    eng.submit(a.id, [{"do": "drink", "at": pub, "minutes": 60}])       # not in a pub, and it is not open
+    assert a.act["kind"] == "idle" and a.loc == req["here"]["id"]
+    eng.flush()
+    refused = store.db.execute("SELECT COUNT(*) FROM event WHERE kind='refused' AND actor=?", (a.id,)).fetchone()[0]
+    assert refused == 1
+    assert eng.violations == []

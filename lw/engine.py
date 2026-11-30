@@ -1,0 +1,469 @@
+"""The engine: the loop that runs the world.
+
+Nothing here is AI. The engine keeps a queue of 'who needs attention
+when', advances the clock to the next entry, asks that person's mind
+what they intend, and then acts as referee: it checks the intent
+against the rules (is the place open, can they pay, are they there)
+and records what actually happened.
+
+Everything that happens is written to an event log and every penny
+that moves is written to a ledger, so any day can be replayed.
+"""
+from __future__ import annotations
+
+import heapq
+import json
+import random
+from collections import defaultdict
+
+from . import money
+from .agents import Agent
+from .brain import RoutineBrain
+from .clock import DAY, day_index, minute_of_day, weekday
+from .world import World
+
+EXTERNAL = "EXTERNAL"          # the rest of the economy, outside the district
+
+# How fast needs change, in points per hour (0..100 scales).
+HUNGER_AWAKE, HUNGER_ASLEEP = 7.0, 2.5
+FATIGUE_AWAKE, FATIGUE_WORK, FATIGUE_ASLEEP = 4.4, 5.2, -12.5
+MEAL_RELIEF = 48.0
+
+CUSTOMER_ACTS = {"eat", "drink", "attend"}
+
+
+class Engine:
+    def __init__(self, world: World, agents: list[Agent], seed: int = 1927,
+                 record_timeline: bool = False):
+        self.world = world
+        self.agents: dict[str, Agent] = {a.id: a for a in agents}
+        self.seed = seed
+        self.t = 0
+        self.brain = RoutineBrain()
+        self.bal: dict[str, int] = defaultdict(int)
+        self._q: list[tuple] = []
+        self._qseq = 0
+        self._eseq = 0
+        self._lseq = 0
+        self._events: list[tuple] = []
+        self._ledger: list[tuple] = []
+        self.pending: dict[str, dict] = {}        # decisions awaited from external minds
+        self.timeline: dict[str, list] | None = defaultdict(list) if record_timeline else None
+        self.daily: list[dict] = []
+        self._day_counts: dict[str, int] = defaultdict(int)
+        self.violations: list[str] = []
+        self._started = False
+
+    # ------------------------------------------------------------------ setup
+    def start(self) -> None:
+        """Put everyone where they belong at midnight on day one and prime the queue."""
+        if self._started:
+            return
+        self._started = True
+        w = self.world
+        for a in self.agents.values():
+            a.loc = a.home
+            a.needs_t = 0
+            r = self._rng(a, salt=99)
+            if a.wage:                               # day one is the morning after payday
+                lo, hi = w.number("start.cash_weeks_min"), w.number("start.cash_weeks_max")
+                start_cash = int(a.wage * (lo + (hi - lo) * r.random()))
+            else:
+                start_cash = r.randrange(0, w.amount("start.cash_unwaged") + 1)
+            if start_cash:
+                self.transfer(0, EXTERNAL, a.id, start_cash, "cash in hand at the start")
+            if a.wage:
+                self._housekeeping(a, 0)
+            wake = a.wake_default
+            nxt = w.shifts.next_opening(a.shift, 0) if a.employed and a.shift else None
+            if nxt is not None:
+                wake = max(1, min(wake, nxt - self.trip_minutes(a, a.home, a.employer) - 45))
+            on_now = a.employed and a.shift and w.shifts.is_open(a.shift, 0)
+            if on_now:                               # night workers are already at work
+                a.loc = a.employer
+                self._begin(a, 0, "work", a.employer, w.shifts.closes_at(a.shift, 0))
+            else:
+                self._begin(a, 0, "sleep", a.home, wake)
+        self._schedule_system(0)
+
+    def _schedule_system(self, day0: int) -> None:
+        """Queue the clockwork that is not a person: paydays, rent, audits."""
+        self._push(day0 + DAY, "sys", "midnight")
+        for hour in (3, 9, 13, 16, 20, 22):
+            self._push(day0 + hour * 60 + 7, "sys", "audit")
+        wd = weekday(day0)
+        if wd == 4:
+            self._push(day0 + 18 * 60, "sys", "payday")
+        if wd == 0:
+            self._push(day0 + 8 * 60, "sys", "rent")
+        if wd == 6:
+            self._push(day0 + 23 * 60 + 55, "sys", "settle")
+
+    # ------------------------------------------------------------- primitives
+    def _push(self, t: int, kind: str, ref: str) -> None:
+        self._qseq += 1
+        heapq.heappush(self._q, (t, self._qseq, kind, ref))
+
+    def _rng(self, a: Agent, salt: int = 0) -> random.Random:
+        return random.Random(self.seed * 1_000_003 + a.idx * 7919 + a.decisions * 104_729 + salt)
+
+    def balance(self, account: str) -> int:
+        return self.bal[account]
+
+    def lives_outside(self, a: Agent) -> bool:
+        return self.world.premises[a.home].type == "gateway"
+
+    def trip_minutes(self, a: Agent, src: str, dst: str) -> int:
+        """Door to door, including the journey beyond the district for
+        people whose home is outside it."""
+        minutes = self.world.walk_minutes(src, dst)
+        if src != dst and self.lives_outside(a) and a.home in (src, dst):
+            minutes += int(self.world.number("travel.away_minutes"))
+        return minutes
+
+    def home_meal_price(self, a: Agent) -> int:
+        """What a meal at home costs. Free where board is already paid for:
+        living in at work, or living outside the district (covered by the
+        household share taken on payday)."""
+        w = self.world
+        if a.home == a.employer or w.premises[a.home].type == "gateway":
+            return 0
+        return w.amount("price.meal_home")
+
+    def housekeeping_due(self, a: Agent) -> int:
+        """The stand-in for a household that is not modelled yet: a share of
+        what is left of the week's wage after the person's own keep."""
+        w = self.world
+        if a.home == a.employer:
+            return int(a.wage * w.number("share.household_live_in"))
+        if w.premises[a.home].type == "gateway":
+            spare = a.wage - 6 * w.amount("price.fare_return")
+            return int(max(0, spare) * w.number("share.keep_commuter"))
+        spare = a.wage - a.rent - 21 * w.amount("price.meal_home")
+        return int(max(0, spare) * w.number("share.household_renter"))
+
+    def _housekeeping(self, a: Agent, t: int) -> None:
+        amount = min(self.housekeeping_due(a), max(0, self.bal[a.id]))
+        self.transfer(t, a.id, "pool:household", amount, "housekeeping")
+
+    def transfer(self, t: int, payer: str, payee: str, amount: int, reason: str) -> None:
+        if amount <= 0:
+            return
+        self.bal[payer] -= amount
+        self.bal[payee] += amount
+        self._lseq += 1
+        self._ledger.append((self._lseq, t, payer, payee, amount, reason))
+
+    def note(self, t: int, kind: str, a: Agent | None, data: dict | None = None, place: str | None = None) -> None:
+        self._eseq += 1
+        self._events.append((self._eseq, t, kind, a.id if a else None,
+                             place if place is not None else (a.loc if a else None),
+                             json.dumps(data or {}, sort_keys=True)))
+        self._day_counts[kind] += 1
+
+    def _needs(self, a: Agent, t: int) -> None:
+        """Bring hunger and fatigue up to date for the time that has passed."""
+        hours = (t - a.needs_t) / 60.0
+        if hours <= 0:
+            return
+        kind = a.act.get("kind")
+        asleep = kind == "sleep"
+        a.hunger = min(100.0, a.hunger + hours * (HUNGER_ASLEEP if asleep else HUNGER_AWAKE))
+        rate = FATIGUE_ASLEEP if asleep else (FATIGUE_WORK if kind == "work" else FATIGUE_AWAKE)
+        a.fatigue = max(0.0, min(100.0, a.fatigue + hours * rate))
+        a.needs_t = t
+
+    def _begin(self, a: Agent, t: int, kind: str, place: str, until: int, **extra) -> None:
+        until = max(int(until), t + 1)
+        a.act = {"kind": kind, "t0": t, "t1": until, "place": place, **extra}
+        if self.timeline is not None:
+            self.timeline[a.id].append((t, until, kind, extra.get("from", place), place))
+        self._push(until, "agent", a.id)
+
+    # ----------------------------------------------------------------- referee
+    def _apply(self, a: Agent, intent: dict, t: int) -> bool:
+        """Try to carry out one intent. True if it started (or needed nothing)."""
+        w = self.world
+        do = intent["do"]
+
+        if do == "move":
+            dest = intent["to"]
+            if dest == a.loc:
+                return True
+            if a.loc == a.home and self.lives_outside(a) and not intent.get("in_district"):
+                # first the journey in from home; the walk through the streets follows
+                a.plan.insert(0, {**intent, "in_district": True})
+                self._begin(a, t, "idle", a.loc, t + int(w.number("travel.away_minutes")), why="travelling in")
+                return True
+            minutes = w.walk_minutes(a.loc, dest)
+            self.note(t, "depart", a, {"to": dest, "minutes": minutes})
+            self._begin(a, t, "walk", dest, t + minutes, **{"from": a.loc})
+            return True
+
+        if do == "work":
+            casual = bool(intent.get("casual"))
+            if not casual and (not a.employed or a.loc != a.employer):
+                return False
+            if not casual and a.shift:
+                began = w.shifts.opened_at(a.shift, t)
+                if began is not None and a.flags.get("shift_begun") != began:
+                    a.flags["shift_begun"] = began
+                    if t - began > 15 and began > 0:
+                        self.note(t, "late_for_work", a, {"minutes": t - began})
+            self._begin(a, t, "work", a.loc, intent["until"], casual=casual)
+            return True
+
+        if do == "sleep":
+            if a.loc != a.home:
+                return False
+            self.note(t, "sleep", a, {"until": intent["until"]})
+            self._begin(a, t, "sleep", a.loc, intent["until"])
+            return True
+
+        if do == "idle":
+            self._begin(a, t, "idle", a.loc, intent["until"], why=intent.get("why", ""))
+            return True
+
+        if do == "eat":
+            place, key = intent["at"], intent["meal"]
+            if a.loc != place:
+                return False
+            at_home = place == a.home
+            price = self.home_meal_price(a) if (at_home and key == "price.meal_home") else w.amount(key)
+            staff = key == "price.staff_meal" and place == a.employer
+            if not (at_home or staff):
+                closes = w.closes_at(place, t)
+                if closes is None or closes < t + 30:
+                    self.note(t, "found_closed", a, {"wanted": "a meal"})
+                    return False
+            if self.balance(a.id) < price:
+                self.note(t, "could_not_pay", a, {"wanted": "a meal", "price": price})
+                return False
+            payee = "pool:provisions" if at_home else f"biz:{place}"
+            self.transfer(t, a.id, payee, price, "food for a meal at home" if at_home else "meal")
+            a.hunger = max(0.0, min(a.hunger - MEAL_RELIEF, 15.0))    # a proper meal fills you
+            self.note(t, "meal", a, {"price": price, "where": "home" if at_home else "out"})
+            self._begin(a, t, "eat", place, t + (20 if staff else 30))
+            return True
+
+        if do == "drink":
+            place = intent["at"]
+            closes = w.closes_at(place, t) if a.loc == place else None
+            if closes is None:
+                if a.loc == place:
+                    self.note(t, "found_closed", a, {"wanted": "a drink"})
+                return False
+            pint = w.amount("price.pint_mild")
+            minutes = min(int(intent["minutes"]), closes - t)
+            pints = max(1, min(4, round(minutes / 35)))
+            pints = min(pints, self.balance(a.id) // pint)
+            if pints < 1 or minutes < 10:
+                return False
+            self.transfer(t, a.id, f"biz:{place}", pints * pint, f"{pints} pint(s) of mild")
+            a.flags["pub"] = True
+            self.note(t, "pub_visit", a, {"pints": pints, "spent": pints * pint})
+            self._begin(a, t, "drink", place, t + minutes)
+            return True
+
+        if do == "attend":
+            place, what = intent["at"], intent.get("what", "")
+            if a.loc != place:
+                return False
+            until = intent["until"]
+            if what == "show":
+                closes = w.closes_at(place, t)
+                seat = w.amount("price.theatre_gallery")
+                if closes is None or self.balance(a.id) < seat:
+                    return False
+                until = min(until, closes)
+                self.transfer(t, a.id, f"biz:{place}", seat, "gallery seat")
+                a.flags["show"] = True
+            else:
+                closes = w.closes_at(place, t)
+                if closes is None:
+                    return False
+                until = min(until, closes)
+                a.flags["church"] = True
+            if until <= t + 5:
+                return False
+            self.note(t, "attend", a, {"what": what})
+            self._begin(a, t, "attend", place, until, what=what)
+            return True
+
+        if do == "seek_work":
+            place = intent["at"]
+            if a.loc != place:
+                return False
+            a.flags["sought_work"] = True
+            chance = w.number("chance.casual_work_market")
+            if self._rng(a, salt=7).random() < chance:
+                self.note(t, "casual_work_found", a, {})
+                self._begin(a, t, "work", place, t + int(w.number("casual.shift_hours") * 60), casual=True)
+            else:
+                self.note(t, "casual_work_none", a, {})
+                self._begin(a, t, "idle", place, t + 20, why="turned away at the market")
+            return True
+
+        raise ValueError(f"unknown intent {do!r}")
+
+    # -------------------------------------------------------------- the loop
+    def _wake(self, a: Agent, t: int) -> None:
+        """An agent's current activity has ended. Finish it and start the next."""
+        if a.act.get("t1") != t:
+            return                                  # a stale queue entry
+        self._needs(a, t)
+        act = a.act
+        w = self.world
+        leaving_district = False
+        if act["kind"] == "walk":
+            a.loc = act["place"]
+            self.note(t, "arrive", a, {})
+            if a.loc == a.home and self.lives_outside(a):
+                leaving_district = True
+                fare = w.amount("price.fare_return")
+                if self.balance(a.id) >= fare:
+                    self.transfer(t, a.id, "pool:transport", fare, "fares home and back")
+        elif act["kind"] == "work" and act.get("casual"):
+            pay = w.amount("wage.casual_day")
+            self.transfer(t, f"biz:{a.loc}", a.id, pay, "casual day's pay")
+            self.note(t, "casual_pay", a, {"pay": pay})
+        a.act = {}
+        if leaving_district:
+            self._begin(a, t, "idle", a.loc, t + int(w.number("travel.away_minutes")), why="travelling home")
+            return
+
+        if a.mind == "external" and not a.plan:
+            from .brainslot import build_request
+            self.pending[a.id] = build_request(self, a, t)
+            return
+
+        for _ in range(8):
+            if not a.plan:
+                a.decisions += 1
+                a.plan = self.brain.next_intents(a, self, t, self._rng(a))
+            intent = a.plan.pop(0)
+            if not self._apply(a, intent, t):
+                a.plan = []
+            if a.act:
+                return
+        self.note(t, "stuck", a, {})
+        self._begin(a, t, "idle", a.loc, t + 30, why="could not decide")
+
+    def submit(self, agent_id: str, intents: list[dict]) -> None:
+        """Hand in an external mind's decision for a waiting agent."""
+        a = self.agents[agent_id]
+        req = self.pending.pop(agent_id)
+        t = req["t"]
+        a.plan = list(intents)
+        a.decisions += 1
+        for _ in range(8):
+            if not a.plan:
+                break
+            intent = a.plan.pop(0)
+            if not self._apply(a, intent, t):
+                self.note(t, "refused", a, {"intent": intent.get("do")})
+                a.plan = []
+            if a.act:
+                return
+        self._begin(a, t, "idle", a.loc, t + 15, why="intent not possible")
+
+    def run_until(self, t_end: int) -> str:
+        """Advance the world to t_end. Returns 'done', or 'waiting' if an
+        external mind owes a decision (the clock stops until it is submitted)."""
+        self.start()
+        while self._q and self._q[0][0] <= t_end:
+            if self.pending:
+                return "waiting"
+            t, _seq, kind, ref = heapq.heappop(self._q)
+            assert t >= self.t, "time ran backwards"
+            self.t = t
+            if kind == "agent":
+                self._wake(self.agents[ref], t)
+            else:
+                self._system(ref, t)
+        if self.pending:
+            return "waiting"
+        self.t = max(self.t, t_end)
+        return "done"
+
+    # --------------------------------------------------------- the clockwork
+    def _system(self, what: str, t: int) -> None:
+        w = self.world
+        if what == "audit":
+            from .invariants import check_all
+            self.violations.extend(check_all(self, t))
+        elif what == "payday":
+            for a in self.agents.values():
+                if a.employed and a.wage:
+                    self.transfer(t, f"biz:{a.employer}", a.id, a.wage, "week's wages")
+                    self._housekeeping(a, t)
+            self.note(t, "payday", None, {})
+        elif what == "rent":
+            for a in self.agents.values():
+                if not a.rent:
+                    continue
+                due = a.rent + a.arrears
+                paid = min(due, max(0, self.balance(a.id)))
+                self.transfer(t, a.id, f"landlord:{a.home}", paid, "week's rent")
+                a.arrears = due - paid
+                if a.arrears:
+                    self.note(t, "rent_arrears", a, {"owing": a.arrears})
+            self.note(t, "rent_day", None, {})
+        elif what == "settle":
+            for acct in sorted(self.bal):
+                if acct.startswith(("biz:", "landlord:", "pool:")):
+                    b = self.bal[acct]
+                    if b > 0:
+                        self.transfer(t, acct, EXTERNAL, b, "week's takings banked")
+                    elif b < 0:
+                        self.transfer(t, EXTERNAL, acct, -b, "week's shortfall met from outside trade")
+            self.note(t, "settle", None, {})
+        elif what == "midnight":
+            from .invariants import check_all
+            self.violations.extend(check_all(self, t))
+            self._close_day(t)
+            for a in self.agents.values():
+                a.flags = {k: v for k, v in a.flags.items() if k in ("break_at", "no_food_until", "shift_begun")}
+            self._schedule_system(t)
+
+    def _close_day(self, t: int) -> None:
+        persons = list(self.agents.values())
+        cash = sorted(self.bal[a.id] for a in persons)
+        stats = {
+            "day": day_index(t) - 1,
+            "events": dict(sorted(self._day_counts.items())),
+            "median_cash": cash[len(cash) // 2] if cash else 0,
+            "broke": sum(1 for c in cash if c < self.world.amount("price.meal_home")),
+            "people": len(persons),
+            "very_hungry": sum(1 for a in persons if a.hunger >= 90),
+            "in_arrears": sum(1 for a in persons if a.arrears > 0),
+            "late_for_work": self._day_counts.get("late_for_work", 0),
+        }
+        self.daily.append(stats)
+        self._day_counts = defaultdict(int)
+        self.flush()
+
+    def flush(self) -> None:
+        if self._events:
+            self.world.store.write_events(self._events)
+            self._events = []
+        if self._ledger:
+            self.world.store.write_ledger(self._ledger)
+            self._ledger = []
+        self.world.store.commit()
+
+    # ------------------------------------------------------------- reporting
+    def where(self, a: Agent, t: int) -> tuple[float, float]:
+        """Latitude and longitude of a person at time t (the current activity only)."""
+        w = self.world
+        act = a.act
+        if act.get("kind") == "walk":
+            p_from, p_to = w.premises[act["from"]], w.premises[act["place"]]
+            span = max(1, act["t1"] - act["t0"])
+            path = w.street.route(p_from.junction, p_to.junction)
+            return w.street.point_on_route(path, (t - act["t0"]) / span)
+        p = w.premises[a.loc]
+        return p.lat, p.lon
+
+    def purse(self, a: Agent) -> str:
+        return money.fmt(self.bal[a.id])
