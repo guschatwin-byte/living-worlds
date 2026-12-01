@@ -455,19 +455,19 @@
     - {number: "61 & 63", kind: post_office, name: Shaftesbury Avenue Post Office}
     - {number: "67", kind: hotel, name: Tuscan Hotel}
     - {number: "67B", kind: cafe, name: "Mecca (Ye) Ltd"}
-    - {number: "93", kind: pub, name: Shaftesbury Tavern, occupier: "Hy. Cole"}
+    - {number: "93", kind: pub, name: Shaftesbury Tavern, occupier: "Hy. Cole", checked: "zoomed"}
     - {number: "107", kind: tea_rooms, occupier: "Lloyd-Griffith Mrs. Enid"}
     - {number: "123", kind: refreshment_rooms, name: Arena Sandwich Bar}
     - {number: "135", kind: cafe, occupier: "Baldwin Thos."}
     - {number: "149", kind: cafe, occupier: "Torrigini Raymond J."}
-    - {number: "8", kind: pub, name: Irish House, occupier: "Owen Ward"}
+    - {number: "8", kind: pub, name: Irish House, occupier: "Owen Ward", checked: "zoomed"}
     - {after: "8", kind: theatre, name: London Pavilion, occupier: "London Pavilion Ltd", side: south}
     - {number: "20 to 24", kind: restaurant, name: Trocadero Restaurant, occupier: "J. Lyons & Co. Ltd", note: "printed as Lyons J. & Co. Ltd. Trocadero"}
     - {number: "60", kind: restaurant, name: "J. P. Restaurants Ltd"}
-    - {number: "64", kind: pub, name: George & Dragon, occupier: "Levy & Franks Ltd"}
+    - {number: "64", kind: pub, name: George & Dragon, occupier: "Levy & Franks Ltd", checked: "zoomed"}
     - {after: ">Gerrard place", kind: theatre, name: Shaftesbury Theatre, side: south, note: "the 1927 theatre, between Gerrard place and Little Newport street"}
     - {after: ">Little Newport street", kind: fire_station, name: Fire Brigade Station, side: south}
-    - {number: "134", kind: pub, name: Cock tavern, occupier: "Sydney Jas. Ingram"}
+    - {number: "134", kind: pub, name: Cock tavern, occupier: "Sydney Jas. Ingram", checked: "zoomed"}
     - {number: "142", kind: pub, name: Marquis of Granby, occupier: "Levy & Franks Ltd"}
     - {number: "172 to 176", kind: hospital, name: French Hospital & Dispensary}
     - {number: "198", kind: confectioner, occupier: "Musetti Peter"}
@@ -937,3 +937,43 @@
     - {number: "30", kind: tax_collector, occupier: "Harrison John William", note: "collector of king's taxes", checked: "zoomed"}
     - {number: "32", kind: florist, occupier: "Curry Frederick William", checked: "zoomed"}
     - {number: "42", kind: pub, name: Coach & Horses, occupier: "Mrs. Daisy Phillips", checked: "low zoom; agrees with the pub list"}
+- street: Lisle street
+  printed_page: 426
+  from: Wardour street
+  to: Little Newport street
+  note: "printed as Lisle street, Leicester square, from 18 Wardour street to 30 Little Newport street; numbers run along the north side and back along the south. Nos. 1 to 4 were read at low zoom, the rest at high zoom"
+  sides:
+    - side: north
+      starts_at: from
+      runs: ["1-30"]
+    - side: south
+      starts_at: to
+      runs: [">Ryder's court", "@Daly's Theatre gallery entrance", "31-39", ">Leicester place", "@Empire Theatre stage entrances",
+             ">Leicester street", "47-49"]
+  premises:
+    - {number: "1", kind: pub, name: Falcon, occupier: "John Sidney Murton", checked: "low zoom"}
+    - {number: "3", kind: refreshment_rooms, occupier: "Ferrari Jn.", checked: "low zoom"}
+    - {number: "3", kind: restaurant, occupier: "Burgess Wm. Hy.", checked: "low zoom"}
+    - {number: "6", kind: provision_merchant, occupier: "Delafresnaye Fernand", checked: "zoomed"}
+    - {number: "12", kind: office, name: "Royal Society of Musicians of Great Britain", checked: "zoomed"}
+    - {number: "14", kind: bridle_cutter, occupier: "Scott Rt.", checked: "zoomed"}
+    - {number: "14", kind: refreshment_rooms, occupier: "Affaticati Ricardo", checked: "zoomed"}
+    - {number: "17", kind: variety_agent, occupier: "Sherek Bernard", checked: "zoomed"}
+    - {number: "18", kind: laundress, occupier: "Anderson Mrs. Ada", checked: "zoomed"}
+    - {number: "20", kind: dining_rooms, occupier: "Biedak B.", checked: "zoomed; surname hard to read"}
+    - {number: "21", kind: tailor, occupier: "Cooper Lazarus", checked: "zoomed"}
+    - {number: "22", kind: printer, occupier: "Whitehead Walter", checked: "zoomed"}
+    - {number: "23", kind: restaurant, occupier: "Alexis & Rolfo", checked: "zoomed"}
+    - {number: "24", kind: hairdresser, occupier: "Rodriguez A.", checked: "zoomed"}
+    - {number: "25A", kind: billiard_saloon, occupier: "Gordon Thos. C.", checked: "zoomed"}
+    - {number: "25", kind: boot_repairer, occupier: "Leonardi Carmine", checked: "zoomed"}
+    - {number: "26", kind: wireless_supplies, occupier: "Woolldridge Mrs. Mabel", checked: "zoomed"}
+    - {number: "27", kind: tailor, occupier: "Buswenic Woolf", checked: "zoomed"}
+    - {number: "29", kind: confectioner, occupier: "Necchi Peter", checked: "zoomed"}
+    - {number: "30", kind: pub, name: White Bear, occupier: "H. & F. Frost", checked: "zoomed; agrees with the pub list"}
+    - {number: "35", kind: dairy, occupier: "Morris Ebenezer Robert", checked: "zoomed"}
+    - {number: "38", kind: confectioner, occupier: "Pini Raphael", checked: "zoomed"}
+    - {number: "39A", kind: tobacconist, occupier: "Boughton Edwd.", checked: "zoomed"}
+    - {number: "39B", kind: hosier, occupier: "Neiman Saml.", checked: "zoomed"}
+    - {after: ">Leicester place", kind: theatre, name: Empire Theatre, side: south, note: "printed as Empire Theatre (Stage & Gallery entrances)", checked: "zoomed"}
+    - {number: "47 to 49", kind: restaurant, name: Restaurant des Gourmets, checked: "low zoom"}

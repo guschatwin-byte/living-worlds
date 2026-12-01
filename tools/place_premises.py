@@ -108,6 +108,8 @@ def main() -> int:
         print(__doc__)
         return 2
     nodes, ways = osm.load(sys.argv[1])
+    # --candidates FILE: try pubs that are not in the pack (name|address|...) and write FILE.placed; positions.csv is untouched.
+    cand_file = sys.argv[sys.argv.index("--candidates") + 1] if "--candidates" in sys.argv else None
 
     # The network just built: street name -> its segments.
     junction = {r["id"]: (float(r["lat"]), float(r["lon"])) for r in csv.DictReader(open(PACK / "junctions.csv"))}
@@ -159,9 +161,11 @@ def main() -> int:
     # The premises, and the old estimates from memory for any that need them.
     premises = []
     rows_yaml = yaml.safe_load((PACK / "premises.yaml").read_text())
-    pubs = list(csv.DictReader(open(PACK / "pubs_1927.csv"), delimiter="|"))
+    pubs = [r for r in csv.DictReader(open(PACK / "pubs_1927.csv"), delimiter="|") if not r.get("same_house_as")]
+    if cand_file:
+        rows_yaml, pubs = [], list(csv.DictReader(open(cand_file), delimiter="|"))
     legacy = {}
-    if len(sys.argv) > 2:
+    if len(sys.argv) > 2 and not cand_file:
         legacy = {r["id"]: (float(r["lat"]), float(r["lon"])) for r in csv.DictReader(open(sys.argv[2]))}
     hand = {}
     existing = PACK / "positions.csv"
@@ -281,6 +285,8 @@ def main() -> int:
             la, lo, ev, method = pt[0], pt[1], "", "hand estimate"
             if street and not on_map:
                 note.append(f"street not on the modern map: {street}")
+        elif cand_file:
+            la, lo, ev, method = 0.0, 0.0, "", "not placed"
         else:
             raise SystemExit(f"nothing to place {key} with")
         if h and not method.startswith("hand") and osm.metres(la, lo, *h) > FAR_FROM_HAND_M:
@@ -290,10 +296,13 @@ def main() -> int:
                     "method": method, "evidence": ev, "note": "; ".join(note),
                     "hand_lat": f"{h[0]:.6f}" if h else "", "hand_lon": f"{h[1]:.6f}" if h else ""})
 
-    with open(PACK / "positions.csv", "w", newline="") as f:
+    with open(cand_file + ".placed" if cand_file else PACK / "positions.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(out[0]), delimiter="|", lineterminator="\n")
         w.writeheader()
         w.writerows(out)
+    if cand_file:
+        print(f"candidates tried: {len(out)}; {dict(methods)}")
+        return 0
     print(f"premises placed: {len(out)}")
     for m, n in methods.most_common():
         print(f"  {n:4d}  {m}")

@@ -45,7 +45,14 @@ def test_every_row_is_graded_and_sourced(built):
 def test_pubs_come_from_the_1927_directory(built):
     store, world, eng = built
     pubs = [world.premises[p] for p in world.of_type("pub")]
-    assert len(pubs) == 115                      # 105 first reading + 8 found by the audit + 2 read from the printed page
+    # 113 in the transcription under WC2, + 2 from the printed page, - 1 listed twice (White Bear),
+    # + 59 of other postal districts that stand inside the map (Gus, 1 December 2026)
+    assert len(pubs) == 173
+    outside_wc2 = [p for p in pubs if "WC2" not in p.address]
+    assert len(outside_wc2) == 59 and all(not p.attrs["position_method"].startswith("hand") for p in outside_wc2)
+    assert any(p.name == "Irish House" and p.address == "8 Shaftesbury avenue W1" for p in outside_wc2)
+    bear = [p for p in pubs if p.name == "White Bear"]
+    assert len(bear) == 1 and "Little Newport" in bear[0].attrs["also_at"]      # one corner house, two addresses
     assert all(p.grade == "documented" for p in pubs)
     from_print = sorted((p.name, p.address) for p in pubs if p.source != "po-directory-1927-pubs")
     assert from_print == [("Horse & Groom", "22 Whitcomb street WC2"), ("Prince Albert", "5 Upper St Martin's lane WC2")]

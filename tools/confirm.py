@@ -67,16 +67,25 @@ def main() -> int:
     renames = {norm(r["new"]): norm(r["old"]) for r in csv.DictReader(open(PACK / "street_renames.csv"), delimiter="|")}
     rows = []
 
-    def record_for(street):
+    def record_for(street, direct_only=False):
+        # The record of that name, or, for an address given under today's name (Chandos Place), the record of
+        # the 1927 street it was. The second is only good for finding an entry: High Holborn is not Broad street,
+        # though Broad street is part of High Holborn today, so it never shows that a street "has been read".
         k = norm(street)
-        return by_street.get(k) or by_street.get(renames.get(k, ""))
+        return by_street.get(k) or (None if direct_only else by_street.get(renames.get(k, "")))
 
     # ---- pubs: the sign, the number and the licensee
-    pubs = list(csv.DictReader(open(PACK / "pubs_1927.csv"), delimiter="|"))
+    every = list(csv.DictReader(open(PACK / "pubs_1927.csv"), delimiter="|"))
+    pubs = [dict(r) for r in every if not r.get("same_house_as")]
+    for r in every:                                  # a second listing of the same house is one more address to look under
+        if r.get("same_house_as"):
+            for p in pubs:
+                if p["name"] == r["name"] and p["address"] == r["same_house_as"]:
+                    p["look_under"] = p.get("look_under", p["address"]) + " & " + r["address"]
     on_read_streets = 0
     for p in pubs:
         found = None
-        for part in re.split(r"WC\s?2\s*&", p["address"]):          # a house on a corner has two addresses
+        for part in re.split(r"WC\s?2\s*&", p.get("look_under", p["address"])):          # a house on a corner has two addresses
             number, street = parse_address(part.strip())
             rec = record_for(street)
             if not rec:
@@ -106,9 +115,9 @@ def main() -> int:
                          "printed_under": rec["street"], "printed_as": e.get("name", ""), "found": how,
                          "reading": reading(e), "licensee_listed": p["licensee"], "occupier_printed": e.get("occupier", ""),
                          "licensee_agrees": licensee_agrees(p["licensee"], e.get("occupier", ""))})
-        elif any(record_for(parse_address(part.strip())[1]) and record_for(parse_address(part.strip())[1]).get("sides")
-                 and all(s.get("complete", True) for s in record_for(parse_address(part.strip())[1])["sides"])
-                 for part in re.split(r"WC\s?2\s*&", p["address"])):
+        elif any(record_for(parse_address(part.strip())[1], True) and record_for(parse_address(part.strip())[1], True).get("sides")
+                 and all(s.get("complete", True) for s in record_for(parse_address(part.strip())[1], True)["sides"])
+                 for part in re.split(r"WC\s?2\s*&", p.get("look_under", p["address"]))):
             rows.append({"type": "pub", "name": p["name"], "address": p["address"], "printed_page": "", "printed_under": "",
                          "printed_as": "", "found": "NOT RECORDED from its street, though the street has been read",
                          "reading": "", "licensee_listed": p["licensee"], "occupier_printed": "", "licensee_agrees": ""})
@@ -116,7 +125,7 @@ def main() -> int:
     # ---- public houses on the page that the pack does not have
     matched = {(r["printed_under"], r["printed_as"]) for r in rows if r["printed_page"]}
     for p in pubs:                                   # a corner house is printed under both its streets
-        for part in re.split(r"WC\s?2\s*&", p["address"]):
+        for part in re.split(r"WC\s?2\s*&", p.get("look_under", p["address"])):
             number, street = parse_address(part.strip())
             rec = record_for(street)
             for e in (rec or {}).get("premises", []):

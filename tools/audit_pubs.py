@@ -132,8 +132,10 @@ def main() -> int:
     rows = pack_rows()
     # A pub read from the printed street section, which the transcription lacks, is outside this audit.
     from_print = [r for r in rows if r.get("source")]
+    # Pubs of other postal districts that stand inside the map are in the pack by a single reading; this audit is of WC2.
+    elsewhere = [r for r in rows if not r.get("source") and "WC2" not in r["address"].upper().replace(" ", "")]
 
-    unmatched_pack = [r for r in rows if not r.get("source")]
+    unmatched_pack = [r for r in rows if not r.get("source") and r not in elsewhere]
     missing = []
     for d in directory:
         hit = next((r for r in unmatched_pack
@@ -153,7 +155,8 @@ def main() -> int:
         kinds[d["kind"]] = kinds.get(d["kind"], 0) + 1
     print(f"pages read: {pages}; entries with a postal district: {total}")
     print(f"directory entries in {DISTRICT}: {len(directory)}  {kinds}")
-    print(f"pubs in the pack: {len(rows)}, of which {len(from_print)} read from the printed street section and not in the transcription")
+    print(f"pubs in the pack: {len(rows)}, of which {len(from_print)} read from the printed street section and not in the transcription, "
+          f"and {len(elsewhere)} in other postal districts (inside the map; outside this audit)")
     print(f"in the directory but not the pack: {len(missing)}")
     for d in missing:
         print(f'   {d["name"]} | {d["address"]} | {d["kind"]} | {d["page"]}')
@@ -162,7 +165,7 @@ def main() -> int:
         print(f'   {r["name"]} | {r["address"]}')
     if "--licensees" in sys.argv and not missing and not unmatched_pack:
         with open(PACK, "w", newline="") as f:
-            w = csv.DictWriter(f, fieldnames=["name", "address", "licensee", "transcribed_as", "note", "licensee_transcribed", "source"],
+            w = csv.DictWriter(f, fieldnames=["name", "address", "licensee", "transcribed_as", "note", "licensee_transcribed", "source", "same_house_as"],
                                delimiter="|", lineterminator="\n", extrasaction="ignore")
             w.writeheader()
             w.writerows(rows)

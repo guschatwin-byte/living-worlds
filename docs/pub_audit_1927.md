@@ -113,3 +113,23 @@ On the page but not in the pack: the Bodega, 2 Bedford street, and four houses o
 Shaftesbury avenue that the page puts in postal district W.1 (Irish House at 8, George & Dragon at
 64, Shaftesbury Tavern at 93, Cock tavern at 134). The transcription has those four, correctly,
 under W1. Whether they belong in the district is Gus's decision.
+
+### Pubs inside the map but outside WC2 (1 December, late)
+
+Gus decided that a pub located within the current map goes in, whatever its postal district.
+`python tools/map_pubs.py` reads every entry of the transcription filed under W1, WC1, SW1 or EC4
+whose street is on the map (136 entries), sets aside those whose printed locality puts them
+elsewhere in London (14, such as "King street, St James'"), and asks whether today's map or the
+printed directory can place each one. 59 are placed, and inside the map: they are now in the pack,
+173 pubs in all. 62 are on streets the map covers but cannot yet be placed, so nothing shows
+whether they stand inside it. `packs/wc2_1927/pubs_other_districts.csv` records every candidate.
+
+What stands behind the 59: one mechanical reading of the transcription (the same plain parser the
+audit uses), not two. Four of them (Irish House, George & Dragon, Shaftesbury Tavern, Cock tavern,
+all Shaftesbury avenue) were also read on the printed page at high zoom and agree. The other 55
+have not been seen in print. Their positions come from a place of the same name on today's map
+(23) or today's house number (32), each of which assumes nothing has moved or been renumbered.
+
+One house was being counted twice: the White Bear, listed at 30 Lisle street and at 28 Little
+Newport street under the same licensees. The printed pages put it at the corner where the two
+streets meet, so it is now one house with two addresses. That is an inference.

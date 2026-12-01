@@ -65,7 +65,8 @@ out += ["", "## The 1927 pub list after the audit of 1 December 2026", "",
 
 import csv  # noqa: E402
 PACK = Path(__file__).resolve().parent.parent / "packs" / "wc2_1927"
-pub_rows = list(csv.DictReader(open(PACK / "pubs_1927.csv"), delimiter="|"))
+all_pub_rows = list(csv.DictReader(open(PACK / "pubs_1927.csv"), delimiter="|"))
+pub_rows = [r for r in all_pub_rows if not r.get("same_house_as")]
 in_print = [r for r in csv.DictReader(open(PACK / "seen_in_print.csv"), delimiter="|")] if (PACK / "seen_in_print.csv").exists() else []
 pubs_print = [r for r in in_print if r["type"] == "pub" and r["printed_page"]]
 others_print = [r for r in in_print if r["type"] not in ("pub", "pub not in the pack")]
@@ -91,13 +92,35 @@ for r in in_print:
         out.append(f"- [ ] {r['name']}, {r['address']}: {r['found']}. The list has '{r['licensee_listed']}', "
                    f"the page prints '{r['occupier_printed']}'." if r["printed_page"] else
                    f"- [ ] {r['name']}, {r['address']}: {r['found']}.")
+for r in all_pub_rows:
+    if r.get("same_house_as"):
+        out.append(f"- [ ] {r['name']}, {r['address']}: taken to be the same house as the {r['name']}, {r['same_house_as']} "
+                   "(same sign, same licensees, where the two streets meet). An inference; a period map would settle it.")
 for r in strangers:
     out.append(f"- [ ] On the printed page (p.{r['printed_page']}, {r['reading']}) but not in the pack: {r['name']}, {r['address']}, "
                f"{r['occupier_printed'] or 'no occupier printed'}.")
 if strangers:
     out.append("- [ ] Why some are missing: the pub list was taken from the transcription by postal district WC2. The printed page says "
                "Shaftesbury avenue's low numbers are in W.1, so its public houses there were never in the list, though the map "
-               "of the district covers them. Whether to add them is a question of where the district ends.")
+               "of the district covers them. Gus decided on 1 December that pubs inside the map go in.")
+other = list(csv.DictReader(open(PACK / "pubs_other_districts.csv"), delimiter="|")) if (PACK / "pubs_other_districts.csv").exists() else []
+if other:
+    inside = [r for r in other if r["result"].startswith("inside")]
+    waiting = [r for r in other if r["result"].startswith("on a street") or r["result"].startswith("placed, but")]
+    out += ["", "## Pubs inside the map but outside postal district WC2 (`python tools/map_pubs.py`)", "",
+            "Gus's decision of 1 December 2026: a pub located within the current map goes in, whatever its postal district.",
+            "",
+            f"- [x] {len(inside)} pubs filed under W1, WC1, SW1 or EC4 are placed inside the map by today's map or the printed "
+            "directory, and are now in the pack.",
+            f"- [ ] Those {len(inside)} were taken from the transcription by one mechanical reading; all but four have still to be "
+            "seen on the printed page.",
+            "- [ ] A house found by its name on today's map is taken to stand where it stood in 1927; one found by its house "
+            "number is taken to keep that number. Either can be wrong.",
+            f"- [ ] {len(waiting)} more are on streets the map covers, but nothing yet shows whether they stand inside it. "
+            "Long streets (Oxford street, Tottenham Court road, Gray's inn road, Fleet street) run far beyond the map, so "
+            "many of these will prove to be outside. Each waits for its street to be read:"]
+    for r in waiting:
+        out.append(f"  - [ ] {r['name']}, {r['address']}")
 out += ["- [ ] A transcription entry can also carry the wrong postal district: the Prince Albert, 5 Upper St Martin's lane, is "
         "under EC2 there. A scan of the whole transcription for this district's street names found no other such case on a "
         "street with a distinctive name; streets with common names (High street, King street) cannot be checked that way.",

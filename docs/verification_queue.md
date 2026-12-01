@@ -2,7 +2,7 @@
 
 Generated from the world database by `tools/queue.py`. Do not edit by hand.
 
-Premises: 225. Documented 139, not yet checked 65, placeholder 21.
+Premises: 283. Documented 197, not yet checked 65, placeholder 21.
 
 Rule constants: 165. Documented 8, not yet checked 144, stand-in 13.
 
@@ -269,9 +269,9 @@ Rule constants: 165. Documented 8, not yet checked 144, stand-in 13.
 
 ## The pack against the printed 1927 street directory (`python tools/confirm.py`)
 
-- [x] 81 of 115 pubs found on the pages read so far, 49 of them at high zoom. Sign and number agree for 79.
-- [ ] 34 pubs are on streets not yet read, or not yet found on their street.
-- [ ] 32 pubs and 37 other premises were read at low zoom only. Re-read each at high zoom; nothing is raised to 'documented' on a low-zoom reading.
+- [x] 86 of 173 pubs found on the pages read so far, 53 of them at high zoom. Sign and number agree for 84.
+- [ ] 87 pubs are on streets not yet read, or not yet found on their street.
+- [ ] 33 pubs and 37 other premises were read at low zoom only. Re-read each at high zoom; nothing is raised to 'documented' on a low-zoom reading.
 - [x] 22 other premises found by name at high zoom and raised from 'not yet checked' to 'documented'.
 - [x] Globe Tavern, 37 Bow street WC2: licensee corrected from the printed page to Benjamin Foley (the transcription has Benjamin Roley).
 - [x] Griffin Tavern, 31 Villiers street, Strand WC2: licensee corrected from the printed page to Knowland Brothers (the transcription has Kuowland Brothers).
@@ -282,19 +282,88 @@ Rule constants: 165. Documented 8, not yet checked 144, stand-in 13.
 - [ ] Craven Arms, Craven passage, Strand WC2: sign agrees; no number in the pack. The list has 'John Alfred Newman', the page prints 'Jno. Alfd. Newman'.
 - [ ] Freemasons Arms, 81 & 82 Long acre WC2: sign and number agree. The list has 'Modern Inns & Taverns Ltd', the page prints 'Levy & Franks Ltd'.
 - [ ] Kings Head, 264 Strand WC2: number agrees; the street section prints it as Carrs' Restaurant, not under its sign. The list has 'Carrs (London) Ltd', the page prints 'Carrs' (London) Ltd'.
+- [ ] White Bear, 28 Little Newport street WC2: taken to be the same house as the White Bear, 30 Lisle street, Leicester square WC2 (same sign, same licensees, where the two streets meet). An inference; a period map would settle it.
 - [ ] On the printed page (p.134, low zoom) but not in the pack: Bodega, 2 Bedford street, Bodega Co. (The) Lim..
-- [ ] On the printed page (p.592, low zoom) but not in the pack: Cock tavern, 134 Shaftesbury avenue, Sydney Jas. Ingram.
-- [ ] On the printed page (p.592, low zoom) but not in the pack: George & Dragon, 64 Shaftesbury avenue, Levy & Franks Ltd.
-- [ ] On the printed page (p.592, low zoom) but not in the pack: Irish House, 8 Shaftesbury avenue, Owen Ward.
-- [ ] On the printed page (p.592, low zoom) but not in the pack: Shaftesbury Tavern, 93 Shaftesbury avenue, Hy. Cole.
-- [ ] Why some are missing: the pub list was taken from the transcription by postal district WC2. The printed page says Shaftesbury avenue's low numbers are in W.1, so its public houses there were never in the list, though the map of the district covers them. Whether to add them is a question of where the district ends.
+- [ ] Why some are missing: the pub list was taken from the transcription by postal district WC2. The printed page says Shaftesbury avenue's low numbers are in W.1, so its public houses there were never in the list, though the map of the district covers them. Gus decided on 1 December that pubs inside the map go in.
+
+## Pubs inside the map but outside postal district WC2 (`python tools/map_pubs.py`)
+
+Gus's decision of 1 December 2026: a pub located within the current map goes in, whatever its postal district.
+
+- [x] 59 pubs filed under W1, WC1, SW1 or EC4 are placed inside the map by today's map or the printed directory, and are now in the pack.
+- [ ] Those 59 were taken from the transcription by one mechanical reading; all but four have still to be seen on the printed page.
+- [ ] A house found by its name on today's map is taken to stand where it stood in 1927; one found by its house number is taken to keep that number. Either can be wrong.
+- [ ] 63 more are on streets the map covers, but nothing yet shows whether they stand inside it. Long streets (Oxford street, Tottenham Court road, Gray's inn road, Fleet street) run far beyond the map, so many of these will prove to be outside. Each waits for its street to be read:
+  - [ ] Appletree & Mitre, 30 Cursitor street EC4
+  - [ ] Kings & Keys, 142 Fleet street EC4
+  - [ ] Old Bell, 95 Fleet street EC4
+  - [ ] Peeles Hotel, 177 & 178 Fleet street EC4
+  - [ ] Punch Tavern, 99 Fleet street EC4
+  - [ ] Clarence Tavern, 34 Charing Cross SW1
+  - [ ] Old Shades, 27 & 28 Charing Cross SW1
+  - [ ] Silver Cross, 25 Charing cross SW1
+  - [ ] Bunch of Grapes, 80 Jermyn street SW1
+  - [ ] Unicorn, 79 Jermyn street SW1
+  - [ ] Two Chairmen, 1 Warwick House street, Charing Cross SW1
+  - [ ] Green Man, 57 Berwick street W1
+  - [ ] Crown, 22 Broad street, Golden square W1
+  - [ ] Blue Posts, 54 Charlotte street W1
+  - [ ] Fitzroy, 16 Charlotte street W1
+  - [ ] Red Lion, 22 D'Arblay street, Soho W1
+  - [ ] Bath House, 96 Dean street, Soho W1
+  - [ ] Rose & Crown, 85 Dean street W1
+  - [ ] Sun & 13 Cantons, 21 Great Pulteney Street W1
+  - [ ] Red Lion, 20 Great Windmill street W1
+  - [ ] Red Lion Tavern, 47 Hanway street W1
+  - [ ] Newcastle on Tyne, 55 Lexington Street, Golden Square W1
+  - [ ] White Hart, 24 Lexington street, Golden square W1
+  - [ ] Cambridge Stores, 48 Newman street W1
+  - [ ] City of Quebec, 540 Oxford street W1
+  - [ ] Delaware Arms, 504 Oxford street W1
+  - [ ] Duke of Gloucester, 497 Oxford street W1
+  - [ ] Hog in the Pound, 373 Oxford street W1
+  - [ ] Noahs Ark, 313 Oxford Street W1
+  - [ ] Plume of Feathers, 229 Oxford street W1
+  - [ ] Scotch Stores, 250 Oxford street W1
+  - [ ] Spread Eagle, 349 Oxford street W1
+  - [ ] Queens Head, 52 Piccadilly W1
+  - [ ] Yorkshire Grey, 189 Piccadilly W1
+  - [ ] Burlington, 169A Regent Street W1
+  - [ ] Kings Arms, 82 Tottenham court road W1
+  - [ ] Mortimer Arms, 174 Tottenham Court road W1
+  - [ ] New Inn, 186 Tottenham Court Road W1
+  - [ ] Northumberland Arms, 119 Tottenham Court Road W1
+  - [ ] Rising Sun, 46 Tottenham Court road W1
+  - [ ] Roebuck, 108a Tottenham Court road W1
+  - [ ] Tottenham Distillery, 101 Tottenham Court road W1
+  - [ ] White Hart, 199 Tottenham court road W1
+  - [ ] Intrepid Fox, 99 Wardour street W1
+  - [ ] Round House, 83 & 85 Wardour street W1
+  - [ ] White Horse, 16 West street, Golden square W1
+  - [ ] White Hart, 17 Windmill street W1
+  - [ ] Two Brewers, 13 Dyott street, Bloomsbury WC1
+  - [ ] Blue Lion, 133 Gray's inn road WC1
+  - [ ] Calthorpe Arms, 252 Gray's inn road WC1
+  - [ ] Havelock Hotel, 20 Grays inn road WC1
+  - [ ] Lucas Arms, 245a Grays Inn road WC1
+  - [ ] Mechanics Larder, 213 & 215 Grays Inn road WC1
+  - [ ] Pindar of Wakefield, 328 Grays Inn road WC1
+  - [ ] Red Bull, 80 & 82 Grays Inn road WC1
+  - [ ] Bull & Anchor, 92 High Holborn WC1
+  - [ ] Holborn Tavern, 4 High Holborn WC1
+  - [ ] Robin Hood, 281 High Holborn WC1
+  - [ ] Three Compasses, 146 High Holborn WC1
+  - [ ] White Hart, 39 High Holborn WC1
+  - [ ] Hand & Crown, 93 New Oxford street WC1
+  - [ ] Enterprise, 38 Red Lion street WC1
+  - [ ] Red Lion & Ball, 62 & 63 Red Lion street WC1
 - [ ] A transcription entry can also carry the wrong postal district: the Prince Albert, 5 Upper St Martin's lane, is under EC2 there. A scan of the whole transcription for this district's street names found no other such case on a street with a distinctive name; streets with common names (High street, King street) cannot be checked that way.
 - [ ] The Horse & Groom finding shows the transcription can run two houses of one sign together. Every sign that occurs more than once in London is at risk; the only cure is the printed page.
 - [ ] Morley's Hotel was in the pack from memory. The 1927 page prints 'Union of South Africa' at the head of the east side of Trafalgar square and no hotel, so the pack now follows the page. When the hotel closed is not known here.
 
 ## Where things stand: doors still placed from memory
 
-31 premises could not be placed from the map. In the check of 1 December 2026 (`docs/position_check.md`) such doors were 16 to 162 metres out. Each needs its street read in the printed directory, or a period map.
+30 premises could not be placed from the map. In the check of 1 December 2026 (`docs/position_check.md`) such doors were 16 to 162 metres out. Each needs its street read in the printed directory, or a period map.
 
 - [ ] Dining rooms, Bedfordbury (placeholder) (cafe), Bedfordbury
 - [ ] Dining rooms, Covent Garden (placeholder) (cafe), Covent Garden
@@ -317,7 +386,6 @@ Rule constants: 165. Documented 8, not yet checked 144, stand-in 13.
 - [ ] Newton Arms (pub), 31 Newton Street, High Holborn WC2
 - [ ] St Martins (pub), 12 & 13 Duke Street, Adelphi WC2
 - [ ] Three Tuns (pub), 13 & 14 Houghton Street, Aldwych WC2
-- [ ] White Bear (pub), 28 Little Newport street WC2
 - [ ] White Horse (pub), 2 Twining street, Portugal street WC2
 - [ ] Rooms over shops, Drury Lane (placeholder) (rooms), Drury Lane
 - [ ] Rooms, Old Compton Street (placeholder) (rooms), Old Compton Street
@@ -330,8 +398,8 @@ Rule constants: 165. Documented 8, not yet checked 144, stand-in 13.
 
 ## The 1927 street directory
 
-- [ ] Second reading at high zoom of the 38 streets read so far (Bear street, Bedford street, Bedfordbury, Bow street, Broad street, Catherine street, Chandos street, Charing Cross road, Covent garden, Coventry street, Cranbourn street, Craven passage, Drury lane, Great Queen street, Great St Andrew street, James street, Little Earl street, Little Essex street, Little Newport street, Little St Andrew street, Long acre, Maiden lane, Savoy court, Savoy hill, Savoy street, Shaftesbury avenue, St Martin's court, St Martin's lane, St Martin's place, St Martin's street, Strand, Tower street, Trafalgar square, Upper St Martin's lane, Villiers street, Wellington street, Whetstone park, Whitcomb street). They were read once at low zoom, and a zoomed check of one line found two slips in it.
-- [ ] Streets with premises in the pack still to read: 53.
+- [ ] Second reading at high zoom of the 39 streets read so far (Bear street, Bedford street, Bedfordbury, Bow street, Broad street, Catherine street, Chandos street, Charing Cross road, Covent garden, Coventry street, Cranbourn street, Craven passage, Drury lane, Great Queen street, Great St Andrew street, James street, Lisle street, Little Earl street, Little Essex street, Little Newport street, Little St Andrew street, Long acre, Maiden lane, Savoy court, Savoy hill, Savoy street, Shaftesbury avenue, St Martin's court, St Martin's lane, St Martin's place, St Martin's street, Strand, Tower street, Trafalgar square, Upper St Martin's lane, Villiers street, Wellington street, Whetstone park, Whitcomb street). They were read once at low zoom, and a zoomed check of one line found two slips in it.
+- [ ] Streets with premises in the pack still to read: 85.
 - [ ] The publicans are now the licensees the transcribed pub list names, where it names a person. Their names are as transcribed, slips included (one reads 'Mary Eklizh'); check each against the printed page.
 - [ ] A person named at more than one house is taken to be one person if first name and surname match (William H. and William Henry Hislop). That is an assumption.
 - [ ] Occupiers of other premises on the streets read are recorded but not yet people in the simulation.

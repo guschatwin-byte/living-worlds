@@ -100,10 +100,20 @@ def load_pack(folder: str | Path, store: Store) -> dict:
         add_premises(name, ptype, address, grade, source, row[5] if len(row) > 5 else None)
 
     with open(folder / "pubs_1927.csv", newline="") as f:
-        for row in csv.DictReader(f, delimiter="|"):
+        pub_rows = list(csv.DictReader(f, delimiter="|"))
+        # A corner house listed under two addresses is one house: the second listing adds an address, not a pub.
+        also_at = {}
+        for row in pub_rows:
+            if row.get("same_house_as"):
+                also_at.setdefault((row["name"], row["same_house_as"]), []).append(row["address"])
+        for row in pub_rows:
+            if row.get("same_house_as"):
+                continue
             # Where the cleaned name or address differs from the transcription,
             # keep what the transcription says beside it, and why.
             extra = {k: row[k] for k in ("licensee", "transcribed_as", "note", "licensee_transcribed") if row.get(k)}
+            if (row["name"], row["address"]) in also_at:
+                extra["also_at"] = "; ".join(also_at[(row["name"], row["address"])])
             add_premises(row["name"], "pub", row["address"],
                          "documented", row.get("source") or "po-directory-1927-pubs", extra or None)
 
