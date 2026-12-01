@@ -60,6 +60,8 @@ KINDS = {
     "police_station": lambda t: t.get("amenity") == "police",
 }
 # Kinds whose names are distinctive enough to match without knowing the street.
+# Premises generated from the street directory reading: placed by the page they were read from.
+FROM_THE_DIRECTORY = {"small_shop", "dining_rooms"}
 DISTINCTIVE = {"theatre", "hotel", "station", "tube_station", "museum", "church", "hospital", "court"}
 
 
@@ -161,6 +163,8 @@ def main() -> int:
     # The premises, and the old estimates from memory for any that need them.
     premises = []
     rows_yaml = yaml.safe_load((PACK / "premises.yaml").read_text())
+    if (PACK / "premises_directory.yaml").exists():
+        rows_yaml = rows_yaml + (yaml.safe_load((PACK / "premises_directory.yaml").read_text()) or [])
     pubs = [r for r in csv.DictReader(open(PACK / "pubs_1927.csv"), delimiter="|") if not r.get("same_house_as")]
     if cand_file:
         rows_yaml, pubs = [], list(csv.DictReader(open(cand_file), delimiter="|"))
@@ -267,7 +271,9 @@ def main() -> int:
             known = exact or same
             agree_dir.append((name, round(osm.metres(known[0], known[1], printed[0], printed[1]))))
 
-        if same:
+        if printed and ptype in FROM_THE_DIRECTORY:
+            la, lo, ev, method = *printed, "1927 directory"       # read from the page: today's house numbers are not consulted
+        elif same:
             la, lo, ev, method = *same, same_method
         elif exact:
             la, lo, ev, method = *exact, "house number"

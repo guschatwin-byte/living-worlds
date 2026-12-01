@@ -143,6 +143,22 @@ def _street(address):
     first = address.split(" WC")[0].split(",")[0].strip()
     return " ".join(w for w in first.split() if not w[0].isdigit() and w not in ("&", "to")).lower()
 wanted = sorted({_street(p.address) for p in prem if p.address} - {s.lower() for s in read} - {""})
+made = yaml.safe_load((PACK / "premises_directory.yaml").read_text()) if (PACK / "premises_directory.yaml").exists() else []
+entries = [e for r in records for e in r.get("premises", []) if e.get("kind") != "pub"]
+low = sum(1 for e in entries if "zoomed" not in str(e.get("checked", "")) or "number at low zoom" in str(e.get("checked", "")))
+made_lines = [
+    f"- [x] {len(made)} shops, trades and eating places read at high zoom are now premises on the map "
+    f"(`python tools/directory_premises.py`); {sum(1 for r in made if 'licensee' in r[5])} are kept by the person the page names.",
+    "- [ ] Each was read once. A second reading of every name and number is still owed.",
+    "- [ ] A keeper's forenames are written out from the directory's abbreviations (Thos. as Thomas, Hy. as Henry). "
+    "That is a reading of the page's shorthand, not something it prints in full.",
+    "- [ ] That a named occupier kept the place in person, with one assistant (or a cook and a waitress), is a guess, as "
+    "are their hours and wages. A person named at two addresses keeps only one of them here.",
+    f"- [ ] {low} entries read only at low zoom, and {len(entries) - len(made) - low} of other kinds (offices, agents, clubs, "
+    "dentists, makers without a shop front) or without a usable number, are recorded but are not yet places or people.",
+    "- [ ] Three invented dining rooms (Drury Lane, Seven Dials, Covent Garden) were retired because real eating places now "
+    "stand on those streets. Five invented ones remain (Strand, Bedfordbury, Kingsway, Old Compton Street, St Giles).",
+]
 out += ["", "## The 1927 street directory", "",
         f"- [ ] Second reading at high zoom of the {len(read)} streets read so far ({', '.join(read)}). They were "
         "read once at low zoom, and a zoomed check of one line found two slips in it.",
@@ -151,7 +167,7 @@ out += ["", "## The 1927 street directory", "",
         "names are as transcribed, slips included (one reads 'Mary Eklizh'); check each against the printed page.",
         "- [ ] A person named at more than one house is taken to be one person if first name and surname match "
         "(William H. and William Henry Hislop). That is an assumption.",
-        "- [ ] Occupiers of other premises on the streets read are recorded but not yet people in the simulation.",
+        *made_lines,
         "- [ ] Very large buildings without a number (Somerset House, the churches, Charing Cross Station) are "
         "placed only roughly by the directory; the method was 13 to 160 metres out for them.",
         "- [ ] Whetstone Park: the courts it marks are gone, so the direction of its listing is unknown."]

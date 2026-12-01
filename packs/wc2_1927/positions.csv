@@ -92,11 +92,8 @@ rooms|Rooms over shops, Drury Lane (placeholder)|Drury Lane|51.514607|-0.122041|
 rooms|Rooms, Seven Dials (placeholder)|Seven Dials|51.513712|-0.127002|hand estimate, on its street|moved 1 m onto the street||51.513700|-0.127000
 rooms|Rooms, Old Compton Street (placeholder)|Old Compton Street|51.513148|-0.131359|hand estimate, on its street|moved 19 m onto the street||51.513300|-0.131500
 rooms|Rooms, St Giles High Street (placeholder)|High Street, St Giles|51.515600|-0.128689|hand estimate, on its street|moved 148 m onto the street|street renamed: High Street is now St Giles High Street|51.516200|-0.130600
-cafe|Dining rooms, Drury Lane (placeholder)|Drury Lane|51.514607|-0.122041|hand estimate, on its street|moved 32 m onto the street||51.514800|-0.121700
-cafe|Dining rooms, Seven Dials (placeholder)|Seven Dials|51.513712|-0.127002|hand estimate, on its street|moved 1 m onto the street||51.513700|-0.127000
 cafe|Dining rooms, Bedfordbury (placeholder)|Bedfordbury|51.509827|-0.125450|hand estimate, on its street|moved 18 m onto the street||51.509700|-0.125300
 cafe|Dining rooms, Old Compton Street (placeholder)|Old Compton Street|51.513148|-0.131359|hand estimate, on its street|moved 19 m onto the street||51.513300|-0.131500
-cafe|Dining rooms, Covent Garden (placeholder)|Covent Garden|51.512258|-0.123097|hand estimate, on its street|moved 35 m onto the street||51.512000|-0.122800
 cafe|Dining rooms, Kingsway (placeholder)|Kingsway|51.514328|-0.118328|hand estimate, on its street|moved 36 m onto the street||51.514200|-0.118800
 cafe|Dining rooms, St Giles (placeholder)|High Street, St Giles|51.515600|-0.128689|hand estimate, on its street|moved 148 m onto the street|street renamed: High Street is now St Giles High Street|51.516200|-0.130600
 cafe|Dining rooms, Strand (placeholder)|Strand|51.511273|-0.119301|hand estimate, on its street|moved 3 m onto the street||51.511300|-0.119300
@@ -109,6 +106,163 @@ gateway|Home beyond the district via Leicester Square||51.511243|-0.128200|hand 
 gateway|Home beyond the district via Waterloo Bridge||51.510296|-0.118511|hand estimate|||51.510300|-0.118500
 gateway|Home beyond the district via Tottenham Court Road||51.516216|-0.130337|hand estimate|||51.516200|-0.130600
 gateway|Home beyond the district via Piccadilly Circus||51.510035|-0.134554|hand estimate|||51.510000|-0.134500
+dining_rooms|Mrs Stefanina Scheggia, dining rooms|5 Bear street|51.511110|-0.129361|1927 directory|1927 directory p.131: north side, between the street's end and Cranbourn alley|||
+small_shop|George Wisher, tobacconist|7A Bear street|51.511041|-0.128911|1927 directory|1927 directory p.131: north side, between the street's end and Cranbourn alley|||
+dining_rooms|Joseph Appell, dining rooms|12 Bear street|51.510833|-0.128623|1927 directory|1927 directory p.131: south side, between the street's end and the street's end|||
+dining_rooms|J. Lyons & Co. Ltd|33 & 34 Bow street|51.512979|-0.121417|1927 directory|1927 directory p.156: east side, between Martlett court and the street's end|||
+small_shop|Fabrizio Ruocco, confectioner|45 & 46 Broad street|51.515731|-0.125970|1927 directory|1927 directory p.162: south side, between Endell street and Drury lane|street renamed: Broad street is now High Holborn||
+dining_rooms|Arthur Thomas Vince, dining rooms|47 Broad street|51.515799|-0.125772|1927 directory|1927 directory p.162: south side, between Endell street and Drury lane|street renamed: Broad street is now High Holborn||
+small_shop|Arthur Pearson, bootmaker|48 Broad street|51.515818|-0.125685|1927 directory|1927 directory p.162: south side, between Endell street and Drury lane|street renamed: Broad street is now High Holborn||
+dining_rooms|Lewis Broadbent, dining rooms|56 Broad street|51.516078|-0.124745|1927 directory|1927 directory p.162: south side, between Endell street and Drury lane|street renamed: Broad street is now High Holborn||
+small_shop|Sudbury Dairy Co|66 Broad street|51.516199|-0.124422|1927 directory|1927 directory p.162: south side, between Endell street and Drury lane|street renamed: Broad street is now High Holborn||
+small_shop|Terroni & Croci, confectioner|1 Catherine street|51.512013|-0.118999|1927 directory|1927 directory p.193: west side, between the street's end and York street|||
+dining_rooms|Thomas John William Bee, dining rooms|17 Catherine street|51.512348|-0.119990|1927 directory|1927 directory p.193: west side, between York street and the street's end|||
+dining_rooms|Mrs Annie Head, coffee rooms|19 Catherine street|51.512397|-0.120107|1927 directory|1927 directory p.193: west side, between York street and the street's end|||
+small_shop|Henry Gay, florist|21 Catherine street|51.512447|-0.120224|1927 directory|1927 directory p.193: west side, between York street and the street's end|||
+small_shop|David Ingamells, florist|27 Catherine street|51.512595|-0.120576|1927 directory|1927 directory p.193: west side, between York street and the street's end|||
+small_shop|Giuseppe Croci, confectioner|31 Catherine street|51.512694|-0.120810|1927 directory|1927 directory p.193: west side, between York street and the street's end|||
+small_shop|Belloni G. & Co. Ltd, wine merchant|81 Charing Cross road|51.512944|-0.129073|1927 directory|1927 directory p.200: west side, between Newport court and Shaftesbury avenue|||
+small_shop|Necchi Pietro & Co., confectioner|85 Charing Cross road|51.513085|-0.129159|1927 directory|1927 directory p.200: west side, between Newport court and Shaftesbury avenue|||
+small_shop|Alfred Askew, trunk maker|99A Charing Cross road|51.513792|-0.129600|1927 directory|1927 directory p.200: west side, between Shaftesbury avenue and Old Compton street|||
+small_shop|Mandel Grunwurzel, jeweller|99B Charing Cross road|51.513792|-0.129600|1927 directory|1927 directory p.200: west side, between Shaftesbury avenue and Old Compton street|||
+small_shop|Robert Challou, provision dealer|99 Charing Cross road|51.513792|-0.129600|1927 directory|1927 directory p.200: west side, between Shaftesbury avenue and Old Compton street|||
+small_shop|Morelli G. & Co., confectioner|101 & 103 Charing Cross road|51.513893|-0.129647|1927 directory|1927 directory p.200: west side, between Old Compton street and Manette street|||
+small_shop|Partner's|135A Charing Cross road|51.515322|-0.130213|1927 directory|1927 directory p.200: west side, between George yard and the street's end|||
+dining_rooms|Clifford B. Severn, restaurant|143 Charing Cross road|51.516075|-0.130439|1927 directory|1927 directory p.200: west side, between George yard and the street's end|||
+dining_rooms|Cesare Quintavalle, restaurant|24 Cranbourn street|51.511769|-0.127431|1927 directory|1927 directory p.237: north side, between Charing cross road and St Martin's lane|||
+dining_rooms|Mrs Rosslyn Hardy, tea rooms|34 Cranbourn street|51.511448|-0.127792|1927 directory|1927 directory p.237: south side, between the street's end and Charing cross road|||
+small_shop|William Barton Hubble, chemist|41 Cranbourn street|51.511210|-0.128516|1927 directory|1927 directory p.237: south side, between Charing cross road and Cranbourn alley|||
+small_shop|Henry Phillips, confectioner|42 Cranbourn street|51.511183|-0.128644|1927 directory|1927 directory p.237: south side, between Charing cross road and Cranbourn alley|||
+dining_rooms|Jukishi Ikuine, refreshment rooms|43 Cranbourn street|51.511156|-0.128771|1927 directory|1927 directory p.237: south side, between Charing cross road and Cranbourn alley|||
+dining_rooms|Mrs Stefanina Scheggia, dining rooms|46 Cranbourn street|51.511100|-0.128989|1927 directory|1927 directory p.237: south side, between Cranbourn alley and Bear street|||
+dining_rooms|Philip William Chapple, eel pie shop|153 Drury lane|51.514628|-0.121890|1927 directory|1927 directory p.257: east side, between Kemble street and Great Queen street|||
+dining_rooms|John Noyce, coffee rooms|163 Drury lane|51.515114|-0.122643|1927 directory|1927 directory p.257: east side, between Parker street and Macklin street|||
+dining_rooms|Joseph Bertorelli, coffee rooms|176 Drury lane|51.515601|-0.123375|1927 directory|1927 directory p.257: east side, between Macklin street and Goldsmith street|||
+small_shop|Angelo Pini, confectioner|178 Drury lane|51.515673|-0.123474|1927 directory|1927 directory p.257: east side, between Macklin street and Goldsmith street|||
+small_shop|Albert France, undertaker|2 Great St Andrew street|51.513739|-0.127004|1927 directory|1927 directory p.330: east side, between the street's end and Neal street|street renamed: Great St Andrew Street is now Monmouth Street||
+dining_rooms|Miss Beatrice Rolfe, restaurant|21 Great St Andrew street|51.514904|-0.126704|1927 directory|1927 directory p.330: east side, between the street's end and Neal street|street renamed: Great St Andrew Street is now Monmouth Street||
+small_shop|Edward Isaacs, banana merchant|7 James street|51.512660|-0.123546|1927 directory|1927 directory p.386: between the street's end and Floral street|||
+small_shop|Joseph Kattenburg, fruit importer|8 James street|51.512721|-0.123615|1927 directory|1927 directory p.386: between the street's end and Floral street|more than one candidate on the map; nearest to the old estimate taken||
+small_shop|Leonard B. Clarke, fruit salesman|8 James street|51.512721|-0.123615|1927 directory|1927 directory p.386: between the street's end and Floral street|more than one candidate on the map; nearest to the old estimate taken||
+small_shop|Harry Worman, fruit salesman|9 James street|51.512783|-0.123684|1927 directory|1927 directory p.386: between the street's end and Floral street|||
+small_shop|Levy Henry, jun., fruit salesman|15 James street|51.513123|-0.124069|1927 directory|1927 directory p.386: between Floral street and Long acre|||
+small_shop|William Gold, tailor|16 James street|51.513179|-0.124132|1927 directory|1927 directory p.386: between Floral street and Long acre|||
+small_shop|Arthur J. Sole, potato salesman|19 James street|51.513174|-0.124127|1927 directory|1927 directory p.386: between the street's end and Floral street|||
+small_shop|William Grove, potato salesman|22 & 23 James street|51.512978|-0.123904|1927 directory|1927 directory p.386: between the street's end and Floral street|||
+small_shop|Martin (H. Hinks) Ltd, musical instrument maker|4 Leicester street|51.511077|-0.131127|1927 directory|1927 directory p.419: east side, between the street's end and the street's end|||
+small_shop|Fernand Delafresnaye, provision merchant|6 Lisle street|51.511264|-0.131474|1927 directory|1927 directory p.426: north side, between the street's end and the street's end; no cross street is printed on this side, so this is rough|||
+dining_rooms|Ricardo Affaticati, refreshment rooms|14 Lisle street|51.511491|-0.130848|1927 directory|1927 directory p.426: north side, between the street's end and the street's end; no cross street is printed on this side, so this is rough|||
+small_shop|Robert Scott, bridle cutter|14 Lisle street|51.511491|-0.130848|1927 directory|1927 directory p.426: north side, between the street's end and the street's end; no cross street is printed on this side, so this is rough|||
+small_shop|Mrs Ada Anderson, laundress|18 Lisle street|51.511606|-0.130533|1927 directory|1927 directory p.426: north side, between the street's end and the street's end; no cross street is printed on this side, so this is rough|||
+dining_rooms|B. Biedak, dining rooms|20 Lisle street|51.511656|-0.130349|1927 directory|1927 directory p.426: north side, between the street's end and the street's end; no cross street is printed on this side, so this is rough|||
+small_shop|Lazarus Cooper, tailor|21 Lisle street|51.511677|-0.130265|1927 directory|1927 directory p.426: north side, between the street's end and the street's end; no cross street is printed on this side, so this is rough|||
+dining_rooms|Alexis & Rolfo, restaurant|23 Lisle street|51.511721|-0.130097|1927 directory|1927 directory p.426: north side, between the street's end and the street's end; no cross street is printed on this side, so this is rough|||
+small_shop|A. Rodriguez, hairdresser|24 Lisle street|51.511742|-0.130012|1927 directory|1927 directory p.426: north side, between the street's end and the street's end; no cross street is printed on this side, so this is rough|||
+small_shop|Carmine Leonardi, boot repairer|25 Lisle street|51.511766|-0.129901|1927 directory|1927 directory p.426: north side, between the street's end and the street's end; no cross street is printed on this side, so this is rough|||
+small_shop|Mrs Mabel Woolldridge, wireless supplies|26 Lisle street|51.511776|-0.129812|1927 directory|1927 directory p.426: north side, between the street's end and the street's end; no cross street is printed on this side, so this is rough|||
+small_shop|Woolf Buswenic, tailor|27 Lisle street|51.511787|-0.129722|1927 directory|1927 directory p.426: north side, between the street's end and the street's end; no cross street is printed on this side, so this is rough|||
+small_shop|Peter Necchi, confectioner|29 Lisle street|51.511808|-0.129543|1927 directory|1927 directory p.426: north side, between the street's end and the street's end; no cross street is printed on this side, so this is rough|||
+small_shop|Ebenezer Robert Morris, dairy|35 Lisle street|51.511558|-0.130047|1927 directory|1927 directory p.426: south side, between the street's end and Leicester place|||
+small_shop|Raphael Pini, confectioner|38 Lisle street|51.511497|-0.130288|1927 directory|1927 directory p.426: south side, between the street's end and Leicester place|||
+small_shop|Edward Boughton, tobacconist|39A Lisle street|51.511476|-0.130368|1927 directory|1927 directory p.426: south side, between the street's end and Leicester place|||
+small_shop|Samuel Neiman, hosier|39B Lisle street|51.511476|-0.130368|1927 directory|1927 directory p.426: south side, between the street's end and Leicester place|||
+small_shop|Frost W. & Sons (London) Ltd, fruiterer|7 Little Earl street|51.513587|-0.128640|1927 directory|1927 directory p.427: north side, between the street's end and the street's end; no cross street is printed on this side, so this is rough|street renamed: Little Earl street is now Earlham Street||
+dining_rooms|Thomas Nutley, eel pie house|14 Little Earl street|51.513687|-0.127980|1927 directory|1927 directory p.427: north side, between the street's end and the street's end; no cross street is printed on this side, so this is rough|street renamed: Little Earl street is now Earlham Street||
+small_shop|George Albert Knight, china dealer|15 Little Earl street|51.513716|-0.127798|1927 directory|1927 directory p.427: north side, between the street's end and the street's end; no cross street is printed on this side, so this is rough|street renamed: Little Earl street is now Earlham Street||
+small_shop|Evan Edwards, dairy|16 Little Earl street|51.513744|-0.127616|1927 directory|1927 directory p.427: north side, between the street's end and the street's end; no cross street is printed on this side, so this is rough|street renamed: Little Earl street is now Earlham Street||
+small_shop|Rene Declercq, butcher|17 Little Earl street|51.513774|-0.127441|1927 directory|1927 directory p.427: north side, between the street's end and the street's end; no cross street is printed on this side, so this is rough|street renamed: Little Earl street is now Earlham Street||
+small_shop|James Hensman, grocer|18 Little Earl street|51.513807|-0.127261|1927 directory|1927 directory p.427: north side, between the street's end and the street's end; no cross street is printed on this side, so this is rough|street renamed: Little Earl street is now Earlham Street||
+small_shop|George Crawley, fishmonger|19A Little Earl street|51.513787|-0.126967|1927 directory|1927 directory p.427: north side, between the street's end and the street's end; no cross street is printed on this side, so this is rough|street renamed: Little Earl street is now Earlham Street||
+small_shop|Hillard Saml. John & Sons, baker|19 Little Earl street|51.513787|-0.126967|1927 directory|1927 directory p.427: north side, between the street's end and the street's end; no cross street is printed on this side, so this is rough|street renamed: Little Earl street is now Earlham Street||
+small_shop|Louis Slavin, gramophone dealer|20A Little Earl street|51.513658|-0.127127|1927 directory|1927 directory p.427: south side, between the street's end and Tower street|street renamed: Little Earl street is now Earlham Street||
+small_shop|Simon Slavin, boot repairer|20 Little Earl street|51.513658|-0.127127|1927 directory|1927 directory p.427: south side, between the street's end and Tower street|street renamed: Little Earl street is now Earlham Street||
+small_shop|Thomas Reading, grocer|21 Little Earl street|51.513669|-0.127098|1927 directory|1927 directory p.427: south side, between the street's end and Tower street|street renamed: Little Earl street is now Earlham Street||
+small_shop|Robert Portwine, butcher|22 Little Earl street|51.513647|-0.127217|1927 directory|1927 directory p.427: south side, between the street's end and Tower street|street renamed: Little Earl street is now Earlham Street||
+small_shop|Frank Orpin, grocer|26 Little Earl street|51.513564|-0.127702|1927 directory|1927 directory p.427: south side, between the street's end and Tower street|street renamed: Little Earl street is now Earlham Street||
+small_shop|Frederick Collins, leather seller|27 Little Earl street|51.513545|-0.127823|1927 directory|1927 directory p.427: south side, between the street's end and Tower street|street renamed: Little Earl street is now Earlham Street||
+dining_rooms|Alexander Albertelli, dining rooms|28 Little Earl street|51.513526|-0.127944|1927 directory|1927 directory p.427: south side, between the street's end and Tower street|street renamed: Little Earl street is now Earlham Street||
+dining_rooms|Luigi Orsi, dining rooms|30 Little Earl street|51.513489|-0.128191|1927 directory|1927 directory p.427: south side, between Tower street and the street's end|street renamed: Little Earl street is now Earlham Street||
+dining_rooms|Paul Leibovitch, fried fish shop|31 Little Earl street|51.513473|-0.128314|1927 directory|1927 directory p.427: south side, between Tower street and the street's end|street renamed: Little Earl street is now Earlham Street||
+small_shop|Castellotti, Rosi & Cappucini, confectioner|32 Little Earl street|51.513456|-0.128437|1927 directory|1927 directory p.427: south side, between Tower street and the street's end|street renamed: Little Earl street is now Earlham Street||
+small_shop|William Edward Barnes, fruiterer|8 Little Newport street|51.511822|-0.129220|1927 directory|1927 directory p.428: north side, between the street's end and the street's end|||
+small_shop|Thomas Woolldridge, chemist|9 Little Newport street|51.511816|-0.129119|1927 directory|1927 directory p.428: north side, between the street's end and the street's end|||
+small_shop|Mrs Rosalia Sartori, confectioner|10 Little Newport street|51.511810|-0.129017|1927 directory|1927 directory p.428: north side, between the street's end and the street's end|||
+small_shop|Henry William Stone, bootmaker|11 Little Newport street|51.511804|-0.128916|1927 directory|1927 directory p.428: north side, between the street's end and the street's end|||
+small_shop|Mrs Nelly Herman, tobacconist|12 Little Newport street|51.511798|-0.128815|1927 directory|1927 directory p.428: north side, between the street's end and the street's end|||
+dining_rooms|Clarence Alfred Tuckwood, dining rooms|14 Little Newport street|51.511786|-0.128612|1927 directory|1927 directory p.428: north side, between the street's end and the street's end|||
+small_shop|Giovanni Cattini, confectioner|16 Little Newport street|51.511774|-0.128409|1927 directory|1927 directory p.428: north side, between the street's end and the street's end|||
+small_shop|Arthur Stiles, baker|5 Little St Andrew street|51.513494|-0.127202|1927 directory|1927 directory p.428: west side, between the street's end and Tower street|street renamed: Little St Andrew street is now Monmouth Street||
+small_shop|Joseph Prechner, furrier|7 Little St Andrew street|51.513338|-0.127226|1927 directory|1927 directory p.428: west side, between the street's end and Tower street|street renamed: Little St Andrew street is now Monmouth Street||
+small_shop|Max Wiskitski, tailor|7 Little St Andrew street|51.513338|-0.127226|1927 directory|1927 directory p.428: west side, between the street's end and Tower street|street renamed: Little St Andrew street is now Monmouth Street||
+small_shop|Cecil Isaacs, bird dealer|14 Little St Andrew street|51.512949|-0.127024|1927 directory|1927 directory p.428: east side, between the street's end and the street's end|street renamed: Little St Andrew street is now Monmouth Street||
+small_shop|Joseph Wooler, cycle maker|15 Little St Andrew street|51.513004|-0.127015|1927 directory|1927 directory p.428: east side, between the street's end and the street's end|street renamed: Little St Andrew street is now Monmouth Street||
+small_shop|Benjamin Flegg, saddler|18 Little St Andrew street|51.513168|-0.126991|1927 directory|1927 directory p.428: east side, between the street's end and the street's end|street renamed: Little St Andrew street is now Monmouth Street||
+dining_rooms|Cecil Biscoe, dining rooms|20 Little St Andrew street|51.513278|-0.126974|1927 directory|1927 directory p.428: east side, between the street's end and the street's end|street renamed: Little St Andrew street is now Monmouth Street||
+small_shop|Mrs Toni Ungar, hairdresser|21 Little St Andrew street|51.513333|-0.126966|1927 directory|1927 directory p.428: east side, between the street's end and the street's end|street renamed: Little St Andrew street is now Monmouth Street||
+small_shop|Samuel J. Plumsted, linendraper|26 & 27 Little St Andrew street|51.513604|-0.126918|1927 directory|1927 directory p.428: east side, between the street's end and the street's end|street renamed: Little St Andrew street is now Monmouth Street||
+dining_rooms|John Poppy, restaurant|28 Little St Andrew street|51.513777|-0.126951|1927 directory|1927 directory p.428: east side, between the street's end and the street's end|street renamed: Little St Andrew street is now Monmouth Street||
+small_shop|Giovanni Molinari, confectioner|11 Long acre|51.512057|-0.126214|1927 directory|1927 directory p.435: south side, between the street's end and Rose street|||
+dining_rooms|Joseph Cacchioli, refreshment rooms|16 Long acre|51.512199|-0.125876|1927 directory|1927 directory p.435: south side, between Rose street and Conduit court|||
+dining_rooms|George Henry Girling, coffee rooms|11 Maiden lane|51.510666|-0.122975|1927 directory|1927 directory p.445: south side, between the street's end and Bull Inn court|||
+dining_rooms|James Sharp, coffee rooms|15 Maiden lane|51.510575|-0.123217|1927 directory|1927 directory p.445: south side, between the street's end and Bull Inn court|||
+small_shop|John Edwards, dairyman|16 Maiden lane|51.510549|-0.123285|1927 directory|1927 directory p.445: south side, between Bull Inn court and Exchange court|||
+small_shop|Thomas Clement, confectioner|23 Maiden lane|51.510365|-0.123757|1927 directory|1927 directory p.445: south side, between Exchange court and the street's end|||
+small_shop|Alfred Glennie, watchmaker|24 Maiden lane|51.510327|-0.123854|1927 directory|1927 directory p.445: south side, between Exchange court and the street's end|||
+small_shop|Rayne H. & M., theatrical costumier|15 Rupert street|51.511196|-0.132693|1927 directory|1927 directory p.570: east side, between Rupert court and Shaftesbury avenue|street renumbered since 1927: Rupert street||
+small_shop|Frank Arthur Bailey, photographer|17 & 18 Rupert street|51.511344|-0.132799|1927 directory|1927 directory p.570: east side, between Rupert court and Shaftesbury avenue|street renumbered since 1927: Rupert street||
+small_shop|Serjeant C. F. Ltd, grocer|17 & 18 Rupert street|51.511344|-0.132799|1927 directory|1927 directory p.570: east side, between Rupert court and Shaftesbury avenue|street renumbered since 1927: Rupert street||
+small_shop|Henry Rose, violin dealer|19 Rupert street|51.511492|-0.132905|1927 directory|1927 directory p.570: east side, between Rupert court and Shaftesbury avenue|street renumbered since 1927: Rupert street||
+dining_rooms|Robert Brasher, restaurant|19 Rupert street|51.511492|-0.132905|1927 directory|1927 directory p.570: east side, between Rupert court and Shaftesbury avenue|street renumbered since 1927: Rupert street||
+small_shop|Dewhurst J. H. Ltd, butcher|32 Rupert street|51.511997|-0.133280|1927 directory|1927 directory p.570: east side, between Shaftesbury avenue and Little Pulteney street|street renumbered since 1927: Rupert street||
+small_shop|Mrs Clara Solomons, furniture dealer|33 Rupert street|51.512296|-0.133877|1927 directory|1927 directory p.570: west side, between the street's end and Archer street|street renumbered since 1927: Rupert street||
+small_shop|Richard Arthur Hustler, corn chandler|33A Rupert street|51.512296|-0.133877|1927 directory|1927 directory p.570: west side, between the street's end and Archer street|street renumbered since 1927: Rupert street||
+small_shop|James Sullivan, confectioner|36 Rupert street|51.511964|-0.133544|1927 directory|1927 directory p.570: west side, between the street's end and Archer street|street renumbered since 1927: Rupert street||
+dining_rooms|Sydney Freeman, cafe|48 Rupert street|51.511164|-0.132955|1927 directory|1927 directory p.570: west side, between Shaftesbury avenue and the street's end|street renumbered since 1927: Rupert street||
+small_shop|G. R. M. Costantini, tailor|51 Rupert street|51.510908|-0.132765|1927 directory|1927 directory p.570: west side, between Shaftesbury avenue and the street's end|street renumbered since 1927: Rupert street||
+dining_rooms|Florence Restaurant|53 to 58 Rupert street|51.510739|-0.132635|1927 directory|1927 directory p.570: west side, between Shaftesbury avenue and the street's end|street renumbered since 1927: Rupert street||
+dining_rooms|Percy Colenutt, coffee rooms|2 Russell street|51.512682|-0.120970|1927 directory|1927 directory p.571: south side, between Catherine street and Wellington street|||
+small_shop|Howard Chapman, fruit salesman|3 Russell street|51.512633|-0.121072|1927 directory|1927 directory p.571: south side, between Catherine street and Wellington street|more than one candidate on the map; nearest to the old estimate taken||
+small_shop|Gerald Da Costa, fruit broker|8 Russell street|51.512560|-0.121210|1927 directory|1927 directory p.571: south side, between Wellington street and the street's end|||
+small_shop|Barney Springer, fruit broker|11 & 12 Russell street|51.512310|-0.121774|1927 directory|1927 directory p.571: south side, between Wellington street and the street's end|||
+small_shop|Madame Elise Galette, embroiderer|18 Russell street|51.512492|-0.121810|1927 directory|1927 directory p.571: north side, between the street's end and Bow street|||
+small_shop|Harold F. Day, fruit salesman|19 Russell street|51.512561|-0.121654|1927 directory|1927 directory p.571: north side, between the street's end and Bow street|||
+small_shop|George Alfred Link, fruit salesman|21 Russell street|51.512696|-0.121354|1927 directory|1927 directory p.571: north side, between the street's end and Bow street|||
+dining_rooms|J. Lyons & Co. Ltd|30 St Martin's lane|51.509651|-0.126806|1927 directory|1927 directory p.581: east side, between Chandos street and May's buildings|||
+dining_rooms|St George's House Restaurant|37 St Martin's lane|51.510009|-0.126793|1927 directory|1927 directory p.581: east side, between Chandos street and May's buildings|||
+small_shop|Davies Walter & Sons, pawnbroker|40 St Martin's lane|51.510188|-0.126786|1927 directory|1927 directory p.581: east side, between Chandos street and May's buildings|||
+small_shop|Miss Harriett Yeates, florist|42 St Martin's lane|51.510244|-0.126785|1927 directory|1927 directory p.581: east side, between May's buildings and Hop gardens|||
+small_shop|Miss Margaret Rosenberg, confectioner|43 St Martin's lane|51.510293|-0.126785|1927 directory|1927 directory p.581: east side, between May's buildings and Hop gardens|||
+small_shop|Francesco Pini, confectioner|49 St Martin's lane|51.510585|-0.126786|1927 directory|1927 directory p.581: east side, between May's buildings and Hop gardens|||
+dining_rooms|Daviddi A. & A. de Cesco, restaurant|50 St Martin's lane|51.510643|-0.126792|1927 directory|1927 directory p.581: east side, between Hop gardens and Goodwin's court|||
+dining_rooms|Goodfare Dining Rooms Ltd|51 St Martin's lane|51.510688|-0.126802|1927 directory|1927 directory p.581: east side, between Hop gardens and Goodwin's court|||
+dining_rooms|Egisto Viola, dining rooms|53 St Martin's lane|51.510782|-0.126825|1927 directory|1927 directory p.581: east side, between Hop gardens and Goodwin's court|||
+small_shop|James Atkinson Thompson, chemist|55 St Martin's lane|51.510872|-0.126853|1927 directory|1927 directory p.581: east side, between Hop gardens and Goodwin's court|||
+dining_rooms|Carlo Rossi, restaurant|56 St Martin's lane|51.510920|-0.126867|1927 directory|1927 directory p.581: east side, between Goodwin's court and New street|||
+small_shop|Israel Cohen, fruiterer|57 St Martin's lane|51.510971|-0.126883|1927 directory|1927 directory p.581: east side, between Goodwin's court and New street|||
+small_shop|A. J. Van Raalte, tobacconist|59 St Martin's lane|51.511069|-0.126908|1927 directory|1927 directory p.581: east side, between New street and Garrick yard|||
+small_shop|Glendenning W. & Sons Ltd, wine merchant|62 St Martin's lane|51.511232|-0.126941|1927 directory|1927 directory p.581: east side, between New street and Garrick yard|||
+dining_rooms|Rocca Miss Virginia & G. Perrett, restaurant|65 St Martin's lane|51.511396|-0.126973|1927 directory|1927 directory p.581: east side, between New street and Garrick yard|||
+dining_rooms|Rosi Lodovico, refreshment rooms|66 St Martin's lane|51.511450|-0.126983|1927 directory|1927 directory p.581: east side, between New street and Garrick yard|||
+small_shop|Thomas Thorp, bookseller|93 St Martin's lane|51.510763|-0.127084|1927 directory|1927 directory p.581: west side, between St Martin's court and Cecil court|||
+dining_rooms|Miss E. H. Lampson, restaurant|94 St Martin's lane|51.510711|-0.127069|1927 directory|1927 directory p.581: west side, between Cecil court and the street's end|||
+small_shop|Rayden & Reid Ltd, wine merchant|7 St Martin's place|51.509260|-0.127179|1927 directory|1927 directory p.581: east side, between the street's end and Chandos street|||
+small_shop|Henry James Potterton, theatrical costumier|13 Upper St Martin's lane|51.512252|-0.126978|1927 directory|1927 directory p.648: east side, between the street's end and the street's end; no cross street is printed on this side, so this is rough|||
+dining_rooms|Carlo Ruta, restaurant|15 Upper St Martin's lane|51.512126|-0.126967|1927 directory|1927 directory p.648: east side, between the street's end and the street's end; no cross street is printed on this side, so this is rough|||
+small_shop|Parker George & Sons, saddler|17 to 19 Upper St Martin's lane|51.512007|-0.126950|1927 directory|1927 directory p.648: east side, between the street's end and the street's end; no cross street is printed on this side, so this is rough|||
+small_shop|Edwin Villiers, bookseller|16 Villiers street|51.507460|-0.122600|1927 directory|1927 directory p.660: east side, between the street's end and Duke street|street renumbered since 1927: Villiers street||
+small_shop|Angus Stafford Gordon, wine retailer|19 Villiers street|51.507707|-0.122965|1927 directory|1927 directory p.660: east side, between the street's end and Duke street|street renumbered since 1927: Villiers street||
+dining_rooms|Mrs Helena Myer, restaurant|19 Villiers street|51.507707|-0.122965|1927 directory|1927 directory p.660: east side, between the street's end and Duke street|street renumbered since 1927: Villiers street||
+small_shop|Peter Terroni, confectioner|21 Villiers street|51.507842|-0.123220|1927 directory|1927 directory p.660: east side, between the street's end and Duke street|street renumbered since 1927: Villiers street||
+dining_rooms|Anacleto Cenci, dining rooms|27A Villiers street|51.508267|-0.123953|1927 directory|1927 directory p.660: east side, between the street's end and Duke street|street renumbered since 1927: Villiers street||
+dining_rooms|Peter Terroni, coffee rooms|28 Villiers street|51.508335|-0.124079|1927 directory|1927 directory p.660: east side, between the street's end and Duke street|street renumbered since 1927: Villiers street||
+dining_rooms|J. Lyons & Co. Ltd|32 Villiers street|51.508627|-0.124599|1927 directory|1927 directory p.660: east side, between York place and the street's end|street renumbered since 1927: Villiers street||
+small_shop|William Challice, chemist|34 Villiers street|51.508763|-0.124822|1927 directory|1927 directory p.660: east side, between York place and the street's end|street renumbered since 1927: Villiers street||
+dining_rooms|Aerated Bread Co. Ltd|2 & 4 Wellington street|51.511572|-0.119293|1927 directory|1927 directory p.674: east side, between the street's end and Strand|||
+dining_rooms|Alberto Morelli, refreshment rooms|21 Wellington street|51.511741|-0.119902|1927 directory|1927 directory p.674: west side, between Strand and Exeter street|||
+small_shop|George Moss, confectioner|26 Wellington street|51.512136|-0.120396|1927 directory|1927 directory p.674: east side, between Exeter street and York street|more than one candidate on the map; nearest to the old estimate taken||
+small_shop|Fox Charles H. Ltd, theatrical costumier|27 Wellington street|51.511890|-0.120265|1927 directory|1927 directory p.674: west side, between Exeter street and Tavistock street|||
+small_shop|Joseph Allen, florist|31 Wellington street|51.512000|-0.120538|1927 directory|1927 directory p.674: west side, between Exeter street and Tavistock street|||
+small_shop|Frederick William Curry, florist|32 Wellington street|51.512303|-0.120613|1927 directory|1927 directory p.674: east side, between York street and the street's end|||
 pub|Admiral Duncan|54 Old Compton street W1|51.512881|-0.132250|same place today|OSM node 14178896054: Admiral Duncan|||
 pub|Angel|61 High street, Bloomsbury WC2|51.515481|-0.127855|same place today|OSM way 153690421: The Angel|street renamed: High Street is now St Giles High Street|51.516200|-0.130600
 pub|Angel & Crown|58 St Martin's lane WC2|51.510987|-0.126859|house number|OSM way 160683906: no. 58||51.510900|-0.126900

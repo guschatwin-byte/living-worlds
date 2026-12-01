@@ -95,7 +95,11 @@ def load_pack(folder: str | Path, store: Store) -> dict:
         attrs.update(extra or {})
         store.add_node(pid, "premises", name, grade, source, attrs, valid_from=meta.get("start"))
 
-    for row in yaml.safe_load((folder / "premises.yaml").read_text()):
+    rows = yaml.safe_load((folder / "premises.yaml").read_text())
+    # Premises generated from the street directory reading by tools/directory_premises.py.
+    if (folder / "premises_directory.yaml").exists():
+        rows = rows + (yaml.safe_load((folder / "premises_directory.yaml").read_text()) or [])
+    for row in rows:
         name, ptype, address, grade, source = row[:5]
         add_premises(name, ptype, address, grade, source, row[5] if len(row) > 5 else None)
 

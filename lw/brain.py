@@ -13,7 +13,7 @@ import random
 
 from .clock import DAY, minute_of_day, weekday
 
-EATERY_ORDER = ["coffee_stall", "cafe", "teashop", "corner_house", "pub"]
+EATERY_ORDER = ["coffee_stall", "cafe", "dining_rooms", "teashop", "corner_house", "pub"]
 FOREVER = 10 ** 9
 
 

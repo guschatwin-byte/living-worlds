@@ -2,9 +2,9 @@
 
 Generated from the world database by `tools/queue.py`. Do not edit by hand.
 
-Premises: 284. Documented 199, not yet checked 64, placeholder 21.
+Premises: 438. Documented 356, not yet checked 64, placeholder 18.
 
-Rule constants: 165. Documented 8, not yet checked 144, stand-in 13.
+Rule constants: 171. Documented 8, not yet checked 150, stand-in 13.
 
 ## Premises to check: did it exist at this address in January 1927?
 
@@ -76,11 +76,8 @@ Rule constants: 165. Documented 8, not yet checked 144, stand-in 13.
 ## Placeholders to replace with real premises from the street directory
 
 - [ ] Dining rooms, Bedfordbury (placeholder) (cafe)
-- [ ] Dining rooms, Covent Garden (placeholder) (cafe)
-- [ ] Dining rooms, Drury Lane (placeholder) (cafe)
 - [ ] Dining rooms, Kingsway (placeholder) (cafe)
 - [ ] Dining rooms, Old Compton Street (placeholder) (cafe)
-- [ ] Dining rooms, Seven Dials (placeholder) (cafe)
 - [ ] Dining rooms, St Giles (placeholder) (cafe)
 - [ ] Dining rooms, Strand (placeholder) (cafe)
 - [ ] Coffee stall, Charing Cross (placeholder) (coffee stall)
@@ -121,6 +118,7 @@ Rule constants: 165. Documented 8, not yet checked 144, stand-in 13.
 - [ ] `wage.compositor` = "89s"
 - [ ] `wage.constable` = "70s"
 - [ ] `wage.cook` = "60s"
+- [ ] `wage.dining_room_keeper` = "60s"  (As for a small shopkeeper. A guess: no source yet.)
 - [ ] `wage.doctor` = "200s"
 - [ ] `wage.engineer` = "80s"
 - [ ] `wage.hall_porter` = "40s"
@@ -140,6 +138,7 @@ Rule constants: 165. Documented 8, not yet checked 144, stand-in 13.
 - [ ] `wage.railway_porter` = "46s"
 - [ ] `wage.sergeant` = "100s"
 - [ ] `wage.shop_assistant` = "45s"
+- [ ] `wage.shopkeeper` = "60s"  (What a small shopkeeper draws in a week. A guess: no source yet.)
 - [ ] `wage.stagehand` = "55s"
 - [ ] `wage.typist` = "38s"
 - [ ] `wage.usher` = "22s"
@@ -195,6 +194,7 @@ Rule constants: 165. Documented 8, not yet checked 144, stand-in 13.
 - [ ] `job.compositor`
 - [ ] `job.constable`
 - [ ] `job.cook`
+- [ ] `job.dining_room_keeper`
 - [ ] `job.doctor`
 - [ ] `job.engineer`
 - [ ] `job.hall_porter`
@@ -216,6 +216,7 @@ Rule constants: 165. Documented 8, not yet checked 144, stand-in 13.
 - [ ] `job.railway_porter`
 - [ ] `job.sergeant`
 - [ ] `job.shop_assistant`
+- [ ] `job.shopkeeper`  (keeper: the person the directory names keeps the place, where it names one.)
 - [ ] `job.stagehand`
 - [ ] `job.typist`
 - [ ] `job.usher`
@@ -226,6 +227,7 @@ Rule constants: 165. Documented 8, not yet checked 144, stand-in 13.
 - [ ] `type.church`
 - [ ] `type.corner_house`  (Staff numbers are placeholders.)
 - [ ] `type.court`
+- [ ] `type.dining_rooms`  (An eating place named in the 1927 street directory: dining, coffee, refreshment or tea rooms, a small restaurant. Staff, hours and the price of a meal are guesses.)
 - [ ] `type.dwelling`
 - [ ] `type.hospital`
 - [ ] `type.hotel`  (Staff numbers are placeholders, far below the real size of a grand hotel.)
@@ -239,6 +241,7 @@ Rule constants: 165. Documented 8, not yet checked 144, stand-in 13.
 - [ ] `type.restaurant`
 - [ ] `type.shelter`
 - [ ] `type.shop`
+- [ ] `type.small_shop`  (A shop or street trade named in the 1927 street directory. That it had a keeper and one assistant is a guess.)
 - [ ] `type.station`
 - [ ] `type.theatre`  (Staff numbers are placeholders.)
 - [ ] `type.tube_station`
@@ -363,14 +366,11 @@ Gus's decision of 1 December 2026: a pub located within the current map goes in,
 
 ## Where things stand: doors still placed from memory
 
-30 premises could not be placed from the map. In the check of 1 December 2026 (`docs/position_check.md`) such doors were 16 to 162 metres out. Each needs its street read in the printed directory, or a period map.
+27 premises could not be placed from the map. In the check of 1 December 2026 (`docs/position_check.md`) such doors were 16 to 162 metres out. Each needs its street read in the printed directory, or a period map.
 
 - [ ] Dining rooms, Bedfordbury (placeholder) (cafe), Bedfordbury
-- [ ] Dining rooms, Covent Garden (placeholder) (cafe), Covent Garden
-- [ ] Dining rooms, Drury Lane (placeholder) (cafe), Drury Lane
 - [ ] Dining rooms, Kingsway (placeholder) (cafe), Kingsway
 - [ ] Dining rooms, Old Compton Street (placeholder) (cafe), Old Compton Street
-- [ ] Dining rooms, Seven Dials (placeholder) (cafe), Seven Dials
 - [ ] Dining rooms, St Giles (placeholder) (cafe), High Street, St Giles
 - [ ] Dining rooms, Strand (placeholder) (cafe), Strand
 - [ ] Coffee stall, Charing Cross (placeholder) (coffee stall), Strand
@@ -402,7 +402,12 @@ Gus's decision of 1 December 2026: a pub located within the current map goes in,
 - [ ] Streets with premises in the pack still to read: 83.
 - [ ] The publicans are now the licensees the transcribed pub list names, where it names a person. Their names are as transcribed, slips included (one reads 'Mary Eklizh'); check each against the printed page.
 - [ ] A person named at more than one house is taken to be one person if first name and surname match (William H. and William Henry Hislop). That is an assumption.
-- [ ] Occupiers of other premises on the streets read are recorded but not yet people in the simulation.
+- [x] 157 shops, trades and eating places read at high zoom are now premises on the map (`python tools/directory_premises.py`); 128 are kept by the person the page names.
+- [ ] Each was read once. A second reading of every name and number is still owed.
+- [ ] A keeper's forenames are written out from the directory's abbreviations (Thos. as Thomas, Hy. as Henry). That is a reading of the page's shorthand, not something it prints in full.
+- [ ] That a named occupier kept the place in person, with one assistant (or a cook and a waitress), is a guess, as are their hours and wages. A person named at two addresses keeps only one of them here.
+- [ ] 186 entries read only at low zoom, and 88 of other kinds (offices, agents, clubs, dentists, makers without a shop front) or without a usable number, are recorded but are not yet places or people.
+- [ ] Three invented dining rooms (Drury Lane, Seven Dials, Covent Garden) were retired because real eating places now stand on those streets. Five invented ones remain (Strand, Bedfordbury, Kingsway, Old Compton Street, St Giles).
 - [ ] Very large buildings without a number (Somerset House, the churches, Charing Cross Station) are placed only roughly by the directory; the method was 13 to 160 metres out for them.
 - [ ] Whetstone Park: the courts it marks are gone, so the direction of its listing is unknown.
 

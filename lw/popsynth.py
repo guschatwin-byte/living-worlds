@@ -112,7 +112,7 @@ def populate(store: Store, world: World, seed: int = 1927) -> tuple[list[Agent],
                 # The publican is the licensee the directory names, where it names a person who is
                 # not already keeping another house. Only the name and the house are real.
                 real = None
-                if job == "publican" and k == 0:
+                if jcfg.get("keeper") and k == 0:
                     real = next(((n, s) for n, s in real_people(p.attrs.get("licensee", ""))
                                  if same_person(n) not in claimed), None)
                 if real:

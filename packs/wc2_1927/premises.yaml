@@ -114,11 +114,8 @@
 - ["Rooms, St Giles High Street (placeholder)", rooms, "High Street, St Giles", synthetic, placeholder, {capacity: 50}]
 
 # ---- cheap places to eat: placeholders until the directory is loaded
-- ["Dining rooms, Drury Lane (placeholder)", cafe, "Drury Lane", synthetic, placeholder]
-- ["Dining rooms, Seven Dials (placeholder)", cafe, "Seven Dials", synthetic, placeholder]
 - ["Dining rooms, Bedfordbury (placeholder)", cafe, "Bedfordbury", synthetic, placeholder]
 - ["Dining rooms, Old Compton Street (placeholder)", cafe, "Old Compton Street", synthetic, placeholder]
-- ["Dining rooms, Covent Garden (placeholder)", cafe, "Covent Garden", synthetic, placeholder]
 - ["Dining rooms, Kingsway (placeholder)", cafe, "Kingsway", synthetic, placeholder]
 - ["Dining rooms, St Giles (placeholder)", cafe, "High Street, St Giles", synthetic, placeholder]
 - ["Dining rooms, Strand (placeholder)", cafe, "Strand", synthetic, placeholder]

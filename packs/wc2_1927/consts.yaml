@@ -66,6 +66,8 @@ wage.railway_porter:    ["46s", unverified, general-knowledge]
 wage.booking_clerk:     ["55s", unverified, general-knowledge]
 wage.liftman:           ["50s", unverified, general-knowledge]
 wage.lodging_keeper:    ["45s", unverified, general-knowledge]
+wage.shopkeeper:        ["60s", unverified, general-knowledge, "What a small shopkeeper draws in a week. A guess: no source yet."]
+wage.dining_room_keeper: ["60s", unverified, general-knowledge, "As for a small shopkeeper. A guess: no source yet."]
 wage.attendant:         ["50s", unverified, general-knowledge]
 wage.casual_day:        ["6s", unverified, general-knowledge, "A morning's casual portering at the market."]
 
@@ -126,7 +128,7 @@ shift.bbc_evening:      [{mon-sat: [[900, 1380]]}, unverified, general-knowledge
 
 # ------------------------------------------------------------------ jobs
 # wage: which wage applies. shifts: patterns shared out in turn. live_in: sleeps at the workplace.
-job.publican:        [{wage: wage.publican, shifts: [pub], sex: m, live_in: true, age: [30, 62]}, unverified, general-knowledge]
+job.publican:        [{wage: wage.publican, shifts: [pub], sex: m, live_in: true, keeper: true, age: [30, 62]}, unverified, general-knowledge]
 job.barman:          [{wage: wage.barman, shifts: [pub], sex: m, live_in: true, age: [18, 50]}, unverified, general-knowledge]
 job.barmaid:         [{wage: wage.barmaid, shifts: [pub], sex: f, live_in: true, age: [18, 40]}, unverified, general-knowledge]
 job.kitchen_porter:  [{wage: wage.kitchen_porter, shifts: [cater_early, cater_late], sex: m, age: [16, 60]}, unverified, general-knowledge]
@@ -164,6 +166,8 @@ job.railway_porter:  [{wage: wage.railway_porter, shifts: [station_early, statio
 job.booking_clerk:   [{wage: wage.booking_clerk, shifts: [station_early, station_late], sex: m, age: [18, 60]}, unverified, general-knowledge]
 job.liftman:         [{wage: wage.liftman, shifts: [station_early, station_late], sex: m, age: [20, 62]}, unverified, general-knowledge]
 job.lodging_keeper:  [{wage: wage.lodging_keeper, shifts: [station_early, station_late], sex: m, live_in: true, age: [30, 62]}, unverified, general-knowledge]
+job.shopkeeper:      [{wage: wage.shopkeeper, shifts: [shop], sex: any, age: [25, 65], keeper: true}, unverified, general-knowledge, "keeper: the person the directory names keeps the place, where it names one."]
+job.dining_room_keeper: [{wage: wage.dining_room_keeper, shifts: [cafe], sex: any, age: [25, 65], keeper: true}, unverified, general-knowledge]
 job.attendant:       [{wage: wage.attendant, shifts: [office], sex: m, age: [25, 65]}, unverified, general-knowledge]
 
 # ------------------------------------------------------- kinds of premises
@@ -186,6 +190,8 @@ type.office:         [{hours: office, staff: [[clerk, 10], [typist, 6], [messeng
 type.broadcaster:    [{hours: always, staff: [[engineer, 8], [clerk, 6], [typist, 4]]}, unverified, general-knowledge]
 type.press:          [{hours: always, staff: [[compositor, 15], [machine_minder, 10]]}, unverified, general-knowledge]
 type.shop:           [{hours: shop, staff: [[shop_assistant, 6]]}, unverified, general-knowledge]
+type.small_shop:     [{hours: shop, staff: [[shopkeeper, 1], [shop_assistant, 1]]}, unverified, general-knowledge, "A shop or street trade named in the 1927 street directory. That it had a keeper and one assistant is a guess."]
+type.dining_rooms:   [{hours: cafe, staff: [[dining_room_keeper, 1], [cafe_cook, 1], [waitress, 1]], staff_meal: true, meal: price.cafe_meal}, unverified, general-knowledge, "An eating place named in the 1927 street directory: dining, coffee, refreshment or tea rooms, a small restaurant. Staff, hours and the price of a meal are guesses."]
 type.museum:         [{hours: office, staff: [[attendant, 8]]}, unverified, general-knowledge]
 type.lodging_house:  [{hours: always, staff: [[lodging_keeper, 2]], rent: price.lodging_bed, rent_nightly: true}, unverified, general-knowledge]
 type.dwelling:       [{hours: always, staff: [], rent: price.rent_tenement}, unverified, general-knowledge]

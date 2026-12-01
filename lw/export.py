@@ -35,7 +35,7 @@ def export_days(store, world, engine, days: list[int]) -> dict:
         p = world.premises[pid]
         premises.append({"n": p.name, "t": p.type, "a": p.address, "xy": xy(p.lat, p.lon),
                          "j": j_index[p.junction], "g": p.grade, "s": sources[p.source]["title"],
-                         "pm": p.attrs.get("position_method", ""),
+                         "pm": p.attrs.get("position_method", ""), "tr": p.attrs.get("trade", ""),
                          "h": world.hours_rule(pid)})
 
     agents = sorted(engine.agents.values(), key=lambda a: a.idx)

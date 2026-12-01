@@ -184,14 +184,14 @@ td.amt { text-align: right; white-space: nowrap; padding-left: 8px; }
     { key: "rest", label: "At rest", v: "--c-rest" },
     { key: "attend", label: "At church or a show", v: "--c-attend" }
   ];
-  var GROUP = { pub: "pub", theatre: "show", restaurant: "eat", corner_house: "eat", cafe: "eat",
+  var GROUP = { pub: "pub", theatre: "show", restaurant: "eat", corner_house: "eat", cafe: "eat", dining_rooms: "eat",
     coffee_stall: "eat", hotel: "stay", lodging_house: "stay", dwelling: "stay", rooms: "stay", shelter: "stay" };
   var TYPE_NAME = { pub: "Public house", theatre: "Theatre", restaurant: "Restaurant", corner_house: "Corner House",
     cafe: "Dining rooms", coffee_stall: "Coffee stall", hotel: "Hotel", lodging_house: "Lodging house",
     dwelling: "Block dwellings", rooms: "Rooms", shelter: "Night shelter", market: "Market",
     police_station: "Police station", court: "Court", hospital: "Hospital", church: "Church",
     station: "Railway station", tube_station: "Underground station", office: "Offices",
-    broadcaster: "Broadcaster", press: "Printing works", shop: "Shop", museum: "Gallery", gateway: "Way out of the district" };
+    broadcaster: "Broadcaster", press: "Printing works", shop: "Shop", small_shop: "Shop or trade", dining_rooms: "Eating place", museum: "Gallery", gateway: "Way out of the district" };
   var GRADE_NAME = { documented: "From a period record", unverified: "Not yet checked", synthetic: "Placeholder",
     approximate: "Estimated", testimony: "Testimony", lore: "Lore" };
   var POSITION_NAME = {
@@ -465,7 +465,7 @@ td.amt { text-align: right; white-space: nowrap; padding-left: 8px; }
         if (s2 && s2[2] !== 2 && s2[3] === sel.i) inside.push(i);
       }
       html += "<h3>" + esc(pl.n) + '</h3><span class="pill ' + pl.g + '">' + (GRADE_NAME[pl.g] || pl.g) + "</span>";
-      html += '<dl class="kv"><dt>Kind</dt><dd>' + (TYPE_NAME[pl.t] || pl.t) + "</dd>" +
+      html += '<dl class="kv"><dt>Kind</dt><dd>' + (TYPE_NAME[pl.t] || pl.t) + (pl.tr ? ": " + esc(pl.tr) : "") + "</dd>" +
         (pl.a ? "<dt>Address</dt><dd>" + esc(pl.a) + "</dd>" : "") +
         "<dt>Source</dt><dd>" + esc(pl.s) + "</dd><dt>Position</dt><dd>" + (POSITION_NAME[pl.pm] || "Estimated") + "</dd>" +
         "<dt>Inside now</dt><dd>" + inside.length + "</dd></dl>";
@@ -492,7 +492,7 @@ td.amt { text-align: right; white-space: nowrap; padding-left: 8px; }
       "<strong>" + ((g.documented || 0) - pubs) + " other places</strong> rest on a checked source.",
       "<strong>" + (g.unverified || 0) + " places</strong> are here on general knowledge and wait to be checked.",
       "<strong>" + (g.synthetic || 0) + " places</strong> are placeholders, mostly cheap dining rooms and rooms to let.",
-      "<strong>" + realPeople + " publicans</strong> are the licensees the 1927 directory names. Only their names and houses are real; their lives here are invented. <strong>The other " + (people.length - realPeople) + " people</strong> are invented outright.",
+      "<strong>" + realPeople + " publicans, shopkeepers and dining-room keepers</strong> are the people the 1927 directory names. Only their names, trades and addresses are real; their lives here are invented. <strong>The other " + (people.length - realPeople) + " people</strong> are invented outright.",
       "<strong>The streets</strong> come from a modern survey, not yet reconciled with a 1927 map.",
       "<strong>" + fromMap + " doors</strong> are placed from the modern map or the printed 1927 directory. <strong>" + fromMemory + "</strong> are still placed from memory and can be 50 to 150 metres out.",
       "<strong>Prices, wages and hours:</strong> " + (c.documented || 0) + " checked against a source, " + (c.unverified || 0) + " not yet checked, " + (c.synthetic || 0) + " stand-ins."

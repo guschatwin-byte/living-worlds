@@ -107,8 +107,10 @@ def test_people_are_complete_and_real_ones_are_marked(built):
     assert len(eng.agents) > 1000
     real = [a for a in eng.agents.values() if a.named_in]
     assert len(real) >= 60                                        # licensees the 1927 directory names
-    assert all(a.job == "publican" and a.named_in in ("po-directory-1927-pubs", "po-directory-1927-streets") for a in real)
-    from_page = {a.name: world.premises[a.employer].address for a in real if a.named_in == "po-directory-1927-streets"}
+    assert all(a.job in ("publican", "shopkeeper", "dining_room_keeper") for a in real)   # only the keeper of a place is real
+    assert all(a.named_in in ("po-directory-1927-pubs", "po-directory-1927-streets") for a in real)
+    from_page = {a.name: world.premises[a.employer].address for a in real
+                 if a.named_in == "po-directory-1927-streets" and a.job == "publican"}
     assert from_page == {"Hugh Algernon Dowding": "25 Whetstone park WC2", "Benjamin Foley": "37 Bow street WC2",
                          "Mrs E. Mary Garrod": "22 Whitcomb street WC2", "Henry Levy": "5 Upper St Martin's lane WC2",
                          "John Battista Pecorini": "119A Charing Cross road WC2", "John H. Woolf": "37 Rupert street W1"}
@@ -295,3 +297,26 @@ def test_the_printed_page_overrules_the_transcription(built):
     assert (opera.grade, opera.source) == ("documented", "po-directory-1927-streets")
     lyric = next(p for p in world.premises.values() if p.name == "Lyric Theatre")
     assert lyric.grade == "unverified"                                      # seen only at low zoom: not raised yet
+
+
+def test_shops_and_eating_places_come_from_the_printed_page(built):
+    store, world, eng = built
+    made = [p for p in world.premises.values() if p.type in ("small_shop", "dining_rooms")]
+    assert len(made) >= 150
+    for p in made:                                                # read from the page, placed from the page
+        assert (p.grade, p.source) == ("documented", "po-directory-1927-streets")
+        assert p.attrs["position_method"] == "1927 directory" and p.attrs["trade"] and p.attrs["printed_page"]
+    by_address = {p.address: p for p in made}
+    pie = by_address["14 Little Earl street"]                     # p.427: "14 Nutley Thomas, eel pie house"
+    assert pie.type == "dining_rooms" and pie.attrs["trade"] == "eel pie house" and pie.attrs["licensee"] == "Thomas Nutley"
+    keeper = next(a for a in eng.agents.values() if a.employer == pie.id and a.job == "dining_room_keeper")
+    assert keeper.name == "Thomas Nutley" and keeper.named_in == "po-directory-1927-streets"
+    firm = by_address["7 Little Earl street"]                     # "Frost W. & Sons (London) Ltd": a firm names nobody
+    assert "licensee" not in firm.attrs
+    assert not any(a.named_in for a in eng.agents.values() if a.employer == firm.id)
+    names = {p.name for p in world.premises.values()}
+    assert "Dining rooms, Seven Dials (placeholder)" not in names  # an invented one gives way where real ones stand
+    import tools.directory_premises as dp
+    assert dp.person("Scheggia Mrs. Stefanina") == "Mrs Stefanina Scheggia"
+    assert dp.person("Da Costa Gerald") == "Gerald Da Costa" and dp.person("Girling George Hy.") == "George Henry Girling"
+    assert dp.person("Hillard Saml. John & Sons") == "" and dp.person("Maiza") == ""
