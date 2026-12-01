@@ -2,7 +2,7 @@
 
 Generated from the world database by `tools/queue.py`. Do not edit by hand.
 
-Premises: 215. Documented 107, not yet checked 87, placeholder 21.
+Premises: 223. Documented 115, not yet checked 87, placeholder 21.
 
 Rule constants: 165. Documented 8, not yet checked 144, stand-in 13.
 
@@ -282,8 +282,10 @@ Rule constants: 165. Documented 8, not yet checked 144, stand-in 13.
 - [ ] `type.gateway`  (A way out of the district: where commuters go home to.)
 - [ ] `type.rooms`
 
-## Known gaps in the 1927 pub list
+## The 1927 pub list after the audit of 1 December 2026
 
-- [ ] Letter D after "Duke of Clarence" and letter P after "Plume of Feathers" were not reachable.
-- [ ] The reading was a single automated pass. A second pass against the page source is needed (for example, the Coal Hole in the Strand is absent and should be looked for).
+- [x] Letter D and letter P page tails read in full. Five pubs added.
+- [x] A second, independent reading agrees with the pack on all 113 pubs (`python tools/audit_pubs.py`).
+- [ ] The source is a transcription, not the printed directory, and it has slips of its own: three entries had lost their district number and four had spelling mistakes. Check the list against a scan of the printed 1927 directory once one is bought.
+- [ ] Not in the transcription under these names: the Coal Hole (Strand), the Devereux (Devereux Court), the Ship & Shovell (Craven Passage) and the Round House (Garrick Street). From general knowledge they stood in 1927, perhaps under other names or another trade heading. Look for them in the printed directory.
 - [ ] Street positions: every pub is pinned to its nearest junction by hand; replace with positions from a period map.

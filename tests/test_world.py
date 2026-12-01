@@ -45,10 +45,22 @@ def test_every_row_is_graded_and_sourced(built):
 def test_pubs_come_from_the_1927_directory(built):
     store, world, eng = built
     pubs = [world.premises[p] for p in world.of_type("pub")]
-    assert len(pubs) == 105
+    assert len(pubs) == 113                      # 105 first reading + 8 found by the audit
     assert all(p.grade == "documented" and p.source == "po-directory-1927-pubs" for p in pubs)
     assert all(p.address.strip() for p in pubs)
     assert any(p.name == "Lamb & Flag" and "Rose st" in p.address for p in pubs)
+    # the two page tails the first reading could not reach
+    assert any(p.name == "Duncannon" for p in pubs) and any(p.name == "Porcupine" for p in pubs)
+
+
+def test_pub_corrections_keep_what_the_transcription_says(built):
+    store, world, eng = built
+    import json
+    rows = store.db.execute("SELECT name, attrs FROM node WHERE kind='premises'").fetchall()
+    attrs = {name: json.loads(a) for name, a in rows}
+    assert "Porlugal" in attrs["George IV"]["transcribed_as"]       # the source's own spelling is kept
+    assert attrs["Enterprise"]["transcribed_as"].endswith("WC")     # district number supplied by us
+    assert "district number" in attrs["Enterprise"]["note"]
 
 
 def test_streets_join_up_and_every_door_is_on_one(built):

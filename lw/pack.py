@@ -83,8 +83,11 @@ def load_pack(folder: str | Path, store: Store) -> dict:
 
     with open(folder / "pubs_1927.csv", newline="") as f:
         for row in csv.DictReader(f, delimiter="|"):
+            # Where the cleaned name or address differs from the transcription,
+            # keep what the transcription says beside it, and why.
+            extra = {k: row[k] for k in ("transcribed_as", "note") if row.get(k)}
             add_premises(row["name"], "pub", row["address"], row["junction"],
-                         "documented", "po-directory-1927-pubs")
+                         "documented", "po-directory-1927-pubs", extra or None)
 
     store.set_meta("pack", meta)
     store.set_meta("names", yaml.safe_load((folder / "names.yaml").read_text()))

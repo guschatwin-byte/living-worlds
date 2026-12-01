@@ -4,11 +4,13 @@
   url: https://pubwiki.co.uk/LondonPubs1927/index.shtml
   kind: period directory (transcription)
   note: >-
-    Read page by page on 30 Nov 2026 by an automated reader, keeping entries in postal
-    district WC2. Not yet audited by a second pass. Two page tails could not be reached
-    (letter D after "Duke of Clarence", letter P after "Plume of Feathers"). Licensee
-    names were deliberately not loaded: publicans in the simulation are invented people.
-
+    Read twice. First on 30 Nov 2026 by an AI page reader, keeping entries in postal
+    district WC2. Then on 1 Dec 2026 by a plain parser over all 40 saved pages
+    (tools/audit_pubs.py), which reached the two page tails the first reading missed
+    and found three entries whose district number the transcription drops. The two
+    readings agree on all 113 pubs; see docs/pub_audit_1927.md. This is a transcription,
+    not the printed directory, and has slips of its own. Licensee names were
+    deliberately not loaded: publicans in the simulation are invented people.
 - id: world-1926-doc
   title: "1926: The World Gus Wakes Into (project research document)"
   url: https://claude.ai/artifact/NBLgpwFEY84aiMTRcB4Qnk

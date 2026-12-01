@@ -51,10 +51,15 @@ for r in cg.get("unverified", []):
 out += ["", "## Stand-ins to retire once the real thing is modelled", ""]
 for r in cg.get("synthetic", []):
     out.append(f"- [ ] `{r['key']}`" + (f"  ({r['note']})" if r["note"] else ""))
-out += ["", "## Known gaps in the 1927 pub list", "",
-        "- [ ] Letter D after \"Duke of Clarence\" and letter P after \"Plume of Feathers\" were not reachable.",
-        "- [ ] The reading was a single automated pass. A second pass against the page source is needed "
-        "(for example, the Coal Hole in the Strand is absent and should be looked for).",
+out += ["", "## The 1927 pub list after the audit of 1 December 2026", "",
+        "- [x] Letter D and letter P page tails read in full. Five pubs added.",
+        "- [x] A second, independent reading agrees with the pack on all 113 pubs (`python tools/audit_pubs.py`).",
+        "- [ ] The source is a transcription, not the printed directory, and it has slips of its own: three "
+        "entries had lost their district number and four had spelling mistakes. Check the list against a scan "
+        "of the printed 1927 directory once one is bought.",
+        "- [ ] Not in the transcription under these names: the Coal Hole (Strand), the Devereux (Devereux Court), "
+        "the Ship & Shovell (Craven Passage) and the Round House (Garrick Street). From general knowledge "
+        "they stood in 1927, perhaps under other names or another trade heading. Look for them in the printed directory.",
         "- [ ] Street positions: every pub is pinned to its nearest junction by hand; replace with positions "
         "from a period map."]
 print("\n".join(out))

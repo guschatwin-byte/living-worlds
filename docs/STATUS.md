@@ -1,6 +1,6 @@
 # Living Worlds: where the build stands
 
-Written 1 December 2026, after the first overnight build. This file is the
+Updated 1 December 2026, after the pub directory audit. This file is the
 current state in plain English. The numbers below come from
 `reports/soak_30_days.json` and `python -m lw.cli info`.
 
@@ -21,13 +21,14 @@ world first, minds later.
   where they are, who is in the room, what is open nearby, what is in their
   purse. Built and tested with a stand-in; no AI is connected yet.
 - **The first district:** London WC2 on 1 January 1927. Covent Garden, the
-  Strand, Seven Dials and the edge of Soho. 215 premises, 1,438 people.
+  Strand, Seven Dials and the edge of Soho. 223 premises, 1,462 people.
 - **A page to watch it:** [WC2, January 1927](https://claude.ai/artifact/VNNZ3uTqRZVeaJS21YpUCV).
-  Two days are loaded: Saturday 1 January and Friday 7 January (payday).
+  Two days are loaded: Saturday 1 January and Friday 7 January (payday). The page
+  still shows the world as it was before the audit (105 pubs).
 
 ## The bars it cleared
 
-Thirty simulated days, 1,438 people, 339,002 events, 90,650 payments, 14 seconds to run.
+Thirty simulated days, 1,462 people, 342,300 events, 91,346 payments, 14 seconds to run.
 
 | Bar | Result |
 |---|---|
@@ -39,7 +40,8 @@ Thirty simulated days, 1,438 people, 339,002 events, 90,650 payments, 14 seconds
 | Same seed gives the same history | Yes |
 | A different seed gives a different history | Yes |
 | Rule violations in 30 days | 0 |
-| Automated tests | 39 of 39 pass |
+| Automated tests | 40 of 40 pass |
+| Pub list audit: two independent readings agree on every pub | Yes, all 113 |
 
 Lateness earned its place as a bar: the first runs had hundreds of people late
 every day, which exposed four separate mistakes in how routines handled time.
@@ -48,24 +50,24 @@ every day, which exposed four separate mistakes in how routines handled time.
 
 | | Count | Standing |
 |---|---|---|
-| Pubs | 105 | Name and address from the 1927 Post Office Directory. One automated reading, not yet audited. Two page ends unreachable (D after "Duke of Clarence", P after "Plume of Feathers"). Position on the street is estimated. |
+| Pubs | 113 | Name and address from a transcription of the 1927 Post Office Directory. Audited: two independent readings agree on all 113 (`docs/pub_audit_1927.md`). Three had lost their district number in the transcription, so the "2" in WC2 is ours. Not yet checked against the printed directory. Position on the street is estimated. |
 | Lyons Corner Houses | 2 | Documented in your 1926 research doc |
 | Other premises (theatres, hotels, stations, churches, offices) | 87 | Not yet checked. Loaded from general knowledge that they stood there in January 1927. |
 | Placeholder premises (dining rooms, rooms to let, coffee stalls) | 14 | Invented so people can eat and sleep. To be replaced from the street directory. |
 | Ways out of the district | 7 | A modelling device for people who live elsewhere |
-| People | 1,438 | All invented. No real individual. Licensee names in the directory were deliberately not loaded. |
+| People | 1,462 | All invented. No real individual. Licensee names in the directory were deliberately not loaded. |
 | Street junctions | 53 | Placed from memory, good to perhaps 50 to 100 metres |
 | Prices and wages checked against a source | 8 | Pint of mild and bitter, the 4-lb loaf, four wage rates, the Corner House's hours |
 | Prices, wages, hours and templates not yet checked | 144 | In the verification queue |
 | Stand-ins | 13 | For things not yet modelled, such as households |
 
-The full work list is `docs/verification_queue.md` (289 lines).
+The full work list is `docs/verification_queue.md` (291 lines).
 
 ## What the run shows, and what it does not
 
 Averages over the 30 days: people sleep 8.2 hours a night, those in work put in
 50 hours a week, eat 2.3 meals a day, and make about 108 pub visits a day
-between them. About 43 times a day someone goes without a meal they wanted,
+between them. About 50 times a day someone goes without a meal they wanted,
 mostly the 60 men with no regular work who depend on casual mornings at the market.
 
 **None of this has been checked against a period statistic.** The figures show
@@ -89,34 +91,38 @@ the machine is coherent. They do not yet show it is 1927.
   builds, how often people go to the pub). They are unvalidated and move into the
   graded pack next.
 
-## What I could not do overnight
+## Reaching the outside world
 
-- **Create the GitHub repo.** This session's GitHub sign-in cannot create
-  repositories. The repo exists in this session and as a zip in the chat.
-- **Fetch map and census data.** The workspace can reach only package
-  registries and GitHub, which is why street positions are estimates.
-- **See the page rendered.** No browser check was available here. I ran the
-  page's own script against the real data and it completes every path without
-  error, but I have not seen the layout. Tell me if anything looks wrong.
+The code is on GitHub at `guschatwin-byte/living-worlds` (private). The
+workspace can now reach the sites Gus allowed on 1 December. Tested that day:
+
+| Site | For | Result |
+|---|---|---|
+| `pubwiki.co.uk` | Pub directory | Works. Used for the audit. |
+| `api.parliament.uk` | Hansard | Works. Its index lists no sitting days for January 1927, which fits Parliament being in recess; to be confirmed when the daily spine is built. |
+| `digital.nmla.metoffice.gov.uk` | Daily weather reports | The front page works, but the scans are kept at a second address, `metoffice.access.preservica.com`, which is not yet allowed. |
+| `overpass-api.de` | Street map | Allowed, but the connection is cut before any data arrives. Tried seven times that morning. |
+| `www.visionofbritain.org.uk` | 1921 census | The same: allowed, then cut. |
+| `www.worldradiohistory.com` | Radio Times scans | Allowed, but the site itself refuses automated visitors (403). |
+| `genome.ch.bbc.co.uk` | Wireless listings | The same: the site refuses (403). |
+
+Still not possible from here: seeing the viewer page rendered.
 
 ## What I need from you
 
-1. **Create an empty private repo** called `living-worlds` on GitHub. I will push to it.
-2. **Decide how I get real data.** Either allow these sites in the cloud
-   environment's network settings, or tell me you would rather download files
-   yourself: `overpass-api.de` (street geometry), `pubwiki.co.uk` (directory
-   audit), `www.visionofbritain.org.uk` (1921 census tables),
-   `digital.nmla.metoffice.gov.uk` (daily weather), `www.worldradiohistory.com`
-   and `genome.ch.bbc.co.uk` (wireless listings), `api.parliament.uk` (Hansard).
-3. **Confirm the district,** and decide whether to buy the 1927 or 1928 Post
-   Office street directory. Without it, shops and lodging houses stay placeholders.
+1. **Add three addresses** to the same allowed list: `metoffice.access.preservica.com`
+   (the weather scans), and two other doors to the street map,
+   `overpass.private.coffee` and `api.openstreetmap.org`.
+2. **Confirm the district,** and decide whether to buy the 1927 or 1928 Post
+   Office street directory. Without it, shops and lodging houses stay
+   placeholders, and the pub list cannot be checked against the printed page.
 
 ## Next loops, each with a bar
 
 | Loop | Bar |
 |---|---|
 | Street geometry from surveyed data | A sample of 30 premises each within 25 metres of its true door |
-| Directory audit | Two independent readings agree on every WC2 pub; D and P complete |
+| Directory audit | **Done 1 December.** Two independent readings agree on every WC2 pub; D and P complete |
 | Verification queue | Under 20 items left, none a visitor would notice |
 | Population from the 1921 census | District job mix within 5 points of the census |
 | Households and welfare | A family of five's weekly budget balances against a real 1926 budget |
