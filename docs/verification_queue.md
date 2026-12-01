@@ -2,7 +2,7 @@
 
 Generated from the world database by `tools/queue.py`. Do not edit by hand.
 
-Premises: 438. Documented 356, not yet checked 64, placeholder 18.
+Premises: 485. Documented 403, not yet checked 64, placeholder 18.
 
 Rule constants: 171. Documented 8, not yet checked 150, stand-in 13.
 
@@ -271,8 +271,8 @@ Rule constants: 171. Documented 8, not yet checked 150, stand-in 13.
 
 ## The pack against the printed 1927 street directory (`python tools/confirm.py`)
 
-- [x] 90 of 174 pubs found on the pages read so far, 57 of them at high zoom. Sign and number agree for 88.
-- [ ] 84 pubs are on streets not yet read, or not yet found on their street.
+- [x] 93 of 174 pubs found on the pages read so far, 60 of them at high zoom. Sign and number agree for 91.
+- [ ] 81 pubs are on streets not yet read, or not yet found on their street.
 - [ ] 33 pubs and 37 other premises were read at low zoom only. Re-read each at high zoom; nothing is raised to 'documented' on a low-zoom reading.
 - [x] 23 other premises found by name at high zoom and raised from 'not yet checked' to 'documented'.
 - [x] Globe Tavern, 37 Bow street WC2: licensee corrected from the printed page to Benjamin Foley (the transcription has Benjamin Roley).
@@ -398,15 +398,15 @@ Gus's decision of 1 December 2026: a pub located within the current map goes in,
 
 ## The 1927 street directory
 
-- [ ] Second reading at high zoom of the 42 streets read so far (Bear street, Bedford street, Bedfordbury, Bow street, Broad street, Catherine street, Chandos street, Charing Cross road, Covent garden, Coventry street, Cranbourn street, Craven passage, Drury lane, Great Queen street, Great St Andrew street, James street, Leicester street, Lisle street, Little Earl street, Little Essex street, Little Newport street, Little St Andrew street, Long acre, Maiden lane, Rupert street, Russell street, Savoy court, Savoy hill, Savoy street, Shaftesbury avenue, St Martin's court, St Martin's lane, St Martin's place, St Martin's street, Strand, Tower street, Trafalgar square, Upper St Martin's lane, Villiers street, Wellington street, Whetstone park, Whitcomb street). They were read once at low zoom, and a zoomed check of one line found two slips in it.
-- [ ] Streets with premises in the pack still to read: 83.
+- [ ] Second reading at high zoom of the 43 streets read so far (Bear street, Bedford street, Bedfordbury, Bow street, Broad street, Catherine street, Chandos street, Charing Cross road, Covent garden, Coventry street, Cranbourn street, Craven passage, Drury lane, Great Queen street, Great St Andrew street, James street, Leicester street, Lisle street, Little Earl street, Little Essex street, Little Newport street, Little St Andrew street, Long acre, Maiden lane, Old Compton street, Rupert street, Russell street, Savoy court, Savoy hill, Savoy street, Shaftesbury avenue, St Martin's court, St Martin's lane, St Martin's place, St Martin's street, Strand, Tower street, Trafalgar square, Upper St Martin's lane, Villiers street, Wellington street, Whetstone park, Whitcomb street). They were read once at low zoom, and a zoomed check of one line found two slips in it.
+- [ ] Streets with premises in the pack still to read: 82.
 - [ ] The publicans are now the licensees the transcribed pub list names, where it names a person. Their names are as transcribed, slips included (one reads 'Mary Eklizh'); check each against the printed page.
 - [ ] A person named at more than one house is taken to be one person if first name and surname match (William H. and William Henry Hislop). That is an assumption.
-- [x] 157 shops, trades and eating places read at high zoom are now premises on the map (`python tools/directory_premises.py`); 128 are kept by the person the page names.
+- [x] 204 shops, trades and eating places read at high zoom are now premises on the map (`python tools/directory_premises.py`); 159 are kept by the person the page names.
 - [ ] Each was read once. A second reading of every name and number is still owed.
 - [ ] A keeper's forenames are written out from the directory's abbreviations (Thos. as Thomas, Hy. as Henry). That is a reading of the page's shorthand, not something it prints in full.
 - [ ] That a named occupier kept the place in person, with one assistant (or a cook and a waitress), is a guess, as are their hours and wages. A person named at two addresses keeps only one of them here.
-- [ ] 186 entries read only at low zoom, and 88 of other kinds (offices, agents, clubs, dentists, makers without a shop front) or without a usable number, are recorded but are not yet places or people.
+- [ ] 189 entries read only at low zoom, and 91 of other kinds (offices, agents, clubs, dentists, makers without a shop front) or without a usable number, are recorded but are not yet places or people.
 - [ ] Three invented dining rooms (Drury Lane, Seven Dials, Covent Garden) were retired because real eating places now stand on those streets. Five invented ones remain (Strand, Bedfordbury, Kingsway, Old Compton Street, St Giles).
 - [ ] Very large buildings without a number (Somerset House, the churches, Charing Cross Station) are placed only roughly by the directory; the method was 13 to 160 metres out for them.
 - [ ] Whetstone Park: the courts it marks are gone, so the direction of its listing is unknown.

@@ -1048,3 +1048,74 @@
     - {number: "21", kind: fruit_salesman, occupier: "Link Geo. Alfred", checked: "zoomed"}
     - {after: ">Bow street", kind: theatre, name: Fortune Theatre, side: north, checked: "zoomed"}
     - {after: ">Crown court", kind: office, name: Drury House, occupier: "Spalding & Hodge Ltd, wholesale stationers", side: north, checked: "zoomed"}
+- street: Old Compton street
+  printed_page: 501
+  from: Charing cross road
+  to: Wardour street
+  note: "printed as Old Compton street, W.1, from 99A Charing cross road to 52 Wardour street: inside the map though outside WC2. Odd numbers on the south side, even on the north. Nos. 5 to 11 were read at low zoom, the rest at high zoom"
+  sides:
+    - side: south
+      parity: odd
+      starts_at: from
+      runs: ["5-11", ">Moor street", ">Greek street", "15-25", ">Frith street", "27-39", ">Dean street", "41-63", ">Wardour street"]
+    - side: north
+      parity: even
+      starts_at: from
+      runs: ["2-12", ">Star court", "14-18", ">Greek street", "22-34", ">Frith street", "36-48", ">Dean street", "50-76"]
+  premises:
+    - {number: "5", kind: tobacconist, occupier: "Kronig Victor", checked: "low zoom"}
+    - {number: "7", kind: bootmaker, occupier: "Di Salvo Domenico", note: "ballet boot & shoe maker", checked: "low zoom"}
+    - {number: "11", kind: provision_dealer, occupier: "Parmigiani Severino", checked: "low zoom"}
+    - {number: "15", kind: dentist, occupier: "Diprose Stanley Thomas", checked: "zoomed"}
+    - {number: "17 & 19", kind: restaurant, occupier: "Bottacchi Pietro", checked: "zoomed"}
+    - {number: "21", kind: wine_merchant, occupier: "Robinson Edouard & Co. (London) Ltd", checked: "zoomed"}
+    - {number: "23 & 25", kind: pub, name: Helvetia hotel, occupier: "Mrs. F. M. De Hem", checked: "zoomed; agrees with the pub list"}
+    - {number: "27", kind: butcher, name: "Boucherie Moderne", checked: "zoomed"}
+    - {number: "29", kind: tailor, occupier: "Pennarts Armand Jack", checked: "zoomed"}
+    - {number: "29", kind: optician, occupier: "Feitelson & Co.", checked: "zoomed"}
+    - {number: "31", kind: chemist, occupier: "Frizell & Co.", checked: "zoomed"}
+    - {number: "33", kind: hairdresser, occupier: "Venosi Francesco", checked: "zoomed"}
+    - {number: "37", kind: provision_merchant, occupier: "Rocchioni Emilio", note: "importer of foreign produce", checked: "zoomed"}
+    - {number: "39", kind: hosier, occupier: "Denny P. & Co. Ltd", checked: "zoomed"}
+    - {number: "41", kind: hairdresser, occupier: "Budetti Antonio", checked: "zoomed"}
+    - {number: "43", kind: hatter, occupier: "Harris William & Co.", checked: "zoomed"}
+    - {number: "47", kind: ironmonger, occupier: "Plume & Parry", checked: "zoomed"}
+    - {number: "49", kind: bootmaker, occupier: "Weintrop M. Ltd", checked: "zoomed"}
+    - {number: "53", kind: hotel, name: Swiss hotel, occupier: "August Wyss", note: "printed in the form the page uses for licensed houses (sign, then the keeper's name), but not in the transcribed pub list; recorded as a hotel and not added as a pub until that is settled", checked: "zoomed"}
+    - {number: "55", kind: tailor, occupier: "Lancer Barnet", checked: "zoomed; surname hard to read"}
+    - {number: "57", kind: wireless_supplies, occupier: "Madden William James", checked: "zoomed"}
+    - {number: "57", kind: photographer, occupier: "Gill Louis M.", checked: "zoomed"}
+    - {number: "59", kind: coffee_rooms, occupier: "Fioretti Mrs. Mary", note: "printed as coffee ho", checked: "zoomed"}
+    - {number: "61", kind: bootmaker, occupier: "Hyman Nathan", checked: "zoomed"}
+    - {number: "63", kind: tobacconist, occupier: "Johnson J. A.", checked: "zoomed"}
+    - {number: "2", kind: pub, name: Coach & Horses, occupier: "Mrs. Clara Bucknell", checked: "zoomed; agrees with the pub list"}
+    - {number: "4", kind: chandlers_shop, occupier: "Sampson Benj.", checked: "zoomed"}
+    - {number: "6", kind: hairdresser, occupier: "Weidell Oscar", checked: "zoomed; surname hard to read"}
+    - {number: "8", kind: tailor, occupier: "Kahn H.", checked: "zoomed"}
+    - {number: "10", kind: pastrycook, name: "Maison Lombardy", note: "french pastrycooks", checked: "zoomed"}
+    - {number: "14", kind: provision_merchant, occupier: "Roche L. Ltd", checked: "zoomed"}
+    - {number: "16", kind: restaurant, occupier: "de Blasi Pietro", checked: "zoomed"}
+    - {number: "26", kind: restaurant, occupier: "Baglioni & Co.", checked: "zoomed"}
+    - {number: "30", kind: bank, name: "Banca Commerciale Italiana", checked: "zoomed"}
+    - {number: "34", kind: restaurant, occupier: "Molinari Angelo", checked: "zoomed"}
+    - {number: "38", kind: bootmaker, occupier: "Rosengard Davis", checked: "zoomed"}
+    - {number: "40", kind: cafe, occupier: "Rami Luigi", checked: "zoomed"}
+    - {number: "40", kind: restaurant, occupier: "Balgiere Ismeno", checked: "zoomed; surname hard to read"}
+    - {number: "42", kind: provision_merchant, occupier: "Parmigiani Giovanni, jun.", checked: "zoomed"}
+    - {number: "44", kind: restaurant, occupier: "Ching Mdme. Charlotte Ernestine", checked: "zoomed"}
+    - {number: "48", kind: newsagent, name: "Librairie Parisienne", checked: "zoomed"}
+    - {number: "50", kind: cafe, occupier: "Canals François", checked: "zoomed"}
+    - {number: "52", kind: coffee_merchant, name: "Algerian Coffee Stores", checked: "zoomed"}
+    - {number: "52", kind: coffee_merchant, occupier: "Boermans Victor", checked: "zoomed"}
+    - {number: "54", kind: pub, name: Admiral Duncan, occupier: "Morris Moore", checked: "zoomed; agrees with the pub list"}
+    - {number: "56", kind: draper, occupier: "Glatt Mrs. Sarah", checked: "zoomed"}
+    - {number: "58", kind: tailor, occupier: "Rosen Henry", checked: "zoomed"}
+    - {number: "58A", kind: provision_dealer, occupier: "Chierico Giovanni", checked: "zoomed"}
+    - {number: "60", kind: tobacconist, occupier: "Davis David", checked: "zoomed"}
+    - {number: "62", kind: milliner, occupier: "Harris Minnie", checked: "zoomed"}
+    - {number: "64", kind: tobacconist, occupier: "Jackson Peter (Tobacconist) Ltd", checked: "zoomed"}
+    - {number: "66", kind: cafe, occupier: "Thivant Paul Rudolph", checked: "zoomed"}
+    - {number: "68", kind: newsagent, occupier: "Moruni Filippo", checked: "zoomed"}
+    - {number: "70", kind: confectioner, occupier: "Pellegrinelli Giuseppe", checked: "zoomed"}
+    - {number: "70", kind: coffee_merchant, occupier: "Sandret Gabriel", checked: "zoomed"}
+    - {number: "72", kind: cafe, name: "Au Chat Noir", note: "printed as cafe bar", checked: "zoomed"}

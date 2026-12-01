@@ -612,6 +612,288 @@
   - documented
   - po-directory-1927-streets
   - {licensee: Alfred Glennie, occupier_printed: Glennie Alfred, printed_page: 445, trade: watchmaker}
+- - Benjamin Sampson, chandlers shop
+  - small_shop
+  - 4 Old Compton street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Benjamin Sampson, occupier_printed: Sampson Benj., printed_page: 501, trade: chandlers shop}
+- - Oscar Weidell, hairdresser
+  - small_shop
+  - 6 Old Compton street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Oscar Weidell, occupier_printed: Weidell Oscar, printed_page: 501, trade: hairdresser}
+- - H. Kahn, tailor
+  - small_shop
+  - 8 Old Compton street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: H. Kahn, occupier_printed: Kahn H., printed_page: 501, trade: tailor}
+- - Maison Lombardy
+  - small_shop
+  - 10 Old Compton street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 501, trade: pastrycook}
+- - Roche L. Ltd, provision merchant
+  - small_shop
+  - 14 Old Compton street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Roche L. Ltd, printed_page: 501, trade: provision merchant}
+- - Pietro de Blasi, restaurant
+  - dining_rooms
+  - 16 Old Compton street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Pietro de Blasi, occupier_printed: de Blasi Pietro, printed_page: 501, trade: restaurant}
+- - Pietro Bottacchi, restaurant
+  - dining_rooms
+  - 17 & 19 Old Compton street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Pietro Bottacchi, occupier_printed: Bottacchi Pietro, printed_page: 501, trade: restaurant}
+- - Robinson Edouard & Co. (London) Ltd, wine merchant
+  - small_shop
+  - 21 Old Compton street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Robinson Edouard & Co. (London) Ltd, printed_page: 501, trade: wine merchant}
+- - Baglioni & Co., restaurant
+  - dining_rooms
+  - 26 Old Compton street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Baglioni & Co., printed_page: 501, trade: restaurant}
+- - Boucherie Moderne
+  - small_shop
+  - 27 Old Compton street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 501, trade: butcher}
+- - Armand Jack Pennarts, tailor
+  - small_shop
+  - 29 Old Compton street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Armand Jack Pennarts, occupier_printed: Pennarts Armand Jack, printed_page: 501, trade: tailor}
+- - Feitelson & Co., optician
+  - small_shop
+  - 29 Old Compton street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Feitelson & Co., printed_page: 501, trade: optician}
+- - Frizell & Co., chemist
+  - small_shop
+  - 31 Old Compton street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Frizell & Co., printed_page: 501, trade: chemist}
+- - Francesco Venosi, hairdresser
+  - small_shop
+  - 33 Old Compton street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Francesco Venosi, occupier_printed: Venosi Francesco, printed_page: 501, trade: hairdresser}
+- - Angelo Molinari, restaurant
+  - dining_rooms
+  - 34 Old Compton street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Angelo Molinari, occupier_printed: Molinari Angelo, printed_page: 501, trade: restaurant}
+- - Emilio Rocchioni, provision merchant
+  - small_shop
+  - 37 Old Compton street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Emilio Rocchioni, occupier_printed: Rocchioni Emilio, printed_page: 501, trade: provision merchant}
+- - Davis Rosengard, bootmaker
+  - small_shop
+  - 38 Old Compton street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Davis Rosengard, occupier_printed: Rosengard Davis, printed_page: 501, trade: bootmaker}
+- - Denny P. & Co. Ltd, hosier
+  - small_shop
+  - 39 Old Compton street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Denny P. & Co. Ltd, printed_page: 501, trade: hosier}
+- - Ismeno Balgiere, restaurant
+  - dining_rooms
+  - 40 Old Compton street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Ismeno Balgiere, occupier_printed: Balgiere Ismeno, printed_page: 501, trade: restaurant}
+- - Luigi Rami, cafe
+  - dining_rooms
+  - 40 Old Compton street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Luigi Rami, occupier_printed: Rami Luigi, printed_page: 501, trade: cafe}
+- - Antonio Budetti, hairdresser
+  - small_shop
+  - 41 Old Compton street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Antonio Budetti, occupier_printed: Budetti Antonio, printed_page: 501, trade: hairdresser}
+- - Parmigiani Giovanni, jun., provision merchant
+  - small_shop
+  - 42 Old Compton street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: 'Parmigiani Giovanni, jun.', printed_page: 501, trade: provision merchant}
+- - Harris William & Co., hatter
+  - small_shop
+  - 43 Old Compton street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Harris William & Co., printed_page: 501, trade: hatter}
+- - Madame Charlotte Ernestine Ching, restaurant
+  - dining_rooms
+  - 44 Old Compton street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Madame Charlotte Ernestine Ching, occupier_printed: Ching Mdme. Charlotte Ernestine, printed_page: 501, trade: restaurant}
+- - Plume & Parry, ironmonger
+  - small_shop
+  - 47 Old Compton street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Plume & Parry, printed_page: 501, trade: ironmonger}
+- - Librairie Parisienne
+  - small_shop
+  - 48 Old Compton street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 501, trade: newsagent}
+- - Weintrop M. Ltd, bootmaker
+  - small_shop
+  - 49 Old Compton street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Weintrop M. Ltd, printed_page: 501, trade: bootmaker}
+- - François Canals, cafe
+  - dining_rooms
+  - 50 Old Compton street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: François Canals, occupier_printed: Canals François, printed_page: 501, trade: cafe}
+- - Algerian Coffee Stores
+  - small_shop
+  - 52 Old Compton street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 501, trade: coffee merchant}
+- - Victor Boermans, coffee merchant
+  - small_shop
+  - 52 Old Compton street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Victor Boermans, occupier_printed: Boermans Victor, printed_page: 501, trade: coffee merchant}
+- - Barnet Lancer, tailor
+  - small_shop
+  - 55 Old Compton street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Barnet Lancer, occupier_printed: Lancer Barnet, printed_page: 501, trade: tailor}
+- - Mrs Sarah Glatt, draper
+  - small_shop
+  - 56 Old Compton street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Mrs Sarah Glatt, occupier_printed: Glatt Mrs. Sarah, printed_page: 501, trade: draper}
+- - Louis M. Gill, photographer
+  - small_shop
+  - 57 Old Compton street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Louis M. Gill, occupier_printed: Gill Louis M., printed_page: 501, trade: photographer}
+- - William James Madden, wireless supplies
+  - small_shop
+  - 57 Old Compton street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: William James Madden, occupier_printed: Madden William James, printed_page: 501, trade: wireless supplies}
+- - Giovanni Chierico, provision dealer
+  - small_shop
+  - 58A Old Compton street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Giovanni Chierico, occupier_printed: Chierico Giovanni, printed_page: 501, trade: provision dealer}
+- - Henry Rosen, tailor
+  - small_shop
+  - 58 Old Compton street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Henry Rosen, occupier_printed: Rosen Henry, printed_page: 501, trade: tailor}
+- - Mrs Mary Fioretti, coffee rooms
+  - dining_rooms
+  - 59 Old Compton street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Mrs Mary Fioretti, occupier_printed: Fioretti Mrs. Mary, printed_page: 501, trade: coffee rooms}
+- - David Davis, tobacconist
+  - small_shop
+  - 60 Old Compton street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: David Davis, occupier_printed: Davis David, printed_page: 501, trade: tobacconist}
+- - Nathan Hyman, bootmaker
+  - small_shop
+  - 61 Old Compton street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Nathan Hyman, occupier_printed: Hyman Nathan, printed_page: 501, trade: bootmaker}
+- - Minnie Harris, milliner
+  - small_shop
+  - 62 Old Compton street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Minnie Harris, occupier_printed: Harris Minnie, printed_page: 501, trade: milliner}
+- - J. A. Johnson, tobacconist
+  - small_shop
+  - 63 Old Compton street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: J. A. Johnson, occupier_printed: Johnson J. A., printed_page: 501, trade: tobacconist}
+- - Jackson Peter (Tobacconist) Ltd, tobacconist
+  - small_shop
+  - 64 Old Compton street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Jackson Peter (Tobacconist) Ltd, printed_page: 501, trade: tobacconist}
+- - Paul Rudolph Thivant, cafe
+  - dining_rooms
+  - 66 Old Compton street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Paul Rudolph Thivant, occupier_printed: Thivant Paul Rudolph, printed_page: 501, trade: cafe}
+- - Filippo Moruni, newsagent
+  - small_shop
+  - 68 Old Compton street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Filippo Moruni, occupier_printed: Moruni Filippo, printed_page: 501, trade: newsagent}
+- - Gabriel Sandret, coffee merchant
+  - small_shop
+  - 70 Old Compton street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Gabriel Sandret, occupier_printed: Sandret Gabriel, printed_page: 501, trade: coffee merchant}
+- - Giuseppe Pellegrinelli, confectioner
+  - small_shop
+  - 70 Old Compton street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Giuseppe Pellegrinelli, occupier_printed: Pellegrinelli Giuseppe, printed_page: 501, trade: confectioner}
+- - Au Chat Noir
+  - dining_rooms
+  - 72 Old Compton street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 501, trade: cafe}
 - - Rayne H. & M., theatrical costumier
   - small_shop
   - 15 Rupert street

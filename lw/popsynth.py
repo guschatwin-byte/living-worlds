@@ -98,6 +98,16 @@ def populate(store: Store, world: World, seed: int = 1927) -> tuple[list[Agent],
         agents.append(a)
         return a
 
+    # ---- men in the district without regular work. They are housed first: they live here by definition, and the
+    # stand-in lodgings are few, so a worker who finds no bed in the district goes home beyond it instead.
+    for _ in range(int(world.number("pop.unemployed_residents"))):
+        options = [h for h in sorted(free) if free[h] > 0]
+        if not options:
+            break
+        home = rng.choice(options)
+        free[home] -= 1
+        add(new_name("m"), "m", rng.randint(18, 60), home, wake=195)
+
     # ---- staff for every premises that employs people
     for pid in sorted(world.premises):
         p = world.premises[pid]
@@ -124,15 +134,6 @@ def populate(store: Store, world: World, seed: int = 1927) -> tuple[list[Agent],
                 if real:
                     # Where the printed street section corrected the transcribed pub list, the name is from the page.
                     a.named_in = "po-directory-1927-streets" if p.attrs.get("licensee_transcribed") else p.source
-
-    # ---- men in the district without regular work
-    for _ in range(int(world.number("pop.unemployed_residents"))):
-        options = [h for h in sorted(free) if free[h] > 0]
-        if not options:
-            break
-        home = rng.choice(options)
-        free[home] -= 1
-        add(new_name("m"), "m", rng.randint(18, 60), home, wake=195)
 
     # ---- who knows whom
     knows: dict[str, set[str]] = defaultdict(set)
