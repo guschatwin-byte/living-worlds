@@ -100,6 +100,8 @@ def write_viewer_file(data: dict, store, engine, path: str) -> None:
             "junctions": data["junctions"], "streets": data["streets"],
             "grades": data["grades"], "premises_by_grade": data["premises_by_grade"],
             "consts_by_grade": store.grade_counts("const"),
+            "pubs_seen_in_print": sum(1 for p in engine.world.premises.values()
+                                      if p.type == "pub" and p.attrs.get("seen_in_print")),
             "rule_violations": len(engine.violations),
             "books_balance": sum(engine.bal.values()) == 0,
             "days": [{k: d[k] for k in ("day", "label", "t0", "sunrise", "sunset", "stats")} for d in data["days"]]}

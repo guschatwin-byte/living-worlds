@@ -488,7 +488,7 @@ td.amt { text-align: right; white-space: nowrap; padding-left: 8px; }
     var fromMemory = places.filter(function (q) { return (q.pm || "").indexOf("hand") === 0 && q.t !== "gateway"; }).length;
     var fromMap = places.filter(function (q) { return q.pm && q.pm.indexOf("hand") !== 0; }).length;
     var items = [
-      "<strong>" + pubs + " pubs</strong> are named and addressed from a transcription of the 1927 Post Office Directory. Two independent readings agree on every one. It has not been checked against the printed directory.",
+      "<strong>" + pubs + " pubs</strong> are named and addressed from the 1927 Post Office Directory, nearly all through a transcription. <strong>" + (meta.pubs_seen_in_print || 0) + "</strong> have so far been found on the printed street pages; the rest wait for their street to be read.",
       "<strong>" + ((g.documented || 0) - pubs) + " other places</strong> rest on a checked source.",
       "<strong>" + (g.unverified || 0) + " places</strong> are here on general knowledge and wait to be checked.",
       "<strong>" + (g.synthetic || 0) + " places</strong> are placeholders, mostly cheap dining rooms and rooms to let.",
