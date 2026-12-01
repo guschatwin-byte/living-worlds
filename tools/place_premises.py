@@ -189,7 +189,8 @@ def main() -> int:
         numbers_ok = True
         if skey in renames:
             r = renames[skey]
-            note.append(f"street renamed: {r['old']} is now {r['new']}")
+            note.append(f"street renumbered since 1927: {r['old']}" if norm(r["old"]) == norm(r["new"])
+                        else f"street renamed: {r['old']} is now {r['new']}")
             numbers_ok = r["numbers_kept"] == "yes"
             skey = norm(r["new"])
         on_map = skey in street_segments

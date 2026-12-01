@@ -539,3 +539,241 @@
     - {number: "4 to 10", kind: printer, occupier: "Strangeways John & Sons", checked: "zoomed"}
     - {number: "18", kind: perfumer, occupier: "Thomas Hy. & Co.", checked: "zoomed"}
     - {number: "19 to 21", kind: office, name: "Jury-Metro-Goldwyn Ltd", checked: "zoomed"}
+- street: Cranbourn street
+  printed_page: 237
+  from: Leicester square
+  to: St Martin's lane
+  note: "numbers run along the north side from Leicester square and back along the south side; the last numbers before Bear street were not zoomed"
+  sides:
+    - side: north
+      starts_at: from
+      runs: ["1-6", ">Ryder's court", "7-11", "@London Hippodrome", ">Charing cross road", "@Leicester Square station",
+             "20-25", ">St Martin's lane"]
+    - side: south
+      starts_at: to
+      runs: ["26-38", ">Charing cross road", "39-43", ">Cranbourn alley", "44-48", ">Bear street"]
+  premises:
+    - {number: "2 to 6", kind: theatre, name: Daly's Theatre, checked: "zoomed"}
+    - {after: "11", kind: theatre, name: London Hippodrome, side: north, checked: "zoomed"}
+    - {after: ">Charing cross road", kind: tube_station, name: Leicester Square station, pack_name: Leicester Square Underground Station, occupier: "Great Northern, Piccadilly & Brompton Railway", side: north, checked: "zoomed"}
+    - {number: "24", kind: restaurant, occupier: "Quintavalle Cesare", checked: "zoomed"}
+    - {number: "34", kind: tea_rooms, occupier: "Hardy Mrs. Rosslyn", checked: "zoomed"}
+    - {number: "37", kind: pub, name: Scotch Stores, occupier: "Sutton & Tyler", checked: "zoomed; agrees with the pub list"}
+    - {number: "41", kind: chemist, occupier: "Hubble Wm. Barton", checked: "zoomed"}
+    - {number: "42", kind: confectioner, occupier: "Phillips Henry", checked: "zoomed"}
+    - {number: "43", kind: refreshment_rooms, occupier: "Ikuine Jukishi", checked: "zoomed"}
+    - {number: "46", kind: dining_rooms, occupier: "Scheggia Mrs. Stefanina", checked: "zoomed"}
+- street: Craven passage
+  printed_page: 238
+  from: Craven street
+  note: "printed as Craven passage, 34 Craven street, Strand; three entries, no sides"
+  sides: []
+  premises:
+    - {number: "1", kind: grocer, occupier: "Ward & Newman", checked: "zoomed"}
+    - {kind: engraver, occupier: "Hammond George F.", checked: "zoomed"}
+    - {kind: pub, name: Craven Arms, occupier: "Jno. Alfd. Newman", note: "no number printed", checked: "zoomed"}
+- street: Villiers street
+  printed_page: 660
+  from: Strand
+  to: Victoria embankment
+  note: "printed as Villiers street, 32 Strand; the west side is read down from the Strand, the east side up from the river end; runs on to p.661"
+  sides:
+    - side: west
+      starts_at: from
+      runs: ["@Strand station", "1-1", "12-14", "@The Facade"]
+    - side: east
+      starts_at: to
+      runs: ["16-29", ">Duke street", "31-31", ">York place", "32-34"]
+  premises:
+    - {before: "1", kind: tube_station, name: Strand station, occupier: "Charing Cross, Euston & Hampstead Railway", side: west, checked: "zoomed"}
+    - {number: "1", kind: pub, name: Charing Cross Hotel Shades, note: "no occupier printed", checked: "zoomed; agrees with the pub list"}
+    - {after: "1", kind: restaurant, occupier: "Baker & Co.", note: "printed as cafe restaurant, unnumbered, west side", side: west, checked: "zoomed"}
+    - {number: "8", kind: confectioner, occupier: "Ferrari & Giovanni", note: "no. 8 The Facade", checked: "zoomed"}
+    - {number: "16", kind: bookseller, occupier: "Villiers Edwin", checked: "zoomed"}
+    - {number: "19", kind: wine_retailer, occupier: "Gordon Angus Stafford", checked: "zoomed"}
+    - {number: "19", kind: restaurant, occupier: "Myer Mrs. Helena", note: "in Embankment Chambers", checked: "zoomed"}
+    - {number: "21", kind: confectioner, occupier: "Terroni Peter", checked: "zoomed"}
+    - {number: "24", kind: pub, name: Princess of Wales, occupier: "Baker & Co.", checked: "zoomed; agrees with the pub list"}
+    - {number: "27A", kind: dining_rooms, occupier: "Cenci Anacleto", checked: "zoomed"}
+    - {number: "28", kind: coffee_rooms, occupier: "Terroni Peter", checked: "zoomed"}
+    - {number: "31", kind: pub, name: Griffin tavern, occupier: "Knowland Bros", checked: "zoomed; the transcribed pub list has Kuowland"}
+    - {number: "32", kind: cafe, name: "J. Lyons & Co. Ltd", checked: "zoomed"}
+    - {number: "34", kind: chemist, occupier: "Challice Wm.", checked: "zoomed"}
+- street: Great Queen street
+  printed_page: 329
+  from: Lincoln's inn fields
+  to: Drury lane
+  note: "printed as running from 68 Lincoln's inn fields to 184 Drury lane; numbers run along the north side and back along the south. Names were zoomed; the numbers were read at low zoom, and for the three public houses they agree with the pub list"
+  sides:
+    - side: north
+      starts_at: from
+      runs: [">Kingsway", "4-44", ">Drury lane"]
+    - side: south
+      starts_at: to
+      runs: ["47-47", ">Wild street", "48-54", "@New yard", "55-65", ">Middle yard", "66-71", ">Kingsway", "75-79"]
+  premises:
+    - {number: "4", kind: tea_rooms, occupier: "March Joseph Ernest", checked: "low zoom"}
+    - {number: "7", kind: confectioner, occupier: "Teroni Louis", checked: "name zoomed; number at low zoom"}
+    - {number: "8", kind: theatre, name: Kingsway Theatre, checked: "name zoomed; number at low zoom"}
+    - {number: "9", kind: pub, name: George, occupier: "Patrick & McGregor Ltd", checked: "name zoomed; number at low zoom, agrees with the pub list"}
+    - {number: "17", kind: coffee_rooms, occupier: "Newman Wm. Chas.", checked: "name zoomed; number at low zoom"}
+    - {number: "18", kind: pub, name: Hercules Pillars, occupier: "Mrs. Amy Holland", checked: "name zoomed; number at low zoom, agrees with the pub list"}
+    - {number: "32", kind: restaurant, occupier: "McArthur & Shepherd", checked: "name zoomed; number at low zoom"}
+    - {number: "35", kind: confectioner, occupier: "Moscatelli Enrico", checked: "name zoomed; number at low zoom"}
+    - {number: "37", kind: coffee_rooms, occupier: "King George Frank", checked: "name zoomed; number at low zoom"}
+    - {number: "40", kind: pub, name: Sugar Loaf, occupier: "Cribbin Bros", checked: "name zoomed; number at low zoom, agrees with the pub list"}
+    - {number: "55 to 60", kind: hall, name: Freemasons' Hall, checked: "name zoomed; number at low zoom"}
+    - {number: "61 to 63", kind: restaurant, name: Connaught Rooms, occupier: "Connaught Rooms Ltd", checked: "name zoomed; number at low zoom"}
+    - {number: "64 & 65", kind: hall, name: Mark Masons' Hall, checked: "name zoomed; number at low zoom"}
+    - {after: "70", kind: hall, name: "West London Mission (Kingsway hall)", side: south, checked: "name zoomed"}
+- street: Great St Andrew street
+  printed_page: 330
+  to: Shaftesbury avenue
+  begins_at: Little Earl street
+  note: "printed as running from Seven Dials to 135 Shaftesbury avenue: the northern arm of today's Monmouth Street. East side read to no. 21 at high zoom; the rest of the east side and the west side were seen only at low zoom and are not recorded"
+  sides:
+    - side: east
+      starts_at: from
+      complete: false
+      runs: ["1-14", ">Neal's yard", "15-23", ">Neal street"]
+  premises:
+    - {number: "1", kind: pub, name: Crown, occupier: "Charles Mortimer", checked: "zoomed; agrees with the pub list"}
+    - {number: "2", kind: undertaker, occupier: "France Albert", checked: "zoomed"}
+    - {number: "21", kind: restaurant, occupier: "Rolfe Miss Beatrice", checked: "zoomed"}
+- street: Little Earl street
+  printed_page: 427
+  from: Shaftesbury avenue
+  ends_at: Great St Andrew street
+  note: "printed as running from 142 Shaftesbury avenue to Seven Dials: the western arm of today's Earlham Street. Numbers run along the north side to the Dials and back along the south"
+  sides:
+    - side: north
+      starts_at: from
+      runs: ["7-10", ">Monmouth court", "14-19"]
+    - side: south
+      starts_at: to
+      runs: ["20-22", ">Lumber court", "23-29", ">Tower street", "30-34"]
+  premises:
+    - {number: "7", kind: fruiterer, occupier: "Frost W. & Sons (London) Ltd", checked: "zoomed"}
+    - {number: "14", kind: eel_pie_house, occupier: "Nutley Thomas", checked: "zoomed"}
+    - {number: "15", kind: china_dealer, occupier: "Knight Geo. Albt.", checked: "zoomed"}
+    - {number: "16", kind: dairy, occupier: "Edwards Evan", checked: "zoomed"}
+    - {number: "17", kind: butcher, occupier: "Declercq Rene", checked: "zoomed"}
+    - {number: "18", kind: grocer, occupier: "Hensman James", checked: "zoomed"}
+    - {number: "19A", kind: fishmonger, occupier: "Crawley George", checked: "zoomed"}
+    - {number: "19", kind: baker, occupier: "Hillard Saml. John & Sons", checked: "zoomed"}
+    - {number: "20A", kind: gramophone_dealer, occupier: "Slavin Louis", checked: "zoomed"}
+    - {number: "20", kind: boot_repairer, occupier: "Slavin Simon", checked: "zoomed"}
+    - {number: "21", kind: grocer, occupier: "Reading Thomas", checked: "zoomed"}
+    - {number: "22", kind: butcher, occupier: "Portwine Robert", checked: "zoomed"}
+    - {number: "26", kind: grocer, occupier: "Orpin Frank", checked: "zoomed"}
+    - {number: "27", kind: leather_seller, occupier: "Collins Frederick", checked: "zoomed"}
+    - {number: "28", kind: dining_rooms, occupier: "Albertelli Alexander", checked: "zoomed"}
+    - {number: "29", kind: pub, name: Bunch of Grapes, occupier: "Robt. Wm. Fryett", checked: "zoomed; agrees with the pub list"}
+    - {number: "30", kind: dining_rooms, occupier: "Orsi Luigi", checked: "zoomed"}
+    - {number: "31", kind: fried_fish_shop, occupier: "Leibovitch Paul", checked: "zoomed"}
+    - {number: "32", kind: confectioner, occupier: "Castellotti, Rosi & Cappucini", checked: "zoomed"}
+- street: Little Essex street
+  printed_page: 427
+  from: Essex street
+  note: "printed as Little Essex street, Strand, from 9 Essex street; no sides"
+  sides: []
+  premises:
+    - {number: "1", kind: coffee_rooms, occupier: "White Charles", checked: "zoomed"}
+    - {number: "2", kind: grocer, occupier: "Maley Mrs. Adelaide", checked: "zoomed"}
+    - {number: "5", kind: pub, name: Ye Olde Cheshire Cheese, occupier: "Alfred Edwin Murrell & Mrs. Martha Mary Nicholson", checked: "zoomed"}
+- street: Little St Andrew street
+  printed_page: 428
+  to: Upper St Martin's lane
+  begins_at: Little Earl street
+  note: "printed as running from Seven Dials to 7 Upper St Martin's lane: the southern arm of today's Monmouth Street. Numbers run down the west side and back up the east"
+  sides:
+    - side: west
+      starts_at: from
+      runs: ["1-3", ">Lumber court", "5-11", ">Tower street"]
+    - side: east
+      starts_at: to
+      runs: ["14-28"]
+  premises:
+    - {number: "1", kind: confectioner, occupier: "Inversini John", checked: "low zoom"}
+    - {number: "5", kind: baker, occupier: "Stiles Arthur", checked: "zoomed"}
+    - {number: "6", kind: pub, name: Two Brewers, occupier: "Herbert Spencer", checked: "zoomed; agrees with the pub list"}
+    - {number: "7", kind: furrier, occupier: "Prechner Joseph", checked: "zoomed"}
+    - {number: "7", kind: tailor, occupier: "Wiskitski Max", checked: "zoomed"}
+    - {number: "14", kind: bird_dealer, occupier: "Isaacs Cecil", checked: "zoomed"}
+    - {number: "15", kind: cycle_maker, occupier: "Wooler Joseph", checked: "zoomed"}
+    - {number: "18", kind: saddler, occupier: "Flegg Benjamin", checked: "zoomed"}
+    - {number: "20", kind: dining_rooms, occupier: "Biscoe Cecil", checked: "zoomed"}
+    - {number: "21", kind: hairdresser, occupier: "Ungar Mrs. Toni", checked: "zoomed"}
+    - {number: "26 & 27", kind: linendraper, occupier: "Plumsted Saml. J.", checked: "zoomed"}
+    - {number: "28", kind: restaurant, occupier: "Poppy John", checked: "zoomed"}
+- street: Little Newport street
+  printed_page: 428
+  from: Lisle street
+  to: Charing cross road
+  note: "printed as running from 28 Lisle street to 45 Charing cross road, with four sides (east, north, south, west): the street turned a corner. Only the north and south sides, along today's Little Newport Street, are laid out here; the east side (nos. 5 and 6) and the west side (nos. 28 to 36, with the White Bear) stood on the other leg and are recorded as premises only"
+  sides:
+    - side: north
+      starts_at: from
+      runs: ["7-16"]
+    - side: south
+      starts_at: to
+      runs: [">Charing cross road", "@London Hippodrome entrances", ">Ryder's court"]
+  premises:
+    - {number: "5", kind: boot_repairer, occupier: "Solomon Solomon", side: east, checked: "zoomed"}
+    - {number: "5", kind: tobacconist, occupier: "Wisher Miss Ada", side: east, checked: "zoomed"}
+    - {number: "7", kind: pub, name: Crown & Grapes, occupier: "Patrick & McGregor Ltd", checked: "zoomed; agrees with the pub list"}
+    - {number: "8", kind: fruiterer, occupier: "Barnes William Edwd.", checked: "zoomed"}
+    - {number: "9", kind: chemist, occupier: "Woolldridge Thomas", checked: "zoomed"}
+    - {number: "10", kind: confectioner, occupier: "Sartori Mrs. Rosalia", checked: "zoomed"}
+    - {number: "11", kind: bootmaker, occupier: "Stone Henry William", checked: "zoomed"}
+    - {number: "12", kind: tobacconist, occupier: "Herman Mrs. Nelly", checked: "zoomed"}
+    - {number: "14", kind: dining_rooms, occupier: "Tuckwood Clarence Alfred", checked: "zoomed"}
+    - {number: "16", kind: confectioner, occupier: "Cattini Giovanni", checked: "zoomed"}
+    - {number: "28", kind: pub, name: White Bear, occupier: "H. & F. Frost", side: west, note: "west side, on the leg of the street not laid out here, so not placed from this", checked: "zoomed; agrees with the pub list"}
+    - {kind: butcher, occupier: "Gregory Fredk. Wright", side: west, note: "no. 31, west side", checked: "zoomed"}
+    - {kind: baker, occupier: "Godden & Hankin", side: west, note: "no. 33, west side", checked: "zoomed"}
+- street: Broad street
+  printed_page: 162
+  to: Shaftesbury avenue
+  begins_at: Drury lane
+  note: "printed as Broad street, Bloomsbury, the continuation of High Holborn from Drury lane to Shaftesbury avenue: today the west end of High Holborn. The page is badly printed here; names and numbers were read at high zoom but the north side's first entries only at low zoom"
+  sides:
+    - side: north
+      starts_at: from
+      runs: ["1-11", ">Grape street", ">Shaftesbury avenue"]
+    - side: south
+      starts_at: to
+      runs: [">Endell street", "44-46", ">Lascelles court", "47-48", "@Holborn Baths", "52-57", "65-66", ">Drury lane"]
+  premises:
+    - {number: "1", kind: grocer, occupier: "Cullen William Henry", checked: "low zoom"}
+    - {number: "44", kind: pub, name: Oporto Stores, occupier: "Rd. S. Allen", checked: "zoomed; agrees with the pub list"}
+    - {number: "45 & 46", kind: confectioner, occupier: "Ruocco Fabrizio", checked: "zoomed"}
+    - {number: "47", kind: dining_rooms, occupier: "Vince Arthur Thos.", checked: "zoomed"}
+    - {number: "48", kind: bootmaker, occupier: "Pearson Arthur", checked: "zoomed"}
+    - {after: "48", kind: baths, name: "Holborn Baths", occupier: "Holborn (Borough of) Baths & Washhouses", side: south, checked: "zoomed"}
+    - {number: "56", kind: dining_rooms, occupier: "Broadbent Lewis", checked: "zoomed"}
+    - {number: "65", kind: pub, name: Brown Bear, occupier: "Trust Houses Ltd", checked: "zoomed; agrees with the pub list"}
+    - {number: "66", kind: dairy, name: "Sudbury Dairy Co", checked: "zoomed"}
+- street: Upper St Martin's lane
+  printed_page: 648
+  from: Long acre
+  to: Tower street
+  note: "printed as the continuation of St Martin's lane from Long acre; numbers run up the west side and back down the east"
+  sides:
+    - side: west
+      starts_at: from
+      runs: ["1-5", ">Litchfield street", "@Motograph House", ">Tower street"]
+    - side: east
+      starts_at: to
+      runs: ["6-20"]
+  premises:
+    - {number: "1", kind: pub, name: Cranbourne, occupier: "Patrick & McGregor Ltd", note: "printed as Cranbourne P.H.", checked: "zoomed; agrees with the pub list"}
+    - {number: "2", kind: horse_repository, name: Aldridge's Repository, checked: "zoomed"}
+    - {number: "5", kind: pub, name: Prince Albert, occupier: "Henry & Reginald Levy", checked: "zoomed"}
+    - {after: ">Litchfield street", kind: office, name: Motograph House, occupier: "Phillips Film Co. Ltd, cinematograph film renters; Television Ltd", side: west, checked: "zoomed"}
+    - {number: "9", kind: hotel, name: "Sterchi Frederick, private hotel", occupier: "Sterchi Frederick", checked: "zoomed"}
+    - {number: "11", kind: dentist, occupier: "Chaikelis Maurice", checked: "zoomed"}
+    - {number: "13", kind: theatrical_costumier, occupier: "Potterton Henry James", checked: "zoomed"}
+    - {number: "15", kind: restaurant, occupier: "Ruta Carlo", checked: "zoomed"}
+    - {number: "17 to 19", kind: saddler, occupier: "Parker George & Sons", checked: "zoomed"}
+    - {number: "20", kind: pub, name: Sussex, occupier: "Arthur Green", checked: "low zoom; agrees with the pub list"}

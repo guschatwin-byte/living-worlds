@@ -118,12 +118,36 @@ class Directory:
                             line = line[::-1]
                         break
                 pts = [_xy(*self.j[n], self.lat0) for n in line]
-                cum = [0.0]
-                for p, q in zip(pts, pts[1:]):
-                    cum.append(cum[-1] + math.hypot(q[0] - p[0], q[1] - p[1]))
+                pts, cum = self._measure(pts)
+                # A 1927 street that is only part of today's (Great St Andrew street is the northern arm of
+                # Monmouth Street): cut the line at the cross streets where it began and ended.
+                s0, s1 = 0.0, cum[-1]
+                if rec.get("begins_at"):
+                    c = self._corners(pts, cum, rec["begins_at"])
+                    s0 = c[0] if c else s0
+                if rec.get("ends_at"):
+                    c = self._corners(pts, cum, rec["ends_at"])
+                    s1 = c[-1] if c else s1
+                if (s0, s1) != (0.0, cum[-1]) and s1 > s0:
+                    pts, cum = self._measure(self._cut(pts, cum, s0, s1))
                 result = (pts, cum)
         self._paths[key] = result
         return result
+
+    @staticmethod
+    def _measure(pts):
+        cum = [0.0]
+        for p, q in zip(pts, pts[1:]):
+            cum.append(cum[-1] + math.hypot(q[0] - p[0], q[1] - p[1]))
+        return pts, cum
+
+    @staticmethod
+    def _cut(pts, cum, s0, s1):
+        def at(s):
+            i = max(0, min(len(pts) - 2, next((k for k in range(len(cum) - 1) if cum[k + 1] >= s), len(pts) - 2)))
+            t = (s - cum[i]) / ((cum[i + 1] - cum[i]) or 1.0)
+            return (pts[i][0] + (pts[i + 1][0] - pts[i][0]) * t, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * t)
+        return [at(s0)] + [p for p, c in zip(pts, cum) if s0 < c < s1] + [at(s1)]
 
     def _project(self, pts, cum, x, y):
         best = (math.inf, 0.0)
@@ -231,7 +255,8 @@ class Directory:
         lat, lon = self._point(pts, cum, s, side.get("side"))
         ends = (items[lo][1] if lo is not None else "the street's end", items[hi][1] if hi is not None else "the street's end")
         where = f"{side['side']} side, " if side.get("side") in COMPASS else ""
-        return lat, lon, f"1927 directory p.{rec['printed_page']}: {where}between {ends[0]} and {ends[1]}"
+        rough = "; no cross street is printed on this side, so this is rough" if lo is None and hi is None and cum[-1] > 100 else ""
+        return lat, lon, f"1927 directory p.{rec['printed_page']}: {where}between {ends[0]} and {ends[1]}{rough}"
 
     def _by_number(self, rec, number, only_side=None):
         for side in rec.get("sides", []):

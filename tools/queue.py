@@ -68,7 +68,8 @@ PACK = Path(__file__).resolve().parent.parent / "packs" / "wc2_1927"
 pub_rows = list(csv.DictReader(open(PACK / "pubs_1927.csv"), delimiter="|"))
 in_print = [r for r in csv.DictReader(open(PACK / "seen_in_print.csv"), delimiter="|")] if (PACK / "seen_in_print.csv").exists() else []
 pubs_print = [r for r in in_print if r["type"] == "pub" and r["printed_page"]]
-others_print = [r for r in in_print if r["type"] != "pub"]
+others_print = [r for r in in_print if r["type"] not in ("pub", "pub not in the pack")]
+strangers = [r for r in in_print if r["type"] == "pub not in the pack"]
 out += ["", "## The pack against the printed 1927 street directory (`python tools/confirm.py`)", "",
         f"- [x] {len(pubs_print)} of {len(pub_rows)} pubs found on the pages read so far, "
         f"{sum(1 for r in pubs_print if r['reading'] == 'high zoom')} of them at high zoom. Sign and number agree for "
@@ -90,7 +91,17 @@ for r in in_print:
         out.append(f"- [ ] {r['name']}, {r['address']}: {r['found']}. The list has '{r['licensee_listed']}', "
                    f"the page prints '{r['occupier_printed']}'." if r["printed_page"] else
                    f"- [ ] {r['name']}, {r['address']}: {r['found']}.")
-out += ["- [ ] The Horse & Groom finding shows the transcription can run two houses of one sign together. Every sign "
+for r in strangers:
+    out.append(f"- [ ] On the printed page (p.{r['printed_page']}, {r['reading']}) but not in the pack: {r['name']}, {r['address']}, "
+               f"{r['occupier_printed'] or 'no occupier printed'}.")
+if strangers:
+    out.append("- [ ] Why some are missing: the pub list was taken from the transcription by postal district WC2. The printed page says "
+               "Shaftesbury avenue's low numbers are in W.1, so its public houses there were never in the list, though the map "
+               "of the district covers them. Whether to add them is a question of where the district ends.")
+out += ["- [ ] A transcription entry can also carry the wrong postal district: the Prince Albert, 5 Upper St Martin's lane, is "
+        "under EC2 there. A scan of the whole transcription for this district's street names found no other such case on a "
+        "street with a distinctive name; streets with common names (High street, King street) cannot be checked that way.",
+        "- [ ] The Horse & Groom finding shows the transcription can run two houses of one sign together. Every sign "
         "that occurs more than once in London is at risk; the only cure is the printed page.",
         "- [ ] Morley's Hotel was in the pack from memory. The 1927 page prints 'Union of South Africa' at the head of the "
         "east side of Trafalgar square and no hotel, so the pack now follows the page. When the hotel closed is not known here."]

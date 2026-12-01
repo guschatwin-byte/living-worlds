@@ -45,11 +45,11 @@ def test_every_row_is_graded_and_sourced(built):
 def test_pubs_come_from_the_1927_directory(built):
     store, world, eng = built
     pubs = [world.premises[p] for p in world.of_type("pub")]
-    assert len(pubs) == 114                      # 105 first reading + 8 found by the audit + 1 read from the printed page
+    assert len(pubs) == 115                      # 105 first reading + 8 found by the audit + 2 read from the printed page
     assert all(p.grade == "documented" for p in pubs)
-    from_print = [p for p in pubs if p.source != "po-directory-1927-pubs"]
-    assert [(p.name, p.source) for p in from_print] == [("Horse & Groom", "po-directory-1927-streets")]
-    assert "Whitcomb" in from_print[0].address
+    from_print = sorted((p.name, p.address) for p in pubs if p.source != "po-directory-1927-pubs")
+    assert from_print == [("Horse & Groom", "22 Whitcomb street WC2"), ("Prince Albert", "5 Upper St Martin's lane WC2")]
+    assert all(p.source in ("po-directory-1927-pubs", "po-directory-1927-streets") for p in pubs)
     assert all(p.address.strip() for p in pubs)
     assert any(p.name == "Lamb & Flag" and "Rose st" in p.address for p in pubs)
     # the two page tails the first reading could not reach
@@ -102,7 +102,7 @@ def test_people_are_complete_and_real_ones_are_marked(built):
     assert all(a.job == "publican" and a.named_in in ("po-directory-1927-pubs", "po-directory-1927-streets") for a in real)
     from_page = {a.name: world.premises[a.employer].address for a in real if a.named_in == "po-directory-1927-streets"}
     assert from_page == {"Hugh Algernon Dowding": "25 Whetstone park WC2", "Benjamin Foley": "37 Bow street WC2",
-                         "Mrs E. Mary Garrod": "22 Whitcomb street WC2"}
+                         "Mrs E. Mary Garrod": "22 Whitcomb street WC2", "Henry Levy": "5 Upper St Martin's lane WC2"}
     assert len({a.name.lower() for a in real}) == len(real)       # one real person, one house
     assert sum(1 for a in real if a.name.endswith("Hislop")) == 1  # named at three houses, kept as one man
     knight = next(a for a in real if a.name == "William Cecil Knight")

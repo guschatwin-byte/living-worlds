@@ -113,6 +113,18 @@ def main() -> int:
                          "printed_as": "", "found": "NOT RECORDED from its street, though the street has been read",
                          "reading": "", "licensee_listed": p["licensee"], "occupier_printed": "", "licensee_agrees": ""})
 
+    # ---- public houses on the page that the pack does not have
+    matched = {(r["printed_under"], r["printed_as"]) for r in rows if r["printed_page"]}
+    for p in pubs:                                   # a corner house is printed under both its streets
+        for part in re.split(r"WC\s?2\s*&", p["address"]):
+            number, street = parse_address(part.strip())
+            rec = record_for(street)
+            for e in (rec or {}).get("premises", []):
+                if e.get("kind") == "pub" and number in numbers(e.get("number", "")) and tokens(e.get("name", "")) & tokens(p["name"]):
+                    matched.add((rec["street"], e.get("name", "")))
+    strangers = [(rec, e) for rec in records for e in rec.get("premises", [])
+                 if e.get("kind") == "pub" and (rec["street"], e.get("name", "")) not in matched]
+
     # ---- other premises: is the name on the page?
     premises = [r for r in yaml.safe_load((PACK / "premises.yaml").read_text()) if r[4] not in ("placeholder",) and r[1] != "gateway"]
     raise_these = []
@@ -149,7 +161,16 @@ def main() -> int:
         if not r["found"].startswith("sign and number") or r["licensee_agrees"] in ("partly", "no"):
             print(f"  LOOK: {r['name']}, {r['address']}: {r['found']}; licensee listed '{r['licensee_listed']}', "
                   f"printed '{r['occupier_printed']}' ({r['licensee_agrees'] or 'nothing to compare'})")
-    others = [r for r in rows if r["type"] != "pub"]
+    for rec, e in strangers:
+        rows.append({"type": "pub not in the pack", "name": e.get("name", ""), "address": f"{e.get('number', '')} {rec['street']}".strip(),
+                     "printed_page": rec["printed_page"], "printed_under": rec["street"], "printed_as": e.get("name", ""),
+                     "found": "on the page; not in the pack", "reading": reading(e), "licensee_listed": "",
+                     "occupier_printed": e.get("occupier", ""), "licensee_agrees": ""})
+    print(f"public houses on the pages read that the pack does not have: {len(strangers)}")
+    for rec, e in strangers:
+        print(f"  NOT IN THE PACK: {e.get('name')}, {e.get('number', 'no number')} {rec['street']} (p.{rec['printed_page']}), "
+              f"{e.get('occupier', 'no occupier printed')}; read at {reading(e)}")
+    others = [r for r in rows if r["type"] not in ("pub", "pub not in the pack")]
     print(f"other premises: {len(premises)} real ones in the pack; {len(others)} found by name on the pages read; "
           f"{sum(1 for r in others if r['reading'] == 'high zoom')} of those at high zoom")
     if "--report" in sys.argv:
