@@ -22,7 +22,14 @@ COMPASS = {"north": (0.0, 1.0), "south": (0.0, -1.0), "east": (1.0, 0.0), "west"
 KIND_OF = {"pub": {"pub"}, "hotel": {"hotel"}, "theatre": {"theatre", "cinema"}, "tube_station": {"tube_station"},
            "station": {"station"}, "corner_house": {"corner_house"}, "restaurant": {"restaurant"},
            "church": {"church"}, "court": {"court"}, "broadcaster": {"broadcaster"}, "dwelling": {"dwelling"},
-           "office": {"office", "offices", "college", "press"}, "press": {"press"}}
+           "office": {"office", "offices", "college", "press"}, "press": {"press"}, "police_station": {"police"},
+           "market": {"market"}, "museum": {"museum"}, "hospital": {"hospital", "institution"}, "shop": {"shop"},
+           "lodging_house": {"lodging_house"}}
+
+
+# Kinds whose entry may be printed under a different street from the one the pack gives them
+# (the Savoy Hotel under Savoy court, a theatre under the street its doors open on).
+ANYWHERE = {"hotel", "theatre", "station", "tube_station", "broadcaster", "church", "court"}
 
 
 def norm(s: str) -> str:
@@ -261,6 +268,8 @@ class Directory:
     def locate(self, ptype, name, number, street):
         """(lat, lon, evidence) for a premises, or None if the directory read so far cannot place it."""
         rec = self._record(street) if street else None
+        if rec and rec.get("placing") is False:
+            rec = None
         if rec and number is not None:
             got = self._by_number(rec, number)
             if got:
@@ -269,12 +278,14 @@ class Directory:
         if kinds is None:
             return None                      # stalls, lodgings and ways out are never matched by name
         for rec in self.records:
-            if ptype in ("pub", "restaurant") and (not street or norm(rec["street"]) != norm(street)):
-                continue                     # signs repeat: a pub is matched by name only on its own street
+            if rec.get("placing") is False:
+                continue                     # a square or market: read for who was there, not for where a door stood
+            if ptype not in ANYWHERE and (not street or norm(rec["street"]) != norm(street)):
+                continue                     # names repeat: most premises are matched by name only on their own street
             for e in rec.get("premises", []):
                 if not e.get("name") or e["kind"] not in kinds:
                     continue
-                have = self.tokens(e["name"])
+                have = self.tokens(e.get("pack_name") or e["name"])   # pack_name: what the pack calls this entry
                 same = have == want or (len(have & want) >= 2 and (have <= want or want <= have))
                 if not same:
                     continue

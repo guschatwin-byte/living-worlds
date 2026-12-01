@@ -1,0 +1,86 @@
+# Reading the 1927 street directory: method and progress
+
+For any Claude session carrying this on. Gus asked on 1 December 2026 for the whole district to
+be read overnight, in batches, saving each batch to `main`.
+
+## Method
+
+1. The PDF is `/mnt/user-data/uploads/Dir_LND_1927_V1.pdf` (it lives only in that chat's
+   workspace). Its publisher has locked text-copying: never unlock it or pull out its text layer.
+   Pages are rendered as images with `pdftoppm` and read by eye. Page images stay in
+   `/home/claude/cache/dir1927/`, never in the repo.
+2. PDF page = printed page minus 83. The street directory is PDF pages 13 to 617. Contact sheets
+   of the page headers are in `/home/claude/cache/dir1927/mont/` (made by
+   `/home/claude/tools_scratch/headers.py`); the table below gives the page for each street still wanted.
+3. Read a page at 130 dpi for the layout and the cross streets (printed in bold italics: "here is
+   ... street"). **Numbers and names read at 130 dpi are not reliable**: a check found a 45 read as
+   40 and Anstiss read as Austins. Re-read at 250 to 300 dpi every number or name that is recorded
+   (`pdftoppm -r 300 -x X -y Y -W W -H H` crops a region).
+4. Record each street in `packs/wc2_1927/street_directory_1927.yaml`, in the form already there:
+   `from`/`to` from the heading; each side with `side`, `starts_at` (`from`, `to`, or `unknown`),
+   `parity` (`even`/`odd`) where a side is all one or the other, and `runs` in printed order
+   (`"a-b"` a run of numbers, `">Name"` a cross street, `"@Name"` an unnumbered building); then
+   `premises` of interest with `number`, `kind`, `name`, and `occupier` as printed. Use the key
+   `number`, never `no` (YAML reads `no` as false).
+5. Gus's rule: record the real people named. Do not stage scenes. Public figures only as recorded.
+6. A cross street that has changed its name goes in `cross_street_names.csv`; a renamed street
+   that premises stand on goes in `street_renames.csv`. Both are general knowledge and say so.
+7. After each batch: `python tools/place_premises.py /home/claude/cache/osm`, then
+   `python -m pytest -q`, `python -m lw.cli soak --days 30 --out reports/soak_30_days.json`,
+   `python tools/queue.py > docs/verification_queue.md`, update the counts in `docs/STATUS.md`,
+   commit to `main` with the attribution lines, and push.
+8. Very large buildings have their own rule (Gus, 1 December): correct if the reference point is
+   inside the building's outline. See `docs/position_check.md`.
+
+## Where each street is (PDF page)
+
+Agar street 19 · Aldwych 25-26 · Bear street 48-49 · Bedford street 50-51 · Bedfordbury 50-51 ·
+Bow street 73 · Broad street 80-81 · Buckingham street 87-88 · Bull inn court 89 · Burleigh street 90-91 ·
+Cambridge circus 97-99 · Carey street 107 · Catherine street 110 · Chancery lane 114-115 ·
+Chandos place 115 · Charing Cross road (rest of west side) 118 · Covent garden 153 ·
+Coventry street 153 · Cranbourn street 155 · Craven passage 155-156 · Drury lane 174-175 ·
+Duke street 175-176 · Duncannon street 176-177 · Endell street 193 · Essex street 195-196 ·
+Floral street 214 · Garrick street 222-223 · Gate street 223 · George court 224 ·
+Great Queen street 247-248 · Great St Andrew street 249 · High street (Bloomsbury) 278-279 ·
+Houghton street 296 · James street 302-303 · John street 305-306 · Kemble street 307 ·
+King street 315-316 · King William street 317 · Kingsway 322-323 · Leicester square and street 336 ·
+Lisle street 343 · Little Earl, Little Essex, Little Newport, Little St Andrew streets 344-346 ·
+Long acre 352-353 · Maiden lane 362 · Market street 368 · Mercer street 377 · Milford lane 379 ·
+Neal street 393 · New street 403-404 · Newton street 404-405 · Northumberland avenue and street 411-412 ·
+Old Compton street 418-419 · Oxford street 426-429 · Panton street 433 · Piccadilly circus 444-446 ·
+Portugal street 453 · Romilly street 482 · Rose street 484 · Russell street 487-488 ·
+St Martin's court, lane and place 498-499 · Seven Dials 507 · Shaftesbury avenue 509-510 ·
+Southampton buildings 521 · Trafalgar square 556 · Twining street 558-559 ·
+Upper St Martin's lane 565 · Victoria embankment 571-572 · Villiers street 577 ·
+Wellington street 591 · West street 593-595 · Wild street 606-607
+
+These pages are estimates from the header sheets; a street may start a page earlier or later.
+
+## Progress
+
+Recorded so far (21 streets): Strand, Charing Cross road (east side complete, west side to no. 77),
+Chandos street, Whitcomb street, St Martin's street, Savoy court, Savoy hill, Savoy street,
+Whetstone park (all nine at low zoom, awaiting a second reading); then, on the night of 1 December,
+Long acre, Drury lane, Bedford street, Bedfordbury, Bow street, St Martin's lane, St Martin's place,
+Trafalgar square, Tower street (numbers and names zoomed where the entry says `checked: zoomed`),
+and Coventry street, Covent garden, Shaftesbury avenue (low zoom).
+
+After each batch also run `python tools/confirm.py`: it looks every pub and premises in the pack up
+on the pages read, writes `seen_in_print.csv`, and raises a premises to `documented` only when its
+name was read at high zoom. Read its LOOK lines: each is a disagreement between the pack and the page.
+
+Corrections to the page table above, found the hard way: Trafalgar square is on PDF 555 (not 556);
+Long acre is all on PDF 352; St Martin's lane, court and place are all on PDF 498, and St Martin's
+street is at the top of 499; Tower street (St Giles) is on 555; High street (Bloomsbury) is not on
+278 and has still to be found (try 279 to 284); Whetstone park and Whitcomb street are on 600.
+
+On zooming: `/home/claude/tools_scratch/zoom.py PAGE col,y0,y1` crops at 250 dpi (set `ZDPI=420`
+for a doubtful letter). Positions judged by eye from the 130 dpi page are often 3 to 6 per cent of
+the page height too high, so take a window at least a tenth of the page tall.
+
+Still to read, streets with doors placed from memory first: Cranbourn street, Great Queen street,
+John street (Adelphi), Agar street, Aldwych, King street, Wild street, Kemble street,
+Southampton buildings, Little Earl street, Broad street, Villiers street, Craven passage,
+George court, the rest of Charing Cross road's west side, Newton street, Duke street (Adelphi),
+Upper St Martin's lane, Houghton street, Little Newport street, Market street, Twining street;
+then High street (Bloomsbury), Old Compton street, Seven Dials, Kingsway and the others.

@@ -1,0 +1,175 @@
+"""Check the pack against what has been read from the printed 1927 street directory.
+
+For every pub and every other real premises in the pack, look for its entry among the streets read
+so far (packs/wc2_1927/street_directory_1927.yaml). Write what was found to
+packs/wc2_1927/seen_in_print.csv, and raise a premises from 'unverified' to 'documented' in
+premises.yaml when its name was read on the page at high zoom.
+
+    python tools/confirm.py            # report, write seen_in_print.csv, update premises.yaml
+    python tools/confirm.py --report   # report only
+
+Nothing is raised on a low-zoom reading: those found slips, so they wait for the second reading.
+"""
+from __future__ import annotations
+
+import csv
+import re
+import sys
+from pathlib import Path
+
+import yaml
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from directory import ANYWHERE, KIND_OF, norm  # noqa: E402
+from place_premises import parse_address, tokens  # noqa: E402
+
+PACK = Path(__file__).resolve().parent.parent / "packs" / "wc2_1927"
+SHORT = {"fdk": "frederick", "mry": "mary", "elizh": "elizabeth", "jn": "john", "jno": "john", "hy": "henry", "wm": "william", "jas": "james", "thos": "thomas",
+         "chas": "charles", "geo": "george", "fredk": "frederick", "alfd": "alfred", "rd": "richard",
+         "robt": "robert", "edwd": "edward", "saml": "samuel", "benj": "benjamin", "danl": "daniel",
+         "bros": "brothers", "arth": "arthur", "herbt": "herbert", "walt": "walter"}
+NOISE = {"mrs", "miss", "mr", "ltd", "limited", "co", "and", "the"}
+
+
+def people(text: str) -> list[str]:
+    words = re.sub(r"[^a-z ]+", " ", text.lower().replace("&", " and ")).split()
+    return [SHORT.get(w, w) for w in words if w not in NOISE]
+
+
+def licensee_agrees(listed: str, printed: str) -> str:
+    a, b = people(listed), people(printed)
+    if not a or not b:
+        return ""
+    if a == b:
+        return "yes"
+    full = lambda ws: [w for w in ws if len(w) > 1]            # initials say little either way
+    if set(full(a)) <= set(b) or set(full(b)) <= set(a):
+        return "yes, one gives more of the name"
+    if a[-1] == b[-1] or set(full(a)) & set(full(b)):
+        return "partly"
+    return "no"
+
+
+def numbers(text) -> set[int]:
+    got = [int(x) for x in re.findall(r"\d+", str(text))]
+    if " to " in str(text) and len(got) == 2 and 0 < got[1] - got[0] <= 40:
+        return set(range(got[0], got[1] + 1))
+    return set(got)
+
+
+def reading(entry) -> str:
+    return "high zoom" if "zoomed" in str(entry.get("checked", "")) else "low zoom"
+
+
+def main() -> int:
+    records = yaml.safe_load((PACK / "street_directory_1927.yaml").read_text())
+    by_street = {norm(r["street"]): r for r in records}
+    renames = {norm(r["new"]): norm(r["old"]) for r in csv.DictReader(open(PACK / "street_renames.csv"), delimiter="|")}
+    rows = []
+
+    def record_for(street):
+        k = norm(street)
+        return by_street.get(k) or by_street.get(renames.get(k, ""))
+
+    # ---- pubs: the sign, the number and the licensee
+    pubs = list(csv.DictReader(open(PACK / "pubs_1927.csv"), delimiter="|"))
+    on_read_streets = 0
+    for p in pubs:
+        found = None
+        for part in re.split(r"WC\s?2\s*&", p["address"]):          # a house on a corner has two addresses
+            number, street = parse_address(part.strip())
+            rec = record_for(street)
+            if not rec:
+                continue
+            on_read_streets += found is None
+            want = tokens(p["name"])
+            for e in rec.get("premises", []):
+                if e.get("kind") != "pub" and not e.get("pack_name"):
+                    continue
+                have = tokens(e.get("pack_name") or e.get("name", ""))
+                same_number = number is not None and number in numbers(e.get("number", ""))
+                loose = bool(have & want) and (have <= want or want <= have)
+                same_sign = have == want or (loose and same_number)      # "Crown" is not "Rose & Crown" down the road
+                if same_sign and e.get("kind") != "pub":
+                    found = (rec, e, f"number agrees; the street section prints it as {e.get('name')}, not under its sign")
+                elif same_sign and (same_number or number is None):
+                    found = (rec, e, "sign and number agree" if same_number else "sign agrees; no number in the pack")
+                elif same_sign and found is None:
+                    found = (rec, e, f"sign agrees, number differs: the page prints {e.get('number', 'no number')}")
+                elif same_number and found is None:
+                    found = (rec, e, f"number agrees, sign differs: the page prints {e.get('name')}")
+            if found and found[2].startswith("sign and number"):
+                break
+        if found:
+            rec, e, how = found
+            rows.append({"type": "pub", "name": p["name"], "address": p["address"], "printed_page": rec["printed_page"],
+                         "printed_under": rec["street"], "printed_as": e.get("name", ""), "found": how,
+                         "reading": reading(e), "licensee_listed": p["licensee"], "occupier_printed": e.get("occupier", ""),
+                         "licensee_agrees": licensee_agrees(p["licensee"], e.get("occupier", ""))})
+        elif any(record_for(parse_address(part.strip())[1]) and record_for(parse_address(part.strip())[1]).get("sides")
+                 and all(s.get("complete", True) for s in record_for(parse_address(part.strip())[1])["sides"])
+                 for part in re.split(r"WC\s?2\s*&", p["address"])):
+            rows.append({"type": "pub", "name": p["name"], "address": p["address"], "printed_page": "", "printed_under": "",
+                         "printed_as": "", "found": "NOT RECORDED from its street, though the street has been read",
+                         "reading": "", "licensee_listed": p["licensee"], "occupier_printed": "", "licensee_agrees": ""})
+
+    # ---- other premises: is the name on the page?
+    premises = [r for r in yaml.safe_load((PACK / "premises.yaml").read_text()) if r[4] not in ("placeholder",) and r[1] != "gateway"]
+    raise_these = []
+    for row in premises:
+        name, ptype, address, grade, source = row[:5]
+        kinds = KIND_OF.get(ptype) or {ptype}
+        _n, street = parse_address(address)
+        want = tokens(name)
+        for rec in records:
+            if ptype not in ANYWHERE and norm(rec["street"]) not in (norm(street), renames.get(norm(street))):
+                continue
+            e = next((e for e in rec.get("premises", []) if e.get("kind") in kinds and e.get("name") and (
+                (have := tokens(e.get("pack_name") or e["name"])) == want
+                or (len(have & want) >= 2 and (have <= want or want <= have)))), None)
+            if e:
+                rows.append({"type": ptype, "name": name, "address": address, "printed_page": rec["printed_page"],
+                             "printed_under": rec["street"], "printed_as": e["name"], "found": "name on the page",
+                             "reading": reading(e), "licensee_listed": "", "occupier_printed": e.get("occupier", ""),
+                             "licensee_agrees": ""})
+                if reading(e) == "high zoom" and grade == "unverified":
+                    raise_these.append(name)
+                break
+
+    pub_rows = [r for r in rows if r["type"] == "pub"]
+    seen = [r for r in pub_rows if r["printed_page"]]
+    print(f"pubs: {len(pubs)} in the pack; {len(seen)} found on the pages read; "
+          f"{sum(1 for r in seen if r['found'].startswith('sign and number'))} with sign and number agreeing; "
+          f"{sum(1 for r in seen if r['reading'] == 'high zoom')} read at high zoom")
+    tally = {}
+    for r in seen:
+        tally[r["licensee_agrees"] or "nothing to compare"] = tally.get(r["licensee_agrees"] or "nothing to compare", 0) + 1
+    print(f"  licensee against the printed occupier: {tally}")
+    for r in pub_rows:
+        if not r["found"].startswith("sign and number") or r["licensee_agrees"] in ("partly", "no"):
+            print(f"  LOOK: {r['name']}, {r['address']}: {r['found']}; licensee listed '{r['licensee_listed']}', "
+                  f"printed '{r['occupier_printed']}' ({r['licensee_agrees'] or 'nothing to compare'})")
+    others = [r for r in rows if r["type"] != "pub"]
+    print(f"other premises: {len(premises)} real ones in the pack; {len(others)} found by name on the pages read; "
+          f"{sum(1 for r in others if r['reading'] == 'high zoom')} of those at high zoom")
+    if "--report" in sys.argv:
+        return 0
+
+    with open(PACK / "seen_in_print.csv", "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0]), delimiter="|", lineterminator="\n")
+        w.writeheader()
+        w.writerows(sorted(rows, key=lambda r: (r["type"] != "pub", r["type"], r["name"], r["address"])))
+    text = (PACK / "premises.yaml").read_text().splitlines()
+    raised = 0
+    for i, line in enumerate(text):
+        for name in raise_these:
+            if (line.startswith(f"- [{name}, ") or line.startswith(f'- ["{name}", ')) and "unverified, general-knowledge" in line:
+                text[i] = line.replace("unverified, general-knowledge", "documented, po-directory-1927-streets", 1)
+                raised += 1
+    (PACK / "premises.yaml").write_text("\n".join(text) + "\n")
+    print(f"raised to 'documented' in premises.yaml: {raised}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

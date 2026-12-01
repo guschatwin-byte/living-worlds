@@ -109,10 +109,19 @@ A caution about the reference points: four of the morning's address look-ups (25
 8 Whitcomb Street, 105 Long Acre, 25 St Martin's Street) returned an address worked out by
 interpolation, not a mapped building. Those four reference points are estimates themselves.
 
+## The rule for very large buildings (Gus, 1 December)
+
+A building more than 50 metres across has no single door, so it counts as correctly placed when
+the reference point falls inside its outline on the map. Ordinary premises still need to be within
+25 metres. Under this rule Grand Buildings (107 m across), the Trocadero (130 m) and the National
+Gallery (196 m) pass, which makes the blind result **23 of 30** and the evening result **26 of 30**.
+Still missing: the Horse & Groom in Whetstone Park (162 m), the BBC at Savoy Hill (53 m),
+Piccadilly Circus station (43 m; underground, with no outline to test against) and Aldwych
+station (36 m).
+
 ## What would meet the bar
 
 1. The rest of the district's streets read from the directory (nine are done), and a second
    reading of each at high zoom.
 2. A period map (the Ordnance Survey 25-inch sheets), for buildings that have gone.
-3. A fairer test for very large buildings: within 25 metres, or inside the building's outline.
-   That is a change to the bar, so it is Gus's decision.
+3. A fresh blind sample once the streets are read, since this one has now been looked at twice.

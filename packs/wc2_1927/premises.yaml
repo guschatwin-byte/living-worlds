@@ -13,7 +13,6 @@
 - [Charing Cross Hotel, hotel, "Strand", unverified, general-knowledge]
 - [Waldorf Hotel, hotel, "Aldwych", unverified, general-knowledge]
 - [Grand Hotel, hotel, "Northumberland Avenue", unverified, general-knowledge]
-- [Morley's Hotel, hotel, "Trafalgar Square", unverified, general-knowledge]
 
 # ---- restaurants and the Corner Houses
 - [Simpson's-in-the-Strand, restaurant, "100 Strand", unverified, general-knowledge]
@@ -27,7 +26,7 @@
 - ["Lyons Corner House, Strand", corner_house, "Strand", documented, lyons-strand]
 
 # ---- theatres and halls
-- [Royal Opera House, theatre, "Bow Street", unverified, general-knowledge]
+- [Royal Opera House, theatre, "Bow Street", documented, po-directory-1927-streets]
 - [Theatre Royal Drury Lane, theatre, "Catherine Street", unverified, general-knowledge]
 - [Fortune Theatre, theatre, "Russell Street", unverified, general-knowledge]
 - [Lyceum Theatre, theatre, "Wellington Street", unverified, general-knowledge]
@@ -39,9 +38,9 @@
 - [Strand Theatre, theatre, "Aldwych", unverified, general-knowledge]
 - [Garrick Theatre, theatre, "Charing Cross Road", unverified, general-knowledge]
 - [Wyndham's Theatre, theatre, "Charing Cross Road", unverified, general-knowledge]
-- [New Theatre, theatre, "St Martin's Lane", unverified, general-knowledge]
-- [Duke of York's Theatre, theatre, "St Martin's Lane", unverified, general-knowledge]
-- [London Coliseum, theatre, "St Martin's Lane", unverified, general-knowledge]
+- [New Theatre, theatre, "St Martin's Lane", documented, po-directory-1927-streets]
+- [Duke of York's Theatre, theatre, "St Martin's Lane", documented, po-directory-1927-streets]
+- [London Coliseum, theatre, "St Martin's Lane", documented, po-directory-1927-streets]
 - [Palace Theatre, theatre, "Cambridge Circus", unverified, general-knowledge]
 - [Ambassadors Theatre, theatre, "West Street", unverified, general-knowledge]
 - [St Martin's Theatre, theatre, "West Street", unverified, general-knowledge]
@@ -49,7 +48,7 @@
 - [London Hippodrome, theatre, "Cranbourn Street", unverified, general-knowledge]
 - [Alhambra Theatre, theatre, "Leicester Square", unverified, general-knowledge]
 - [Daly's Theatre, theatre, "Cranbourn Street", unverified, general-knowledge]
-- [Winter Garden Theatre, theatre, "Drury Lane", unverified, general-knowledge]
+- [Winter Garden Theatre, theatre, "Drury Lane", documented, po-directory-1927-streets]
 - [Kingsway Theatre, theatre, "Great Queen Street", unverified, general-knowledge]
 - [Stoll Picture Theatre, theatre, "Kingsway", unverified, general-knowledge]
 - [Lyric Theatre, theatre, "Shaftesbury Avenue", unverified, general-knowledge]
@@ -65,12 +64,12 @@
 
 # ---- the market, the law, the hospital, the churches
 - [Covent Garden Market, market, "Covent Garden", unverified, general-knowledge]
-- [Bow Street Police Station, police_station, "Bow Street", unverified, general-knowledge]
-- [Bow Street Police Court, court, "Bow Street", unverified, general-knowledge]
+- [Bow Street Police Station, police_station, "Bow Street", documented, po-directory-1927-streets]
+- [Bow Street Police Court, court, "Bow Street", documented, po-directory-1927-streets]
 - [Royal Courts of Justice, court, "Strand", unverified, general-knowledge]
 - [Charing Cross Hospital, hospital, "Agar Street", unverified, general-knowledge]
 - ["St Paul's Church, Covent Garden", church, "Covent Garden", unverified, general-knowledge]
-- [St Martin-in-the-Fields, church, "Trafalgar Square", unverified, general-knowledge]
+- [St Martin-in-the-Fields, church, "Trafalgar Square", documented, po-directory-1927-streets]
 - [St Clement Danes, church, "Strand", unverified, general-knowledge]
 - [St Mary le Strand, church, "Strand", unverified, general-knowledge]
 - [Corpus Christi Church, church, "Maiden Lane", unverified, general-knowledge]
@@ -92,16 +91,17 @@
 # ---- offices, press, shops, galleries
 - ["British Broadcasting Corporation, Savoy Hill", broadcaster, "2 Savoy Hill", unverified, general-knowledge]
 - [Bush House, office, "Aldwych", unverified, general-knowledge]
+- [Union of South Africa, office, "Trafalgar Square", documented, po-directory-1927-streets, {note: "Printed at the head of the east side of Trafalgar square in the 1927 directory (p.638). The pack had Morley's Hotel here from memory; the 1927 page prints no hotel on the square."}]
 - [Australia House, office, "Strand", unverified, general-knowledge]
 - [Somerset House, office, "Strand", unverified, general-knowledge]
 - ["King's College London", office, "Strand", unverified, general-knowledge]
 - [Coutts and Co, office, "440 Strand", unverified, general-knowledge]
-- [Odhams Press, press, "Long Acre", unverified, general-knowledge]
+- [Odhams Press, press, "Long Acre", documented, po-directory-1927-streets]
 - [Foyles, shop, "Charing Cross Road", unverified, general-knowledge]
-- [Stanfords, shop, "Long Acre", unverified, general-knowledge]
+- [Stanfords, shop, "Long Acre", documented, po-directory-1927-streets]
 - [Moss Bros, shop, "King Street", unverified, general-knowledge]
-- [National Gallery, museum, "Trafalgar Square", unverified, general-knowledge]
-- [National Portrait Gallery, museum, "St Martin's Place", unverified, general-knowledge]
+- [National Gallery, museum, "Trafalgar Square", documented, po-directory-1927-streets]
+- [National Portrait Gallery, museum, "St Martin's Place", documented, po-directory-1927-streets]
 
 # ---- where people in the district live
 - ["Peabody Buildings, Wild Street", dwelling, "Wild Street", unverified, general-knowledge, {capacity: 70}]

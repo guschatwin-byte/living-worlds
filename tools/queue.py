@@ -53,17 +53,47 @@ for r in cg.get("synthetic", []):
     out.append(f"- [ ] `{r['key']}`" + (f"  ({r['note']})" if r["note"] else ""))
 out += ["", "## The 1927 pub list after the audit of 1 December 2026", "",
         "- [x] Letter D and letter P page tails read in full. Five pubs added.",
-        "- [x] A second, independent reading agrees with the pack on all 113 pubs (`python tools/audit_pubs.py`).",
+        "- [x] A second, independent reading of the transcription agrees with the pack on all 113 pubs taken from it "
+        "(`python tools/audit_pubs.py`).",
         "- [ ] The source is a transcription, not the printed directory, and it has slips of its own: three "
         "entries had lost their district number and four had spelling mistakes. Check the list against a scan "
         "of the printed 1927 directory once one is bought.",
         "- [ ] Not in the transcription under these names: the Coal Hole (Strand), the Devereux (Devereux Court), "
         "the Ship & Shovell (Craven Passage) and the Round House (Garrick Street). From general knowledge "
         "they stood in 1927, perhaps under other names or another trade heading. Look for them in the printed directory.",
-        "- [ ] The pub list has still to be checked against the printed 1927 directory."]
+        ]
 
 import csv  # noqa: E402
 PACK = Path(__file__).resolve().parent.parent / "packs" / "wc2_1927"
+pub_rows = list(csv.DictReader(open(PACK / "pubs_1927.csv"), delimiter="|"))
+in_print = [r for r in csv.DictReader(open(PACK / "seen_in_print.csv"), delimiter="|")] if (PACK / "seen_in_print.csv").exists() else []
+pubs_print = [r for r in in_print if r["type"] == "pub" and r["printed_page"]]
+others_print = [r for r in in_print if r["type"] != "pub"]
+out += ["", "## The pack against the printed 1927 street directory (`python tools/confirm.py`)", "",
+        f"- [x] {len(pubs_print)} of {len(pub_rows)} pubs found on the pages read so far, "
+        f"{sum(1 for r in pubs_print if r['reading'] == 'high zoom')} of them at high zoom. Sign and number agree for "
+        f"{sum(1 for r in pubs_print if r['found'].startswith('sign and number'))}.",
+        f"- [ ] {len(pub_rows) - len(pubs_print)} pubs are on streets not yet read, or not yet found on their street.",
+        f"- [ ] {sum(1 for r in pubs_print if r['reading'] != 'high zoom')} pubs and "
+        f"{sum(1 for r in others_print if r['reading'] != 'high zoom')} other premises were read at low zoom only. "
+        "Re-read each at high zoom; nothing is raised to 'documented' on a low-zoom reading.",
+        f"- [x] {sum(1 for r in others_print if r['reading'] == 'high zoom')} other premises found by name at high zoom "
+        "and raised from 'not yet checked' to 'documented'."]
+for r in pub_rows:
+    if r.get("licensee_transcribed"):
+        out.append(f"- [x] {r['name']}, {r['address']}: licensee corrected from the printed page to {r['licensee']} "
+                   f"(the transcription has {r['licensee_transcribed']}).")
+    if r.get("source"):
+        out.append(f"- [x] {r['name']}, {r['address']}: added from the printed page; it is missing from the transcription.")
+for r in in_print:
+    if r["type"] == "pub" and (r["licensee_agrees"] == "no" or not r["found"].startswith("sign and number")):
+        out.append(f"- [ ] {r['name']}, {r['address']}: {r['found']}. The list has '{r['licensee_listed']}', "
+                   f"the page prints '{r['occupier_printed']}'." if r["printed_page"] else
+                   f"- [ ] {r['name']}, {r['address']}: {r['found']}.")
+out += ["- [ ] The Horse & Groom finding shows the transcription can run two houses of one sign together. Every sign "
+        "that occurs more than once in London is at risk; the only cure is the printed page.",
+        "- [ ] Morley's Hotel was in the pack from memory. The 1927 page prints 'Union of South Africa' at the head of the "
+        "east side of Trafalgar square and no hotel, so the pack now follows the page. When the hotel closed is not known here."]
 memory = sorted((p for p in prem if p.attrs.get("position_method", "").startswith("hand") and p.type != "gateway"),
                 key=lambda p: (p.type, p.name))
 out += ["", "## Where things stand: doors still placed from memory", "",

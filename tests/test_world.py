@@ -45,8 +45,11 @@ def test_every_row_is_graded_and_sourced(built):
 def test_pubs_come_from_the_1927_directory(built):
     store, world, eng = built
     pubs = [world.premises[p] for p in world.of_type("pub")]
-    assert len(pubs) == 113                      # 105 first reading + 8 found by the audit
-    assert all(p.grade == "documented" and p.source == "po-directory-1927-pubs" for p in pubs)
+    assert len(pubs) == 114                      # 105 first reading + 8 found by the audit + 1 read from the printed page
+    assert all(p.grade == "documented" for p in pubs)
+    from_print = [p for p in pubs if p.source != "po-directory-1927-pubs"]
+    assert [(p.name, p.source) for p in from_print] == [("Horse & Groom", "po-directory-1927-streets")]
+    assert "Whitcomb" in from_print[0].address
     assert all(p.address.strip() for p in pubs)
     assert any(p.name == "Lamb & Flag" and "Rose st" in p.address for p in pubs)
     # the two page tails the first reading could not reach
@@ -96,7 +99,10 @@ def test_people_are_complete_and_real_ones_are_marked(built):
     assert len(eng.agents) > 1000
     real = [a for a in eng.agents.values() if a.named_in]
     assert len(real) >= 60                                        # licensees the 1927 directory names
-    assert all(a.job == "publican" and a.named_in == "po-directory-1927-pubs" for a in real)
+    assert all(a.job == "publican" and a.named_in in ("po-directory-1927-pubs", "po-directory-1927-streets") for a in real)
+    from_page = {a.name: world.premises[a.employer].address for a in real if a.named_in == "po-directory-1927-streets"}
+    assert from_page == {"Hugh Algernon Dowding": "25 Whetstone park WC2", "Benjamin Foley": "37 Bow street WC2",
+                         "Mrs E. Mary Garrod": "22 Whitcomb street WC2"}
     assert len({a.name.lower() for a in real}) == len(real)       # one real person, one house
     assert sum(1 for a in real if a.name.endswith("Hislop")) == 1  # named at three houses, kept as one man
     knight = next(a for a in real if a.name == "William Cecil Knight")
@@ -106,7 +112,7 @@ def test_people_are_complete_and_real_ones_are_marked(built):
     for name, grade, source, attrs in store.db.execute("SELECT name, grade, source_id, attrs FROM node WHERE kind='person'"):
         card = json.loads(attrs)
         if card.get("named_in"):                                  # the name is sourced, the life is declared invented
-            assert (grade, source) == ("documented", "po-directory-1927-pubs") and "invented" in card
+            assert grade == "documented" and source == card["named_in"] and "invented" in card
         else:
             assert (grade, source) == ("synthetic", "popsynth")
     for a in eng.agents.values():
@@ -256,3 +262,27 @@ def test_a_known_walk_is_about_the_right_length(built):
     lamb, opera = by_name["Lamb & Flag"], by_name["Royal Opera House"]
     metres = world.street.distance_m(lamb.junction, opera.junction)
     assert 250 < metres < 900                                     # Rose Street to Bow Street on foot
+
+
+def test_the_pack_follows_the_printed_page_where_memory_was_wrong(built):
+    store, world, eng = built
+    names = {p.name for p in world.premises.values()}
+    assert "Morley's Hotel" not in names                          # the 1927 page prints no hotel on Trafalgar square
+    row = store.db.execute("SELECT grade, source_id FROM node WHERE name='Union of South Africa'").fetchone()
+    assert tuple(row) == ("documented", "po-directory-1927-streets")
+    grapes = next(p for p in world.premises.values() if p.name == "Grapes" and "Bow" in p.address)
+    assert grapes.attrs["position_method"] == "1927 directory" and "Floral street" in grapes.attrs["position_evidence"]
+
+
+def test_the_printed_page_overrules_the_transcription(built):
+    store, world, eng = built
+    pubs = {(p.name, p.address): p for p in (world.premises[i] for i in world.of_type("pub"))}
+    whetstone = pubs[("Horse & Groom", "25 Whetstone park WC2")]
+    assert whetstone.attrs["licensee"] == "Hugh Algernon Dowding"           # as printed on p.683
+    assert "Garrod" in whetstone.attrs["licensee_transcribed"]              # what the transcription said is kept beside it
+    assert pubs[("Globe Tavern", "37 Bow street WC2")].attrs["licensee"] == "Benjamin Foley"
+    assert "high zoom" in whetstone.attrs["seen_in_print"]
+    opera = next(p for p in world.premises.values() if p.name == "Royal Opera House")
+    assert (opera.grade, opera.source) == ("documented", "po-directory-1927-streets")
+    lyric = next(p for p in world.premises.values() if p.name == "Lyric Theatre")
+    assert lyric.grade == "unverified"                                      # seen only at low zoom: not raised yet

@@ -72,7 +72,7 @@
   numbering: {style: consecutive, highest: 48}   # no sides or cross streets are printed for it
   sides: []
   premises:
-    - {number: "25", kind: pub, name: Horse & Dolphin, occupier: "Knewland Bros"}
+    - {number: "25", kind: pub, name: Horse & Dolphin, occupier: "Knowland Bros", checked: "zoomed twice; the first, low-zoom reading had Knewland"}
     - {number: "10-15", kind: offices, name: "Macmillan & Co. Ltd", trade: publishers}
     - {number: "17", kind: club, name: St Martin's Social Club}
 - street: Savoy court
@@ -111,7 +111,7 @@
       starts_at: unknown     # neither court it marks is on the modern map, so the direction cannot be told
       runs: ["25-25", ">Tichborne court", "29-33", ">Holborn place", "36-42"]
   premises:
-    - {number: "25", kind: pub, name: Horse & Groom, occupier: "Hugh Algernon Dowding"}
+    - {number: "25", kind: pub, name: Horse & Groom, occupier: "Hugh Algernon Dowding", checked: "zoomed; the transcribed pub list differs"}
     - {number: "29", kind: refreshment_bar, name: "Coffee Palaces Ltd"}
 - street: Whitcomb street
   printed_page: 683
@@ -129,7 +129,7 @@
       runs: [">Pall Mall east", "1-33", ">Orange street", "37-43", ">Panton street", "45-51"]
   premises:
     - {number: "8", kind: pub, name: Blackamoor's Head, occupier: "William Cecil Knight"}
-    - {number: "22", kind: pub, name: Horse & Groom, occupier: "Mrs. E. Mry. Garrod"}
+    - {number: "22", kind: pub, name: Horse & Groom, occupier: "Mrs. E. Mry. Garrod", checked: "zoomed; this house is missing from the transcribed pub list"}
     - {number: "24 & 26", kind: restaurant, occupier: "Lev Mrs. Miriam"}
     - {number: "48", kind: pub, name: Hand & Racquet, occupier: "Pierce Egan"}
     - {number: "60 & 62", kind: pub, name: The Lord Belgrave, occupier: "William John Jarvis"}
@@ -199,7 +199,7 @@
     - {number: "232", kind: cafe, name: "Aerated Bread Co. Ltd"}
     - {before: ">Clement's inn", kind: court, name: Royal Courts of Justice, side: north}
     - {after: ">Clement's inn", kind: church, name: St Clement Danes Church, side: north, note: "printed as central, that is, standing in the roadway"}
-    - {number: "264", kind: restaurant, name: Carrs' Restaurant, occupier: "Carrs' (London) Ltd"}
+    - {number: "264", kind: restaurant, name: Carrs' Restaurant, pack_name: Kings Head, occupier: "Carrs' (London) Ltd"}
     - {after: ">Aldwych", kind: office, name: Australia House, side: north}
     - {after: ">Melbourne place", kind: office, name: Bush House, side: north}
     - {after: ">Melbourne place", kind: church, name: St Mary le Strand Church, side: north, note: "printed as central"}
@@ -248,3 +248,294 @@
     - {number: "452", kind: hotel, name: Golden Cross hotel}
     - {number: "453", kind: refreshment_rooms, name: "W. Hill & Son Ltd"}
     - {number: "454", kind: cafe, name: "Aerated Bread Co. Ltd"}
+- street: Long acre
+  printed_page: 435
+  from: Garrick street
+  to: Drury lane
+  sides:
+    - side: south
+      starts_at: from
+      runs: ["1-11", ">Rose street", "12-17", ">Conduit court", "18-25", ">Banbury court", "27-34", ">Langley court",
+             "35-41", "@Covent Garden station", ">James street", "46-54", ">Hanover court", "56-62", ">Bow street",
+             "63-65", ">Broad court", "66-77", ">Drury lane"]
+    - side: north
+      starts_at: to
+      runs: ["78-84", ">Arne street", "85-94", ">Endell street", "96-106", ">Neal street", "107-115",
+             ">Langley street", "116-122", ">Mercer street", "124-130", ">Slingsby place", "133-142",
+             ">Upper St Martin's lane"]
+  premises:
+    - {number: "11", kind: confectioner, occupier: "Molinari Giovanni", checked: "zoomed"}
+    - {number: "12 to 14", kind: shop, name: "Edward Stanford Ltd", pack_name: Stanfords, trade: map publishers, checked: "zoomed"}
+    - {number: "16", kind: refreshment_rooms, occupier: "Cacchioli Jsph.", checked: "zoomed"}
+    - {number: "17", kind: pub, name: Bird-in-Hand, occupier: "Lawrence Hill & Henry J. Bubb", checked: "zoomed; agrees with the pub list"}
+    - {number: "21", kind: dining_rooms, occupier: "Fisk Mrs. Rose Lucy"}
+    - {number: "31", kind: restaurant, occupier: "Gale & Miller"}
+    - {number: "34", kind: pub, name: King's Arms, occupier: "Mrs. Rose Ross", checked: "agrees with the pub list"}
+    - {after: "41", kind: tube_station, name: Covent Garden station, occupier: "Great Northern, Piccadilly & Brompton Railway", side: south}
+    - {number: "54", kind: dining_rooms, name: "Popular Catering Association Ltd"}
+    - {number: "57 to 59", kind: press_office, name: "Odhams Press Ltd (advertising department)"}
+    - {number: "61 & 62", kind: pub, name: Kemble's Head tavern, occupier: "J. T. Davies & Sons Ltd"}
+    - {number: "66", kind: pub, name: Sun, occupier: "Mrs. Jessie Franks", checked: "agrees with the pub list"}
+    - {number: "81 & 82", kind: pub, name: Freemason's Arms, occupier: "Levy & Franks Ltd", checked: "zoomed; the transcribed pub list has Modern Inns & Taverns Ltd"}
+    - {number: "85 to 94", kind: press, name: "Odhams Press Ltd", trade: printers, checked: "zoomed; north side between Arne street and Endell street"}
+    - {number: "83 & 84", kind: cafe, name: "J. Lyons & Co. Ltd"}
+    - {number: "85 to 94", kind: press, name: "Odhams Press Ltd", trade: printers}
+    - {number: "93 & 94", kind: press, name: John Bull Offices}
+    - {number: "96", kind: pub, name: Enterprise, occupier: "Arthur Claxton", checked: "agrees with the pub list"}
+    - {number: "105", kind: pub, name: White Horse, occupier: "Patrick & McGregor Ltd", checked: "agrees with the pub list"}
+    - {number: "120", kind: dining_rooms, occupier: "Chick Fredk. Jsph."}
+- street: Drury lane
+  printed_page: 257
+  from: Broad street
+  to: Aldwych
+  sides:
+    - side: west
+      starts_at: from
+      runs: ["3-15", ">Short's gardens", "20-20", ">Betterton street", "21-25", ">Broker's alley", "26-35",
+             ">Wilson street", "36-40", ">Long acre", "42-43", ">Broad court", "44-46", ">Martlett court",
+             "54-57", ">Russell street", "67-70", ">York street", ">Aldwych"]
+    - side: east
+      starts_at: to
+      runs: [">Kean street", "118-122", ">Kemble street", "124-154", ">Great Queen street", "157-161",
+             ">Parker street", "162-165", ">Shelton street (as it ran in 1927, east of the lane)",
+             "@Winter Garden Theatre", "172-172", ">Macklin street", "174-183", ">Goldsmith street", "184-191"]
+  premises:
+    - {number: "10 & 11", kind: pub, name: Marquis of Granby, occupier: "William R. Dent", checked: "agrees with the pub list"}
+    - {number: "21", kind: pub, name: Sun Tavern, occupier: "Improved Public House Co. Ltd"}
+    - {number: "22", kind: confectioner, occupier: "Fugaccia Ernest"}
+    - {number: "36", kind: pub, name: Marlborough Head, occupier: "William Francis Middleton", checked: "agrees with the pub list"}
+    - {number: "39", kind: confectioner, occupier: "Giacopazzi Giovanni"}
+    - {number: "40", kind: restaurant, name: "J. P. Restaurants Ltd"}
+    - {number: "54", kind: restaurant, name: Cartref}
+    - {number: "70", kind: post_office, name: Drury Lane Post Office}
+    - {number: "124 to 140", kind: dwelling, name: "Peabody Buildings, Wild Street", occupier: "Peabody Donation Fund", note: "printed as Peabody Donation Fund Dwellings, entrance in Wild street"}
+    - {number: "153", kind: eel_pie_shop, occupier: "Chapple Philip Wm.", checked: "zoomed"}
+    - {number: "154", kind: pub, name: Prince of Wales, occupier: "Levy Bros", checked: "zoomed"}
+    - {number: "163", kind: coffee_rooms, occupier: "Noyce John", checked: "zoomed"}
+    - {after: "165", kind: theatre, name: Winter Garden Theatre, side: east, checked: "zoomed"}
+    - {number: "176", kind: coffee_rooms, occupier: "Bertorelli Joseph", checked: "zoomed"}
+    - {number: "178", kind: confectioner, occupier: "Pini Angelo", checked: "zoomed"}
+    - {number: "191", kind: pub, name: Ye Olde Whyte Harte, occupier: "Mrs. Caroline Conquest", checked: "zoomed; agrees with the pub list"}
+- street: Bedford street
+  printed_page: 134
+  from: Strand
+  to: King street
+  sides:
+    - side: west
+      starts_at: from
+      runs: ["1-8", ">Chandos street", "10-16", ">Bedford court", "17-26", ">King street"]
+    - side: east
+      starts_at: to
+      runs: ["27-28", ">Church place", "31-34", ">Henrietta street", "35-40", ">Maiden lane", "41-50"]
+  premises:
+    - {number: "2", kind: pub, name: Bodega, occupier: "Bodega Co. (The) Lim."}
+    - {number: "4 to 8", kind: shop, name: "Civil Service Supply Association Ltd"}
+    - {number: "17 to 19", kind: post_office, name: Bedford Street Post Office}
+    - {number: "26", kind: shop, name: "Moss Bros. & Co. Ltd", trade: outfitters}
+    - {number: "39 & 40", kind: press, name: The Lady newspaper office}
+    - {number: "43", kind: refreshment_rooms, occupier: "Moscortelli Enrico"}
+    - {number: "45", kind: pub, name: Green Man, occupier: "Bertie Norman Trimmer", checked: "agrees with the pub list"}
+    - {number: "46", kind: coffee_rooms, occupier: "Kennett Wm. Geo."}
+    - {number: "50", kind: club, name: Actors' Association}
+- street: Bedfordbury
+  printed_page: 134
+  from: Chandos street
+  to: New street
+  sides:
+    - side: west
+      starts_at: from
+      runs: ["1-4", ">May's buildings", "11-12", ">Hop gardens", "20-23", ">Goodwin's court", "24-24"]
+  premises:
+    - {number: "1", kind: confectioner, occupier: "Moss Mrs. Jane Barbara"}
+    - {number: "4", kind: pub, name: Lemon Tree, occupier: "Mrs. Mary Gardner", checked: "agrees with the pub list"}
+    - {number: "11 & 12", kind: pub, name: Black Horse, occupier: "Henry Patten Hodgkinson", checked: "agrees with the pub list"}
+    - {before: "1", kind: dwelling, name: "Peabody Buildings, Bedfordbury", occupier: "Peabody Donation Fund", side: west, note: "printed first as Peabody Donation Fund Dwellings, unnumbered; which side is not stated"}
+- street: Coventry street
+  printed_page: 236
+  from: Wardour street
+  to: Haymarket
+  sides:
+    - side: north
+      starts_at: from
+      runs: ["1-6", ">Rupert street", "7-20"]
+    - side: south
+      starts_at: to
+      runs: [">Haymarket", "21-24", ">Arundel place", "25-29", ">Oxendon street", "@Prince of Wales' Theatre", "31-39"]
+  premises:
+    - {number: "3", kind: restaurant, name: Café de Paris}
+    - {number: "3 & 4", kind: cinema, name: Rialto Cinema}
+    - {number: "7 to 14", kind: corner_house, name: "Lyons Corner House, Coventry street", occupier: "J. Lyons & Co. Ltd"}
+    - {number: "16", kind: tea_rooms, name: Green Tea Rooms}
+    - {number: "18 to 20", kind: restaurant, name: Scotts Restaurant}
+    - {number: "22", kind: confectioner, name: "Birrell Ltd"}
+    - {after: ">Oxendon street", kind: theatre, name: Prince of Wales' Theatre, side: south}
+    - {number: "39", kind: club, name: Engineers' Club}
+- street: Covent garden
+  printed_page: 236
+  from: King street
+  to: Bow street
+  placing: false
+  sides: []
+  premises:
+    - {kind: dining_rooms, name: "Goodfare Dining Rooms Ltd", note: "in the Piazzas, printed near the King street end"}
+    - {kind: hotel, name: Tavistock Hotel, occupier: "Tavistock Hotel Co. Limited", note: "in the Piazzas, printed between James street and Russell street"}
+    - {kind: church, name: St Paul's Church, note: "printed under Covent garden market, west side"}
+- street: Bow street
+  printed_page: 156
+  from: Russell street
+  to: Long acre
+  sides:
+    - side: west
+      starts_at: from
+      runs: ["1-2", "@Royal Opera House", ">Floral street", "7-12"]
+    - side: east
+      starts_at: to
+      runs: ["19-20", ">Broad court", "@Bow Street Police Court", "@Bow Street Police Station", ">Martlett court",
+             "@Martlett House", "30-39"]
+  premises:
+    - {number: "1", kind: pub, name: Grapes, occupier: "Frank Fortescue", checked: "zoomed; agrees with the pub list"}
+    - {before: ">Floral street", kind: theatre, name: Royal Opera House, side: west, note: "printed as Theatre Royal Covent Garden", checked: "zoomed"}
+    - {after: ">Broad court", kind: court, name: Bow Street Police Court, side: east, checked: "zoomed"}
+    - {after: ">Broad court", kind: police, name: Bow Street Police Station, side: east, checked: "zoomed"}
+    - {number: "33 & 34", kind: cafe, name: "J. Lyons & Co. Ltd", checked: "zoomed"}
+    - {number: "33 & 34", kind: hotel, name: Opera Hotel, checked: "zoomed"}
+    - {number: "36", kind: dairy, name: "Express Dairy Co. Ltd"}
+    - {number: "37", kind: pub, name: Globe tavern, occupier: "Benjamin Foley", checked: "zoomed twice; reads Foley; the transcribed pub list has Roley"}
+    - {number: "39", kind: pub, name: Marquis of Anglesea, occupier: "Moore & Edwards"}
+- street: Shaftesbury avenue
+  printed_page: 592
+  from: Piccadilly circus
+  to: New Oxford street
+  sides:
+    - side: north
+      parity: odd
+      starts_at: from
+      runs: ["1-23", ">Denman street", "25-29", "@Lyric Theatre", "@Apollo Theatre", ">Rupert street", "@Globe Theatre",
+             "39-45", "@Queen's Theatre", ">Wardour street", "53-73", ">Dean street", "75-91", ">Frith street",
+             "93-107", ">Greek street", ">Charing cross road", "115-133", ">Stacey street", "135-149",
+             ">Church passage", "151-199", ">High street", "201-217", ">Dyott street", "219-231",
+             "@Bloomsbury Baptist Chapel", ">Bucknall street", "239-247", ">New Oxford street"]
+    - side: south
+      parity: even
+      starts_at: from
+      runs: ["2-8", "@London Pavilion", "18-18", ">Great Windmill street", "20-48", ">Rupert street", "50-62",
+             ">Wardour street", "64-88", ">Macclesfield street", "90-124", ">Gerrard place", "@Shaftesbury Theatre",
+             ">Little Newport street", "@Fire Brigade Station", "126-138", ">Charing cross road", "142-142",
+             ">Little Earl street", "144-164", ">Great White Lion street", "@Gower Street Memorial Chapel", "166-182",
+             ">Great St Andrew street", "190-204", ">Endell street", "@Princes Theatre", "210-224", ">Grape street",
+             "228-236", ">New Oxford street"]
+  premises:
+    - {number: "19", kind: cafe, occupier: "Monico G. & B."}
+    - {number: "23", kind: cafe, name: "J. Lyons & Co. Ltd"}
+    - {number: "29", kind: theatre, name: Lyric Theatre}
+    - {after: "29", kind: theatre, name: Apollo Theatre, side: north}
+    - {after: ">Rupert street", kind: theatre, name: Globe Theatre, side: north}
+    - {after: "45", kind: theatre, name: Queen's Theatre, side: north}
+    - {number: "61 & 63", kind: post_office, name: Shaftesbury Avenue Post Office}
+    - {number: "67", kind: hotel, name: Tuscan Hotel}
+    - {number: "67B", kind: cafe, name: "Mecca (Ye) Ltd"}
+    - {number: "93", kind: pub, name: Shaftesbury Tavern, occupier: "Hy. Cole"}
+    - {number: "107", kind: tea_rooms, occupier: "Lloyd-Griffith Mrs. Enid"}
+    - {number: "123", kind: refreshment_rooms, name: Arena Sandwich Bar}
+    - {number: "135", kind: cafe, occupier: "Baldwin Thos."}
+    - {number: "149", kind: cafe, occupier: "Torrigini Raymond J."}
+    - {number: "8", kind: pub, name: Irish House, occupier: "Owen Ward"}
+    - {after: "8", kind: theatre, name: London Pavilion, occupier: "London Pavilion Ltd", side: south}
+    - {number: "20 to 24", kind: restaurant, name: Trocadero Restaurant, occupier: "J. Lyons & Co. Ltd", note: "printed as Lyons J. & Co. Ltd. Trocadero"}
+    - {number: "60", kind: restaurant, name: "J. P. Restaurants Ltd"}
+    - {number: "64", kind: pub, name: George & Dragon, occupier: "Levy & Franks Ltd"}
+    - {after: ">Gerrard place", kind: theatre, name: Shaftesbury Theatre, side: south, note: "the 1927 theatre, between Gerrard place and Little Newport street"}
+    - {after: ">Little Newport street", kind: fire_station, name: Fire Brigade Station, side: south}
+    - {number: "134", kind: pub, name: Cock tavern, occupier: "Sydney Jas. Ingram"}
+    - {number: "142", kind: pub, name: Marquis of Granby, occupier: "Levy & Franks Ltd"}
+    - {number: "172 to 176", kind: hospital, name: French Hospital & Dispensary}
+    - {number: "198", kind: confectioner, occupier: "Musetti Peter"}
+    - {after: ">Endell street", kind: theatre, name: Princes Theatre, side: south}
+    - {number: "236", kind: pub, name: Bloomsbury Wine Lodge, occupier: "Patrick & McGregor Ltd"}
+- street: St Martin's lane
+  printed_page: 581
+  from: Chandos street
+  to: Long acre
+  note: "printed as running from 9 St Martin's place, Trafalgar square, to 26 Cranbourn street; numbers run up the east side from 28 and back down the west side from 77"
+  sides:
+    - side: east
+      starts_at: from
+      runs: [">Chandos street", "28-30", "@London Coliseum", "36-37", ">Turner's court", "38-40", ">May's buildings",
+             "42-49", ">Hop gardens", "50-55", ">Goodwin's court", "56-58", ">New street", "59-66", ">Garrick yard",
+             "68-70", ">Garrick street"]
+    - side: west
+      starts_at: to
+      runs: [">Cranbourn street", "77-82", "@New Theatre", ">St Martin's court", "90-93", ">Cecil court", "94-102",
+             "@Duke of York's Theatre", "@Scotia House", "108-111", "@City of Westminster Public Library"]
+  premises:
+    - {number: "28", kind: pub, name: Chandos, occupier: "Carrs (London) Ltd", checked: "zoomed; agrees with the pub list"}
+    - {number: "30", kind: cafe, name: "J. Lyons & Co. Ltd", checked: "zoomed"}
+    - {after: "30", kind: theatre, name: London Coliseum, side: east, checked: "zoomed"}
+    - {number: "37", kind: restaurant, name: St George's House Restaurant, checked: "zoomed"}
+    - {number: "39", kind: pub, name: Trafalgar, occupier: "Mrs. Kate May Jacobus", checked: "zoomed; agrees with the pub list"}
+    - {number: "40", kind: pawnbroker, occupier: "Davies Walter & Sons", checked: "zoomed"}
+    - {number: "42", kind: florist, occupier: "Yeates Miss Harriett", checked: "zoomed"}
+    - {number: "43", kind: confectioner, occupier: "Rosenberg Miss Margaret", checked: "zoomed; number hard to read, 42 or 43"}
+    - {number: "49", kind: confectioner, occupier: "Pini Francesco", checked: "zoomed"}
+    - {number: "50", kind: restaurant, occupier: "Daviddi A. & A. de Cesco", checked: "zoomed"}
+    - {number: "51", kind: dining_rooms, name: "Goodfare Dining Rooms Ltd", checked: "zoomed"}
+    - {number: "52", kind: meeting_house, name: Friends' Meeting House, checked: "zoomed"}
+    - {number: "53", kind: dining_rooms, occupier: "Viola Egisto", checked: "zoomed"}
+    - {number: "54", kind: pub, name: Green Man & French Horn, occupier: "David J. Gillings", checked: "zoomed; agrees with the pub list"}
+    - {number: "55", kind: chemist, occupier: "Thompson Jas. Atkinson", checked: "zoomed"}
+    - {number: "56", kind: restaurant, occupier: "Rossi Carlo", checked: "zoomed"}
+    - {number: "57", kind: fruiterer, occupier: "Cohen Israel", checked: "zoomed"}
+    - {number: "58", kind: pub, name: Angel & Crown, occupier: "Solomon Jesky", checked: "zoomed; agrees with the pub list"}
+    - {number: "59", kind: tobacconist, occupier: "Van Raalte A. J.", checked: "zoomed"}
+    - {number: "62", kind: wine_merchant, occupier: "Glendenning W. & Sons Ltd", checked: "zoomed"}
+    - {number: "65", kind: restaurant, occupier: "Rocca Miss Virginia & G. Perrett", checked: "zoomed"}
+    - {number: "66", kind: refreshment_rooms, occupier: "Lodovico Rosi", checked: "zoomed"}
+    - {number: "66", kind: club, name: Ambassadors' Club, checked: "zoomed"}
+    - {number: "68", kind: pub, name: Mitre, occupier: "Jn. Chapman Guillan", checked: "zoomed; agrees with the pub list"}
+    - {number: "69", kind: hotel, name: "Stewart & Wight Ltd temperance hotel", checked: "zoomed"}
+    - {number: "82", kind: court, name: Westminster County Court, checked: "zoomed"}
+    - {after: "82", kind: theatre, name: New Theatre, side: west, checked: "zoomed"}
+    - {number: "90", kind: pub, name: Salisbury, occupier: "William P. Holmes", checked: "zoomed; agrees with the pub list"}
+    - {number: "93", kind: bookseller, occupier: "Thorp Thomas", checked: "zoomed"}
+    - {number: "94", kind: restaurant, occupier: "Lampson Miss E. H.", checked: "zoomed"}
+    - {after: "102", kind: theatre, name: Duke of York's Theatre, side: west, checked: "zoomed"}
+    - {after: "111", kind: library, name: City of Westminster Public Library, side: west, checked: "zoomed"}
+- street: St Martin's place
+  printed_page: 581
+  from: Trafalgar square
+  to: Charing cross road
+  sides:
+    - side: east
+      starts_at: from
+      runs: ["5-7", ">St Martin's mews", "8-8", ">Chandos street"]
+    - side: west
+      starts_at: from
+      runs: ["@National Portrait Gallery"]
+  premises:
+    - {number: "5", kind: hall, name: St Martin-in-the-Fields Hall, checked: "zoomed"}
+    - {number: "7", kind: wine_merchant, occupier: "Rayden & Reid Ltd", checked: "zoomed"}
+    - {number: "10", kind: bank, name: "Westminster Bank Ltd (branch)", note: "printed under North side, between St Martin's lane and Charing cross road", checked: "zoomed"}
+    - {kind: museum, name: National Portrait Gallery, side: west, checked: "zoomed"}
+- street: Trafalgar square
+  printed_page: 638
+  placing: false
+  note: "a square: the page gives its four sides by compass, not a run of numbers along a street"
+  sides: []
+  premises:
+    - {kind: office, name: Union of South Africa, side: east, note: "printed first on the east side, unnumbered, in italics; no hotel is printed on the square", checked: "zoomed"}
+    - {number: "4", kind: office, name: Royal Humane Society, side: east, note: "ground floor of no. 4", checked: "zoomed for the name; the number read at low zoom"}
+    - {kind: church, name: St Martin-in-the-Fields, side: east, note: "printed as St. Martin's in the Fields Church, between Duncannon street and St Martin's place", checked: "zoomed"}
+    - {kind: museum, name: National Gallery, side: north, checked: "zoomed"}
+    - {kind: office, name: The Canadian Building, occupier: "Canada (Dominion of) Government Offices", side: west, note: "the west side is printed as in the S.W.1 postal district", checked: "zoomed"}
+    - {kind: monument, name: Nelson's Column, side: south, note: "printed as facing Charing cross", checked: "zoomed"}
+- street: Tower street
+  printed_page: 638
+  from: Upper St Martin's lane
+  note: "printed as Tower street, St Giles', from 7 Upper St Martin's lane; no sides or cross streets are printed"
+  placing: false
+  sides: []
+  premises:
+    - {number: "1, 2 & 3", kind: office, occupier: "Metropolitan Electric Supply Co. Ltd", checked: "zoomed"}
+    - {number: "4 to 10", kind: printer, occupier: "Strangeways John & Sons", checked: "zoomed"}
+    - {number: "18", kind: perfumer, occupier: "Thomas Hy. & Co.", checked: "zoomed"}
+    - {number: "19 to 21", kind: office, name: "Jury-Metro-Goldwyn Ltd", checked: "zoomed"}

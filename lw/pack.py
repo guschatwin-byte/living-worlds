@@ -54,6 +54,13 @@ def load_pack(folder: str | Path, store: Store) -> dict:
         positions = {(r["type"], r["name"], r["address"]): r for r in csv.DictReader(f, delimiter="|")}
     points = list(junctions.items())
 
+    # What tools/confirm.py found of each premises on the printed pages of the 1927 street directory.
+    seen_in_print = {}
+    if (folder / "seen_in_print.csv").exists():
+        with open(folder / "seen_in_print.csv", newline="") as f:
+            seen_in_print = {(r["type"], r["name"], r["address"]): r for r in csv.DictReader(f, delimiter="|")
+                             if r["printed_page"]}
+
     def nearest_point(lat: float, lon: float) -> str:
         kx = math.cos(math.radians(lat))
         return min(points, key=lambda j: (j[1][0] - lat) ** 2 + ((j[1][1] - lon) * kx) ** 2)[0]
@@ -81,6 +88,10 @@ def load_pack(folder: str | Path, store: Store) -> dict:
         for k in ("evidence", "note"):
             if where[k]:
                 attrs[f"position_{k}"] = where[k]
+        printed = seen_in_print.get((ptype, name, address))
+        if printed:
+            attrs["seen_in_print"] = (f"1927 street directory p.{printed['printed_page']}, under {printed['printed_under']}, "
+                                      f"read at {printed['reading']}: {printed['found']}")
         attrs.update(extra or {})
         store.add_node(pid, "premises", name, grade, source, attrs, valid_from=meta.get("start"))
 
@@ -92,9 +103,9 @@ def load_pack(folder: str | Path, store: Store) -> dict:
         for row in csv.DictReader(f, delimiter="|"):
             # Where the cleaned name or address differs from the transcription,
             # keep what the transcription says beside it, and why.
-            extra = {k: row[k] for k in ("licensee", "transcribed_as", "note") if row.get(k)}
+            extra = {k: row[k] for k in ("licensee", "transcribed_as", "note", "licensee_transcribed") if row.get(k)}
             add_premises(row["name"], "pub", row["address"],
-                         "documented", "po-directory-1927-pubs", extra or None)
+                         "documented", row.get("source") or "po-directory-1927-pubs", extra or None)
 
     store.set_meta("pack", meta)
     store.set_meta("names", yaml.safe_load((folder / "names.yaml").read_text()))

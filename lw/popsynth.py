@@ -122,7 +122,8 @@ def populate(store: Store, world: World, seed: int = 1927) -> tuple[list[Agent],
                         shift=jcfg["shifts"][k % len(jcfg["shifts"])], wage=world.amount(jcfg["wage"]),
                         wake=int(jcfg.get("wake", 420)), local=p.type != "pub")
                 if real:
-                    a.named_in = p.source
+                    # Where the printed street section corrected the transcribed pub list, the name is from the page.
+                    a.named_in = "po-directory-1927-streets" if p.attrs.get("licensee_transcribed") else p.source
 
     # ---- men in the district without regular work
     for _ in range(int(world.number("pop.unemployed_residents"))):

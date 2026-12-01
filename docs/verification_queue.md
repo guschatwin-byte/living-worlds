@@ -2,7 +2,7 @@
 
 Generated from the world database by `tools/queue.py`. Do not edit by hand.
 
-Premises: 223. Documented 115, not yet checked 87, placeholder 21.
+Premises: 224. Documented 129, not yet checked 74, placeholder 21.
 
 Rule constants: 165. Documented 8, not yet checked 144, stand-in 13.
 
@@ -12,10 +12,8 @@ Rule constants: 165. Documented 8, not yet checked 144, stand-in 13.
 - [ ] Corpus Christi Church (church), Maiden Lane
 - [ ] St Clement Danes (church), Strand
 - [ ] St Giles-in-the-Fields (church), High Street, St Giles
-- [ ] St Martin-in-the-Fields (church), Trafalgar Square
 - [ ] St Mary le Strand (church), Strand
 - [ ] St Paul's Church, Covent Garden (church), Covent Garden
-- [ ] Bow Street Police Court (court), Bow Street
 - [ ] Royal Courts of Justice (court), Strand
 - [ ] Peabody Buildings, Bedfordbury (dwelling), Bedfordbury
 - [ ] Peabody Buildings, Wild Street (dwelling), Wild Street
@@ -24,21 +22,16 @@ Rule constants: 165. Documented 8, not yet checked 144, stand-in 13.
 - [ ] Charing Cross Hotel (hotel), Strand
 - [ ] Grand Hotel (hotel), Northumberland Avenue
 - [ ] Hotel Cecil (hotel), Strand
-- [ ] Morley's Hotel (hotel), Trafalgar Square
 - [ ] Savoy Hotel (hotel), Strand
 - [ ] Strand Palace Hotel (hotel), 372 Strand
 - [ ] Waldorf Hotel (hotel), Aldwych
 - [ ] Bruce House (London County Council lodging house) (lodging house), Kemble Street
 - [ ] Covent Garden Market (market), Covent Garden
-- [ ] National Gallery (museum), Trafalgar Square
-- [ ] National Portrait Gallery (museum), St Martin's Place
 - [ ] Australia House (office), Strand
 - [ ] Bush House (office), Aldwych
 - [ ] Coutts and Co (office), 440 Strand
 - [ ] King's College London (office), Strand
 - [ ] Somerset House (office), Strand
-- [ ] Bow Street Police Station (police station), Bow Street
-- [ ] Odhams Press (press), Long Acre
 - [ ] Gatti's Adelaide Gallery (restaurant), Strand
 - [ ] Kettner's (restaurant), Romilly Street
 - [ ] Romano's (restaurant), 399 Strand
@@ -49,7 +42,6 @@ Rule constants: 165. Documented 8, not yet checked 144, stand-in 13.
 - [ ] St Martin-in-the-Fields crypt shelter (shelter), Trafalgar Square
 - [ ] Foyles (shop), Charing Cross Road
 - [ ] Moss Bros (shop), King Street
-- [ ] Stanfords (shop), Long Acre
 - [ ] Charing Cross Station (station), Strand
 - [ ] Adelphi Theatre (theatre), Strand
 - [ ] Aldwych Theatre (theatre), Aldwych
@@ -59,24 +51,20 @@ Rule constants: 165. Documented 8, not yet checked 144, stand-in 13.
 - [ ] Comedy Theatre (theatre), Panton Street
 - [ ] Criterion Theatre (theatre), Piccadilly Circus
 - [ ] Daly's Theatre (theatre), Cranbourn Street
-- [ ] Duke of York's Theatre (theatre), St Martin's Lane
 - [ ] Fortune Theatre (theatre), Russell Street
 - [ ] Gaiety Theatre (theatre), Aldwych
 - [ ] Garrick Theatre (theatre), Charing Cross Road
 - [ ] Globe Theatre (theatre), Shaftesbury Avenue
 - [ ] Kingsway Theatre (theatre), Great Queen Street
 - [ ] Little Theatre (theatre), John Street, Adelphi
-- [ ] London Coliseum (theatre), St Martin's Lane
 - [ ] London Hippodrome (theatre), Cranbourn Street
 - [ ] London Pavilion (theatre), Piccadilly Circus
 - [ ] Lyceum Theatre (theatre), Wellington Street
 - [ ] Lyric Theatre (theatre), Shaftesbury Avenue
-- [ ] New Theatre (theatre), St Martin's Lane
 - [ ] Palace Theatre (theatre), Cambridge Circus
 - [ ] Playhouse Theatre (theatre), Northumberland Avenue
 - [ ] Prince of Wales Theatre (theatre), Coventry Street
 - [ ] Queen's Theatre (theatre), Shaftesbury Avenue
-- [ ] Royal Opera House (theatre), Bow Street
 - [ ] Savoy Theatre (theatre), Strand
 - [ ] Shaftesbury Theatre (theatre), Shaftesbury Avenue
 - [ ] St Martin's Theatre (theatre), West Street
@@ -84,7 +72,6 @@ Rule constants: 165. Documented 8, not yet checked 144, stand-in 13.
 - [ ] Strand Theatre (theatre), Aldwych
 - [ ] Theatre Royal Drury Lane (theatre), Catherine Street
 - [ ] Vaudeville Theatre (theatre), Strand
-- [ ] Winter Garden Theatre (theatre), Drury Lane
 - [ ] Wyndham's Theatre (theatre), Charing Cross Road
 - [ ] Aldwych Underground Station (tube station), Strand
 - [ ] Charing Cross Underground Station (tube station), Victoria Embankment
@@ -285,14 +272,27 @@ Rule constants: 165. Documented 8, not yet checked 144, stand-in 13.
 ## The 1927 pub list after the audit of 1 December 2026
 
 - [x] Letter D and letter P page tails read in full. Five pubs added.
-- [x] A second, independent reading agrees with the pack on all 113 pubs (`python tools/audit_pubs.py`).
+- [x] A second, independent reading of the transcription agrees with the pack on all 113 pubs taken from it (`python tools/audit_pubs.py`).
 - [ ] The source is a transcription, not the printed directory, and it has slips of its own: three entries had lost their district number and four had spelling mistakes. Check the list against a scan of the printed 1927 directory once one is bought.
 - [ ] Not in the transcription under these names: the Coal Hole (Strand), the Devereux (Devereux Court), the Ship & Shovell (Craven Passage) and the Round House (Garrick Street). From general knowledge they stood in 1927, perhaps under other names or another trade heading. Look for them in the printed directory.
-- [ ] The pub list has still to be checked against the printed 1927 directory.
+
+## The pack against the printed 1927 street directory (`python tools/confirm.py`)
+
+- [x] 45 of 114 pubs found on the pages read so far, 15 of them at high zoom. Sign and number agree for 44.
+- [ ] 69 pubs are on streets not yet read, or not yet found on their street.
+- [ ] 30 pubs and 37 other premises were read at low zoom only. Re-read each at high zoom; nothing is raised to 'documented' on a low-zoom reading.
+- [x] 13 other premises found by name at high zoom and raised from 'not yet checked' to 'documented'.
+- [x] Globe Tavern, 37 Bow street WC2: licensee corrected from the printed page to Benjamin Foley (the transcription has Benjamin Roley).
+- [x] Horse & Groom, 22 Whitcomb street WC2: added from the printed page; it is missing from the transcription.
+- [x] Horse & Groom, 25 Whetstone park WC2: licensee corrected from the printed page to Hugh Algernon Dowding (the transcription has Mrs Mary Eklizh Garrod).
+- [ ] Freemasons Arms, 81 & 82 Long acre WC2: sign and number agree. The list has 'Modern Inns & Taverns Ltd', the page prints 'Levy & Franks Ltd'.
+- [ ] Kings Head, 264 Strand WC2: number agrees; the street section prints it as Carrs' Restaurant, not under its sign. The list has 'Carrs (London) Ltd', the page prints 'Carrs' (London) Ltd'.
+- [ ] The Horse & Groom finding shows the transcription can run two houses of one sign together. Every sign that occurs more than once in London is at risk; the only cure is the printed page.
+- [ ] Morley's Hotel was in the pack from memory. The 1927 page prints 'Union of South Africa' at the head of the east side of Trafalgar square and no hotel, so the pack now follows the page. When the hotel closed is not known here.
 
 ## Where things stand: doors still placed from memory
 
-47 premises could not be placed from the map. In the check of 1 December 2026 (`docs/position_check.md`) such doors were 16 to 162 metres out. Each needs its street read in the printed directory, or a period map.
+41 premises could not be placed from the map. In the check of 1 December 2026 (`docs/position_check.md`) such doors were 16 to 162 metres out. Each needs its street read in the printed directory, or a period map.
 
 - [ ] Dining rooms, Bedfordbury (placeholder) (cafe), Bedfordbury
 - [ ] Dining rooms, Covent Garden (placeholder) (cafe), Covent Garden
@@ -304,12 +304,10 @@ Rule constants: 165. Documented 8, not yet checked 144, stand-in 13.
 - [ ] Dining rooms, Strand (placeholder) (cafe), Strand
 - [ ] Coffee stall, Charing Cross (placeholder) (coffee stall), Strand
 - [ ] Coffee stall, Covent Garden (placeholder) (coffee stall), Covent Garden
-- [ ] Lyons Corner House, Coventry Street (corner house), Coventry Street
-- [ ] Peabody Buildings, Bedfordbury (dwelling), Bedfordbury
 - [ ] Peabody Buildings, Wild Street (dwelling), Wild Street
 - [ ] Charing Cross Hospital (hospital), Agar Street
 - [ ] Bruce House (London County Council lodging house) (lodging house), Kemble Street
-- [ ] Odhams Press (press), Long Acre
+- [ ] Bush House (office), Aldwych
 - [ ] Bedford (pub), 4 Southampton buildings WC2
 - [ ] Brown Bear (pub), 65 Broad street, Bloomsbury WC2
 - [ ] Bunch of Grapes (pub), 29 Little Earl street WC2
@@ -317,7 +315,6 @@ Rule constants: 165. Documented 8, not yet checked 144, stand-in 13.
 - [ ] Craven Arms (pub), Craven passage, Strand WC2
 - [ ] Excelsior (pub), 153 Charing Cross road WC2
 - [ ] George (pub), George court, Strand WC2
-- [ ] Grapes (pub), 1 Bow street, Covent garden WC2
 - [ ] Horse & Groom (pub), 25 Whetstone park WC2
 - [ ] Kingsway Tavern (pub), 51 Market street WC2
 - [ ] Newton Arms (pub), 31 Newton Street, High Holborn WC2
@@ -334,18 +331,15 @@ Rule constants: 165. Documented 8, not yet checked 144, stand-in 13.
 - [ ] St Martin-in-the-Fields crypt shelter (shelter), Trafalgar Square
 - [ ] Foyles (shop), Charing Cross Road
 - [ ] Moss Bros (shop), King Street
-- [ ] Stanfords (shop), Long Acre
 - [ ] Daly's Theatre (theatre), Cranbourn Street
-- [ ] Duke of York's Theatre (theatre), St Martin's Lane
 - [ ] Kingsway Theatre (theatre), Great Queen Street
 - [ ] Little Theatre (theatre), John Street, Adelphi
-- [ ] Shaftesbury Theatre (theatre), Shaftesbury Avenue
 - [ ] Trafalgar Square Underground Station (tube station), Trafalgar Square
 
 ## The 1927 street directory
 
-- [ ] Second reading at high zoom of the 9 streets read so far (Chandos street, Charing Cross road, Savoy court, Savoy hill, Savoy street, St Martin's street, Strand, Whetstone park, Whitcomb street). They were read once at low zoom, and a zoomed check of one line found two slips in it.
-- [ ] Streets with premises in the pack still to read: 80.
+- [ ] Second reading at high zoom of the 21 streets read so far (Bedford street, Bedfordbury, Bow street, Chandos street, Charing Cross road, Covent garden, Coventry street, Drury lane, Long acre, Savoy court, Savoy hill, Savoy street, Shaftesbury avenue, St Martin's lane, St Martin's place, St Martin's street, Strand, Tower street, Trafalgar square, Whetstone park, Whitcomb street). They were read once at low zoom, and a zoomed check of one line found two slips in it.
+- [ ] Streets with premises in the pack still to read: 69.
 - [ ] The publicans are now the licensees the transcribed pub list names, where it names a person. Their names are as transcribed, slips included (one reads 'Mary Eklizh'); check each against the printed page.
 - [ ] A person named at more than one house is taken to be one person if first name and surname match (William H. and William Henry Hislop). That is an assumption.
 - [ ] Occupiers of other premises on the streets read are recorded but not yet people in the simulation.
@@ -387,7 +381,7 @@ Rule constants: 165. Documented 8, not yet checked 144, stand-in 13.
 - [ ] Shaftesbury Theatre: deliberately not matched to today's place of that name
 - [ ] Waldorf Hotel: taken to be the same building as today's The Waldorf Hilton, London
 - [ ] Charing Cross Hotel: taken to be the same building as today's The Clermont
-- [ ] Morley's Hotel: taken to be the same site as today's South Africa House
+- [ ] Union of South Africa: taken to be the same site as today's South Africa House
 - [ ] Grand Hotel: taken to be the same site as today's Grand Buildings
 - [ ] Kettner's: taken to be the same building as today's Kettner's
 - [ ] The Ivy: taken to be the same building as today's The Ivy

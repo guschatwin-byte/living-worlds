@@ -68,3 +68,31 @@ Total: 105 + 5 + 3 = 113.
 
 The saved pages are kept outside the repo. Licensee names are dropped while
 parsing and appear nowhere in the repo or its reports.
+
+## What the printed street pages added (night of 1 December 2026)
+
+The audit above compares two readings of the same transcription, so it cannot catch a slip the
+transcription itself made. Reading the printed 1927 street directory does. `python tools/confirm.py`
+looks each pub up on the street pages read so far and writes `packs/wc2_1927/seen_in_print.csv`.
+
+After 21 streets: 45 of the pack's pubs found on the printed page, sign and number agreeing for 44
+(the forty-fifth, 264 Strand, is printed as Carrs' Restaurant under the same owner). 15 of the 45
+were read at high zoom; the other 30 wait for a second reading.
+
+Three things the page changed, each read at high zoom (250 dpi or more):
+
+| Printed page | Transcription | What was done |
+|---|---|---|
+| p.683, Whetstone park: "25 Horse & Groom, Hugh Algernon Dowding" | "Horse & Groom, Mrs Mary Eklizh Garrod, 25 Whetstone park WC2" | Licensee changed to Hugh Algernon Dowding. The transcription's version is kept beside it. |
+| p.683, Whitcomb street, east side, between St Martin's street and Orange street: "22 Horse & Groom, Mrs. E. Mry. Garrod" | No such house | Pub added (114 in all), sourced to the street directory. My inference: the transcription ran two neighbouring Horse & Groom lines together, keeping one house's address and the other's licensee. |
+| p.156, Bow street: "37 Globe tavern, Benjamin Foley" | "Globe Tavern, Benjamin Roley, 37 Bow street WC2" | Licensee changed to Benjamin Foley. Read twice, at 250 and 420 dpi; the first letter reads as F both times. |
+
+Not settled: p.435 prints "81 & 82 Freemason's Arms, Levy & Franks Ltd"; the transcription has
+Modern Inns & Taverns Ltd. Both are firms, so nobody in the simulation changes. The pack keeps the
+transcription's version with a note.
+
+One slip of my own was caught the same way: a low-zoom reading of p.582 had "Knewland Bros" at the
+Horse & Dolphin; at 420 dpi it is "Knowland Bros", as the transcription says.
+
+What this means for the other 69 pubs: any sign that occurs more than once in London could have been
+run together in the same way. Only the printed page settles it.
