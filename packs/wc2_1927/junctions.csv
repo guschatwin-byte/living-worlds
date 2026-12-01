@@ -1,54 +1,2032 @@
 id,name,lat,lon
-J01,Charing Cross (Trafalgar Square south),51.5073,-0.1277
-J02,Strand / Duncannon Street,51.5083,-0.1256
-J03,Strand / Villiers Street (Charing Cross Station),51.5086,-0.1242
-J04,Villiers Street / Embankment,51.5072,-0.1226
-J05,Strand / Bedford Street / Adam Street,51.5097,-0.1231
-J06,Strand / Southampton Street,51.5103,-0.1219
-J07,Strand / Savoy Court / Burleigh Street,51.5107,-0.1207
-J08,Strand / Wellington Street / Lancaster Place,51.5113,-0.1193
-J09,Savoy Hill,51.5101,-0.1198
-J10,Strand / Aldwych west (Somerset House),51.5118,-0.1176
-J11,Aldwych / Kingsway,51.5131,-0.1171
-J12,Strand / Aldwych east (St Clement Danes),51.5131,-0.1141
-J13,Kingsway / Great Queen Street,51.5153,-0.1194
-J14,Kingsway / High Holborn (Holborn Station),51.5174,-0.1200
-J15,Drury Lane / Long Acre / Great Queen Street,51.5148,-0.1217
-J16,Long Acre / Bow Street / Endell Street,51.5139,-0.1232
-J17,Long Acre / James Street (Covent Garden Station),51.5130,-0.1243
-J18,Long Acre / St Martin's Lane / Garrick Street / Cranbourn Street,51.5119,-0.1270
-J19,Charing Cross Road / Cranbourn Street (Leicester Square Station),51.5113,-0.1282
-J20,Leicester Square,51.5104,-0.1301
-J21,Coventry Street / Wardour Street / Whitcomb Street,51.5104,-0.1322
-J22,Piccadilly Circus,51.5100,-0.1345
-J23,Cambridge Circus,51.5132,-0.1288
-J24,Seven Dials,51.5137,-0.1270
-J25,St Giles Circus,51.5162,-0.1306
-J26,Covent Garden Piazza,51.5120,-0.1228
-J27,King Street / Bedford Street / Garrick Street / New Row,51.5116,-0.1250
-J28,Bow Street / Russell Street,51.5130,-0.1222
-J29,Drury Lane / Russell Street / Catherine Street,51.5133,-0.1203
-J30,Aldwych / Catherine Street,51.5122,-0.1195
-J31,Wellington Street / Exeter Street / Tavistock Street,51.5119,-0.1207
-J32,Southampton Street / Maiden Lane / Henrietta Street,51.5112,-0.1226
-J33,Maiden Lane / Bedford Street,51.5106,-0.1241
-J34,Chandos Street / Agar Street / Bedfordbury,51.5097,-0.1253
-J35,St Martin's Lane / St Martin's Place,51.5090,-0.1267
-J36,St Martin's Lane / New Row,51.5109,-0.1269
-J37,Charing Cross Road / Irving Street / Bear Street,51.5101,-0.1287
-J38,Drury Lane / Kemble Street,51.5139,-0.1209
-J39,Drury Lane / Aldwych,51.5128,-0.1184
-J40,Shaftesbury Avenue / Wardour Street,51.5116,-0.1328
-J41,Old Compton Street / Wardour Street,51.5128,-0.1337
-J42,Charing Cross Road / Old Compton Street,51.5137,-0.1296
-J43,Soho Square,51.5154,-0.1322
-J44,Oxford Street / Wardour Street,51.5160,-0.1352
-J45,High Holborn / Shaftesbury Avenue / Endell Street (Broad Street),51.5160,-0.1256
-J46,Drury Lane / High Holborn,51.5165,-0.1232
-J47,Lincoln's Inn Fields (west side),51.5158,-0.1176
-J48,Northumberland Avenue / Northumberland Street / Craven Street,51.5071,-0.1254
-J49,Victoria Embankment / Waterloo Bridge,51.5103,-0.1185
-J50,Strand / Fleet Street (Law Courts and Temple Bar),51.5137,-0.1118
-J51,Kingsway / Kemble Street,51.5142,-0.1188
-J52,Old Compton Street / Frith Street,51.5133,-0.1315
-J53,Chancery Lane / High Holborn,51.5180,-0.1119
+n104315,Gray's Inn Road / High Holborn / Holborn,51.518176,-0.111381
+n107322,Oxford Street / Rathbone Place / Soho Street,51.516246,-0.132866
+n107324,Soho Square / Soho Street,51.515651,-0.132443
+n107325,Soho Square,51.515536,-0.132880
+n107326,Carlisle Street / Soho Square,51.515148,-0.132727
+n107327,Soho Square,51.514873,-0.132535
+n107328,Frith Street / Soho Square,51.514831,-0.132348
+n107697,Aldwych / Arundel Street / Strand,51.512774,-0.114520
+n107698,Arundel Street / Temple Place,51.511288,-0.113685
+n107708,Milford Lane / Strand,51.512914,-0.113761
+n107714,Surrey Street,51.512355,-0.115684
+n107715,Exeter Street / Savoy Court / Strand,51.510579,-0.121069
+n107716,Savoy Street / Strand,51.511077,-0.119718
+n107769,Great Scotland Yard / Northumberland Avenue,51.506965,-0.124905
+n107774,Charing Cross / Trafalgar Square,51.507548,-0.127827
+n107780,Northumberland Street / Strand,51.507990,-0.126498
+n107786,Charing Cross Road,51.510257,-0.128314
+n107790,Charing Cross Road / Cranbourn Street,51.511322,-0.128389
+n107791,Charing Cross Road / Great Newport Street,51.511856,-0.128380
+n107792,Charing Cross Road / Shaftesbury Avenue,51.513254,-0.129123
+n107793,Lisle Street / Wardour Street,51.511044,-0.131853
+n107795,Leicester Court / Lisle Street / Little Newport Street,51.511746,-0.129385
+n107796,Pall Mall / Waterloo Place,51.507238,-0.132375
+n107797,Haymarket / Norris Street / Panton Street,51.509232,-0.132404
+n107799,Coventry Street / Oxendon Street,51.510293,-0.132268
+n107800,Coventry Street / Rupert Street,51.510311,-0.132160
+n107801,Oxendon Street / Panton Street,51.509562,-0.131599
+n107802,Charles II Street / Haymarket,51.508483,-0.131746
+n107803,Gerrard Place / Newport Place,51.512241,-0.129842
+n107805,Greek Street / Shaftesbury Avenue,51.512760,-0.129968
+n107806,Frith Street / Shaftesbury Avenue,51.512481,-0.130718
+n107807,Dean Street / Macclesfield Street / Shaftesbury Avenue,51.512205,-0.131488
+n107809,Rupert Street / Shaftesbury Avenue,51.511496,-0.133050
+n107812,Archer Street / Great Windmill Street / Ham Yard,51.511393,-0.134328
+n107813,Denman Street / Great Windmill Street,51.510710,-0.133945
+n107816,Charles II Street / Regent Street St James's / Waterloo Place,51.507949,-0.133226
+n107818,Piccadilly / Piccadilly Circus / Regent Street St James's,51.509730,-0.134773
+n107820,Denman Street / Sherwood Street,51.510731,-0.135551
+n107823,Charing Cross Road / Goslett Yard,51.515295,-0.130069
+n107828,Drury Lane / High Holborn / Museum Street,51.516258,-0.124435
+n107829,High Holborn / New Oxford Street,51.517287,-0.122404
+n107830,High Holborn / Kingsway / Southampton Row,51.517617,-0.120458
+n107831,Bloomsbury Street / New Oxford Street / Shaftesbury Avenue,51.516913,-0.126891
+n107852,Great Russell Street / Museum Street,51.518229,-0.126156
+n107853,Bloomsbury Street / Great Russell Street,51.517807,-0.127626
+n108062,Oxford Street / Wardour Street,51.515919,-0.135861
+n108065,Shaftesbury Avenue / Stacey Street,51.513959,-0.128200
+n108400,Fisher Street / Southampton Row,51.518316,-0.120606
+n108895,Aldwych / Catherine Street,51.512087,-0.118934
+n108896,Aldwych / Drury Lane,51.512934,-0.118126
+n108899,Kingsway / Portugal Street,51.514178,-0.118005
+n108901,High Holborn / Procter Street,51.517706,-0.119178
+n108902,High Holborn / Red Lion Street,51.517985,-0.116470
+n108903,Chancery Lane / High Holborn,51.518255,-0.113802
+n109625,Cockspur Street / Pall Mall,51.507639,-0.131129
+n109634,Whitehall Court / Whitehall Place,51.506257,-0.124327
+n109836,Bow Street / Russell Street / Wellington Street,51.512667,-0.121208
+n109838,Adam Street / Strand,51.509978,-0.122576
+n194250,Charlotte Street / Windmill Street,51.518470,-0.134741
+n255576,Carlisle Street / Dean Street,51.514977,-0.133367
+n255578,Eastcastle Street / Newman Street,51.517117,-0.135333
+n9475243,India Place / Montreal Place,51.512233,-0.118101
+n9475518,Drury Lane / Kemble Street / Russell Street,51.513712,-0.120075
+n9475520,Gate Street / Lincoln's Inn Fields / Remnant Street,51.516622,-0.118638
+n9475528,Great Queen Street / Newton Street,51.515873,-0.120508
+n9512908,Bedford Court / Bedford Street / Henrietta Street,51.510757,-0.124476
+n9512915,Coventry Street / Swiss Court / Wardour Street,51.510433,-0.131465
+n9512922,Pall Mall East / Whitcomb Street,51.508158,-0.129766
+n9512924,Shaftesbury Avenue / Wardour Street,51.511810,-0.132424
+n9512925,Old Compton Street / Tisbury Court / Wardour Street,51.512470,-0.133136
+n9512926,Broadwick Street / Wardour Street,51.514094,-0.134438
+n9512927,Rupert Street / Tisbury Court,51.512231,-0.133650
+n9512928,Berwick Street / Peter Street / Walker's Court,51.512788,-0.134171
+n9512930,Berwick Street / Broadwick Street,51.513858,-0.135140
+n9512933,Bateman Street / Dean Street,51.513754,-0.132542
+n9512935,Dean Street / Old Compton Street,51.512927,-0.131976
+n9512937,Frith Street / Old Compton Street,51.513195,-0.131230
+n9512939,Greek Street / Old Compton Street,51.513482,-0.130480
+n9512940,Slingsby Place,51.512618,-0.127019
+n9513010,Long Acre / Neal Street,51.513261,-0.124076
+n9513062,Monmouth Street / Tower Street,51.512929,-0.127157
+n9515368,Savoy Court,51.510218,-0.120672
+n9515370,Maiden Lane / Southampton Street,51.511085,-0.122184
+n9515377,Adam Street / John Adam Street,51.509582,-0.122080
+n9515379,Carting Lane,51.510188,-0.121175
+n9515387,Bedford Street / Strand,51.509629,-0.123360
+n9515388,Durham House Street / Strand,51.509743,-0.123115
+n9521011,Berners Mews / Berners Place / Eastcastle Street,51.517013,-0.135904
+n9521022,Hollen Street / Noel Street / Wardour Street,51.515305,-0.135406
+n9521035,Great Chapel Street / Newman Street / Oxford Street,51.516070,-0.134645
+n9789808,Jermyn Street / Regent Street St James's,51.509229,-0.134306
+n9789818,Charles II Street / St James's Square,51.507474,-0.134554
+n9789820,Duke of York Street / St James's Square,51.507688,-0.135705
+n9789823,St James's Square,51.506528,-0.135580
+n9791152,Berwick Street / D'Arblay Street,51.514678,-0.135820
+n9791153,D'Arblay Street / Wardour Street,51.514911,-0.135085
+n9791482,Great Russell Street / Hanway Street / Tottenham Court Road,51.517085,-0.130781
+n10572785,Chancery Lane / Southampton Buildings,51.517015,-0.112802
+n10572786,Carey Street / Chancery Lane,51.515259,-0.111535
+n10574746,Catherine Street / Tavistock Street,51.512402,-0.119888
+n10574748,Charing Cross Road / Irving Street,51.509866,-0.128042
+n10574749,Bedfordbury / Chandos Place,51.509827,-0.125450
+n10574891,Monmouth Street / Shaftesbury Avenue,51.515134,-0.126964
+n13250138,Earnshaw Street / New Oxford Street,51.516601,-0.128934
+n13355224,Betterton Street / Drury Lane,51.515360,-0.123198
+n14727249,Gilbert Place / Museum Street,51.517925,-0.125770
+n14727254,Bury Place / Gilbert Place,51.518488,-0.124393
+n14791174,Adeline Place / Bedford Square,51.518248,-0.130437
+n14791182,Bedford Avenue / Bloomsbury Street,51.518558,-0.128379
+n14791186,Adeline Place / Bedford Avenue,51.517850,-0.130069
+n14791188,Tottenham Court Road,51.518559,-0.132221
+n14791190,Bedford Avenue / Morwell Street,51.517651,-0.130601
+n14791193,Adeline Place / Great Russell Street,51.517349,-0.129641
+n21554363,Mercer Street / Shaftesbury Avenue,51.514281,-0.127824
+n21554364,Mercer Street / Shelton Street,51.513297,-0.126354
+n21554368,Coptic Street / New Oxford Street,51.517049,-0.125862
+n21563009,Gate Street / Whetstone Park,51.516864,-0.118815
+n21563698,Carey Street,51.514637,-0.114729
+n21564825,Carey Street / Serle Street,51.514831,-0.113846
+n21578454,Clifford's Inn Passage,51.514586,-0.111239
+n21583341,Old Square / Stone Buildings,51.517003,-0.113523
+n21583361,Carey Street / Star Yard,51.515152,-0.112273
+n21583363,Bell Yard,51.514029,-0.111766
+n21583366,Fleet Street / Middle Temple Lane,51.513754,-0.111545
+n21590614,Star Yard,51.515678,-0.112556
+n21590615,Bishop's Court / Star Yard,51.515882,-0.112680
+n21590630,Kingsway / Parker Street,51.516648,-0.119804
+n21590631,Gate Street / Kingsway,51.517148,-0.120056
+n21590632,Gate Street / Little Turnstile,51.517223,-0.119131
+n21645238,Charing Cross Road / Old Compton Street,51.513868,-0.129515
+n21665000,Bateman Street / Frith Street,51.513998,-0.131767
+n21665006,Greek Street / Manette Street,51.514600,-0.131249
+n21665008,Manette Street / Orange Yard,51.514797,-0.130380
+n21665009,Orange Yard,51.514952,-0.130462
+n21665026,Falconberg Mews,51.516091,-0.131284
+n21665031,Moor Street / Romilly Street,51.513480,-0.129585
+n21665080,Falconberg Mews / Soho Place / Sutton Row,51.515624,-0.130982
+n21665081,Charing Cross Road / Manette Street,51.514896,-0.129887
+n21665114,Meard Street,51.513294,-0.132974
+n21665118,Moor Street,51.513471,-0.129431
+n21665130,Denmark Place / St Giles Square,51.515803,-0.129075
+n21665132,Earnshaw Street / St Giles High Street,51.515597,-0.128378
+n21665133,St Giles High Street,51.515580,-0.127922
+n21665135,New Compton Street / St Giles High Street,51.515601,-0.127442
+n21665140,Denmark Street / Flitcroft Street,51.515512,-0.128932
+n21665141,Denmark Street / St Giles High Street / St Giles Square,51.515600,-0.128689
+n21665247,Coptic Street / Little Russell Street,51.517480,-0.126224
+n21665248,Little Russell Street / Museum Street,51.517742,-0.125574
+n21665319,Carlisle Street,51.514818,-0.133979
+n21665360,Gerrard Street / Macclesfield Street,51.511772,-0.131138
+n21665361,Dansey Place / Horse and Dolphin Yard / Macclesfield Street,51.512005,-0.131324
+n21665367,Gerrard Place / Gerrard Street,51.512172,-0.130026
+n21665377,Lisle Street,51.511684,-0.129898
+n21665384,Leicester Court,51.511222,-0.129209
+n21665390,Richmond Buildings / Richmond Mews,51.514109,-0.133617
+n21665577,Dean Street / Romilly Street,51.512579,-0.131772
+n21665578,Frith Street / Romilly Street,51.512865,-0.130979
+n21665580,Charing Cross Road / Moor Street,51.513505,-0.129265
+n21665581,Gerrard Place / Shaftesbury Avenue,51.512596,-0.130406
+n21665582,Gerrard Street / Wardour Street,51.511406,-0.132119
+n21665583,Newport Court / Newport Place,51.511969,-0.129555
+n21665584,Cranbourn Street / Leicester Court,51.511142,-0.129164
+n21665585,Charing Cross Road / Little Newport Street,51.511690,-0.128371
+n21665586,Oxford Street,51.516131,-0.134048
+n21665588,High Holborn / Shaftesbury Avenue / St Giles High Street,51.515679,-0.126677
+n21665589,Charing Cross Road / Denmark Street,51.515061,-0.129966
+n21665590,Bloomsbury Way / Museum Street,51.517260,-0.125045
+n21665712,Leicester Square / Panton Street,51.509943,-0.130421
+n21665713,Leicester Square / St Martin's Street,51.509988,-0.130104
+n21665714,Orange Street / St Martin's Street,51.509480,-0.129954
+n21665716,Irving Street / Leicester Square,51.510025,-0.129518
+n21665719,Charing Cross Road / Irving Street,51.509869,-0.128446
+n21665745,Bear Street / Cranbourn Alley,51.510927,-0.128705
+n21665755,Trafalgar Square,51.507537,-0.128604
+n21665775,St Martin's Street,51.508902,-0.129831
+n21665859,Orange Street,51.509538,-0.128577
+n21665863,Charing Cross Road / Orange Street,51.509588,-0.128455
+n21665909,Leicester Square / Leicester Street / Swiss Court,51.510595,-0.130894
+n21665910,Cranbourn Street / Leicester Square,51.510985,-0.129664
+n21665911,Bear Street / Cranbourn Street,51.511048,-0.129504
+n21665912,Bear Street / Charing Cross Road,51.510888,-0.128413
+n21665938,Great Chapel Street / Hollen Street,51.515588,-0.134394
+n21665945,Great Chapel Street / Sheraton Street,51.515055,-0.134123
+n21666010,Broadwick Street / Ingestre Place,51.513542,-0.135918
+n21666011,Broadwick Street / Hopkins Street,51.513668,-0.135533
+n21704017,Great Queen Street / Wild Street,51.514861,-0.121746
+n21990639,Keeley Street,51.515170,-0.119427
+n21990641,Kemble Street / Wild Street,51.514491,-0.119302
+n25257643,Coventry Street / Piccadilly Circus / Regent Street,51.510094,-0.134638
+n25375812,Bainbridge Street / Dyott Street / Streatham Street,51.517091,-0.127910
+n25375955,Bainbridge Street / New Oxford Street,51.516517,-0.129456
+n25375957,Dyott Street / New Oxford Street,51.516807,-0.127623
+n25375958,Dyott Street / Great Russell Street,51.517624,-0.128413
+n25375960,Bloomsbury Street / Streatham Street,51.517318,-0.127241
+n25375976,Bucknall Street / Dyott Street,51.516581,-0.127255
+n25376002,Bucknall Street / Shaftesbury Avenue,51.516677,-0.126687
+n25378117,Melbourne Place / Strand / Surrey Street,51.512453,-0.115932
+n25378119,Essex Street / Strand,51.513125,-0.113356
+n25378121,Essex Street,51.511917,-0.112195
+n25378123,Temple Place,51.511402,-0.112122
+n25378124,Temple Place / Victoria Embankment,51.511044,-0.112026
+n25378129,Middle Temple Lane,51.513606,-0.111497
+n25417426,Hanway Street / Oxford Street,51.516264,-0.132642
+n25417427,Hanway Street,51.516475,-0.132648
+n25417428,Hanway Place / Hanway Street,51.516664,-0.132530
+n25417431,Hanway Place,51.517147,-0.131691
+n25470678,Newton Street / Parker Street,51.516201,-0.120923
+n25470679,High Holborn / Newton Street,51.517388,-0.121861
+n25470680,Drury Lane / Parker Street,51.514979,-0.122615
+n25470681,Newton Street,51.516579,-0.121356
+n25470694,Drury Lane / Macklin Street,51.515458,-0.123346
+n25470697,Macklin Street / Stukeley Street,51.516279,-0.121960
+n25470835,Bury Place / Galen Place / Little Russell Street,51.518314,-0.124208
+n25470907,Galen Place,51.518479,-0.123827
+n25471086,Catherine Street / Russell Street,51.512823,-0.120883
+n25471089,Covent Garden / Russell Street,51.512255,-0.122127
+n25471098,Exeter Street / Wellington Street,51.511833,-0.119886
+n25471100,Burleigh Street / Exeter Street,51.511525,-0.120644
+n25471101,Exeter Street,51.511101,-0.121605
+n25471371,Drury Lane / Tavistock Street,51.513341,-0.119128
+n25471708,Bow Street,51.513577,-0.122626
+n25471710,Broad Court,51.513804,-0.122354
+n25471711,Broad Court / Crown Court,51.513929,-0.122210
+n25471712,Drury Lane,51.514390,-0.121662
+n25471729,Crown Court / Russell Street,51.513277,-0.120452
+n25472654,Coptic Street / Great Russell Street,51.518006,-0.126734
+n25472666,Coptic Street / Streatham Street,51.517628,-0.126344
+n25472672,Great Russell Street / Willoughby Street,51.517911,-0.127106
+n25472674,Streatham Street / Willoughby Street,51.517471,-0.126793
+n25472677,Aldwych / India Place,51.512459,-0.118724
+n25472757,Bloomsbury Way / Southampton Place,51.518449,-0.122274
+n25472758,High Holborn / Southampton Place,51.517485,-0.121258
+n25472759,Barter Street / Bury Place,51.517454,-0.123366
+n25472764,Barter Street / Bloomsbury Way,51.518060,-0.123169
+n25472766,Barter Street / Southampton Place,51.518080,-0.121873
+n25472769,Bury Place / New Oxford Street,51.517283,-0.123207
+n25472906,Catton Street / Procter Street,51.518316,-0.119264
+n25473291,Brewer Street / Lexington Street,51.511848,-0.134963
+n25473300,Brewer Street / Bridle Lane,51.511404,-0.135762
+n25473409,Ingestre Place / Silver Place,51.513111,-0.135589
+n25473423,Brewer Street / Rupert Street / Walker's Court,51.512397,-0.133829
+n25473424,Bourchier Street / Brewer Street / Wardour Street,51.512596,-0.133351
+n25474658,Savoy Street,51.510844,-0.119478
+n25474661,Savoy Hill / Savoy Street,51.510510,-0.119184
+n25474662,Savoy Hill / Savoy Steps,51.510333,-0.119788
+n25474664,Savoy Steps,51.510630,-0.120069
+n25474666,Carting Lane / Savoy Way,51.509914,-0.120824
+n25474676,Savoy Hill / Savoy Way,51.510195,-0.119927
+n25474750,Savoy Hill / Savoy Place,51.509724,-0.119490
+n25474751,Carting Lane / Savoy Place,51.509462,-0.120380
+n25474753,Lower Robert Street / Savoy Place,51.508524,-0.122419
+n25475069,Rupert Court / Wardour Street,51.511246,-0.132006
+n25475083,Rupert Court / Rupert Street,51.511056,-0.132735
+n25475484,Brewer Street / Great Pulteney Street,51.511602,-0.135398
+n25476001,Adam Street / Adelphi Terrace,51.509091,-0.121558
+n25476004,Adelphi Terrace / Robert Street,51.508732,-0.122370
+n25476014,George Court / John Adam Street / York Buildings,51.508939,-0.123442
+n25476020,John Adam Street / Villiers Street,51.508379,-0.124357
+n25476022,Durham House Street / John Adam Street,51.509040,-0.123220
+n25476025,Durham House Street,51.509256,-0.123502
+n25476026,Durham House Street,51.509562,-0.122962
+n25476036,York Buildings,51.508477,-0.122642
+n25476037,Lower Robert Street / York Buildings,51.508779,-0.123169
+n25476040,Savoy Place,51.508478,-0.122516
+n25476041,Buckingham Street,51.508191,-0.123049
+n25476042,York Place,51.508823,-0.124174
+n25476045,Villiers Street / York Place,51.508535,-0.124635
+n25476051,Embankment Place / Villiers Street,51.507374,-0.122670
+n25476053,Villiers Street / Watergate Walk,51.507807,-0.123354
+n25495441,Charlotte Street / Percy Street,51.518030,-0.134298
+n25496750,Southampton Buildings,51.517245,-0.112203
+n25496762,High Holborn / Southampton Buildings,51.518288,-0.112908
+n25496777,Chancery Lane,51.517705,-0.113475
+n25496779,Took's Court,51.516996,-0.111250
+n25496783,Cursitor Street / Took's Court,51.516480,-0.111153
+n25496784,Cursitor Street,51.516379,-0.111877
+n25496794,Holborn,51.518198,-0.111136
+n25496815,Chancery Lane / Chichester Rents,51.515888,-0.111874
+n25496829,Rolls Passage,51.516280,-0.111060
+n25496892,Charing Cross Road / Litchfield Street,51.512789,-0.128843
+n25496899,Upper St Martin's Lane / West Street,51.512677,-0.127129
+n25496931,Southampton Buildings / Staple Inn Buildings,51.517380,-0.111846
+n25497874,New Inn Passage,51.513618,-0.116348
+n25497908,Clement's Inn,51.513380,-0.114346
+n25497910,Clare Market / Portugal Street,51.514415,-0.117085
+n25497912,Clare Market,51.514395,-0.117019
+n25500120,Gresse Street / Stephen Mews,51.517674,-0.133518
+n25500123,Gresse Street / Stephen Street,51.517446,-0.133186
+n25500126,Stephen Mews / Stephen Street,51.517903,-0.132462
+n25500709,Stephen Street / Tottenham Court Road,51.518137,-0.131813
+n25500997,Bateman's Buildings / Soho Square,51.514937,-0.131933
+n25501016,Sheraton Street / Wardour Street,51.514802,-0.135001
+n25501065,Dean Street / Richmond Buildings,51.514296,-0.132912
+n25501184,Berwick Street / Livonia Street,51.514185,-0.135406
+n25502540,Duck Lane,51.513489,-0.134430
+n25502541,Broadwick Street / Duck Lane,51.513994,-0.134798
+n25502544,D'Arblay Street / Wardour Mews,51.514792,-0.135464
+n25502545,Wardour Mews,51.514214,-0.135000
+n25503706,Brownlow Street,51.518512,-0.114847
+n25503707,Brownlow Street / High Holborn,51.518178,-0.114723
+n25503718,Fisher Street,51.518398,-0.120208
+n25503720,Fisher Street,51.518487,-0.120039
+n25503723,Catton Street,51.518258,-0.119602
+n25503725,Catton Street / Southampton Row,51.518056,-0.120530
+n25504189,Charing Cross / Trafalgar Square,51.507570,-0.127710
+n25504190,Charing Cross / Trafalgar Square,51.507289,-0.128015
+n25504191,Charing Cross / The Mall,51.507163,-0.127765
+n25504193,Corner House Street / Northumberland Street,51.507588,-0.125883
+n25504194,Corner House Street / Craven Street,51.507832,-0.125542
+n25504195,Craven Passage / Craven Street,51.507488,-0.124872
+n25504196,Northumberland Street,51.507235,-0.125363
+n25504197,Craven Passage / The Arches,51.507668,-0.124591
+n25504198,The Arches / Villiers Street,51.508152,-0.123940
+n25504199,Northumberland Avenue / Northumberland Street,51.507068,-0.125464
+n25504200,Craven Street / Northumberland Avenue,51.506754,-0.123757
+n25504259,Craig's Court / Whitehall,51.506645,-0.127306
+n25504260,Craig's Court,51.506726,-0.126731
+n25504261,Craig's Court,51.506611,-0.126554
+n25504421,Great Scotland Yard / Scotland Place,51.506337,-0.125743
+n25507047,Spring Gardens,51.506434,-0.127871
+n25522907,Earlham Street / Neal Street,51.514002,-0.125185
+n25529874,New Compton Street,51.515422,-0.127457
+n25529877,New Compton Street / St. Giles Passage,51.514543,-0.128171
+n25529933,New Compton Street / Stacey Street,51.514277,-0.128516
+n25529938,Phoenix Street / Stacey Street,51.514521,-0.128719
+n25530033,Flitcroft Street,51.515164,-0.128794
+n25530034,Flitcroft Street,51.514975,-0.128847
+n25530036,Flitcroft Street / Stacey Street,51.514896,-0.129014
+n25530236,Charing Cross Road / Phoenix Street,51.514226,-0.129615
+n25530237,Charing Cross Road / Flitcroft Street,51.514499,-0.129725
+n25530312,Bucknall Street / Earnshaw Street,51.516037,-0.128650
+n25533116,Devereux Court / New Court,51.512786,-0.112391
+n25533129,Essex Street / Little Essex Street,51.512630,-0.112824
+n25533132,Little Essex Street / Milford Lane,51.512438,-0.113332
+n25533170,Milford Lane,51.511811,-0.112544
+n25533174,Milford Lane,51.511775,-0.112504
+n25533180,Milford Lane,51.511794,-0.112091
+n25533203,Surrey Street / Temple Place,51.511016,-0.114938
+n25533211,Strand Lane / Temple Place,51.510936,-0.115258
+n25533217,Temple Place,51.510829,-0.115359
+n25533292,Shelton Street,51.512963,-0.126908
+n25533321,Conduit Court / Long Acre / Slingsby Place,51.512312,-0.125840
+n25533328,Conduit Court / Floral Street,51.511956,-0.125435
+n25533330,Floral Street / Lazenby Court,51.511897,-0.125693
+n25533435,Banbury Court / Floral Street,51.512204,-0.124844
+n25533436,Floral Street / Langley Court,51.512468,-0.124343
+n25533437,Bow Street / Floral Street,51.513509,-0.122442
+n25533438,Floral Street / James Street,51.512814,-0.123719
+n25533439,Floral Street / Hanover Place,51.513204,-0.123003
+n25533506,Tower Court / Tower Street,51.513116,-0.127568
+n25533578,May's Court / St Martin's Lane,51.510220,-0.126915
+n25533580,Bedford Court,51.510516,-0.125021
+n25533605,King Street,51.511937,-0.123833
+n25533613,Covent Garden / James Street,51.512257,-0.123100
+n25533621,Covent Garden,51.512537,-0.122470
+n25544113,Bedford Court / Bedfordbury,51.510439,-0.125701
+n25544114,Bedfordbury / May's Court,51.510333,-0.125680
+n25544115,St Martin's Lane / St Martin's Place / William IV Street,51.509504,-0.126941
+n25544116,Brydges Place,51.509714,-0.126815
+n25544119,Adelaide Street / Chandos Place / William IV Street,51.509490,-0.125896
+n25544120,Adelaide Street,51.509146,-0.125878
+n25544123,Bedford Street / Inigo Place,51.511055,-0.124806
+n25544126,Floral Street / Rose Street,51.511771,-0.126026
+n25544127,Floral Street / Garrick Street,51.511576,-0.126238
+n25544128,Lazenby Court / Rose Street,51.511659,-0.125654
+n25544130,Garrick Street / Rose Street,51.511406,-0.125586
+n25544131,Long Acre / Rose Street,51.512149,-0.126220
+n25544134,Floral Street,51.511979,-0.125255
+n25544135,Langley Court / Langley Street / Long Acre,51.512862,-0.124795
+n25544136,Langley Street / Shelton Street,51.513560,-0.125755
+n25544138,Long Acre / Mercer Street,51.512544,-0.125377
+n25544143,Earlham Street / Tower Street,51.513576,-0.128157
+n25607360,Carlton House Terrace / Waterloo Place,51.506364,-0.131937
+n25620550,Warwick House Street,51.507193,-0.131215
+n25736633,Old Brewer's Yard / Shelton Street,51.513794,-0.125196
+n26241038,Regent Street,51.509860,-0.135991
+n26559362,Oxendon Street / Whitcomb Court,51.509840,-0.131872
+n26559368,Norris Street / St James's Market,51.508981,-0.133128
+n26559369,St James's Market,51.509255,-0.133376
+n26559371,Jermyn Street / St James's Market,51.509484,-0.133591
+n26559581,Haymarket / Orange Street,51.508829,-0.132051
+n26559582,Orange Street / Oxendon Street,51.509154,-0.131197
+n26559616,Carlton Street / St Alban's Street / St James's Market,51.508823,-0.133057
+n26559618,Charles II Street / St Alban's Street,51.508211,-0.132477
+n26559620,Carlton Street / Regent Street St James's,51.508589,-0.133746
+n26559655,St Martin's Street / Whitcomb Street,51.508824,-0.130250
+n26573136,Charing Cross Road / St Martin's Court,51.510967,-0.128406
+n26573143,St Martin's Court,51.510969,-0.127795
+n26573147,St Martin's Court,51.511243,-0.127795
+n26573667,Cockspur Street / Pall Mall East / Suffolk Street,51.507953,-0.130310
+n26573670,Haymarket,51.507900,-0.131222
+n26573672,Suffolk Place / Suffolk Street,51.508339,-0.130626
+n26573673,Suffolk Street,51.508838,-0.131044
+n26582693,Cecil Court / Charing Cross Road,51.510713,-0.128404
+n26582694,Cecil Court / St Martin's Lane,51.510742,-0.126945
+n26630790,Carlton House Terrace,51.507064,-0.129959
+n26630792,Spring Gardens / The Mall,51.506395,-0.129486
+n26630839,Haymarket / Pall Mall / Pall Mall East,51.507756,-0.130966
+n26631965,Cranbourn Alley / Cranbourn Street,51.511224,-0.128853
+n26651413,Babmaes Street / Eagle Place / Jermyn Street,51.508904,-0.135281
+n26652351,Great Windmill Street / Smith's Court,51.511604,-0.134573
+n26652357,Smith's Court,51.511312,-0.135146
+n26652362,Denman Place / Ham Yard,51.511222,-0.134664
+n26671717,Charing Cross,51.507446,-0.127996
+n26671718,Charing Cross / Northumberland Avenue,51.507302,-0.127341
+n26671719,Charing Cross / The Mall,51.507275,-0.128006
+n26671720,Trafalgar Square,51.507517,-0.128227
+n26671724,Cockspur Street / Spring Gardens / Trafalgar Square,51.507511,-0.129000
+n26671730,Cockspur Court / Spring Gardens,51.507144,-0.129089
+n26671734,Cockspur Court,51.507288,-0.130220
+n26699537,Dansey Place / Wardour Street,51.511631,-0.132292
+n26699540,Goslett Yard,51.515170,-0.130720
+n26699543,Rupert Street / Winnett Street,51.512023,-0.133446
+n26699544,Dean Street / Meard Street,51.513439,-0.132327
+n26699545,Wardour Street / Winnett Street,51.512319,-0.132959
+n26699549,Bourchier Street,51.512926,-0.132818
+n26699551,Bourchier Street / Dean Street,51.513230,-0.132184
+n26699559,High Holborn,51.515799,-0.126039
+n26699561,Grape Street / High Holborn,51.515966,-0.125416
+n26699563,West Central Street,51.516616,-0.125380
+n26699565,Dyott Street / Shaftesbury Avenue,51.515886,-0.126534
+n26745375,open ground,51.516152,-0.126281
+n26745378,Shaftesbury Avenue,51.516295,-0.126232
+n26745380,Shaftesbury Avenue,51.516710,-0.126570
+n26745381,Shaftesbury Avenue,51.517006,-0.125883
+n26845543,Hopkins Street / Peter Street,51.512636,-0.134576
+n26845544,Hopkins Street / Ingestre Place,51.512896,-0.134845
+n26845545,Peter Street,51.512464,-0.135049
+n26845546,Hopkins Street / Kemps Court,51.513410,-0.135315
+n26845547,Berwick Street / Kemps Court,51.513566,-0.134887
+n26846357,Litchfield Street / West Street,51.512749,-0.127761
+n26846360,Tower Court,51.513477,-0.127373
+n26848675,Bucknall Street / Dyott Street,51.516519,-0.127172
+n26848680,Museum Street / West Central Street,51.516835,-0.124821
+n27345499,Southampton Street,51.510677,-0.121710
+n30939233,Stephen Mews,51.518138,-0.132780
+n30939234,Hanway Place / Hanway Street,51.516932,-0.131466
+n30939235,Hanway Place,51.517191,-0.131737
+n33141175,Strand,51.513576,-0.112514
+n33141178,Chancery Lane / Fleet Street,51.513825,-0.111054
+n82710879,Newman Passage / Newman Street,51.517915,-0.135867
+n82710880,Newman Passage,51.518028,-0.135366
+n82710881,Newman Passage,51.517596,-0.134925
+n255747713,Portugal Street / St Clement's Lane,51.514548,-0.116914
+n255747716,John Watkins Plaza,51.514580,-0.116133
+n255747728,Sheffield Street,51.514497,-0.117514
+n255747733,Portugal Street / St Clement's Lane,51.514517,-0.116957
+n255747910,open ground,51.514476,-0.117405
+n255747912,open ground,51.514576,-0.117358
+n255747917,open ground,51.514453,-0.117172
+n255747933,open ground,51.514840,-0.117212
+n255747935,open ground,51.514757,-0.117260
+n255747942,open ground,51.514628,-0.117329
+n256794570,Charing Cross / Whitehall,51.507163,-0.127737
+n256794571,Charing Cross / Whitehall,51.507254,-0.127413
+n256794572,Whitehall,51.506850,-0.127396
+n256794578,The Mall,51.506990,-0.128101
+n256794579,The Mall,51.507072,-0.128143
+n256794582,Trafalgar Square,51.507402,-0.128255
+n256794589,Strand / Trafalgar Square,51.507735,-0.127246
+n256794593,Strand / Trafalgar Square,51.507683,-0.127054
+n256794594,Strand,51.507571,-0.127158
+n264515752,Procter Street,51.517870,-0.119060
+n266558759,Bull Inn Court / Maiden Lane,51.510628,-0.123326
+n266559134,Lumley Court / Maiden Lane,51.510815,-0.122832
+n270108764,Devereux Court,51.512916,-0.112701
+n270108765,Devereux Court,51.512962,-0.112561
+n270109327,Elm Court / Fountain Court / Middle Temple Lane,51.512615,-0.111219
+n270110142,Middle Temple Lane / Pump Court,51.512869,-0.111338
+n270112539,Essex Court,51.512821,-0.111885
+n270112540,Brick Court / Middle Temple Lane,51.512947,-0.111365
+n270112542,New Court,51.512809,-0.112249
+n270112581,Garden Court,51.512336,-0.111914
+n270112583,Fountain Court / Garden Court,51.512386,-0.111951
+n280412704,Montreal Place / Strand,51.511837,-0.117687
+n281454947,Strand Underpass,51.510792,-0.118802
+n281454959,Aldwych / Kingsway,51.513157,-0.117541
+n281454961,Kemble Street / Kingsway,51.514724,-0.118606
+n281454963,Kingsway,51.513628,-0.117747
+n281454988,High Holborn,51.517691,-0.118967
+n281455009,Museum Street / New Oxford Street,51.517128,-0.124979
+n282569797,India Place,51.512356,-0.118442
+n298027445,open ground,51.511493,-0.119577
+n303585905,George Court,51.509220,-0.123822
+n317930325,Whetstone Park,51.517288,-0.117126
+n321255913,Outer Temple,51.513152,-0.112153
+n321255914,Outer Temple,51.513304,-0.112274
+n323258115,Old Square,51.516785,-0.113355
+n333719185,Berners Place,51.516383,-0.135479
+n338569568,Bell Yard / Carey Street,51.515147,-0.112307
+n338575321,Old Buildings,51.516309,-0.113180
+n338575323,Old Buildings / Old Square,51.516606,-0.113235
+n338576378,New Square,51.515954,-0.114532
+n339925031,Pall Mall East,51.508292,-0.129263
+n345863907,Spring Gardens,51.506290,-0.127810
+n345886002,Villiers Street,51.508457,-0.124499
+n346343907,Buckingham Arcade,51.508896,-0.124258
+n348894359,Hop Gardens / St Martin's Lane,51.510609,-0.126916
+n348895654,Hop Gardens,51.510703,-0.126077
+n351506484,open ground,51.509036,-0.126802
+n351771449,Tavistock Street / Wellington Street,51.512092,-0.120523
+n351788581,Drury Lane / Great Queen Street / Long Acre,51.514591,-0.122018
+n351793985,James Street / Long Acre,51.513207,-0.124164
+n368279307,Catherine Street / Exeter Street,51.512148,-0.119222
+n370711678,Agar Street / William IV Street,51.509510,-0.124284
+n370712148,Leicester Square,51.510084,-0.129527
+n370712150,Leicester Square,51.509978,-0.130367
+n371564809,Odhams Walk,51.513941,-0.124562
+n371564813,Odhams Walk,51.514009,-0.124660
+n371564817,Nottingham Court / Shelton Street,51.514027,-0.124719
+n380494797,Evelyn Yard,51.516805,-0.132831
+n380494798,Evelyn Yard,51.516692,-0.132733
+n380494799,Evelyn Yard,51.517069,-0.133056
+n380496980,Percy Mews,51.517972,-0.133428
+n385562683,Oxford Street / Perry's Place,51.516165,-0.133724
+n385562687,Perry's Place,51.516266,-0.133773
+n392132821,Charing Cross Road / Denmark Place,51.515347,-0.130089
+n438170476,Quality Court,51.516795,-0.112210
+n438170478,Quality Court,51.516908,-0.111725
+n438170563,Short's Gardens,51.515237,-0.124179
+n438170606,Nottingham Court / Short's Gardens,51.514592,-0.125401
+n438170616,Nottingham Court,51.514412,-0.125185
+n438170636,Cucumber Alley / Shorts Gardens,51.514323,-0.125945
+n438170653,Cucumber Alley / Thomas Neal's shopping centre,51.514173,-0.125738
+n438170684,Earlham Street / Tower Court,51.513679,-0.127500
+n438170687,Monmouth Street / Tower Court,51.513470,-0.127076
+n447764957,Watergate Walk,51.508432,-0.122693
+n452486132,Endell Street / Long Acre,51.513788,-0.123395
+n452486137,Bow Street / Endell Street / Long Acre,51.513807,-0.123126
+n452486520,Endell Street,51.513813,-0.123520
+n452486619,Long Acre,51.513688,-0.123433
+n452487859,Bedfordbury / Hop Gardens,51.510727,-0.125770
+n452514269,Buckingham Street / John Adam Street,51.508683,-0.123881
+n454543312,Carlton House Terrace / Waterloo Place,51.506447,-0.131702
+n454543632,Waterloo Place,51.507565,-0.132680
+n455705577,Bell Yard,51.513804,-0.111639
+n455705609,Kingsway,51.513405,-0.117681
+n455705618,Keeley Street / Kingsway,51.515288,-0.118976
+n455705621,Kingsway,51.516082,-0.119512
+n455705622,Great Queen Street / Kingsway,51.516334,-0.119694
+n455705624,Kingsway,51.517120,-0.120183
+n455705625,Southampton Row,51.517639,-0.120467
+n455705627,Southampton Row,51.518334,-0.120832
+n456363900,High Holborn / New Oxford Street,51.517275,-0.122873
+n456363903,High Holborn,51.517091,-0.122878
+n469760236,New Oxford Street,51.516710,-0.128276
+n469760241,St Giles High Street,51.515589,-0.128318
+n469773614,Lancaster Place,51.510548,-0.118724
+n469785645,Waterloo Bridge,51.506247,-0.114873
+n490256481,Stacey Street,51.514705,-0.128863
+n490256491,Slingsby Place / St Martin's Courtyard,51.512687,-0.126325
+n490256492,Slingsby Place / St Martin's Courtyard,51.512714,-0.126273
+n490256621,Parker Street,51.515964,-0.121385
+n499122580,Goslett Yard,51.515219,-0.130749
+n499320020,Royalty Mews,51.514089,-0.132711
+n499320021,Royalty Mews,51.514134,-0.132561
+n500486430,Bateman Street / Greek Street,51.514244,-0.131001
+n501766800,St. Giles Passage,51.514710,-0.128393
+n502151317,open ground,51.511938,-0.129307
+n534993848,Parker Mews,51.515506,-0.122339
+n534993850,Parker Mews,51.515539,-0.122294
+n534993866,Parker Mews / Parker Street,51.515395,-0.122084
+n534993963,Newton Street,51.515980,-0.120647
+n565545547,Evelyn Yard / Gresse Street,51.517192,-0.132663
+n566201846,Victoria Embankment,51.507189,-0.121884
+n566202803,Hobhouse Court,51.508937,-0.130599
+n566202809,Hobhouse Court,51.508851,-0.130539
+n566202812,Hobhouse Court,51.508812,-0.130603
+n566202817,Hobhouse Court,51.508668,-0.130511
+n568842581,Inigo Place,51.511422,-0.123984
+n616691982,open ground,51.511990,-0.129364
+n616691983,open ground,51.511953,-0.129488
+n616691986,open ground,51.511873,-0.128535
+n634568069,Great Russell Street,51.518393,-0.125760
+n639259210,Long's Court / St Martin's Street,51.509715,-0.130030
+n639259211,Long's Court / Orange Street,51.509532,-0.129505
+n639259214,Long's Court,51.509782,-0.129543
+n677445933,Babmaes Street,51.508508,-0.134904
+n677445934,Babmaes Street,51.508622,-0.134583
+n677445936,Babmaes Street,51.508408,-0.134400
+n692191040,Greek Court / Old Compton Street,51.513683,-0.129996
+n692191097,Greek Court,51.513885,-0.130181
+n700757166,Dean Street / Royalty Mews,51.514076,-0.132762
+n701608597,Great Pulteney Street,51.512112,-0.135989
+n734320238,Dean Street,51.515307,-0.133584
+n751735148,Strand,51.512037,-0.116862
+n751735372,Lancaster Place / Waterloo Bridge,51.510282,-0.118302
+n751837701,Middle Temple Lane,51.513683,-0.111517
+n764870828,Bedford Square,51.518586,-0.129657
+n771982929,Livonia Street / Portland Mews,51.514023,-0.135896
+n772092173,Berwick Street / Tyler's Court,51.513084,-0.134431
+n821341516,Bedford Court,51.510310,-0.124832
+n821344561,Goodwin's Court,51.510911,-0.126711
+n826724242,Ivybridge Lane,51.509206,-0.121275
+n826724298,Ivybridge Lane / Savoy Place,51.509105,-0.121148
+n827333150,Adelphi Terrace,51.509057,-0.121616
+n827333154,Adelphi Terrace,51.508744,-0.122315
+n827333158,Adelphi Terrace,51.508987,-0.121773
+n827333160,Adelphi Terrace,51.508816,-0.122154
+n849731781,Craven Passage,51.507647,-0.124620
+n866311216,West Central Street,51.516957,-0.125749
+n873544975,Chichester Rents / Star Yard,51.515723,-0.112585
+n873549204,Whitehall Place,51.506445,-0.123618
+n877060602,Procter Street,51.517964,-0.119098
+n881888313,Chapone Place / Dean Street,51.514265,-0.132890
+n946920152,open ground,51.516210,-0.126176
+n949045824,Grape Street,51.516315,-0.125651
+n965267525,High Holborn,51.518052,-0.115923
+n968291529,Gate Street,51.517121,-0.119020
+n970857045,Bainbridge Street,51.516863,-0.129042
+n973516333,Wild Court,51.515071,-0.120048
+n973525136,High Holborn / Holborn Place,51.517878,-0.117405
+n1080591766,Bucknall Street,51.516312,-0.127747
+n1089089305,St Martin's Courtyard,51.512797,-0.126112
+n1089089322,Mercer Street / Slingsby Place,51.512975,-0.125956
+n1089089329,St Martin's Courtyard,51.512537,-0.126384
+n1089089330,St Martin's Courtyard,51.512876,-0.126232
+n1089089332,St Martin's Courtyard,51.512612,-0.126480
+n1089089333,Slingsby Place,51.512955,-0.126004
+n1094124402,Charing Cross Road,51.513716,-0.129394
+n1102996994,Shaftesbury Avenue,51.513129,-0.129291
+n1103212861,Shaftesbury Avenue / West Street,51.513407,-0.128924
+n1104363453,open ground,51.510012,-0.130311
+n1104363456,open ground,51.510597,-0.130791
+n1104386133,Carting Lane,51.510255,-0.121253
+n1104386151,Adam Street,51.509155,-0.121557
+n1104386162,Savoy Way,51.510095,-0.120270
+n1104386168,Savoy Buildings / Savoy Way,51.510161,-0.120056
+n1104496341,Procter Street,51.518487,-0.119327
+n1104496342,Procter Street,51.517773,-0.119116
+n1105928862,open ground,51.515852,-0.128026
+n1106056846,Exeter Street / Strand,51.510645,-0.121092
+n1106056847,Exchange Court / Strand,51.509814,-0.123096
+n1106056850,Lancaster Place / Strand,51.511272,-0.119248
+n1106056855,Lumley Court / Strand,51.510232,-0.122140
+n1106056856,Duncannon Street / Strand,51.508626,-0.125490
+n1106056861,Bedford Street / Strand,51.509693,-0.123370
+n1106056863,Burleigh Street / Strand,51.511010,-0.120115
+n1106056866,Adam Street / Strand,51.510013,-0.122665
+n1106056883,Strand,51.511182,-0.119393
+n1115431333,Mews Yard,51.515010,-0.125985
+n1115431337,Mews Yard,51.515089,-0.126064
+n1115431346,Mews Yard,51.515194,-0.125836
+n1115431348,Endell Street / Mews Yard,51.515232,-0.125745
+n1119783271,Moor Street,51.513512,-0.130153
+n1139318692,Northumberland Avenue,51.506521,-0.122726
+n1139318724,Northumberland Avenue / Victoria Embankment,51.506463,-0.122418
+n1139387702,Devereux Court,51.513231,-0.113042
+n1139387741,New Court,51.512878,-0.112223
+n1155427005,Bull Inn Court,51.510197,-0.122711
+n1155428199,Exchange Court,51.509951,-0.123232
+n1155428250,open ground,51.511362,-0.119437
+n1155428825,open ground,51.511340,-0.119435
+n1156355062,Bedfordbury / Brydges Place,51.509848,-0.125495
+n1159244857,Kingsway,51.514870,-0.118615
+n1163257580,Lower Robert Street,51.508817,-0.123102
+n1164840729,Carting Lane,51.510295,-0.121297
+n1166559047,Old Square,51.516851,-0.113113
+n1166559049,Old Square,51.516727,-0.112942
+n1180388838,Staple Inn Buildings,51.517434,-0.111708
+n1188939746,Lexington Street,51.512235,-0.135449
+n1188939747,Whitcomb Street,51.508474,-0.130057
+n1188939750,Brewer Street / Great Windmill Street,51.511883,-0.134894
+n1188939772,Cockspur Street,51.507649,-0.130284
+n1188983785,Shaftesbury Avenue,51.510298,-0.134266
+n1227938943,Piccadilly,51.509683,-0.135008
+n1230855633,Stedham Place,51.517149,-0.126337
+n1230855643,Stedham Place,51.517090,-0.126298
+n1230855652,New Oxford Street / Stedham Place,51.516996,-0.126267
+n1237514473,Kingsway,51.514886,-0.118705
+n1239525687,Duncannon Street,51.508598,-0.126228
+n1239525705,Spring Gardens / The Mall,51.506934,-0.128137
+n1239525711,Trafalgar Square,51.507630,-0.128746
+n1239525719,Craig's Court,51.506673,-0.126586
+n1239525734,Charing Cross,51.507193,-0.127890
+n1274040745,Charing Cross / Strand,51.507463,-0.127284
+n1278032912,Craven Street / Strand,51.508167,-0.126156
+n1302605368,Portsmouth Street,51.514931,-0.117412
+n1330788629,Ingestre Place,51.512760,-0.135246
+n1375603966,Wild Court,51.515440,-0.119521
+n1387235630,Piccadilly Circus,51.510041,-0.135113
+n1401849779,New Court,51.512728,-0.112173
+n1413151217,Stukeley Street,51.516029,-0.123478
+n1417256199,New Court,51.512799,-0.112355
+n1419565043,Garden Court,51.511975,-0.111755
+n1419565062,Garden Court,51.512027,-0.111729
+n1484198385,Gresse Street,51.517698,-0.133587
+n1490441420,Stephen Street,51.517970,-0.132250
+n1490441421,Stephen Street,51.518057,-0.132013
+n1497135177,Strand,51.508500,-0.125720
+n1533393315,Garrick Street,51.511760,-0.126976
+n1537623265,Victoria Embankment,51.506907,-0.122112
+n1537623283,Victoria Embankment,51.506600,-0.122328
+n1537627184,Embankment Place,51.506854,-0.123075
+n1537627190,Embankment Place,51.507295,-0.122701
+n1588852215,Stukeley Street,51.516637,-0.122456
+n1598214602,Pall Mall,51.507032,-0.132822
+n1598214606,Regent Street St James's,51.508087,-0.133314
+n1598214612,Pall Mall,51.507285,-0.132127
+n1602135997,Northumberland Avenue,51.506425,-0.122648
+n1604752665,Bloomsbury Street,51.518123,-0.127896
+n1611771521,Little Turnstile,51.517504,-0.118955
+n1611771527,Gate Street / New Turnstile,51.517193,-0.119463
+n1611771529,New Square / Old Buildings,51.516215,-0.113543
+n1611771530,New Square,51.516033,-0.114206
+n1611771531,Little Turnstile,51.517543,-0.118797
+n1611771532,New Square,51.515194,-0.113632
+n1614846616,Agar Street / William IV Street,51.509574,-0.124236
+n1614846675,Agar Street / Chandos Place,51.510109,-0.124783
+n1614846678,Bedford Street / Maiden Lane,51.510337,-0.124071
+n1614846683,Bedford Street / Chandos Place,51.510374,-0.124098
+n1614846684,Exchange Court / Maiden Lane,51.510453,-0.123778
+n1614846692,Southampton Street / Tavistock Street,51.511184,-0.122270
+n1614846695,Tavistock Court / Tavistock Street,51.511583,-0.121392
+n1614846702,Burleigh Street / Tavistock Street,51.511702,-0.121182
+n1614846707,Covent Garden / Tavistock Court,51.511918,-0.121806
+n1614846708,Covent Garden,51.511938,-0.121761
+n1614846711,Tavistock Street / Wellington Street,51.512073,-0.120479
+n1614926285,Wellington Street,51.511521,-0.119394
+n1614926320,Drury Lane / Kean Street,51.513203,-0.118769
+n1614926323,Kean Street,51.513522,-0.118494
+n1614926338,Kean Street,51.514046,-0.118853
+n1614926340,Arne Street / Long Acre,51.514197,-0.122597
+n1614926341,Kean Street / Kemble Street,51.514300,-0.119480
+n1614926342,Arne Street / Dryden Street,51.514474,-0.123022
+n1614926348,Arne Street / Shelton Street,51.514751,-0.123455
+n1614926358,Drury Lane / Dryden Street,51.514859,-0.122422
+n1614949561,Smart's Place,51.516175,-0.122685
+n1614949580,Smart's Place,51.516274,-0.122840
+n1614949585,Smart's Place / Stukeley Street,51.516356,-0.122958
+n1614949613,High Holborn / Smart's Place,51.516774,-0.123509
+n1614978560,Drury Lane / Short's Gardens,51.515585,-0.123525
+n1614978621,Great Queen Street / Kingsway / Remnant Street,51.516377,-0.119551
+n1616122139,Neal Street / Shelton Street,51.513888,-0.124998
+n1616122145,Endell Street / Shelton Street,51.514296,-0.124227
+n1616122178,Betterton Street / Endell Street,51.514579,-0.124572
+n1616122196,Endell Street,51.514590,-0.124605
+n1616122237,Endell Street / Short's Gardens,51.514826,-0.124982
+n1616122252,Endell Street,51.515607,-0.126119
+n1630605982,Waterloo Bridge,51.509042,-0.117214
+n1637789608,St Martin's Place,51.509439,-0.127370
+n1637831175,Haymarket / Pall Mall,51.507705,-0.131136
+n1637831283,St Martin's Street,51.509529,-0.129887
+n1637831620,St Martin's Street,51.509944,-0.130019
+n1637831701,Leicester Street,51.510616,-0.131070
+n1637831707,Leicester Street,51.510657,-0.131039
+n1645813888,Northumberland Avenue / Victoria Embankment,51.506265,-0.122588
+n1663003820,St Alban's Street,51.508628,-0.132880
+n1663003992,open ground,51.508948,-0.133063
+n1663004012,open ground,51.509144,-0.132508
+n1663183917,Denmark Place,51.515765,-0.129147
+n1678452742,William IV Street,51.509464,-0.126802
+n1678452745,Charing Cross Road / St Martin's Place,51.509493,-0.127441
+n1678452747,St Martin's Place,51.509541,-0.127235
+n1678452754,St Martin's Court / St Martin's Lane,51.511003,-0.127025
+n1678452757,Bedfordbury / Goodwin's Court,51.510996,-0.125835
+n1678452758,New Row / St Martin's Lane,51.511032,-0.127032
+n1678452766,Bedfordbury / New Row,51.511137,-0.125872
+n1678452778,Bedford Street / Garrick Street / King Street,51.511317,-0.125198
+n1678452804,Martlett Court,51.513578,-0.121498
+n1678452805,Crown Court / Martlett Court,51.513600,-0.121409
+n1678452807,Monmouth Street / Seven Dials,51.513710,-0.127027
+n1678452811,Mercer Street / Seven Dials,51.513715,-0.126955
+n1678452813,Earlham Street / Seven Dials,51.513751,-0.126905
+n1678452814,Earlham Street / Seven Dials,51.513753,-0.127097
+n1678452820,Seven Dials / Shorts Gardens,51.513817,-0.126935
+n1678452821,Mercer Street / Seven Dials,51.513804,-0.127086
+n1678452823,Monmouth Street / Seven Dials,51.513832,-0.126993
+n1685751682,Evelyn Yard / Rathbone Place,51.516677,-0.133233
+n1685751696,Gresse Street / Rathbone Place,51.517522,-0.133951
+n1685751700,Percy Mews / Rathbone Place,51.517707,-0.134151
+n1685751707,Rathbone Street,51.517873,-0.134632
+n1685751723,Percy Street / Rathbone Place / Rathbone Street,51.517938,-0.134401
+n1685751731,Rathbone Street,51.518192,-0.135117
+n1685903437,Strand,51.512293,-0.117009
+n1685903456,Strand,51.512143,-0.117284
+n1694551549,Neal Street / Short's Gardens / Shorts Gardens,51.514416,-0.125754
+n1694551553,Greek Street / Soho Square,51.515040,-0.131540
+n1694551556,Soho Square / Sutton Row,51.515433,-0.131691
+n1694551558,Soho Square,51.515739,-0.131970
+n1697772135,Fleet Street / Strand,51.513672,-0.112009
+n1700106576,Bloomsbury Street,51.516979,-0.126946
+n1730303447,Temple Place,51.511452,-0.112296
+n1795369610,Hanway Street,51.516977,-0.131122
+n1795376962,open ground,51.511921,-0.128552
+n1806593437,Dunn's Passage / New Oxford Street,51.517218,-0.123938
+n1813223023,Piccadilly / Piccadilly Circus,51.509839,-0.134866
+n1816038211,Cursitor Street,51.516447,-0.111375
+n1823304309,Rupert Court,51.511103,-0.132550
+n1835298148,Leicester Place,51.511014,-0.129878
+n1835298151,Leicester Street,51.511198,-0.131275
+n1835298168,Leicester Place,51.511469,-0.130506
+n1835298184,Leicester Square,51.510958,-0.129727
+n1835298186,Leicester Court,51.511210,-0.129259
+n1835298193,Leicester Place,51.510957,-0.130041
+n1835298197,open ground,51.510775,-0.129826
+n1835298200,Leicester Court,51.511700,-0.129303
+n1835298251,Leicester Place,51.511520,-0.130364
+n1843386487,Shelton Street,51.513911,-0.124949
+n1881001588,Strand Underpass / Waterloo Bridge,51.509295,-0.117554
+n1917794487,St Giles Square,51.516181,-0.129539
+n1922795513,open ground,51.514380,-0.117493
+n1922795515,open ground,51.514474,-0.117555
+n1927220454,St Giles Square,51.515924,-0.129397
+n1936084669,Northumberland Avenue / Victoria Embankment,51.506524,-0.122381
+n1937391964,Shaftesbury Avenue,51.516859,-0.126158
+n1938580049,Cockspur Street,51.507827,-0.130369
+n1938580050,St Martin's Place,51.508850,-0.127224
+n1938580057,Haymarket,51.510054,-0.133242
+n1938580060,Coventry Street,51.510031,-0.134105
+n1938580079,Long Acre,51.511945,-0.126770
+n1938580083,Moor Street / Old Compton Street,51.513568,-0.130282
+n1938953360,Lancaster Place,51.510282,-0.118499
+n1938953363,Strand,51.512374,-0.115924
+n1938953374,Strand,51.513347,-0.112994
+n1938953401,Catton Street,51.518303,-0.119341
+n1944317624,Spring Gardens,51.507416,-0.129011
+n1947257516,Lancaster Place,51.510774,-0.118902
+n1953893710,West Street,51.512668,-0.127569
+n1953893713,Litchfield Street,51.512736,-0.127875
+n1958800826,Stone Buildings,51.517167,-0.113084
+n1970109551,St Martin's Courtyard,51.512406,-0.126629
+n1985084095,Chancery Lane,51.515324,-0.111558
+n2048921781,Slingsby Place,51.512368,-0.125904
+n2048921782,Slingsby Place,51.512625,-0.126939
+n2048921785,Slingsby Place / St Martin's Courtyard,51.512628,-0.126728
+n2064602915,Rose Street,51.512028,-0.126166
+n2064602918,Rose Street,51.512083,-0.126195
+n2094965921,Procter Street,51.518087,-0.119171
+n2105659653,Strand,51.509042,-0.124676
+n2105667816,Lancaster Place,51.511034,-0.118896
+n2117470725,Southampton Row,51.517726,-0.120504
+n2117475740,Kingsway,51.516402,-0.119752
+n2117475743,Kingsway,51.516442,-0.119597
+n2126997649,Savoy Hill,51.510235,-0.119940
+n2134066506,Middle Temple Lane,51.512300,-0.111043
+n2140823631,Victoria Embankment,51.510572,-0.115652
+n2140823741,Savoy Place,51.509841,-0.119041
+n2145880639,Watergate Walk,51.507884,-0.123267
+n2159454166,Broad Court,51.514347,-0.121707
+n2184961951,Strand Underpass,51.510260,-0.118369
+n2184965488,Lancaster Place,51.511046,-0.119073
+n2205117782,Piccadilly Circus,51.509986,-0.134816
+n2205117785,Coventry Street / Piccadilly Circus / Shaftesbury Avenue,51.510071,-0.134493
+n2205117791,Piccadilly Circus,51.509934,-0.134727
+n2205124769,Shaftesbury Avenue,51.510203,-0.134308
+n2214952983,Piccadilly,51.509386,-0.135939
+n2214957480,Piccadilly,51.509639,-0.134896
+n2214957485,Air Street / Piccadilly,51.509413,-0.135853
+n2214957486,Piccadilly,51.509736,-0.134891
+n2214979329,Pall Mall / Waterloo Place,51.507142,-0.132627
+n2214979335,Carlton Gardens / Pall Mall,51.506650,-0.133975
+n2214979340,Pall Mall / St James's Square,51.506693,-0.133855
+n2214988206,Pall Mall,51.507353,-0.132188
+n2244856015,Piccadilly Circus / Regent Street,51.510005,-0.135321
+n2249185407,Oxford Street,51.516036,-0.134691
+n2265298896,Tower Street,51.513484,-0.128121
+n2265306459,Earlham Street,51.513924,-0.125368
+n2321071816,St Martin's Place / St. Martin-in-the-Fields Church Path,51.509039,-0.127239
+n2321071820,Adelaide Street / St. Martin-in-the-Fields Church Path,51.509057,-0.125850
+n2338587824,Maiden Lane,51.510506,-0.123643
+n2345097899,Hobhouse Court / Whitcomb Street,51.508957,-0.130336
+n2345097900,Hobhouse Court,51.508949,-0.130387
+n2345097933,Excel Court,51.509046,-0.130570
+n2345097936,Excel Court,51.509054,-0.130466
+n2345097937,Excel Court,51.509060,-0.130774
+n2345097938,Excel Court / Whitcomb Street,51.509063,-0.130412
+n2349145916,Pump Court,51.512923,-0.111163
+n2349145917,Pump Court,51.512828,-0.111123
+n2386406405,Newman Passage,51.518142,-0.135174
+n2386406406,Newman Passage,51.518084,-0.135272
+n2390036493,Strand / Trafalgar Square,51.507804,-0.127012
+n2390036502,Trafalgar Square,51.507859,-0.127142
+n2390039431,Charing Cross,51.507569,-0.127497
+n2414156537,Charing Cross Road,51.515409,-0.130116
+n2425138407,Tottenham Court Road,51.516595,-0.130426
+n2425140535,Berners Street,51.516077,-0.135964
+n2441993346,Great Queen Street,51.514882,-0.121745
+n2441993353,Great Queen Street,51.514980,-0.121765
+n2441998875,Monmouth Street / Neal Street,51.515059,-0.126812
+n2450755716,Mercer Street,51.513860,-0.127186
+n2450755717,Shelton Street,51.513273,-0.126403
+n2450755718,Mercer Street,51.513348,-0.126413
+n2450755719,Shelton Street,51.513322,-0.126299
+n2453179640,Berwick Street,51.514754,-0.135881
+n2453519182,Russell Street,51.512709,-0.121129
+n2453519185,Russell Street,51.512612,-0.121312
+n2456267967,Earlham Street / Shaftesbury Avenue,51.513527,-0.128768
+n2465838823,Panton Street,51.509311,-0.132209
+n2476787985,Long Acre / Upper St Martin's Lane,51.511897,-0.127055
+n2482696992,Newport Place,51.511812,-0.129429
+n2482696993,Leicester Court,51.511697,-0.129359
+n2493654751,James Court / Manette Street,51.514689,-0.130872
+n2520452033,Evelyn Yard,51.516698,-0.133158
+n2520452035,Evelyn Yard,51.516735,-0.133048
+n2520452050,Percy Mews,51.517742,-0.134121
+n2520452052,Percy Mews,51.517791,-0.133988
+n2521654788,open ground,51.511327,-0.119431
+n2521654789,open ground,51.511352,-0.119437
+n2521654790,open ground,51.511354,-0.119321
+n2521654794,open ground,51.511391,-0.119260
+n2521654795,open ground,51.511436,-0.119199
+n2521654798,open ground,51.511477,-0.119522
+n2521654799,open ground,51.511500,-0.119447
+n2521654800,open ground,51.511501,-0.119587
+n2521654802,open ground,51.511493,-0.119145
+n2521654803,open ground,51.511545,-0.119384
+n2522315147,Newman Passage,51.517823,-0.135110
+n2522315148,Newman Passage,51.517934,-0.135785
+n2522315149,Newman Passage,51.517969,-0.135647
+n2533371666,Temple Place,51.511042,-0.114812
+n2538676640,Northumberland Avenue,51.507321,-0.127054
+n2564873525,Villiers Street,51.508740,-0.124969
+n2564873531,Adelaide Street,51.508664,-0.125836
+n2564873543,Agar Street,51.509373,-0.124128
+n2586616722,Fleet Street,51.513712,-0.111816
+n2586621166,Strand,51.513291,-0.113823
+n2586635284,Strand,51.513573,-0.112381
+n2586635296,Strand,51.513509,-0.112616
+n2587253639,Archer Street / Rupert Street,51.511820,-0.133283
+n2620416049,open ground,51.506411,-0.123623
+n2620416051,open ground,51.506462,-0.123656
+n2620416450,open ground,51.506416,-0.123617
+n2620416451,open ground,51.506444,-0.123507
+n2620416452,Whitehall Place,51.506458,-0.123472
+n2620416453,open ground,51.506463,-0.123642
+n2620416454,open ground,51.506472,-0.123444
+n2620416455,open ground,51.506478,-0.123587
+n2620416456,Whitehall Place,51.506484,-0.123427
+n2620416457,open ground,51.506496,-0.123536
+n2620416458,open ground,51.506508,-0.123517
+n2620416459,open ground,51.506519,-0.123503
+n2620416460,open ground,51.506539,-0.123493
+n2620416461,open ground,51.506559,-0.123491
+n2620416462,open ground,51.506576,-0.123321
+n2620416463,open ground,51.506578,-0.123493
+n2620416466,open ground,51.506593,-0.123500
+n2620416467,open ground,51.506604,-0.123297
+n2620416469,open ground,51.506614,-0.123514
+n2620416470,open ground,51.506632,-0.123535
+n2620416471,open ground,51.506659,-0.123582
+n2620430674,Whitehall Place,51.506516,-0.123452
+n2628328299,Rupert Court,51.511073,-0.132665
+n2628328300,Rupert Court,51.511192,-0.132210
+n2628328301,Rupert Court,51.511221,-0.132099
+n2683449617,Newton Street,51.516098,-0.120776
+n2704097365,Jermyn Street,51.509302,-0.134111
+n2725915866,Embankment Place / Northumberland Avenue,51.506620,-0.123201
+n2725915874,Northumberland Avenue / Whitehall Place,51.506652,-0.123377
+n2725915878,Northumberland Avenue,51.506689,-0.123611
+n2725915880,Embankment Place / Northumberland Avenue,51.506706,-0.123157
+n2725915891,Northumberland Avenue,51.506727,-0.123275
+n2725915896,Northumberland Avenue,51.506775,-0.123577
+n2725915898,Craven Street,51.506847,-0.123730
+n2725915900,Craven Street,51.506895,-0.123775
+n2726834627,St Martin's Place / Trafalgar Square,51.508604,-0.127344
+n2726836322,Duncannon Street / St Martin's Place / Trafalgar Square,51.508574,-0.127180
+n2726849721,Northumberland Avenue,51.507142,-0.125863
+n2726861247,The Mall,51.507118,-0.127867
+n2785839163,open ground,51.509036,-0.133109
+n2785839166,open ground,51.509211,-0.132593
+n2785839167,open ground,51.509234,-0.133301
+n2791735965,Tyler's Court,51.513213,-0.134046
+n2791735968,Tyler's Court,51.513247,-0.133932
+n2801490748,Bridle Lane,51.511532,-0.135917
+n2833445978,Manette Street,51.514623,-0.131167
+n2833445980,James Court,51.514317,-0.130645
+n2833445982,Manette Street,51.514657,-0.131027
+n2833448424,Manette Street,51.514782,-0.130449
+n2837936181,Bateman's Buildings,51.514152,-0.131404
+n2919558521,Chapone Place,51.514279,-0.132836
+n2961254826,Denmark Place / Denmark Street,51.515467,-0.129036
+n2961254827,Denmark Place,51.515507,-0.129087
+n2961254828,Denmark Place,51.515569,-0.129160
+n2961254829,Denmark Place,51.515689,-0.129301
+n2971399440,Charing Cross Road,51.515723,-0.130231
+n2971399444,St Giles Square,51.515865,-0.129761
+n2975783588,John Adam Street / Robert Street,51.509166,-0.122943
+n2975783589,Strand,51.508654,-0.125264
+n2982330111,Tottenham Court Road,51.518457,-0.132123
+n3054882692,Walker's Court,51.512407,-0.133909
+n3054882696,Broadwick Street,51.513778,-0.135191
+n3085004818,St Martin's Lane,51.511702,-0.127108
+n3085005038,Long Acre,51.513839,-0.123113
+n3085005039,High Holborn,51.517187,-0.122823
+n3085005043,New Oxford Street,51.517303,-0.123003
+n3085005064,Bloomsbury Way / Bury Place,51.517849,-0.123664
+n3085005068,Bury Place,51.517956,-0.123804
+n3092290905,Pall Mall East / Trafalgar Square,51.508263,-0.129041
+n3101722693,Leicester Street,51.510694,-0.130801
+n3101722695,Leicester Street,51.510706,-0.130892
+n3140855372,Aldwych / Kingsway,51.513206,-0.117360
+n3140855378,Portugal Street / Serle Street,51.515429,-0.114283
+n3140855379,Lincoln's Inn Fields / New Square / Serle Street,51.515930,-0.114626
+n3140855387,Lincoln's Inn Fields / Sardinia Street,51.515218,-0.117542
+n3140988612,open ground,51.514770,-0.117418
+n3140988613,open ground,51.514652,-0.117499
+n3141558549,Carey Street,51.514764,-0.114996
+n3141587863,Grange Court,51.514141,-0.115769
+n3142630771,open ground,51.514815,-0.117438
+n3142630774,open ground,51.514670,-0.117573
+n3142630775,open ground,51.514514,-0.117572
+n3142630784,Carey Street / Portugal Street,51.515062,-0.115566
+n3142660158,Clare Market / Houghton Street / LSE Square,51.514213,-0.116356
+n3142670557,Houghton Street / New Inn Passage,51.513758,-0.116708
+n3148303226,open ground,51.514809,-0.117230
+n3149029366,Clement's Inn / Strand,51.513213,-0.114248
+n3156898687,John Watkins Plaza,51.514748,-0.116461
+n3189218643,Exchange Court / Heathcock Court,51.510095,-0.123373
+n3189218644,Heathcock Court,51.510134,-0.123285
+n3189218645,Heathcock Court / Strand,51.509863,-0.122987
+n3192197695,Ching Court / Shelton Street,51.513146,-0.126636
+n3192197696,Ching Court,51.513225,-0.126763
+n3276458447,open ground,51.514710,-0.117504
+n3316828729,Rupert Street,51.511617,-0.133134
+n3397689895,Strand,51.508048,-0.126386
+n3397689897,Strand,51.508235,-0.126175
+n3397689898,Strand,51.508543,-0.125452
+n3399223683,Great Scotland Yard,51.506526,-0.125191
+n3439409104,Waterloo Place,51.507583,-0.132791
+n3439409106,Waterloo Place,51.507545,-0.132899
+n3439409107,Waterloo Place,51.507465,-0.132939
+n3439409123,Cockspur Street,51.507695,-0.130898
+n3439409129,Warwick House Street,51.507487,-0.130116
+n3439409148,Charing Cross / Northumberland Avenue,51.507455,-0.127280
+n3497406876,Aldwych,51.512437,-0.118741
+n3497406877,Waterloo Bridge,51.506338,-0.114951
+n3519133221,Tottenham Court Road,51.517983,-0.131658
+n3519217057,Bloomsbury Way,51.517584,-0.124280
+n3519233743,Procter Street,51.518227,-0.119232
+n3552338808,open ground,51.511884,-0.128663
+n3552338810,open ground,51.511890,-0.128738
+n3552338811,open ground,51.511897,-0.128816
+n3552338812,open ground,51.511906,-0.128920
+n3552338814,open ground,51.511937,-0.129295
+n3552338815,open ground,51.511935,-0.128710
+n3552338816,open ground,51.511944,-0.129378
+n3552338823,Newport Court,51.511895,-0.128544
+n3552452831,Leicester Court,51.511235,-0.129155
+n3552452839,Litchfield Street,51.512791,-0.128651
+n3585676160,John Watkins Plaza,51.514485,-0.116227
+n3635158214,Exchange Court,51.509855,-0.123143
+n3713564059,St James's Square,51.506817,-0.134589
+n3714663965,Jermyn Street,51.509702,-0.132957
+n3720610535,Morwell Street,51.518141,-0.131145
+n3729216343,Denman Place,51.511112,-0.134876
+n3733175891,Leicester Street / Lisle Street,51.511206,-0.131373
+n3764074072,Lancaster Place,51.510472,-0.118449
+n3782162175,Old Brewer's Yard,51.513767,-0.125164
+n3782162182,Mews Yard,51.515114,-0.126009
+n3807205741,Cockspur Street,51.507541,-0.129350
+n3807205742,Cockspur Street,51.507523,-0.129171
+n3807436630,Northumberland Avenue,51.507408,-0.127034
+n3810553685,Northumberland Avenue,51.507260,-0.126505
+n3810553686,Northumberland Avenue,51.507295,-0.126693
+n3810553687,Cockspur Street,51.507604,-0.129884
+n3810553690,Trafalgar Square,51.508256,-0.127235
+n3810553691,Trafalgar Square,51.508147,-0.127096
+n3887905013,Garrick Yard,51.511469,-0.127038
+n3887905014,Garrick Yard / St Martin's Lane,51.511479,-0.127120
+n3895422567,Kingsway / Sardinia Street,51.514979,-0.118553
+n3933844368,St James's Square,51.506996,-0.134225
+n4008046109,Gate Street,51.517207,-0.119069
+n4013524084,Sheffield Street / St Clement's Lane,51.514622,-0.117447
+n4052098236,Walker's Court,51.512473,-0.133977
+n4052098237,Walker's Court,51.512512,-0.134006
+n4068974160,Aldwych,51.512723,-0.118458
+n4174200000,Victoria Embankment,51.507944,-0.121268
+n4174200003,Victoria Embankment,51.508613,-0.120586
+n4174200021,Savoy Place / Victoria Embankment,51.509723,-0.118670
+n4174200022,Savoy Street / Victoria Embankment,51.509765,-0.118565
+n4174200024,Savoy Place,51.509816,-0.118803
+n4174200026,Savoy Street,51.510018,-0.118779
+n4174200033,Victoria Embankment,51.510601,-0.115320
+n4174200034,Victoria Embankment,51.510669,-0.115092
+n4174200035,Temple Place / Victoria Embankment,51.510679,-0.115271
+n4174200046,Victoria Embankment,51.511066,-0.111328
+n4174365779,Victoria Embankment,51.509597,-0.118878
+n4187528683,St James's Square,51.506535,-0.135409
+n4211515621,Chancery Lane,51.517995,-0.113714
+n4211515622,Southampton Buildings,51.517998,-0.112872
+n4211515889,High Holborn,51.518245,-0.113942
+n4216272819,Red Lion Street,51.518356,-0.116635
+n4239164026,Bainbridge Street,51.516715,-0.129499
+n4243601481,Stephen Street,51.517950,-0.132381
+n4243601491,Stephen Street,51.518017,-0.132297
+n4243601502,Stephen Street,51.518108,-0.132062
+n4243601512,Stephen Street / Tottenham Court Road,51.518189,-0.131861
+n4247304446,Percy Street,51.518512,-0.133043
+n4249404263,Windmill Street,51.518588,-0.134442
+n4284097308,open ground,51.514360,-0.117403
+n4284097309,open ground,51.514933,-0.117495
+n4285841893,John Watkins Plaza,51.514723,-0.116585
+n4285841895,John Watkins Plaza,51.514560,-0.116253
+n4285841896,John Watkins Plaza,51.514496,-0.116287
+n4285841898,John Watkins Plaza,51.514436,-0.115751
+n4301399731,Berners Place,51.516810,-0.135769
+n4301399740,Berners Place,51.516945,-0.135860
+n4301399905,Berners Mews,51.517072,-0.135960
+n4347899437,Piccadilly Circus,51.509951,-0.134948
+n4347922046,The Mall,51.507093,-0.128119
+n4347925119,Trafalgar Square,51.507449,-0.128723
+n4349663551,Southampton Street,51.510511,-0.121526
+n4349663552,Carting Lane,51.510368,-0.121379
+n4350239457,Wellington Street,51.511749,-0.119693
+n4356572311,High Holborn,51.516339,-0.124297
+n4356572322,Endell Street / High Holborn,51.515766,-0.126189
+n4356591932,Newton Street,51.517257,-0.121783
+n4356609718,Bloomsbury Way,51.517368,-0.124787
+n4356620359,Bloomsbury Way,51.518393,-0.122404
+n4356620360,Bury Place,51.517704,-0.123651
+n4356620362,Southampton Place,51.518342,-0.122154
+n4356620366,Bloomsbury Way,51.517708,-0.123994
+n4380848928,Neal Street,51.515073,-0.126665
+n4397152730,open ground,51.510096,-0.130273
+n4397152731,open ground,51.510526,-0.130586
+n4397152732,open ground,51.510183,-0.129687
+n4409200420,Earnshaw Street,51.516232,-0.128763
+n4409200424,Shaftesbury Avenue,51.516542,-0.126577
+n4409200425,New Oxford Street,51.516776,-0.127849
+n4448105795,Panton Street,51.509861,-0.130984
+n4457798822,Covent Garden / Henrietta Street,51.511387,-0.123037
+n4457798823,Covent Garden / Henrietta Street / Southampton Street,51.511533,-0.122682
+n4474765621,Northumberland Street,51.507729,-0.126113
+n4580163090,Charles II Street / Regent Street St James's / Waterloo Place,51.507980,-0.133140
+n4587152382,High Holborn,51.517449,-0.121487
+n4587152383,New Oxford Street,51.517250,-0.123578
+n4641072777,Charles II Street,51.508055,-0.132924
+n4650621306,Whitehall,51.506271,-0.127109
+n4681962044,Southampton Row,51.518530,-0.120698
+n4682210575,Great Russell Street,51.518534,-0.125391
+n4682645650,Old Square,51.516834,-0.113028
+n4682645651,Old Square,51.516689,-0.112956
+n4682645652,Old Buildings,51.516520,-0.113296
+n4684502371,Goodwin's Court,51.510891,-0.126893
+n4684502373,Goodwin's Court,51.510995,-0.125856
+n4684502374,Goodwin's Court,51.510987,-0.125947
+n4684502375,Brydges Place,51.509821,-0.125646
+n4684502376,Brydges Place,51.509827,-0.125575
+n4684502377,Bedford Court,51.510620,-0.124784
+n4684502378,Bedford Court,51.510723,-0.124523
+n4686140568,Cucumber Alley,51.513967,-0.125448
+n4686140569,Cucumber Alley,51.514293,-0.125899
+n4686140571,Broad Court,51.513943,-0.122630
+n4686140572,Broad Court,51.514010,-0.122762
+n4689775130,Elm Court,51.512690,-0.111116
+n4689775131,Elm Court,51.512667,-0.111199
+n4689775132,Pump Court,51.512895,-0.111150
+n4689775133,Pump Court,51.512876,-0.111293
+n4697525059,Victoria Embankment,51.510298,-0.116858
+n4697525068,Savoy Place,51.509800,-0.118773
+n4709189303,Portland Mews,51.514063,-0.135928
+n4709189304,Portland Mews,51.514146,-0.135993
+n4712556912,Wardour Mews,51.514692,-0.135386
+n4712556913,Wardour Mews,51.514751,-0.135434
+n4712556963,Sheraton Street,51.514989,-0.134351
+n4712556977,Diadem Court / Great Chapel Street,51.515179,-0.134195
+n4728954676,Hopkins Street,51.513244,-0.135158
+n4731045392,Silver Place,51.513095,-0.135636
+n4731047383,Lexington Street,51.512763,-0.136000
+n4766203722,Northumberland Avenue,51.507286,-0.126659
+n4781199330,New Court,51.512688,-0.112138
+n4781199331,Fountain Court / New Court,51.512670,-0.112122
+n4781199338,Fountain Court,51.512448,-0.112007
+n4784158369,Mercer Walk,51.512997,-0.125520
+n4784158371,Mercer Walk,51.513016,-0.125189
+n4784158372,Mercer Walk,51.513105,-0.125305
+n4784158373,Mercer Walk,51.512987,-0.125886
+n4784158374,Mercer Walk,51.513102,-0.125657
+n4784158381,Mercer Walk,51.513030,-0.125945
+n4784158384,Mercer Walk,51.513219,-0.125625
+n4784158385,Mercer Walk,51.513106,-0.125453
+n4784158386,Mercer Walk,51.513188,-0.125302
+n4784457197,Slingsby Place / St Martin's Courtyard,51.512701,-0.126298
+n4784457202,Slingsby Place,51.512739,-0.126333
+n4784457203,Slingsby Place,51.512631,-0.126556
+n4784457204,Slingsby Place / St Martin's Courtyard,51.512853,-0.126201
+n4784457205,Mercer Walk,51.513137,-0.125664
+n4784457206,Mercer Walk,51.513034,-0.125529
+n4784457207,Mercer Walk,51.513134,-0.125329
+n4784457208,Mercer Walk,51.513035,-0.125200
+n4784457209,Mercer Walk,51.513068,-0.125136
+n4784457210,Langley Street / Mercer Walk,51.513084,-0.125104
+n4784457211,Mercer Walk,51.513168,-0.125274
+n4784457212,Langley Street / Mercer Walk,51.513183,-0.125244
+n4784457213,Mercer Street / Mercer Walk,51.512986,-0.125967
+n4784457214,Mercer Walk,51.513010,-0.125916
+n4826960086,Lumley Court,51.510287,-0.122203
+n4826960087,Rose Street,51.511622,-0.125954
+n4837953361,George Court,51.509287,-0.123915
+n4878067688,open ground,51.511919,-0.129075
+n4888948824,open ground,51.509040,-0.133122
+n4888948825,open ground,51.509045,-0.133132
+n4888948826,open ground,51.509037,-0.133096
+n4888948827,open ground,51.509227,-0.133303
+n4888948828,open ground,51.509242,-0.133292
+n4888988711,open ground,51.508852,-0.133174
+n4888988712,open ground,51.508974,-0.133280
+n4897627184,Whitehall Place,51.506625,-0.123389
+n4897627187,Whitehall Place,51.506439,-0.123641
+n4927544936,Portsmouth Street / Sheffield Street,51.514896,-0.117302
+n4927544939,Portsmouth Street / Portugal Street,51.514736,-0.116667
+n4927544942,John Watkins Plaza / Portugal Street,51.514789,-0.116500
+n4942576593,St Giles High Street,51.515616,-0.127250
+n4962063593,Newton Street,51.516474,-0.121266
+n4967033601,Russell Street,51.512954,-0.120711
+n4967033602,Great Queen Street,51.515062,-0.121700
+n4967033603,Drury Lane,51.514619,-0.122059
+n5006065039,Fleet Street,51.513788,-0.111307
+n5011388934,King Street,51.511965,-0.123772
+n5011796256,Covent Garden,51.511870,-0.123586
+n5034506700,Spring Gardens / The Mall,51.507013,-0.128206
+n5034506707,Spring Gardens,51.506825,-0.128029
+n5239543922,Soho Street,51.516198,-0.132826
+n5244680779,Shaftesbury Avenue,51.510881,-0.133784
+n5244680780,Denman Street / Shaftesbury Avenue,51.510741,-0.133980
+n5244680781,Denman Street,51.510748,-0.133992
+n5244680785,Great Windmill Street / Shaftesbury Avenue,51.510685,-0.133919
+n5323722009,Corner House Street,51.507621,-0.125835
+n5323722010,Corner House Street,51.507801,-0.125574
+n5323722152,Craven Passage,51.507247,-0.125275
+n5323722153,Northumberland Street,51.507298,-0.125396
+n5333858450,George Court,51.509262,-0.123885
+n5337345850,Rathbone Square,51.517033,-0.134809
+n5337345851,Rathbone Square,51.516664,-0.134679
+n5337345852,Rathbone Square,51.516877,-0.134252
+n5337345853,Rathbone Square,51.517136,-0.134422
+n5339077112,Bloomsbury Way / Bury Place,51.517814,-0.123746
+n5341902060,Whitehall Court,51.506201,-0.124293
+n5355634824,Shaftesbury Avenue,51.516800,-0.126053
+n5362237839,Streatham Street,51.517461,-0.126813
+n5364578868,Shaftesbury Avenue,51.512317,-0.131158
+n5364578869,Shaftesbury Avenue,51.511159,-0.133509
+n5386345329,Brydges Place,51.509776,-0.126062
+n5386345331,Brydges Place,51.509783,-0.126064
+n5387300688,Bedford Street,51.509770,-0.123462
+n5393414954,Leicester Place / Lisle Street,51.511543,-0.130448
+n5393414955,Leicester Place / Leicester Square,51.510917,-0.129847
+n5404152138,Endell Street,51.514494,-0.124511
+n5413338307,Short's Gardens,51.514870,-0.124906
+n5420953859,Shelton Street,51.513788,-0.125210
+n5434424321,Great Russell Street,51.517265,-0.130006
+n5434424322,Tottenham Court Road,51.517670,-0.131356
+n5436330173,Banbury Court,51.512473,-0.125139
+n5436330174,Banbury Court,51.512542,-0.125209
+n5441757128,Royalty Mews,51.514146,-0.132518
+n5444227620,St Martin's Place / William IV Street,51.509456,-0.126975
+n5444256389,St James's Market,51.509223,-0.133349
+n5451506147,Garrick Street,51.511743,-0.126907
+n5453319326,Peter Street / Wardour Street,51.512987,-0.133663
+n5453319327,Meard Street / Wardour Street,51.512999,-0.133672
+n5458472045,Bloomsbury Way,51.518547,-0.122048
+n5466794238,Gate Street,51.517158,-0.120005
+n5466794241,New Turnstile,51.517634,-0.119594
+n5487714089,St James's Residences,51.512120,-0.134261
+n5501130885,Milford Lane / Tweezers Alley,51.512130,-0.112950
+n5521427550,The Mall,51.506839,-0.128406
+n5521447571,Hobhouse Court,51.508942,-0.130508
+n5532720347,Arundel Street / Water Street,51.511602,-0.113845
+n5532720348,Water Street,51.511688,-0.113447
+n5532720349,Tweezers Alley,51.511952,-0.113540
+n5597443393,Old Compton Street,51.512484,-0.133096
+n5630569824,Bedford Avenue,51.517595,-0.130739
+n5630761779,Shaftesbury Avenue / West Central Street,51.516965,-0.125842
+n5630766895,Shaftesbury Avenue,51.516123,-0.126402
+n5630841552,High Holborn,51.515870,-0.125835
+n5630940176,Dyott Street,51.516287,-0.126955
+n5677722958,Villiers Street,51.508117,-0.123881
+n5677722963,open ground,51.507993,-0.124056
+n5746109247,Lumley Court,51.510779,-0.122789
+n5746109248,Lumley Court,51.510721,-0.122716
+n5746109249,Lumley Court,51.510378,-0.122300
+n5746109250,Lumley Court,51.510636,-0.122602
+n5746109251,Lumley Court,51.510678,-0.122656
+n5758343877,Newman Street,51.516601,-0.135002
+n5787564755,Bishop's Court / Chichester Rents,51.515909,-0.112564
+n5787579876,New Square,51.515962,-0.112814
+n5787579877,New Square,51.515865,-0.112749
+n5787579880,New Square,51.515726,-0.113214
+n5787606390,Chichester Rents,51.515894,-0.112554
+n5787606398,New Square,51.515876,-0.113215
+n5803957078,New Square,51.515350,-0.112966
+n5803989810,Chichester Rents,51.515732,-0.112456
+n5811153023,St Giles Square,51.516357,-0.130099
+n5811174034,St Giles Square,51.515832,-0.130006
+n5811245210,Shaftesbury Avenue,51.515834,-0.126559
+n5840695133,Flitcroft Street,51.515298,-0.128792
+n5859926228,Conduit Court,51.512154,-0.125684
+n5859926229,Conduit Court,51.512246,-0.125798
+n5877163201,Soho Street,51.516093,-0.132743
+n5877171660,Bucknall Street,51.516055,-0.128566
+n5877184121,Shaftesbury Avenue,51.512517,-0.130617
+n5877193901,Denman Street,51.510803,-0.134149
+n5928875937,Richmond Mews,51.514062,-0.133580
+n5932856688,Romilly Street,51.512816,-0.131088
+n5932856691,Romilly Street,51.512916,-0.130818
+n5932875003,Romilly Street,51.512627,-0.131597
+n5932875004,Dean Street,51.512553,-0.131761
+n5932883504,Greek Street / Romilly Street,51.513137,-0.130235
+n5932883505,Romilly Street,51.513091,-0.130349
+n5932899700,Charing Cross Road,51.513996,-0.129523
+n5932959891,Cranbourn Street / Garrick Street / St Martin's Lane,51.511792,-0.127113
+n5934126091,Bow Street,51.513241,-0.121919
+n5935769749,St Giles Square,51.516299,-0.130158
+n5935822696,Dean Street,51.516041,-0.134000
+n5986763688,Kingsway,51.517563,-0.120439
+n6060061453,High Holborn,51.517764,-0.118429
+n6060084833,High Holborn / Procter Street,51.517752,-0.118635
+n6060084834,Procter Street,51.517815,-0.118950
+n6064986824,Cockspur Court,51.507144,-0.129212
+n6064986825,Cockspur Court,51.507179,-0.129461
+n6065422037,Brewer Street / St James's Residences,51.512159,-0.134313
+n6087327092,Oxford Street,51.516075,-0.134588
+n6089225183,Rathbone Square,51.517007,-0.134791
+n6089225184,open ground,51.517157,-0.134221
+n6089225386,open ground,51.516721,-0.134603
+n6089230394,Rathbone Square,51.516785,-0.134765
+n6089230395,Rathbone Square,51.516811,-0.134665
+n6111301383,Lower Robert Street,51.508547,-0.122449
+n6139961783,Arundel Street / Tweezers Alley,51.511857,-0.113997
+n6161772316,Savoy Buildings,51.510241,-0.120122
+n6161772317,Savoy Buildings,51.510287,-0.120162
+n6161772318,Savoy Buildings,51.510356,-0.120223
+n6173732694,St Martin's Street,51.508953,-0.129755
+n6173754807,open ground,51.510783,-0.129822
+n6173754809,open ground,51.510794,-0.129871
+n6173783031,King Street,51.511357,-0.125122
+n6173783033,Bedfordbury,51.510748,-0.125773
+n6173783039,New Row,51.511200,-0.125416
+n6214704100,Orange Street / Whitcomb Street,51.509372,-0.130668
+n6214704104,Panton Street / Whitcomb Street,51.509797,-0.131025
+n6219635602,Bloomsbury Way / New Oxford Street,51.517118,-0.125368
+n6219635605,New Oxford Street,51.517055,-0.125821
+n6219635609,Bloomsbury Way,51.517159,-0.125269
+n6287138678,Whetstone Park,51.517451,-0.116406
+n6287158541,Parker Street,51.516434,-0.120383
+n6287176104,open ground,51.511330,-0.119376
+n6287176105,open ground,51.511314,-0.119419
+n6297968144,St James's Square,51.507875,-0.135023
+n6297968145,St James's Square,51.507872,-0.135175
+n6297968146,St James's Square,51.507828,-0.134896
+n6302549987,St Martin's Court,51.511243,-0.128268
+n6311528475,Winnett Street,51.512051,-0.133397
+n6313625295,Dean Street / Fareham Street,51.515595,-0.133772
+n6313627510,Dean Street / Diadem Court,51.515321,-0.133593
+n6313786638,St Giles Square,51.516344,-0.129953
+n6319600651,Charing Cross Road,51.514911,-0.129894
+n6319748546,High Holborn,51.515881,-0.125917
+n6319748548,High Holborn,51.515814,-0.126204
+n6319748552,High Holborn,51.515807,-0.126237
+n6319748554,Shaftesbury Avenue,51.516806,-0.126800
+n6329942070,India Place,51.512373,-0.118488
+n6392417081,Northumberland Avenue,51.506565,-0.122496
+n6392462794,Victoria Embankment,51.509085,-0.119908
+n6392533092,Savoy Street,51.509940,-0.118703
+n6424532776,Barter Street,51.517984,-0.123088
+n6521839582,Bloomsbury Street,51.517138,-0.127091
+n6521839583,Bloomsbury Street,51.517630,-0.127490
+n6521883874,Bloomsbury Street,51.518042,-0.127822
+n6521883876,Bedford Avenue,51.518539,-0.128424
+n6554210967,open ground,51.511532,-0.119370
+n6554210968,open ground,51.511403,-0.119240
+n6697430944,open ground,51.514896,-0.117409
+n6781611345,Dyott Street,51.515940,-0.126637
+n6827965363,Berners Street / Oxford Street,51.515962,-0.135887
+n6828823952,Buckingham Arcade,51.508996,-0.124388
+n6828881456,Bull Inn Court,51.510109,-0.122592
+n6848865648,open ground,51.516098,-0.126305
+n6863503655,Outer Temple,51.513451,-0.112412
+n6863503660,Essex Court / Outer Temple,51.513080,-0.112103
+n6863503661,New Court,51.512749,-0.112106
+n6863503678,Strand,51.513514,-0.112602
+n6863550501,Fleet Street,51.513710,-0.111834
+n6863550503,Fleet Street,51.513712,-0.111967
+n6863550509,Fleet Street,51.513660,-0.111941
+n6866516260,Holborn,51.518097,-0.111046
+n6866516261,Holborn,51.518186,-0.111028
+n6914179454,Pall Mall,51.507133,-0.132756
+n6914184048,Pall Mall,51.506590,-0.134037
+n6914184049,Pall Mall,51.506738,-0.133826
+n6914184051,Pall Mall,51.506645,-0.134089
+n6940326495,Bloomsbury Way,51.517339,-0.124860
+n6940326497,High Holborn,51.516219,-0.124575
+n6940326498,High Holborn / Museum Street,51.516286,-0.124464
+n6940326501,High Holborn,51.516313,-0.124309
+n6943750650,Gray's Inn Road,51.518399,-0.111416
+n6958621066,Bloomsbury Street,51.517939,-0.127726
+n6982828952,open ground,51.517013,-0.134768
+n6982828953,Stephen Mews,51.518092,-0.132717
+n6982828954,Stephen Mews,51.517961,-0.132541
+n6982828957,Rathbone Square,51.517109,-0.134404
+n6983675867,open ground,51.515925,-0.126411
+n7001115477,Stephen Mews,51.517781,-0.133350
+n7001115478,Stephen Mews,51.517708,-0.133463
+n7005474687,Strand,51.513496,-0.112500
+n7043031189,Whitehall,51.507094,-0.127609
+n7141999247,open ground,51.515943,-0.125996
+n7162238581,LSE Square,51.514442,-0.116247
+n7162259986,Aldwych / Melbourne Place,51.513295,-0.116068
+n7162259989,LSE Square,51.514366,-0.115892
+n7162259993,Aldwych / Houghton Street,51.513303,-0.116658
+n7162259994,Aldwych,51.513110,-0.115184
+n7162259995,Aldwych / Strand,51.513055,-0.115023
+n7195674017,Shaftesbury Avenue,51.515573,-0.126790
+n7207204294,Shaftesbury Avenue,51.516399,-0.126447
+n7246150607,Shaftesbury Avenue,51.516345,-0.126296
+n7246243171,The Mall,51.506346,-0.129623
+n7256310867,Temple Place,51.511204,-0.112052
+n7256310878,Temple Place,51.510886,-0.115313
+n7256317101,Victoria Embankment,51.510904,-0.113533
+n7256356294,Victoria Embankment,51.509664,-0.118699
+n7256356296,Victoria Embankment,51.509553,-0.119058
+n7256356297,Victoria Embankment,51.509651,-0.118925
+n7256395517,Strand,51.512676,-0.114951
+n7256401861,Strand,51.512397,-0.116100
+n7256448472,Strand,51.511274,-0.119415
+n7261577394,Charing Cross Road / New Oxford Street / Oxford Street,51.516415,-0.130369
+n7283808383,Strand,51.510874,-0.120314
+n7283823186,Savoy Buildings / Strand,51.510767,-0.120591
+n7283823187,Carting Lane,51.510413,-0.121430
+n7330177877,Newton Street,51.516538,-0.121321
+n7555251572,New Oxford Street,51.517014,-0.126122
+n7556510370,James Street,51.512360,-0.123211
+n7593411642,Bloomsbury Street,51.517056,-0.127011
+n7593411643,New Oxford Street,51.516945,-0.126688
+n7638981098,The Mall,51.506727,-0.128864
+n7638981099,The Mall,51.506817,-0.128649
+n7638981101,The Mall,51.506767,-0.128773
+n7639001106,Cockspur Street / Warwick House Street,51.507616,-0.130003
+n7639001110,Trafalgar Square,51.507547,-0.128900
+n7725745987,Neal Street,51.513934,-0.125091
+n7737133469,Strand,51.511153,-0.119734
+n7773837551,open ground,51.515847,-0.126453
+n7847748057,Carey Street,51.515203,-0.111924
+n7889967240,Haymarket / Jermyn Street,51.509726,-0.132889
+n7918978033,Chancery Lane,51.516765,-0.112569
+n7932830975,Shaftesbury Avenue,51.516330,-0.126389
+n7932870893,Savoy Street,51.510976,-0.119615
+n8016533312,Dyott Street,51.516258,-0.126930
+n8026335686,Victoria Embankment,51.511060,-0.111562
+n8111948230,Galen Place,51.518532,-0.123885
+n8138324345,Bedford Avenue,51.517922,-0.129894
+n8138346710,Windmill Street,51.518576,-0.134473
+n8225133400,Bloomsbury Street,51.517665,-0.127518
+n8225142916,Shaftesbury Avenue,51.516786,-0.126780
+n8226000085,New Oxford Street,51.516877,-0.127102
+n8226000087,Bloomsbury Street,51.517896,-0.127693
+n8237269897,Bedford Street,51.511257,-0.125029
+n8256071048,High Holborn,51.518073,-0.115738
+n8300179823,Regent Street,51.510133,-0.135135
+n8300179876,Romilly Street,51.513373,-0.129614
+n8300251880,Charing Cross Road,51.512173,-0.128470
+n8300251898,New Compton Street,51.514981,-0.127649
+n8300251912,Regent Street,51.509936,-0.135971
+n8373690817,Fleet Street,51.513800,-0.111212
+n8373690818,Fleet Street,51.513775,-0.111402
+n8474252677,Charing Cross Road,51.516196,-0.130334
+n8474252678,Charing Cross Road,51.515143,-0.130001
+n8474252681,Charing Cross Road,51.513065,-0.129008
+n8474252683,Charing Cross Road,51.512888,-0.128901
+n8481466944,Bloomsbury Way,51.517863,-0.123630
+n8622636768,Bedford Avenue,51.518474,-0.128572
+n8622636771,Bedford Avenue,51.518513,-0.128486
+n8742067136,Waterloo Bridge,51.506487,-0.114947
+n8752950708,Stukeley Street,51.516079,-0.123395
+n8752950709,Stukeley Street,51.515915,-0.123165
+n8781118020,Waterloo Bridge,51.509119,-0.117398
+n8781118030,Waterloo Bridge,51.506642,-0.115214
+n8781183818,Lancaster Place,51.510609,-0.118775
+n8781183819,Lancaster Place,51.510884,-0.118967
+n8785560411,Lincoln's Inn Fields,51.516583,-0.118549
+n8785592126,Remnant Street,51.516611,-0.118778
+n8785592151,Martlett Court,51.514038,-0.120985
+n8785674681,Cecil Court,51.510741,-0.127031
+n8785713154,Broad Court,51.513629,-0.122562
+n8785713170,Covent Garden,51.512308,-0.122193
+n8785721375,Cecil Court,51.510714,-0.128283
+n8785721381,Irving Street,51.509878,-0.128529
+n8787692634,High Holborn,51.518194,-0.111577
+n8795437032,St Martin's Street,51.509504,-0.130058
+n8795437033,St Martin's Street,51.509951,-0.130141
+n8908572781,Temple Place / Victoria Embankment,51.510561,-0.115720
+n8930941096,The Arches,51.508025,-0.124116
+n8964604715,Piccadilly,51.509341,-0.135799
+n9020945996,Aldwych / Strand,51.511485,-0.118977
+n9020945997,Lancaster Place / Strand,51.511332,-0.119136
+n9021769481,Strand,51.511305,-0.119181
+n9021769482,Aldwych,51.512192,-0.118892
+n9023329974,Savoy Street,51.510000,-0.118750
+n9023349160,Montreal Place,51.512135,-0.117883
+n9023838189,Aldwych,51.513281,-0.116891
+n9023838190,Aldwych,51.512824,-0.118312
+n9026964440,Strand,51.511613,-0.118413
+n9028983826,Exeter Street,51.512067,-0.119262
+n9039446808,open ground,51.511477,-0.119158
+n9039466533,Surrey Street,51.511069,-0.114967
+n9039467687,Tweezers Alley / Water Street,51.511935,-0.113622
+n9039467691,Milford Lane,51.512022,-0.112720
+n9039467693,Tweezers Alley,51.512048,-0.113080
+n9039488796,Aldwych,51.512939,-0.114722
+n9041964177,Oxford Street,51.515933,-0.135715
+n9042034083,Gray's Inn Road,51.518464,-0.111452
+n9042034085,Gray's Inn Road,51.518469,-0.111455
+n9044061860,India Place,51.512292,-0.118515
+n9044061861,India Place,51.512198,-0.118239
+n9044061864,India Place,51.512264,-0.118191
+n9044061867,India Place,51.512318,-0.118134
+n9044061868,India Place,51.512418,-0.118421
+n9054841525,Kingsway,51.516485,-0.119627
+n9054849007,Kingsway,51.516948,-0.120001
+n9054849008,Twyford Place,51.516677,-0.119669
+n9054849009,Kingsway,51.517103,-0.120102
+n9054849010,Kingsway,51.516592,-0.119683
+n9054849011,Kingsway,51.516564,-0.119836
+n9072433958,St Martin's Street,51.509508,-0.129963
+n9073581780,Rathbone Square,51.516792,-0.134573
+n9139042628,Long Acre,51.513900,-0.123078
+n9139609288,Stukeley Street,51.516324,-0.121973
+n9140867371,Newton Street,51.516154,-0.120850
+n9163271445,Lazenby Court,51.511768,-0.125635
+n9163271446,Lazenby Court,51.511687,-0.125613
+n9167793401,Horse and Dolphin Yard,51.512029,-0.131252
+n9168249242,Stukeley Street,51.516013,-0.123301
+n9175677564,Moor Street,51.513486,-0.129349
+n9176400293,open ground,51.511999,-0.129405
+n9176400298,Gerrard Place,51.512309,-0.129637
+n9176400299,open ground,51.512313,-0.129555
+n9176400300,open ground,51.512358,-0.129581
+n9176403482,Gerrard Place,51.512334,-0.129567
+n9176403493,open ground,51.512014,-0.129379
+n9176584604,open ground,51.511943,-0.128810
+n9176584605,open ground,51.511947,-0.128857
+n9176584606,open ground,51.511954,-0.128942
+n9176584610,open ground,51.511950,-0.128889
+n9176584614,open ground,51.511957,-0.128976
+n9176584615,open ground,51.511962,-0.129028
+n9176589219,open ground,51.511964,-0.129063
+n9176589220,open ground,51.511969,-0.129112
+n9176589224,open ground,51.511972,-0.129147
+n9176589225,open ground,51.511976,-0.129198
+n9176589226,open ground,51.511945,-0.129386
+n9176589229,open ground,51.511931,-0.129221
+n9176589230,open ground,51.511943,-0.129369
+n9176589235,open ground,51.511924,-0.129142
+n9176589241,open ground,51.511929,-0.129197
+n9176589244,open ground,51.511913,-0.129004
+n9176589247,open ground,51.511911,-0.128979
+n9176589253,open ground,51.511902,-0.128878
+n9176589254,open ground,51.511898,-0.128829
+n9176589259,open ground,51.511949,-0.129430
+n9176900326,Leicester Court,51.511690,-0.129435
+n9178070097,Dansey Place,51.511935,-0.131526
+n9178070098,Dansey Place,51.511978,-0.131404
+n9195722738,Little Newport Street,51.511745,-0.129285
+n9196481951,open ground,51.509301,-0.127215
+n9196481969,open ground,51.509435,-0.126953
+n9196481971,open ground,51.509446,-0.127114
+n9196481972,open ground,51.509453,-0.127168
+n9196481973,open ground,51.509456,-0.127189
+n9196481974,open ground,51.509455,-0.127207
+n9196481975,open ground,51.509451,-0.127226
+n9196481977,open ground,51.509439,-0.127251
+n9196481978,open ground,51.509427,-0.127262
+n9196481980,open ground,51.509407,-0.127265
+n9196481985,Irving Street,51.509832,-0.128231
+n9287396538,West Central Street,51.516895,-0.125681
+n9344480911,Trafalgar Square,51.507960,-0.127041
+n9344625083,St. Martin-in-the-Fields Church Path,51.509077,-0.126910
+n9344625084,St. Martin-in-the-Fields Church Path,51.509045,-0.127061
+n9398043793,Regent Street St James's,51.508066,-0.133225
+n9398043795,Regent Street St James's,51.508574,-0.133686
+n9398043796,Regent Street St James's,51.508541,-0.133752
+n9398043798,Regent Street St James's,51.508331,-0.133522
+n9398094483,Haymarket / Suffolk Place,51.508076,-0.131386
+n9398179393,Regent Street,51.509875,-0.135881
+n9398213768,Regent Street,51.510026,-0.135519
+n9398213769,Regent Street,51.509946,-0.135906
+n9450269654,Rathbone Square,51.516710,-0.134517
+n9450269655,Rathbone Square,51.516692,-0.134699
+n9450319836,Endell Street,51.514275,-0.124197
+n9450319837,Endell Street,51.514322,-0.124265
+n9450319838,Short's Gardens,51.514812,-0.125007
+n9450319839,Short's Gardens,51.514794,-0.125038
+n9450319840,Short's Gardens,51.514850,-0.124942
+n9450319841,Endell Street,51.514599,-0.124627
+n9450329905,Long Acre,51.514570,-0.122036
+n9450329906,Drury Lane,51.514677,-0.122147
+n9450329907,Drury Lane,51.514730,-0.122228
+n9450329909,Drury Lane,51.514942,-0.122556
+n9515138127,The Mall,51.506933,-0.128241
+n9515138128,The Mall,51.506495,-0.129370
+n9522438146,Southampton Street,51.511334,-0.122438
+n9522438168,King Street,51.511895,-0.123685
+n9522438169,Floral Street / Rose Street,51.511752,-0.126055
+n9522532102,Upper St Martin's Lane,51.512046,-0.127090
+n9522532103,Great Newport Street,51.511868,-0.127434
+n9522532106,Great Newport Street / Upper St Martin's Lane,51.511867,-0.127111
+n9522758642,Streatham Street,51.517457,-0.126823
+n9522806805,Slingsby Place,51.512363,-0.125898
+n9522826228,Mercer Street,51.512563,-0.125402
+n9522826229,Mercer Street,51.512586,-0.125433
+n9522826230,Mercer Street,51.513279,-0.126333
+n9522826231,Mercer Street,51.513253,-0.126302
+n9522826232,Mercer Street,51.513320,-0.126378
+n9523032132,Bedford Square,51.518327,-0.130254
+n9523032133,Bedford Square,51.518270,-0.130387
+n9523033019,Bedford Square,51.518345,-0.130534
+n9523055880,Mercer Street,51.514218,-0.127712
+n9523055881,Mercer Street,51.514192,-0.127677
+n9523114860,Shelton Street / Upper St Martin's Lane,51.512720,-0.127124
+n9523114862,West Street,51.512678,-0.127210
+n9523141307,Odhams Walk / Shelton Street,51.514038,-0.124697
+n9523147937,Shorts Gardens,51.513842,-0.126882
+n9523147938,Shorts Gardens,51.513856,-0.126855
+n9523147939,Shorts Gardens,51.514390,-0.125817
+n9523147941,Short's Gardens,51.514454,-0.125669
+n9523147942,Earlham Street,51.513985,-0.125203
+n9523147943,Earlham Street,51.513962,-0.125236
+n9525563531,Jermyn Street,51.508847,-0.135413
+n9526047354,Russell Street,51.512326,-0.121963
+n9558382169,St James's Market,51.508942,-0.133154
+n9576648816,open ground,51.511852,-0.123734
+n9576687034,Covent Garden,51.511956,-0.123623
+n9576687037,Covent Garden,51.512041,-0.123599
+n9576726795,Mercer Street,51.513676,-0.126909
+n9576731319,open ground,51.512059,-0.123677
+n9576731320,King Street,51.512001,-0.123694
+n9576767095,Newton Street,51.515905,-0.120554
+n9576767096,Newton Street,51.516067,-0.120742
+n9576767098,Newton Street / Parker Street,51.516215,-0.120944
+n9578948892,Shaftesbury Avenue,51.515789,-0.126586
+n9578948893,Shaftesbury Avenue,51.515171,-0.126943
+n9578948895,Shaftesbury Avenue,51.514325,-0.127773
+n9578948896,Shaftesbury Avenue,51.513680,-0.128564
+n9579008283,St Martin's Place,51.509480,-0.127201
+n9620045673,Portsmouth Street / Sardinia Street,51.515208,-0.117587
+n9620045688,St Clement's Lane,51.514591,-0.117304
+n9620045689,St Clement's Lane,51.514600,-0.117345
+n9620045690,Sheffield Street,51.514640,-0.117436
+n9620045693,open ground,51.514344,-0.117470
+n9625392099,Southampton Row,51.518363,-0.120844
+n9625392104,Southampton Row,51.518405,-0.120856
+n9659628704,Portsmouth Street,51.514883,-0.117194
+n9729738158,Surrey Street,51.511713,-0.115336
+n9729738160,Strand,51.512975,-0.113579
+n9760809038,Soho Place,51.515791,-0.130295
+n9760819194,Neal Street,51.513838,-0.124921
+n9775255284,Diadem Court,51.515300,-0.133684
+n9781435142,Lancaster Place,51.511137,-0.119140
+n9781435143,Lancaster Place,51.511181,-0.119007
+n9781435145,Kingsway,51.517450,-0.120228
+n9781556849,Shaftesbury Avenue,51.516865,-0.126852
+n9781556850,Shaftesbury Avenue,51.512729,-0.130051
+n9781556851,Upper St Martin's Lane,51.512258,-0.127109
+n9781556852,Great Newport Street,51.511867,-0.127567
+n9781556853,Garrick Street,51.511698,-0.126731
+n9782181431,Tottenham Court Road,51.516868,-0.130609
+n9849090979,Shaftesbury Avenue,51.516655,-0.126010
+n9849094224,Grape Street / Shaftesbury Avenue,51.516716,-0.126024
+n9856110007,Maiden Lane,51.510374,-0.123976
+n9856110009,Bucknall Street,51.516625,-0.126835
+n9856110012,Houghton Street,51.513394,-0.116668
+n9937955275,Gate Street,51.517187,-0.119578
+n9943493311,Strand,51.511516,-0.118558
+n9943552725,Strand,51.511894,-0.117466
+n9943561580,Surrey Street,51.511528,-0.115233
+n10069069264,Leicester Street,51.511132,-0.131447
+n10069069268,Leicester Street,51.511121,-0.131395
+n10151613523,open ground,51.516982,-0.125961
+n10178950664,Strand,51.512279,-0.116114
+n10236374470,Grape Street,51.516640,-0.125987
+n10236458493,New Oxford Street,51.517022,-0.126064
+n10236458494,New Oxford Street,51.517064,-0.125736
+n10236458495,Bloomsbury Way,51.517187,-0.125211
+n10236458496,Bloomsbury Way,51.517287,-0.124983
+n10236458497,Bloomsbury Way,51.517739,-0.123924
+n10236458498,Bloomsbury Way,51.517763,-0.123868
+n10236458500,New Oxford Street,51.516896,-0.126991
+n10236458501,New Oxford Street,51.516931,-0.126780
+n10236458502,New Oxford Street,51.516966,-0.126508
+n10236458503,New Oxford Street,51.516991,-0.126305
+n10236458504,New Oxford Street,51.516635,-0.128726
+n10236530784,Bloomsbury Way,51.518492,-0.122174
+n10236530785,Bloomsbury Way,51.518429,-0.122318
+n10251749473,Dean Street,51.515510,-0.133718
+n10264011831,Catton Street,51.518289,-0.119414
+n10264011832,Catton Street,51.518065,-0.120477
+n10264011833,Catton Street,51.518079,-0.120405
+n10264011834,Fisher Street,51.518324,-0.120567
+n10264011835,Fisher Street,51.518342,-0.120482
+n10264011836,Catton Street,51.518307,-0.119315
+n10264011839,High Holborn,51.517754,-0.118598
+n10266793049,Spring Gardens,51.506244,-0.129239
+n10536950403,Savoy Court,51.510291,-0.120752
+n10536950404,Savoy Way,51.509990,-0.120587
+n10536950408,Savoy Buildings,51.510551,-0.120399
+n10536971909,Savoy Buildings,51.510692,-0.120524
+n10544188926,Wardour Street,51.510959,-0.131795
+n10544188928,Leicester Street,51.511087,-0.131279
+n10544188929,Leicester Place,51.511504,-0.130416
+n10544188931,Lisle Street,51.511736,-0.129455
+n10544188934,Newport Court,51.511976,-0.129447
+n10544232216,Gerrard Place,51.512217,-0.130068
+n10544232219,Macclesfield Street,51.511975,-0.131300
+n10544261361,Whitcomb Street,51.510299,-0.131406
+n10544261362,Whitcomb Street,51.510225,-0.131350
+n10579262898,Milford Lane,51.511641,-0.111979
+n10579262899,Milford Lane,51.511796,-0.112604
+n10579262902,New Court,51.512652,-0.112232
+n10585269298,Piccadilly,51.509293,-0.135939
+n10585269299,Piccadilly,51.509406,-0.135874
+n10585331296,Panton Street,51.509261,-0.132329
+n10593174475,Bedford Street,51.509714,-0.123396
+n10621539402,open ground,51.509439,-0.127032
+n10621539403,open ground,51.509179,-0.127165
+n10621539404,open ground,51.508938,-0.127129
+n10621539405,open ground,51.508943,-0.126939
+n10621539406,open ground,51.509103,-0.126905
+n10621539407,open ground,51.509435,-0.126907
+n10621539408,open ground,51.508938,-0.127102
+n10621539409,St. Martin-in-the-Fields Church Path,51.509042,-0.127145
+n10621539411,open ground,51.509449,-0.127138
+n10677073053,Bucknall Street,51.516111,-0.128348
+n10809792024,Shaftesbury Avenue,51.516374,-0.126266
+n10809792025,Shaftesbury Avenue,51.516692,-0.126060
+n10816136874,Kingsway,51.515099,-0.118640
+n10816136883,Kingsway,51.516277,-0.119472
+n10823051957,Dunn's Passage,51.517132,-0.123926
+n10823051977,open ground,51.516877,-0.126757
+n10850029675,Denman Place,51.510793,-0.134850
+n10850029676,Denman Place,51.510959,-0.134880
+n10897528308,Endell Street,51.515672,-0.126152
+n10897528309,Endell Street,51.515702,-0.126165
+n10948106563,Bow Street,51.512829,-0.121391
+n10979651332,Whitehall Place,51.506388,-0.123586
+n10979651334,open ground,51.506420,-0.123602
+n10981478663,Lincoln's Inn Fields,51.516626,-0.118499
+n10981718750,Newport Place,51.512210,-0.129799
+n10996213582,Temple Place,51.511344,-0.113368
+n10996213586,Temple Place,51.511249,-0.113843
+n10996213587,Arundel Street,51.511387,-0.113738
+n10996213588,Surrey Street,51.511116,-0.114996
+n10996213589,Temple Place,51.510998,-0.115028
+n10996228332,Surrey Street,51.512311,-0.115659
+n10996315085,open ground,51.514423,-0.117157
+n10996315086,Sheffield Street,51.514873,-0.117314
+n11027839793,Sherwood Street,51.511026,-0.135945
+n11060740195,open ground,51.516189,-0.126267
+n11060740196,open ground,51.516205,-0.126194
+n11060740197,open ground,51.515985,-0.126012
+n11062821225,open ground,51.515936,-0.125980
+n11062821226,open ground,51.515814,-0.126394
+n11062821227,open ground,51.515810,-0.126433
+n11062821228,open ground,51.515882,-0.126015
+n11123619454,Essex Court,51.512825,-0.111867
+n11123619455,Essex Court,51.512960,-0.111990
+n11123619456,Brick Court / Middle Temple Lane,51.513100,-0.111388
+n11128272603,Dyott Street,51.516399,-0.127060
+n11135307178,Villiers Street,51.507516,-0.122804
+n11135317647,Milford Lane,51.511804,-0.112058
+n11146371296,High Holborn,51.518231,-0.112011
+n11220598654,Whitcomb Court,51.509862,-0.131816
+n11220598705,open ground,51.508999,-0.133204
+n11308361389,Eagle Place,51.509314,-0.135677
+n11309776203,Coventry Street / Great Windmill Street / Haymarket,51.510099,-0.133381
+n11310267293,D'Arblay Street,51.514663,-0.135871
+n11311460869,Gray's Inn Road,51.518584,-0.111520
+n11329900032,Denman Place,51.510781,-0.134848
+n11331240980,Tyler's Court,51.513254,-0.133905
+n11395664706,Oxford Street,51.516391,-0.131303
+n11417285781,Strand,51.513278,-0.113168
+n11443105539,open ground,51.515944,-0.125985
+n11519318364,Thomas Neal's shopping centre,51.514027,-0.126047
+n11583590556,Great Chapel Street,51.516000,-0.134587
+n11583590557,Fareham Street / Great Chapel Street,51.515496,-0.134352
+n11583590559,Hollen Street,51.515567,-0.134472
+n11594276877,Barter Street,51.518030,-0.121990
+n11594276878,Barter Street,51.518001,-0.122044
+n11607899742,Denmark Place,51.515740,-0.129198
+n11653977338,Milford Lane,51.511493,-0.112005
+n11654014630,Tweezers Alley,51.511843,-0.114062
+n11654014640,Water Street,51.511585,-0.113929
+n11679091618,Wild Street,51.514601,-0.120306
+n11679101175,Keeley Street,51.514812,-0.119980
+n11737590689,Carlisle Street,51.514987,-0.133330
+n11737590690,Carlisle Street,51.515129,-0.132796
+n11737590691,Carlisle Street,51.515001,-0.133279
+n11737590692,Carlisle Street,51.515112,-0.132861
+n11743171788,Bull Inn Court,51.510540,-0.123203
+n11743171789,Bull Inn Court,51.510597,-0.123286
+n11747638079,Southampton Row,51.517662,-0.120342
+n11747638083,Kingsway,51.517575,-0.120297
+n11747638084,High Holborn / Kingsway / Southampton Row,51.517636,-0.120329
+n11751391070,Moor Street,51.513478,-0.129556
+n11751391071,Old Compton Street,51.512512,-0.133022
+n11751472408,Noel Street,51.515293,-0.135449
+n11751472409,Noel Street,51.515282,-0.135484
+n11752454924,Ching Court,51.513225,-0.126762
+n11752454925,Ching Court,51.513174,-0.126682
+n11752587033,Heathcock Court,51.509907,-0.123033
+n11752587034,Heathcock Court,51.509991,-0.123128
+n11762804763,Greek Court,51.513857,-0.130158
+n11762804764,Greek Court,51.513719,-0.130030
+n11765540286,Chichester Rents,51.515751,-0.112467
+n11765540291,Chichester Rents,51.515826,-0.112143
+n11765540292,Chichester Rents,51.515729,-0.112558
+n11771778212,Northumberland Avenue,51.506676,-0.122987
+n11783491941,Brick Court / Essex Court,51.513025,-0.111719
+n11783491942,Brick Court / Essex Court,51.512881,-0.111629
+n11784528489,New Court,51.512713,-0.112073
+n11811010420,High Holborn,51.517825,-0.117826
+n11815774945,Manette Street,51.514615,-0.131197
+n11815774948,Manette Street,51.514773,-0.130495
+n11867616726,Short's Gardens,51.515571,-0.123550
+n11867616727,Short's Gardens,51.515527,-0.123633
+n11867616728,Short's Gardens,51.515548,-0.123593
+n11867654068,Houghton Street,51.513770,-0.116697
+n11867694470,Houghton Street,51.513381,-0.116666
+n11867694471,New Inn Passage,51.513736,-0.116610
+n11972454610,Savoy Court,51.510371,-0.120841
+n11972454611,Carting Lane / Herbert's Passage,51.510221,-0.121216
+n11972454613,Herbert's Passage,51.510239,-0.121166
+n12031865281,Hanway Street,51.516936,-0.131412
+n12057463728,Windmill Street,51.518497,-0.134673
+n12058243443,Catton Street,51.518284,-0.119445
+n12059336844,Savoy Street,51.510827,-0.119463
+n12059336845,Savoy Street,51.510482,-0.119161
+n12101701387,Quality Court,51.516739,-0.112427
+n12155966014,Maiden Lane,51.510541,-0.123553
+n12280830496,Little Turnstile,51.517647,-0.118741
+n12283867782,Barter Street,51.517686,-0.122771
+n12288947946,Chandos Place,51.509627,-0.125861
+n12357797830,John Watkins Plaza,51.514770,-0.116380
+n12369243829,Pall Mall,51.506846,-0.133533
+n12369243830,Pall Mall,51.506791,-0.133490
+n12372898818,Sheffield Street,51.514366,-0.117431
+n12372898861,Grange Court,51.514739,-0.115024
+n12372898879,open ground,51.514354,-0.117477
+n12382201716,Newman Passage,51.518156,-0.135155
+n12397240178,Savoy Hill,51.510492,-0.119248
+n12397249626,open ground,51.511501,-0.119174
+n12397249629,Catherine Street,51.512111,-0.119099
+n12397249692,open ground,51.511561,-0.119376
+n12397249693,open ground,51.511519,-0.119311
+n12397249694,open ground,51.511505,-0.119273
+n12397249695,open ground,51.511516,-0.119225
+n12409534888,open ground,51.506466,-0.123631
+n12409563555,Scotland Place,51.506305,-0.125722
+n12421784206,Duke of York Street,51.507734,-0.135748
+n12421784224,St James's Square,51.506438,-0.135577
+n12422012434,Stukeley Street,51.515829,-0.123805
+n12422012446,Shaftesbury Avenue,51.516959,-0.126151
+n12422046204,Macklin Street,51.516554,-0.121393
+n12431441365,Bull Inn Court,51.510090,-0.122568
+n12431465613,Durham House Street,51.509520,-0.122903
+n12431465614,Durham House Street,51.509600,-0.122952
+n12431753319,St James's Square,51.506233,-0.135407
+n12431753332,Carlton Gardens,51.506599,-0.133931
+n12431802634,Goodwin's Court,51.510886,-0.126940
+n12431882271,Tyler's Court,51.513134,-0.134286
+n12431882272,Tyler's Court,51.513096,-0.134398
+n12436861226,Charing Cross Road,51.510192,-0.128402
+n12436861264,open ground,51.509280,-0.127206
+n12436931300,open ground,51.509427,-0.126905
+n12437194570,Hanover Place,51.513570,-0.123516
+n12437206204,Martlett Court,51.513251,-0.121839
+n12437262363,Banbury Court,51.512567,-0.125221
+n12437341504,Tower Court,51.512844,-0.127832
+n12437356101,Broad Court,51.514019,-0.122778
+n12437379708,Upper St Martin's Lane,51.512554,-0.127128
+n12437380988,Shelton Street,51.515117,-0.122877
+n12437545750,St Giles Square,51.515811,-0.130168
+n12437571466,Dean Street,51.514928,-0.133381
+n12437791115,Cucumber Alley,51.513953,-0.125432
+n12437938221,Denmark Street,51.515101,-0.129811
+n12663564446,Earlham Street,51.513508,-0.128670
+n12674404593,Soho Square,51.515145,-0.131488
+n12674404595,Soho Square,51.515743,-0.132103
+n12674404596,Soho Square,51.515683,-0.131868
+n12674444301,Soho Square,51.515489,-0.132938
+n12699055588,Waterloo Bridge,51.506855,-0.115293
+n12699055589,Waterloo Bridge,51.506832,-0.115360
+n12699055600,Lancaster Place / Waterloo Bridge,51.510236,-0.118442
+n12707446305,Old Compton Street,51.513849,-0.129577
+n12728578200,Strand,51.513516,-0.112829
+n12728875606,Crown Court,51.513297,-0.120505
+n12729555374,Durham House Street,51.509680,-0.123039
+n12729555377,Durham House Street,51.509299,-0.123492
+n12737318582,Strand Lane,51.511011,-0.115329
+n12741117679,open ground,51.514438,-0.117167
+n12741759956,Watergate Walk,51.507851,-0.123299
+n12765771304,Falconberg Mews,51.516081,-0.131383
+n12765774269,Garrick Yard,51.511471,-0.126973
+n12814322912,Trafalgar Square,51.508507,-0.127327
+n12825984944,Carting Lane,51.510236,-0.121233
+n12839778730,LSE Square,51.514272,-0.116115
+n12839778755,John Watkins Plaza,51.514474,-0.115893
+n12839778767,LSE Square,51.514236,-0.116017
+n12839778768,Grange Court,51.514271,-0.115618
+n12839778777,LSE Square / St Clement's Lane,51.514432,-0.116253
+n12839778780,open ground,51.514466,-0.117346
+n12839778784,open ground,51.514458,-0.116239
+n12954074905,Southampton Buildings,51.517371,-0.112318
+n12954074906,Southampton Buildings,51.517282,-0.112237
+n12973510710,Jermyn Street,51.509246,-0.134255
+n12990758179,Spring Gardens,51.506265,-0.129331
+n12990758188,The Mall,51.506250,-0.129854
+n12997712997,Great Chapel Street,51.515414,-0.134312
+n13003857167,open ground,51.515819,-0.126468
+n13017654433,Hanway Place,51.516827,-0.132454
+n13037019840,Keeley Street,51.515273,-0.119038
+n13037541753,Savoy Court,51.510513,-0.120998
+n13051856571,Air Street,51.509478,-0.135902
+n13055983075,Newman Street,51.517063,-0.135299
+n13055983077,Newman Street,51.516861,-0.135169
+n13085171589,Bucknall Street,51.516046,-0.128605
+n13085171590,Bucknall Street,51.516067,-0.128514
+n13085171593,Bucknall Street,51.516654,-0.126752
+n13085171594,Bucknall Street,51.516636,-0.126803
+n13085171595,Bucknall Street,51.516567,-0.127280
+n13085171596,Bucknall Street,51.516548,-0.127316
+n13096416723,Melbourne Place,51.512724,-0.116168
+n13168153970,Bell Yard,51.513815,-0.111647
+n13205621545,St Martin's Street,51.509845,-0.130143
+n13285362912,New Oxford Street,51.517180,-0.124435
+n13329570318,Keeley Street,51.515262,-0.119078
+n13346280443,Great Windmill Street,51.510910,-0.133990
+n13346280444,Great Windmill Street,51.511102,-0.134085
+n13346540421,Shaftesbury Avenue,51.510576,-0.134063
+n13346540423,Great Windmill Street / Shaftesbury Avenue,51.510852,-0.133875
+n13409246649,Duck Lane,51.513883,-0.134717
+n13556809381,Leicester Square,51.510498,-0.130737
+n13556857114,open ground,51.511887,-0.128701
+n13556857115,open ground,51.511891,-0.128753
+n13556857146,Gerrard Street,51.512156,-0.130067
+n13565622731,Kemble Street,51.514567,-0.119183
+n13567811118,Strand,51.511412,-0.118872
+n13571512000,Dean Street,51.514882,-0.133313
+n13571707104,Stacey Street,51.514034,-0.128324
+n13574038443,Leicester Place,51.510998,-0.129925
+n13574038447,Leicester Street,51.511171,-0.131346
+n13574038448,Leicester Street,51.510654,-0.130939
+n13574038458,St Martin's Street,51.509949,-0.130093
+n13574843355,St Martin's Street,51.509518,-0.129966
+n13574843356,Long's Court / St Martin's Street,51.509727,-0.129950
+n13574843436,Whitcomb Court,51.509872,-0.131792
+n13574843569,open ground,51.509138,-0.132552
+n13574843570,open ground,51.509131,-0.132545
+n13574843571,open ground,51.509234,-0.132592
+n13574843572,open ground,51.509223,-0.132588
+n13574843603,open ground,51.509210,-0.133392
+n13574843604,open ground,51.508902,-0.133023
+n13574843605,open ground,51.508968,-0.133035
+n13574843606,open ground,51.508961,-0.133028
+n13574843607,Norris Street,51.509181,-0.132544
+n13574843608,St James's Market,51.508877,-0.133096
+n13578412197,Old Compton Street,51.513828,-0.129630
+n13578412421,Shaftesbury Avenue,51.513755,-0.128466
+n13578412423,Shaftesbury Avenue,51.515598,-0.126773
+n13578412424,Shaftesbury Avenue,51.515670,-0.126691
+n13578412425,Shaftesbury Avenue,51.515693,-0.126664
+n13578412426,Shaftesbury Avenue,51.516238,-0.126354
+n13578418019,Shaftesbury Avenue,51.515866,-0.126544
+n13578418026,Shaftesbury Avenue,51.515529,-0.126813
+n13578418032,Monmouth Street,51.515119,-0.126897
+n13578418051,Shaftesbury Avenue,51.515040,-0.127022
+n13578418080,Shaftesbury Avenue / St. Giles Passage,51.514300,-0.127803
+n13578418098,Shaftesbury Avenue,51.513836,-0.128360
+n13578418100,Shaftesbury Avenue,51.513385,-0.128951
+n13651532118,open ground,51.506596,-0.123307
+n13651532119,open ground,51.506600,-0.123301
+n13728627548,Greek Street,51.513515,-0.130502
+n13728627555,Greek Street,51.513563,-0.130535
+n13728627556,Frith Street,51.513216,-0.131248
+n13728627563,Frith Street,51.513249,-0.131273
+n13728627564,Greek Street,51.515006,-0.131517
+n13728627565,Greek Street,51.514970,-0.131492
+n13728627566,Frith Street,51.514791,-0.132327
+n13728627567,Frith Street,51.514747,-0.132296
+n13728627568,Frith Street,51.513173,-0.131210
+n13728627569,Frith Street,51.512535,-0.130761
+n13728826637,West Street,51.512677,-0.127173
+n13731397307,West Street,51.512711,-0.127702
+n13731397309,West Street,51.512835,-0.127891
+n13731397310,West Street,51.513027,-0.128189
+n13731397311,West Street,51.513369,-0.128836
+n13731397312,West Street,51.513290,-0.128662
+n13744089636,Frith Street,51.512555,-0.130776
+n13744089637,Frith Street,51.513138,-0.131182
+n13812907552,Devereux Court,51.512641,-0.112790
+n13891844496,open ground,51.509036,-0.126919
+n13909277677,Chancery Lane / Clifford's Inn Passage,51.514580,-0.111288
+n13909341086,Chancery Lane / Cursitor Street,51.516306,-0.112143
+n13909341088,Chancery Lane,51.517200,-0.112991
+n13909341089,High Holborn,51.518104,-0.115426
+n13909341091,Bishop's Court / Chancery Lane,51.516051,-0.111976
+n13919466145,Fleet Street,51.513743,-0.111623
+n13919689720,High Holborn,51.518240,-0.114009
+n13919689722,High Holborn,51.518270,-0.113485
+n13919704797,Newman's Row / Whetstone Park,51.517564,-0.115659
+n13919763200,Lincoln's Inn Fields / Newman's Row,51.517293,-0.115475
+n13932588122,Monmouth Street,51.515115,-0.126882
+n14003329325,Shaftesbury Avenue,51.515496,-0.126828
+n14003329328,Shaftesbury Avenue,51.514762,-0.127310
+n14016082943,Wild Court,51.515153,-0.119930
+n14016082944,Wild Court,51.515283,-0.119744
+n14017207475,Kingsway / Wild Court,51.515537,-0.119141
+n14017207476,Kingsway / Wild Court,51.515575,-0.118983
+n14023072776,Shaftesbury Avenue,51.515513,-0.126818
+n14023072777,Shaftesbury Avenue,51.514922,-0.127135
+n14023072784,Shaftesbury Avenue,51.514934,-0.127081
+n14031342631,Kingsway,51.513434,-0.117522
+n14229502514,St James's Square,51.506558,-0.135656
+n14229502516,St James's Square,51.506929,-0.134295
+n14229502517,St James's Square,51.507076,-0.134241
+n14229502518,St James's Square,51.506949,-0.134098
+n14310898356,Gate Street / Twyford Place,51.516902,-0.118847
+n14317000749,open ground,51.517224,-0.112930
+n14317058919,Chancery Lane / Rolls Passage,51.516126,-0.112022
+n14317058920,Cursitor Street,51.516295,-0.112178
+n14317058921,Chancery Lane / Quality Court,51.516706,-0.112512
+n14317058923,Southampton Buildings,51.517005,-0.112832
+n14317058924,Quality Court,51.516699,-0.112533
+n14317058926,Rolls Passage,51.516120,-0.112056
+n14317058927,Bishop's Court,51.516062,-0.111921
+n14317058929,Clifford's Inn Passage,51.514573,-0.111341
+n14318749734,John Adam Street,51.508440,-0.124260
+n14351477623,Drury Lane,51.513813,-0.120279
+n14351477624,Drury Lane,51.514005,-0.120759
+n14371979555,Holborn Place,51.517795,-0.117370
+n14430973299,Tower Street,51.512949,-0.127302

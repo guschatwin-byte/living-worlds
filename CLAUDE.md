@@ -36,3 +36,7 @@ plainly what is verified, what is your inference, and what you are unsure of.
 - `lw/` the engine. `packs/wc2_1927/` the first district. `tests/` the tests.
 - `viewer/` the page that plays a day back. `viewer/data.json` is generated; do not commit it.
 - `docs/STATUS.md` the current state, written for Gus. `docs/verification_queue.md` the work list.
+- `tools/` the builders. `build_streets.py` and `place_premises.py` write the street network and
+  `positions.csv` from saved OpenStreetMap tiles; `audit_pubs.py` re-reads the pub directory. Downloaded
+  material (map tiles, directory pages) stays outside the repo. Never commit it.
+- A door placed from memory must say so: do not grade a hand estimate as survey.

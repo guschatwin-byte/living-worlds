@@ -288,4 +288,120 @@ Rule constants: 165. Documented 8, not yet checked 144, stand-in 13.
 - [x] A second, independent reading agrees with the pack on all 113 pubs (`python tools/audit_pubs.py`).
 - [ ] The source is a transcription, not the printed directory, and it has slips of its own: three entries had lost their district number and four had spelling mistakes. Check the list against a scan of the printed 1927 directory once one is bought.
 - [ ] Not in the transcription under these names: the Coal Hole (Strand), the Devereux (Devereux Court), the Ship & Shovell (Craven Passage) and the Round House (Garrick Street). From general knowledge they stood in 1927, perhaps under other names or another trade heading. Look for them in the printed directory.
-- [ ] Street positions: every pub is pinned to its nearest junction by hand; replace with positions from a period map.
+- [ ] The pub list has still to be checked against the printed 1927 directory.
+
+## Where things stand: doors still placed from memory
+
+64 premises could not be placed from the map. In the check of 1 December 2026 (`docs/position_check.md`) such doors were 16 to 162 metres out. Each needs its street number from the directory, or a period map.
+
+- [ ] British Broadcasting Corporation, Savoy Hill (broadcaster), 2 Savoy Hill
+- [ ] Dining rooms, Bedfordbury (placeholder) (cafe), Bedfordbury
+- [ ] Dining rooms, Covent Garden (placeholder) (cafe), Covent Garden
+- [ ] Dining rooms, Drury Lane (placeholder) (cafe), Drury Lane
+- [ ] Dining rooms, Kingsway (placeholder) (cafe), Kingsway
+- [ ] Dining rooms, Old Compton Street (placeholder) (cafe), Old Compton Street
+- [ ] Dining rooms, Seven Dials (placeholder) (cafe), Seven Dials
+- [ ] Dining rooms, St Giles (placeholder) (cafe), High Street, St Giles
+- [ ] Dining rooms, Strand (placeholder) (cafe), Strand
+- [ ] Coffee stall, Charing Cross (placeholder) (coffee stall), Strand
+- [ ] Coffee stall, Covent Garden (placeholder) (coffee stall), Covent Garden
+- [ ] Lyons Corner House, Coventry Street (corner house), Coventry Street
+- [ ] Lyons Corner House, Strand (corner house), Strand
+- [ ] Royal Courts of Justice (court), Strand
+- [ ] Peabody Buildings, Bedfordbury (dwelling), Bedfordbury
+- [ ] Peabody Buildings, Wild Street (dwelling), Wild Street
+- [ ] Sandringham Buildings (dwelling), Charing Cross Road
+- [ ] Charing Cross Hospital (hospital), Agar Street
+- [ ] Hotel Cecil (hotel), Strand
+- [ ] Bruce House (London County Council lodging house) (lodging house), Kemble Street
+- [ ] Australia House (office), Strand
+- [ ] Bush House (office), Aldwych
+- [ ] King's College London (office), Strand
+- [ ] Somerset House (office), Strand
+- [ ] Odhams Press (press), Long Acre
+- [ ] Bedford (pub), 4 Southampton buildings WC2
+- [ ] Blackamoors Head (pub), 8 Whitcomb street WC2
+- [ ] Brown Bear (pub), 65 Broad street, Bloomsbury WC2
+- [ ] Bunch of Grapes (pub), 29 Little Earl street WC2
+- [ ] Charing Cross Hotel Shades (pub), 1 Villiers street WC2
+- [ ] Craven Arms (pub), Craven passage, Strand WC2
+- [ ] Excelsior (pub), 153 Charing Cross road WC2
+- [ ] George (pub), George court, Strand WC2
+- [ ] Grapes (pub), 1 Bow street, Covent garden WC2
+- [ ] Horse & Dolphin (pub), 25 St Martins street WC2
+- [ ] Horse & Groom (pub), 25 Whetstone park WC2
+- [ ] Kingsway Tavern (pub), 51 Market street WC2
+- [ ] Lord Belgrave (pub), 60 & 62 Whitcomb street WC2
+- [ ] Marquis of Granby (pub), 51 & 52 Chandos street WC2
+- [ ] Newton Arms (pub), 31 Newton Street, High Holborn WC2
+- [ ] Oporto Stores (pub), 44 Broad street, Bloomsbury WC2
+- [ ] St Martins (pub), 12 & 13 Duke Street, Adelphi WC2
+- [ ] Sussex (pub), 20 Upper St Martins lane WC2
+- [ ] Three Tuns (pub), 13 & 14 Houghton Street, Aldwych WC2
+- [ ] White Bear (pub), 28 Little Newport street WC2
+- [ ] White Horse (pub), 2 Twining street, Portugal street WC2
+- [ ] Gatti's Adelaide Gallery (restaurant), Strand
+- [ ] Rooms over shops, Drury Lane (placeholder) (rooms), Drury Lane
+- [ ] Rooms, Old Compton Street (placeholder) (rooms), Old Compton Street
+- [ ] Rooms, Seven Dials (placeholder) (rooms), Seven Dials
+- [ ] Rooms, St Giles High Street (placeholder) (rooms), High Street, St Giles
+- [ ] St Martin-in-the-Fields crypt shelter (shelter), Trafalgar Square
+- [ ] Foyles (shop), Charing Cross Road
+- [ ] Moss Bros (shop), King Street
+- [ ] Stanfords (shop), Long Acre
+- [ ] Daly's Theatre (theatre), Cranbourn Street
+- [ ] Duke of York's Theatre (theatre), St Martin's Lane
+- [ ] Gaiety Theatre (theatre), Aldwych
+- [ ] Kingsway Theatre (theatre), Great Queen Street
+- [ ] Little Theatre (theatre), John Street, Adelphi
+- [ ] Shaftesbury Theatre (theatre), Shaftesbury Avenue
+- [ ] Aldwych Underground Station (tube station), Strand
+- [ ] Strand Underground Station (tube station), Strand
+- [ ] Trafalgar Square Underground Station (tube station), Trafalgar Square
+
+## Where things stand: assumptions to check against a period map
+
+- [ ] The street network is a modern survey. Reconcile it with the Ordnance Survey 25-inch map of the period: streets since moved, closed or cut through.
+- [ ] Left out as laid out after 1927 (general knowledge): the Golden Jubilee Bridges, Andrew Borde Street, Christine Schwarzman Square. Others may remain.
+- [ ] A door is placed on the assumption that a building keeps its house number. Renumbered streets will be wrong.
+- [ ] Large buildings are placed at the middle of their outline, not at their 1927 door.
+
+### Streets renamed since 1927 (from general knowledge)
+
+- [ ] Broad street is taken to be today's High Holborn; house numbers assumed changed, so not used
+- [ ] Chandos street is taken to be today's Chandos Place; house numbers assumed changed, so not used
+- [ ] Duke Street is taken to be today's John Adam Street; house numbers assumed changed, so not used
+- [ ] John Street is taken to be today's John Adam Street; house numbers assumed changed, so not used
+- [ ] Great St Andrew Street is taken to be today's Monmouth Street; house numbers assumed changed, so not used
+- [ ] Little St Andrew street is taken to be today's Monmouth Street; house numbers assumed changed, so not used
+- [ ] High Street is taken to be today's St Giles High Street
+- [ ] Little Earl street is taken to be today's Earlham Street; house numbers assumed changed, so not used
+- [ ] King William street is taken to be today's William IV Street
+- [ ] New street is taken to be today's New Row
+
+### Places matched to a different name today (from general knowledge)
+
+- [ ] Savoy Theatre: taken to be the same building as today's Savoy Theatre
+- [ ] New Theatre: taken to be the same building as today's Noël Coward Theatre
+- [ ] Strand Theatre: taken to be the same building as today's Novello
+- [ ] Globe Theatre: taken to be the same building as today's Gielgud Theatre
+- [ ] Queen's Theatre: taken to be the same building as today's Sondheim Theatre
+- [ ] Comedy Theatre: taken to be the same building as today's Harold Pinter Theatre
+- [ ] London Pavilion: taken to be the same building as today's London Pavilion
+- [ ] Winter Garden Theatre: taken to be the same site as today's Gillian Lynne Theatre
+- [ ] Stoll Picture Theatre: taken to be the same site as today's Peacock Theatre
+- [ ] Alhambra Theatre: taken to be the same site as today's Odeon Luxe Leicester Square
+- [ ] Shaftesbury Theatre: deliberately not matched to today's place of that name
+- [ ] Waldorf Hotel: taken to be the same building as today's The Waldorf Hilton, London
+- [ ] Charing Cross Hotel: taken to be the same building as today's The Clermont
+- [ ] Morley's Hotel: taken to be the same site as today's South Africa House
+- [ ] Grand Hotel: taken to be the same site as today's Grand Buildings
+- [ ] Kettner's: taken to be the same building as today's Kettner's
+- [ ] The Ivy: taken to be the same building as today's The Ivy
+- [ ] Trocadero Restaurant: taken to be the same building as today's London Trocadero
+- [ ] St Paul's Church, Covent Garden: taken to be the same building as today's St Paul's Church
+- [ ] Corpus Christi Church: taken to be the same building as today's Corpus Christi Catholic Church
+- [ ] Covent Garden Market: taken to be the same building as today's Covent Garden Market
+- [ ] Bow Street Police Station: taken to be the same building as today's Bow Street Police Museum
+- [ ] Bow Street Police Court: taken to be the same building as today's NoMad London
+- [ ] Charing Cross Underground Station: taken to be the same place as today's Embankment Station

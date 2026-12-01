@@ -202,3 +202,33 @@ def test_the_referee_overrules_an_impossible_intent():
     refused = store.db.execute("SELECT COUNT(*) FROM event WHERE kind='refused' AND actor=?", (a.id,)).fetchone()[0]
     assert refused == 1
     assert eng.violations == []
+
+
+def test_streets_come_from_the_survey(built):
+    store, world, eng = built
+    assert len(world.street.junctions) > 1500                     # real centre-lines, not 53 hand-placed points
+    names = {name for _a, _b, name in world.street.segments}
+    for street in ("Strand", "Rose Street", "Bull Inn Court", "Long Acre", "Drury Lane", "Kingsway"):
+        assert street in names
+    rows = store.db.execute("SELECT DISTINCT source_id, grade FROM node WHERE kind='junction'").fetchall()
+    assert [tuple(r) for r in rows] == [("osm-survey-2026", "approximate")]
+
+
+def test_every_door_says_how_it_was_placed(built):
+    store, world, eng = built
+    methods = [p.attrs.get("position_method", "") for p in world.premises.values()]
+    assert all(methods)
+    from_map = [m for m in methods if not m.startswith("hand")]
+    assert len(from_map) >= 150                                   # two thirds placed from the map
+    for p in world.premises.values():                             # memory is never dressed up as survey
+        from_memory = p.attrs["position_method"].startswith("hand")
+        assert p.attrs["position_grade"] == ("unverified" if from_memory else "approximate")
+        assert p.attrs["position_source"] == ("estimate-geometry" if from_memory else "osm-survey-2026")
+
+
+def test_a_known_walk_is_about_the_right_length(built):
+    store, world, eng = built
+    by_name = {p.name: p for p in world.premises.values()}
+    lamb, opera = by_name["Lamb & Flag"], by_name["Royal Opera House"]
+    metres = world.street.distance_m(lamb.junction, opera.junction)
+    assert 250 < metres < 900                                     # Rose Street to Bow Street on foot

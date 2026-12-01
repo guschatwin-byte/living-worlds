@@ -1,0 +1,291 @@
+"""Work out where each premises' door stood, from its address.
+
+    python tools/place_premises.py CACHE_DIR [LEGACY_JUNCTIONS_CSV]
+
+Writes packs/wc2_1927/positions.csv, one row per premises, with the method
+used and the evidence for it. Methods, strongest first:
+
+  same place today      a place of the same name and kind stands on that street now
+  house number          that number on that street is on the modern map
+  numbered neighbour    a number within four of it on that street is on the map
+  between numbered neighbours   it lies between two mapped numbers on that street, each within ten
+  hand estimate, on its street   the old estimate from memory, moved onto the right street
+  hand estimate         the old estimate from memory, nothing better found
+
+All of this rests on a modern survey and on the assumption that a building
+keeps its number. Every position is therefore graded 'approximate'.
+
+A building is placed at the middle of its outline, not at a mapped entrance:
+today's main entrance is not always the 1927 one (the National Gallery's is not),
+and using entrances made the independent check of December 2026 slightly worse.
+"""
+from __future__ import annotations
+
+import csv
+import math
+import re
+import sys
+from collections import Counter, defaultdict
+from pathlib import Path
+
+import yaml
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import osm  # noqa: E402
+
+PACK = Path(__file__).resolve().parent.parent / "packs" / "wc2_1927"
+NEAR_STREET_M = 45        # a same-named place counts only if it is this close to the premises' street
+NEAR_STREET_BIG_M = 120   # ...or this close, for theatres, hotels, churches and the like, which stand back
+FAR_FROM_HAND_M = 300     # anything this far from the old estimate is printed for a second look
+NEIGHBOUR_SPAN = 4        # how far away a house number may be and still stand in for ours
+BRACKET_SPAN = 10         # how far each of two bracketing numbers may be
+
+DROP_WORDS = {"the", "hotel", "tavern", "public", "house", "ph", "inn", "ye", "olde", "old", "restaurant",
+              "station", "theatre", "london", "underground", "church", "pub", "bar"}
+KINDS = {
+    "pub": lambda t: t.get("amenity") in ("pub", "bar"),
+    "theatre": lambda t: t.get("amenity") in ("theatre", "cinema", "arts_centre") or t.get("building") == "theatre",
+    "hotel": lambda t: t.get("tourism") == "hotel",
+    "church": lambda t: t.get("amenity") == "place_of_worship",
+    "station": lambda t: t.get("railway") == "station" and t.get("station") != "subway",
+    "tube_station": lambda t: t.get("railway") == "station" or t.get("public_transport") == "station",
+    "museum": lambda t: t.get("tourism") in ("museum", "gallery"),
+    "hospital": lambda t: t.get("amenity") == "hospital",
+    "restaurant": lambda t: t.get("amenity") in ("restaurant", "cafe", "pub", "bar"),
+    "cafe": lambda t: t.get("amenity") in ("restaurant", "cafe"),
+    "court": lambda t: t.get("amenity") == "courthouse",
+    "police_station": lambda t: t.get("amenity") == "police",
+}
+# Kinds whose names are distinctive enough to match without knowing the street.
+DISTINCTIVE = {"theatre", "hotel", "station", "tube_station", "museum", "church", "hospital", "court"}
+
+
+def norm(s: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "", s.lower().replace("&", "and"))
+
+
+def tokens(name: str) -> frozenset[str]:
+    words = re.sub(r"[^a-z0-9 ]+", "", name.lower().replace("&", " and ").replace("-", " ")).split()
+    words = [{"whyte": "white", "harte": "hart", "st": "saint"}.get(w, w) for w in words]
+    core = [w for w in words if w not in DROP_WORDS]
+    return frozenset(core or words)
+
+
+def parse_address(address: str) -> tuple[int | None, str]:
+    """'33 Rose street, Covent garden WC2' -> (33, 'Rose street'). First address only."""
+    first = re.split(r"\s+(?:WC|EC|NW|SE|SW|W|E|N)\s?\d", address)[0].split(",")[0].strip()
+    m = re.match(r"^(\d+)\s?[A-Za-z]?(?:\s*(?:&|and|to|-)\s*\d+\s?[A-Za-z]?)*\s+(.*)$", first)
+    return (int(m.group(1)), m.group(2).strip()) if m else (None, first)
+
+
+def house_numbers(text: str) -> set[int]:
+    out: set[int] = set()
+    for part in re.split(r"[;,/]", text):
+        m = re.match(r"^\s*(\d+)\s*[A-Za-z]?\s*(?:-\s*(\d+))?", part)
+        if not m:
+            continue
+        a = int(m.group(1))
+        b = int(m.group(2)) if m.group(2) else a
+        out |= set(range(a, b + 1)) if 0 <= b - a <= 20 else {a}
+    return out
+
+
+def off_segment(la, lo, la1, lo1, la2, lo2):
+    """Distance in metres from a point to a segment, and the nearest point on it."""
+    kx = 111_320 * math.cos(math.radians(la1))
+    x, y = (lo - lo1) * kx, (la - la1) * 111_320
+    x2, y2 = (lo2 - lo1) * kx, (la2 - la1) * 111_320
+    l2 = x2 * x2 + y2 * y2
+    t = 0.0 if l2 == 0 else max(0.0, min(1.0, (x * x2 + y * y2) / l2))
+    return math.hypot(x - t * x2, y - t * y2), (la1 + (la2 - la1) * t, lo1 + (lo2 - lo1) * t)
+
+
+def main() -> int:
+    if len(sys.argv) < 2:
+        print(__doc__)
+        return 2
+    nodes, ways = osm.load(sys.argv[1])
+
+    # The network just built: street name -> its segments.
+    junction = {r["id"]: (float(r["lat"]), float(r["lon"])) for r in csv.DictReader(open(PACK / "junctions.csv"))}
+    street_segments = defaultdict(list)
+    all_segments = []
+    for r in csv.DictReader(open(PACK / "segments.csv")):
+        seg = (*junction[r["a"]], *junction[r["b"]])
+        all_segments.append(seg)
+        if r["street"]:
+            street_segments[norm(r["street"])].append(seg)
+
+    def to_street(la, lo, key):
+        best = (math.inf, None)
+        for seg in (street_segments.get(key, []) if key else all_segments):
+            d, pt = off_segment(la, lo, *seg)
+            if d < best[0]:
+                best = (d, pt)
+        return best
+
+    renames = {norm(r["old"]): r for r in csv.DictReader(open(PACK / "street_renames.csv"), delimiter="|")}
+    aliases = {(r["type"], r["name"]): r for r in csv.DictReader(open(PACK / "place_aliases.csv"), delimiter="|")}
+
+    # Everything on the modern map with a name or a house number.
+    named, numbered = [], defaultdict(list)
+    def consider(ref, la, lo, tags):
+        if not osm.inside(la, lo, 0.001):
+            return
+        if tags.get("name") and not tags.get("highway"):
+            named.append((tokens(tags["name"]), la, lo, tags, ref))
+        if tags.get("addr:housenumber") and tags.get("addr:street"):
+            for n in house_numbers(tags["addr:housenumber"]):
+                numbered[norm(tags["addr:street"])].append((n, la, lo, ref))
+    for nid, (la, lo, tags) in nodes.items():
+        if tags:
+            consider(f"node {nid}", la, lo, tags)
+    for wid, (nds, tags) in ways.items():
+        if tags and (tags.get("name") or tags.get("addr:housenumber")) and not tags.get("highway"):
+            c = osm.centre(nds, nodes)
+            if c:
+                consider(f"way {wid}", c[0], c[1], tags)
+
+    # The premises, and the old estimates from memory for any that need them.
+    premises = []
+    rows_yaml = yaml.safe_load((PACK / "premises.yaml").read_text())
+    pubs = list(csv.DictReader(open(PACK / "pubs_1927.csv"), delimiter="|"))
+    legacy = {}
+    if len(sys.argv) > 2:
+        legacy = {r["id"]: (float(r["lat"]), float(r["lon"])) for r in csv.DictReader(open(sys.argv[2]))}
+    hand = {}
+    existing = PACK / "positions.csv"
+    if existing.exists():
+        for r in csv.DictReader(open(existing), delimiter="|"):
+            if r["hand_lat"]:
+                hand[(r["type"], r["name"], r["address"])] = (float(r["hand_lat"]), float(r["hand_lon"]))
+    for row in rows_yaml:
+        key = (row[1], row[0], row[2])
+        premises.append(key)
+        if legacy and len(row) > 3 and row[3] in legacy:
+            hand[key] = legacy[row[3]]
+    for r in pubs:
+        key = ("pub", r["name"], r["address"])
+        premises.append(key)
+        if legacy and r.get("junction") in legacy:
+            hand[key] = legacy[r["junction"]]
+
+    out, methods, agree = [], Counter(), []
+    for ptype, name, address in premises:
+        key = (ptype, name, address)
+        number, street = parse_address(address) if address else (None, "")
+        skey = norm(street)
+        note = []
+        numbers_ok = True
+        if skey in renames:
+            r = renames[skey]
+            note.append(f"street renamed: {r['old']} is now {r['new']}")
+            numbers_ok = r["numbers_kept"] == "yes"
+            skey = norm(r["new"])
+        on_map = skey in street_segments
+        h = hand.get(key)
+
+        def pick(hits):
+            """Of several candidates, the one nearest the old estimate."""
+            if h:
+                hits = sorted(hits, key=lambda c: osm.metres(c[1], c[2], *h))
+            if len(hits) > 1 and osm.metres(hits[0][1], hits[0][2], hits[-1][1], hits[-1][2]) > 30:
+                note.append("more than one candidate on the map; nearest to the old estimate taken")
+            return hits[0]
+
+        # 1. the same place today
+        same = None
+        same_method = "same place today"
+        want = tokens(name)
+        kind_ok = KINDS.get(ptype)
+        alias = aliases.get((ptype, name))
+        if alias and alias["today"] != "-":
+            hits = [(0, la, lo, ref, tags) for toks, la, lo, tags, ref in named
+                    if norm(tags["name"]) == norm(alias["today"])
+                    and (not h or osm.metres(la, lo, *h) <= FAR_FROM_HAND_M)]
+            if hits:
+                c = pick(hits)
+                same = (c[1], c[2], f"OSM {c[3]}: {c[4]['name']}")
+                same_method = "same place today" if alias["relation"] in ("same building", "same place") else "same site today"
+                note.append(f"{alias['relation']} as today's {alias['today']} ({alias['basis']})")
+        elif alias:
+            note.append(alias["basis"])
+        elif kind_ok and ptype not in ("restaurant", "cafe") or (kind_ok and len(want) >= 2):
+            reach = NEAR_STREET_BIG_M if ptype in DISTINCTIVE else NEAR_STREET_M
+            for toks, la, lo, tags, ref in named:
+                if toks != want or not kind_ok(tags):
+                    continue
+                if on_map:
+                    d, _ = to_street(la, lo, skey)
+                    close = d <= reach or norm(tags.get("addr:street", "")) == skey
+                else:
+                    close = ptype in DISTINCTIVE
+                if close and (same is None or (h and osm.metres(la, lo, *h) < osm.metres(same[0], same[1], *h))):
+                    same = (la, lo, f"OSM {ref}: {tags['name']}")
+        # 2. the house number, 3. a numbered neighbour
+        exact = near = None
+        if number is not None and on_map and numbers_ok:
+            cands = numbered.get(skey, [])
+            hits = [c for c in cands if c[0] == number]
+            if hits:
+                c = pick(hits)
+                exact = (c[1], c[2], f"OSM {c[3]}: no. {number}")
+            elif cands:
+                gap = min(abs(c[0] - number) for c in cands)
+                if gap <= NEIGHBOUR_SPAN:
+                    c = pick([c for c in cands if abs(c[0] - number) == gap])
+                    near = (c[1], c[2], f"OSM {c[3]}: no. {c[0]}, standing in for no. {number}")
+        between = None
+        if number is not None and on_map and numbers_ok and not exact and not near:
+            cands = numbered.get(skey, [])
+            below = [c for c in cands if 0 < number - c[0] <= BRACKET_SPAN]
+            above = [c for c in cands if 0 < c[0] - number <= BRACKET_SPAN]
+            if below and above:
+                a = pick([c for c in below if c[0] == max(x[0] for x in below)])
+                b = pick([c for c in above if c[0] == min(x[0] for x in above)])
+                f = (number - a[0]) / (b[0] - a[0])
+                between = (a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f, f"OSM no. {a[0]} and no. {b[0]}")
+        if same and exact:
+            agree.append((name, round(osm.metres(same[0], same[1], exact[0], exact[1]))))
+
+        if same:
+            la, lo, ev, method = *same, same_method
+        elif exact:
+            la, lo, ev, method = *exact, "house number"
+        elif near:
+            la, lo, ev, method = *near, "numbered neighbour"
+        elif between:
+            la, lo, ev, method = *between, "between numbered neighbours"
+        elif h and on_map:
+            d, pt = to_street(h[0], h[1], skey)
+            la, lo, ev, method = pt[0], pt[1], f"moved {round(d)} m onto the street", "hand estimate, on its street"
+        elif h:
+            d, pt = to_street(h[0], h[1], None)
+            la, lo, ev, method = pt[0], pt[1], "", "hand estimate"
+            if street and not on_map:
+                note.append(f"street not on the modern map: {street}")
+        else:
+            raise SystemExit(f"nothing to place {key} with")
+        if h and not method.startswith("hand") and osm.metres(la, lo, *h) > FAR_FROM_HAND_M:
+            print(f"  LOOK AGAIN: {name} [{address}] placed {round(osm.metres(la, lo, *h))} m from the old estimate by '{method}'")
+        methods[method] += 1
+        out.append({"type": ptype, "name": name, "address": address, "lat": f"{la:.6f}", "lon": f"{lo:.6f}",
+                    "method": method, "evidence": ev, "note": "; ".join(note),
+                    "hand_lat": f"{h[0]:.6f}" if h else "", "hand_lon": f"{h[1]:.6f}" if h else ""})
+
+    with open(PACK / "positions.csv", "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(out[0]), delimiter="|", lineterminator="\n")
+        w.writeheader()
+        w.writerows(out)
+    print(f"premises placed: {len(out)}")
+    for m, n in methods.most_common():
+        print(f"  {n:4d}  {m}")
+    if agree:
+        within = sum(1 for _n, d in agree if d <= 25)
+        print(f"where both a same-named place and its house number were found ({len(agree)}): "
+              f"{within} agree within 25 m; worst: {sorted(agree, key=lambda x: -x[1])[:5]}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -143,7 +143,7 @@ td.amt { text-align: right; white-space: nowrap; padding-left: 8px; }
 <main>
   <div class="mapwrap">
     <canvas id="map" role="img" aria-label="Map of the district with a dot for each person"></canvas>
-    <div class="maptag" id="maptag">Street positions are estimates</div>
+    <div class="maptag" id="maptag">Streets from a modern survey</div>
     <div id="status">Loading the day's records.</div>
   </div>
   <aside>
@@ -194,6 +194,15 @@ td.amt { text-align: right; white-space: nowrap; padding-left: 8px; }
     broadcaster: "Broadcaster", press: "Printing works", shop: "Shop", museum: "Gallery", gateway: "Way out of the district" };
   var GRADE_NAME = { documented: "From a period record", unverified: "Not yet checked", synthetic: "Placeholder",
     approximate: "Estimated", testimony: "Testimony", lore: "Lore" };
+  var POSITION_NAME = {
+    "same place today": "The same place stands here today (modern map)",
+    "same site today": "Its site, now another building (modern map)",
+    "house number": "Its house number on the modern map",
+    "numbered neighbour": "Beside a numbered neighbour on the modern map",
+    "between numbered neighbours": "Between two numbered neighbours on the modern map",
+    "hand estimate, on its street": "On the right street, but placed from memory",
+    "hand estimate": "Placed from memory"
+  };
   var MAJOR = /^(Strand|Kingsway|Aldwych|Charing Cross Road|Shaftesbury Avenue|Long Acre|Drury Lane|High Holborn|Oxford Street|St Martin's Lane|Victoria Embankment|Coventry Street)/;
 
   var $ = function (id) { return document.getElementById(id); };
@@ -454,7 +463,7 @@ td.amt { text-align: right; white-space: nowrap; padding-left: 8px; }
       html += "<h3>" + esc(pl.n) + '</h3><span class="pill ' + pl.g + '">' + (GRADE_NAME[pl.g] || pl.g) + "</span>";
       html += '<dl class="kv"><dt>Kind</dt><dd>' + (TYPE_NAME[pl.t] || pl.t) + "</dd>" +
         (pl.a ? "<dt>Address</dt><dd>" + esc(pl.a) + "</dd>" : "") +
-        "<dt>Source</dt><dd>" + esc(pl.s) + "</dd><dt>Position</dt><dd>Estimated</dd>" +
+        "<dt>Source</dt><dd>" + esc(pl.s) + "</dd><dt>Position</dt><dd>" + (POSITION_NAME[pl.pm] || "Estimated") + "</dd>" +
         "<dt>Inside now</dt><dd>" + inside.length + "</dd></dl>";
       if (inside.length) {
         html += "<table>";
@@ -471,13 +480,16 @@ td.amt { text-align: right; white-space: nowrap; padding-left: 8px; }
   }
   function realPanel() {
     var g = meta.premises_by_grade, c = meta.consts_by_grade, pubs = places.filter(function (p) { return p.t === "pub"; }).length;
+    var fromMemory = places.filter(function (q) { return (q.pm || "").indexOf("hand") === 0 && q.t !== "gateway"; }).length;
+    var fromMap = places.filter(function (q) { return q.pm && q.pm.indexOf("hand") !== 0; }).length;
     var items = [
-      "<strong>" + pubs + " pubs</strong> are named and addressed from the 1927 Post Office Directory. The reading has not had a second pass yet, and two page ends are missing.",
+      "<strong>" + pubs + " pubs</strong> are named and addressed from a transcription of the 1927 Post Office Directory. Two independent readings agree on every one. It has not been checked against the printed directory.",
       "<strong>" + ((g.documented || 0) - pubs) + " other places</strong> rest on a checked source.",
       "<strong>" + (g.unverified || 0) + " places</strong> are here on general knowledge and wait to be checked.",
       "<strong>" + (g.synthetic || 0) + " places</strong> are placeholders, mostly cheap dining rooms and rooms to let.",
       "<strong>All " + people.length + " people</strong> are invented. No real individual is represented.",
-      "<strong>Street positions</strong> are estimates, good to perhaps 50 to 100 metres.",
+      "<strong>The streets</strong> come from a modern survey, not yet reconciled with a 1927 map.",
+      "<strong>" + fromMap + " doors</strong> are placed from the modern map, by house number or because the same place still stands. <strong>" + fromMemory + "</strong> are still placed from memory and can be 50 to 150 metres out.",
       "<strong>Prices, wages and hours:</strong> " + (c.documented || 0) + " checked against a source, " + (c.unverified || 0) + " not yet checked, " + (c.synthetic || 0) + " stand-ins."
     ];
     $("real").innerHTML = items.map(function (t) { return "<li>" + t + "</li>"; }).join("");

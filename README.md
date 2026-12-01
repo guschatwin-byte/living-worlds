@@ -65,3 +65,5 @@ The first three are the grades already used on the Network of Influence map.
   and it is a different place or a different year.
 
 See `docs/STATUS.md` for what is real, what is placeholder, and what comes next.
+
+Street data (c) OpenStreetMap contributors, used under the Open Database Licence.

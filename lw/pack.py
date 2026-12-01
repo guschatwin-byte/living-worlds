@@ -10,7 +10,6 @@ from __future__ import annotations
 import csv
 import math
 import re
-import zlib
 from pathlib import Path
 
 import yaml
@@ -20,17 +19,6 @@ from .store import Store
 
 def slug(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
-
-
-def _door(pid: str, lat: float, lon: float) -> tuple[float, float]:
-    """A spot 15 to 40 metres from the junction, fixed for each premises, so
-    that doors on the same corner do not sit on top of one another."""
-    h = zlib.crc32(pid.encode())
-    angle = (h % 3600) / 3600 * 2 * math.pi
-    radius = 15 + (h >> 12) % 26
-    dlat = radius * math.cos(angle) / 111_320
-    dlon = radius * math.sin(angle) / (111_320 * math.cos(math.radians(lat)))
-    return round(lat + dlat, 6), round(lon + dlon, 6)
 
 
 def load_pack(folder: str | Path, store: Store) -> dict:
@@ -45,13 +33,13 @@ def load_pack(folder: str | Path, store: Store) -> dict:
         for row in csv.DictReader(f):
             lat, lon = float(row["lat"]), float(row["lon"])
             junctions[row["id"]] = (lat, lon)
-            store.add_node(row["id"], "junction", row["name"], "approximate", "estimate-geometry",
+            store.add_node(row["id"], "junction", row["name"], "approximate", "osm-survey-2026",
                            {"lat": lat, "lon": lon})
     with open(folder / "segments.csv", newline="") as f:
         for row in csv.DictReader(f):
             if row["a"] not in junctions or row["b"] not in junctions:
                 raise ValueError(f"segment joins an unknown junction: {row}")
-            store.add_edge(row["a"], row["b"], "street", "approximate", "estimate-geometry",
+            store.add_edge(row["a"], row["b"], "street", "approximate", "osm-survey-2026",
                            {"street": row["street"]})
 
     for key, spec in yaml.safe_load((folder / "consts.yaml").read_text()).items():
@@ -61,9 +49,19 @@ def load_pack(folder: str | Path, store: Store) -> dict:
 
     seen: set[str] = set()
 
-    def add_premises(name, ptype, address, junction, grade, source, extra=None):
-        if junction not in junctions:
-            raise ValueError(f"{name}: unknown junction {junction}")
+    # Where each door stood: worked out by tools/place_premises.py, with its method.
+    with open(folder / "positions.csv", newline="") as f:
+        positions = {(r["type"], r["name"], r["address"]): r for r in csv.DictReader(f, delimiter="|")}
+    points = list(junctions.items())
+
+    def nearest_point(lat: float, lon: float) -> str:
+        kx = math.cos(math.radians(lat))
+        return min(points, key=lambda j: (j[1][0] - lat) ** 2 + ((j[1][1] - lon) * kx) ** 2)[0]
+
+    def add_premises(name, ptype, address, grade, source, extra=None):
+        where = positions.get((ptype, name, address))
+        if where is None:
+            raise ValueError(f"{name}: no position; run tools/place_premises.py")
         base = slug(f"{ptype}-{name}")
         pid, n = base, 2
         if pid in seen:
@@ -71,22 +69,29 @@ def load_pack(folder: str | Path, store: Store) -> dict:
         while pid in seen:
             pid, n = f"{base}-{n}", n + 1
         seen.add(pid)
-        lat, lon = _door(pid, *junctions[junction])
-        attrs = {"type": ptype, "address": address, "junction": junction,
-                 "lat": lat, "lon": lon, "position_grade": "approximate"}
+        lat, lon = float(where["lat"]), float(where["lon"])
+        from_memory = where["method"].startswith("hand")
+        attrs = {"type": ptype, "address": address, "junction": nearest_point(lat, lon),
+                 "lat": lat, "lon": lon,
+                 "position_grade": "unverified" if from_memory else "approximate",
+                 "position_source": "estimate-geometry" if from_memory else "osm-survey-2026",
+                 "position_method": where["method"]}
+        for k in ("evidence", "note"):
+            if where[k]:
+                attrs[f"position_{k}"] = where[k]
         attrs.update(extra or {})
         store.add_node(pid, "premises", name, grade, source, attrs, valid_from=meta.get("start"))
 
     for row in yaml.safe_load((folder / "premises.yaml").read_text()):
-        name, ptype, address, junction, grade, source = row[:6]
-        add_premises(name, ptype, address, junction, grade, source, row[6] if len(row) > 6 else None)
+        name, ptype, address, grade, source = row[:5]
+        add_premises(name, ptype, address, grade, source, row[5] if len(row) > 5 else None)
 
     with open(folder / "pubs_1927.csv", newline="") as f:
         for row in csv.DictReader(f, delimiter="|"):
             # Where the cleaned name or address differs from the transcription,
             # keep what the transcription says beside it, and why.
             extra = {k: row[k] for k in ("transcribed_as", "note") if row.get(k)}
-            add_premises(row["name"], "pub", row["address"], row["junction"],
+            add_premises(row["name"], "pub", row["address"],
                          "documented", "po-directory-1927-pubs", extra or None)
 
     store.set_meta("pack", meta)

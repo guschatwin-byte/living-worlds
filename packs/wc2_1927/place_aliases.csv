@@ -1,0 +1,25 @@
+type|name|today|relation|basis
+theatre|Savoy Theatre|Savoy Theatre|same building|general knowledge: entered from Savoy Court, off the Strand
+theatre|New Theatre|Noël Coward Theatre|same building|general knowledge: the New Theatre was renamed
+theatre|Strand Theatre|Novello|same building|general knowledge: the Strand Theatre was renamed
+theatre|Globe Theatre|Gielgud Theatre|same building|general knowledge: the Globe in Shaftesbury Avenue was renamed
+theatre|Queen's Theatre|Sondheim Theatre|same building|general knowledge: renamed; the front was rebuilt after bomb damage
+theatre|Comedy Theatre|Harold Pinter Theatre|same building|general knowledge: the Comedy Theatre was renamed
+theatre|London Pavilion|London Pavilion|same building|general knowledge
+theatre|Winter Garden Theatre|Gillian Lynne Theatre|same site|general knowledge: the Winter Garden was demolished in the 1960s and a new theatre built on the site
+theatre|Stoll Picture Theatre|Peacock Theatre|same site|general knowledge: the Stoll was demolished in the 1950s; the Peacock stands on part of the site
+theatre|Alhambra Theatre|Odeon Luxe Leicester Square|same site|general knowledge: the Alhambra was demolished in 1936 for the Odeon
+theatre|Shaftesbury Theatre|-|not the same place|general knowledge: the 1927 Shaftesbury Theatre stood near Cambridge Circus and was destroyed in 1941; today's theatre of that name is a different building
+hotel|Waldorf Hotel|The Waldorf Hilton, London|same building|general knowledge
+hotel|Charing Cross Hotel|The Clermont|same building|general knowledge: the station hotel, since renamed
+hotel|Morley's Hotel|South Africa House|same site|general knowledge: Morley's was demolished in 1936 for South Africa House
+hotel|Grand Hotel|Grand Buildings|same site|general knowledge: the Grand Hotel was rebuilt as Grand Buildings
+restaurant|Kettner's|Kettner's|same building|general knowledge
+restaurant|The Ivy|The Ivy|same building|general knowledge
+restaurant|Trocadero Restaurant|London Trocadero|same building|general knowledge
+church|St Paul's Church, Covent Garden|St Paul's Church|same building|general knowledge
+church|Corpus Christi Church|Corpus Christi Catholic Church|same building|general knowledge
+market|Covent Garden Market|Covent Garden Market|same building|general knowledge: the central market building
+police_station|Bow Street Police Station|Bow Street Police Museum|same building|general knowledge: the museum occupies part of the old station
+court|Bow Street Police Court|NoMad London|same building|general knowledge: the hotel occupies the old court and station
+tube_station|Charing Cross Underground Station|Embankment Station|same place|general knowledge: the station called Charing Cross in 1927 is today's Embankment

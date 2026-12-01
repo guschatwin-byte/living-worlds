@@ -60,6 +60,33 @@ out += ["", "## The 1927 pub list after the audit of 1 December 2026", "",
         "- [ ] Not in the transcription under these names: the Coal Hole (Strand), the Devereux (Devereux Court), "
         "the Ship & Shovell (Craven Passage) and the Round House (Garrick Street). From general knowledge "
         "they stood in 1927, perhaps under other names or another trade heading. Look for them in the printed directory.",
-        "- [ ] Street positions: every pub is pinned to its nearest junction by hand; replace with positions "
-        "from a period map."]
+        "- [ ] The pub list has still to be checked against the printed 1927 directory."]
+
+import csv  # noqa: E402
+PACK = Path(__file__).resolve().parent.parent / "packs" / "wc2_1927"
+memory = sorted((p for p in prem if p.attrs.get("position_method", "").startswith("hand") and p.type != "gateway"),
+                key=lambda p: (p.type, p.name))
+out += ["", "## Where things stand: doors still placed from memory", "",
+        f"{len(memory)} premises could not be placed from the map. In the check of 1 December 2026 "
+        "(`docs/position_check.md`) such doors were 16 to 162 metres out. Each needs its street number "
+        "from the directory, or a period map.", ""]
+for p in memory:
+    out.append(f"- [ ] {p.name} ({p.type.replace('_', ' ')}), {p.address or 'address unknown'}")
+out += ["", "## Where things stand: assumptions to check against a period map", "",
+        "- [ ] The street network is a modern survey. Reconcile it with the Ordnance Survey 25-inch map of the "
+        "period: streets since moved, closed or cut through.",
+        "- [ ] Left out as laid out after 1927 (general knowledge): the Golden Jubilee Bridges, Andrew Borde Street, "
+        "Christine Schwarzman Square. Others may remain.",
+        "- [ ] A door is placed on the assumption that a building keeps its house number. Renumbered streets will be wrong.",
+        "- [ ] Large buildings are placed at the middle of their outline, not at their 1927 door."]
+out += ["", "### Streets renamed since 1927 (from general knowledge)", ""]
+for r in csv.DictReader(open(PACK / "street_renames.csv"), delimiter="|"):
+    out.append(f"- [ ] {r['old']} is taken to be today's {r['new']}"
+               + ("" if r["numbers_kept"] == "yes" else "; house numbers assumed changed, so not used"))
+out += ["", "### Places matched to a different name today (from general knowledge)", ""]
+for r in csv.DictReader(open(PACK / "place_aliases.csv"), delimiter="|"):
+    if r["today"] == "-":
+        out.append(f"- [ ] {r['name']}: deliberately not matched to today's place of that name")
+    else:
+        out.append(f"- [ ] {r['name']}: taken to be the {r['relation']} as today's {r['today']}")
 print("\n".join(out))
