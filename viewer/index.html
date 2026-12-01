@@ -198,6 +198,7 @@ td.amt { text-align: right; white-space: nowrap; padding-left: 8px; }
     "same place today": "The same place stands here today (modern map)",
     "same site today": "Its site, now another building (modern map)",
     "house number": "Its house number on the modern map",
+    "1927 directory": "Between the cross streets the printed 1927 directory marks",
     "numbered neighbour": "Beside a numbered neighbour on the modern map",
     "between numbered neighbours": "Between two numbered neighbours on the modern map",
     "hand estimate, on its street": "On the right street, but placed from memory",
@@ -489,7 +490,7 @@ td.amt { text-align: right; white-space: nowrap; padding-left: 8px; }
       "<strong>" + (g.synthetic || 0) + " places</strong> are placeholders, mostly cheap dining rooms and rooms to let.",
       "<strong>All " + people.length + " people</strong> are invented. No real individual is represented.",
       "<strong>The streets</strong> come from a modern survey, not yet reconciled with a 1927 map.",
-      "<strong>" + fromMap + " doors</strong> are placed from the modern map, by house number or because the same place still stands. <strong>" + fromMemory + "</strong> are still placed from memory and can be 50 to 150 metres out.",
+      "<strong>" + fromMap + " doors</strong> are placed from the modern map or the printed 1927 directory. <strong>" + fromMemory + "</strong> are still placed from memory and can be 50 to 150 metres out.",
       "<strong>Prices, wages and hours:</strong> " + (c.documented || 0) + " checked against a source, " + (c.unverified || 0) + " not yet checked, " + (c.synthetic || 0) + " stand-ins."
     ];
     $("real").innerHTML = items.map(function (t) { return "<li>" + t + "</li>"; }).join("");

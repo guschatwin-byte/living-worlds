@@ -28,7 +28,7 @@ world first, minds later.
 
 ## The bars it cleared
 
-Thirty simulated days, 1,462 people, 341,749 events, 90,653 payments, 15 seconds to run.
+Thirty simulated days, 1,462 people, 341,324 events, 90,849 payments, 15 seconds to run.
 
 | Bar | Result |
 |---|---|
