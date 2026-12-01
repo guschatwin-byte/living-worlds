@@ -138,7 +138,7 @@ Nothing at present.
 Decisions of 1 December, all in force: carry on reading the directory overnight; very large buildings
 have their own rule (correct if the reference point is inside the building's outline); use the real
 people the sources name, and stage nothing; **a pub located within the current map goes in, whatever
-its postal district** (59 added that night; 62 more wait until their street shows whether they are
+its postal district** (60 added that night; 62 more wait until their street shows whether they are
 inside).
 
 **Why the map still looks empty** (Gus asked on 1 December). Only pubs and landmarks are on it: 277
