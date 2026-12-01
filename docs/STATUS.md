@@ -93,8 +93,15 @@ the machine is coherent. They do not yet show it is 1927.
 
 ## Reaching the outside world
 
-The code is on GitHub at `guschatwin-byte/living-worlds` (private). The
-workspace can now reach the sites Gus allowed on 1 December. Tested that day:
+The code is on GitHub at `guschatwin-byte/living-worlds` (private). The audit
+work sits on the branch `pub-directory-audit` until Gus says whether finished
+work should go straight onto `main`.
+
+The workspace can now reach the sites Gus allowed on 1 December. For a chat in
+the Claude app, the allowed list is set in a browser at claude.ai, under
+Settings > Capabilities, and a running chat picks up a change within a minute
+or so. (The cloud environment settings on the Claude Code page are a different
+list and do not govern these chats.) Tested that day:
 
 | Site | For | Result |
 |---|---|---|
