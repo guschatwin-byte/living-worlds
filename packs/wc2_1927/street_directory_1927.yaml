@@ -977,3 +977,74 @@
     - {number: "39B", kind: hosier, occupier: "Neiman Saml.", checked: "zoomed"}
     - {after: ">Leicester place", kind: theatre, name: Empire Theatre, side: south, note: "printed as Empire Theatre (Stage & Gallery entrances)", checked: "zoomed"}
     - {number: "47 to 49", kind: restaurant, name: Restaurant des Gourmets, checked: "low zoom"}
+- street: Leicester street
+  printed_page: 419
+  from: Leicester square
+  to: Lisle street
+  note: "printed as running from 1 Leicester square to 46 Lisle street. The east side is printed 1 to 5, then the Empire Theatre's offices, then a draper's; since the Empire stands on the square (general knowledge), the east side is taken to be listed from the Lisle street end down to the square, and the west side back up. That direction is an inference"
+  sides:
+    - side: east
+      starts_at: to
+      runs: ["1-5", "@Empire Theatre offices", "@Stagg & Russell"]
+    - side: west
+      starts_at: from
+      runs: [">Sidney place", "@Stagg & Russell (west side)", "15-17"]
+  premises:
+    - {number: "1 & 2", kind: hotel, name: Monte Carlo hotel, occupier: "Riva & Rocca", checked: "zoomed"}
+    - {number: "4", kind: musical_instrument_maker, occupier: "Martin (H. Hinks) Ltd", checked: "zoomed"}
+    - {number: "5", kind: pub, name: Imperial, occupier: "Fredk. Arth. Rhodes", checked: "zoomed; agrees with the pub list"}
+    - {after: "5", kind: theatre_office, name: Empire Theatre offices, side: east, note: "printed as Empire Theatre (offices & box entrance)", checked: "zoomed"}
+    - {after: "5", kind: draper, name: "Stagg & Russell", occupier: "Stagg & Russell Ltd", side: east, checked: "zoomed"}
+- street: Rupert street
+  printed_page: 570
+  from: Coventry street
+  to: Little Pulteney street
+  note: "printed as Rupert street, 6 Coventry street, W.1: inside the map though outside WC2. Numbers run up the east side and back down the west. Nos. 1 to 13 were not zoomed"
+  sides:
+    - side: east
+      starts_at: from
+      runs: ["1-13", ">Rupert court", "14-19", ">Shaftesbury avenue", "32-32", ">Crown court", ">Little Pulteney street"]
+    - side: west
+      starts_at: to
+      runs: ["33-37", ">Archer street", "40-41", ">Shaftesbury avenue", "45-58"]
+  premises:
+    - {number: "14", kind: pub, name: Blue Post, occupier: "Edwin Gordon Chasemore", checked: "zoomed; agrees with the pub list"}
+    - {number: "15", kind: theatrical_costumier, occupier: "Rayne H. & M.", checked: "zoomed"}
+    - {number: "17 & 18", kind: grocer, occupier: "Serjeant C. F. Ltd", checked: "zoomed"}
+    - {number: "17 & 18", kind: dancing_teacher, occupier: "Dillon Miss Gwladys", checked: "zoomed"}
+    - {number: "17 & 18", kind: photographer, occupier: "Bailey Frank Arth.", checked: "zoomed"}
+    - {number: "19", kind: restaurant, occupier: "Brasher Robert", checked: "zoomed"}
+    - {number: "19", kind: violin_dealer, occupier: "Rose Henry", checked: "zoomed"}
+    - {number: "32", kind: butcher, occupier: "Dewhurst J. H. Ltd", checked: "zoomed"}
+    - {number: "33A", kind: corn_chandler, occupier: "Hustler Richard Arthur", checked: "zoomed"}
+    - {number: "33", kind: furniture_dealer, occupier: "Solomons Mrs. Clara", checked: "zoomed"}
+    - {number: "36", kind: confectioner, occupier: "Sullivan James", checked: "zoomed"}
+    - {number: "37", kind: pub, name: White Horse, occupier: "John H. Woolf", checked: "zoomed; not in the transcribed pub list"}
+    - {number: "48", kind: cafe, occupier: "Freeman Sydney", checked: "zoomed"}
+    - {number: "49", kind: publisher, name: "Mills & Boon Ltd", checked: "zoomed"}
+    - {number: "51", kind: tailor, occupier: "Costantini G. R. M.", checked: "zoomed"}
+    - {number: "53 to 58", kind: restaurant, name: Florence Restaurant, checked: "zoomed"}
+- street: Russell street
+  printed_page: 571
+  from: Drury lane
+  to: Covent garden
+  note: "printed as Russell street, Covent garden, (after) 57 Drury lane; no sides are named. The listing runs from Drury lane to the market and back, so the first run is taken to be the south side and the second the north: an inference from where Catherine street and Bow street join"
+  sides:
+    - side: south
+      starts_at: from
+      runs: [">Catherine street", "1-3", ">Wellington street", "8-12"]
+    - side: north
+      starts_at: to
+      runs: ["16-21", ">Bow street", "@Fortune Theatre", ">Crown court", "@Drury House"]
+  premises:
+    - {number: "2", kind: coffee_rooms, occupier: "Colenutt Percy", checked: "zoomed"}
+    - {number: "3", kind: fruit_salesman, occupier: "Chapman Howard", checked: "zoomed"}
+    - {number: "8", kind: fruit_broker, occupier: "Da Costa Gerald", checked: "zoomed"}
+    - {number: "8", kind: haulage_contractor, occupier: "Michaels Morris", checked: "zoomed"}
+    - {number: "9", kind: pub, name: Market House, occupier: "Asher Mendoza", checked: "zoomed; agrees with the pub list, though the z could be an s at this zoom"}
+    - {number: "11 & 12", kind: fruit_broker, occupier: "Springer Barney", checked: "zoomed"}
+    - {number: "18", kind: embroiderer, occupier: "Galette Madame Elise", checked: "zoomed"}
+    - {number: "19", kind: fruit_salesman, occupier: "Day Harold F.", checked: "zoomed"}
+    - {number: "21", kind: fruit_salesman, occupier: "Link Geo. Alfred", checked: "zoomed"}
+    - {after: ">Bow street", kind: theatre, name: Fortune Theatre, side: north, checked: "zoomed"}
+    - {after: ">Crown court", kind: office, name: Drury House, occupier: "Spalding & Hodge Ltd, wholesale stationers", side: north, checked: "zoomed"}

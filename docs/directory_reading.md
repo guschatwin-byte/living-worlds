@@ -90,6 +90,18 @@ Quickest way found: render the page at 95 dpi (`pdftoppm -r 95 -gray -f N -l N -
 to find the street, then zoom its columns. A street can also be only part of a modern one: give the
 record `begins_at` / `ends_at` (see Great St Andrew street, Broad street).
 
+Read since: Lisle street (PDF 343), Leicester street (336), Rupert street (487), Russell street,
+Covent garden (488). Rose street is NOT on 484 (that page begins with Rosebery avenue); try 483.
+
+Gus's decision of 1 December: a pub inside the map goes in, whatever its postal district. So the
+W.1, W.C.1 and S.W.1 streets inside the map now want reading too, both to check the 55 added pubs
+not yet seen in print and to settle the 62 waiting ones (`packs/wc2_1927/pubs_other_districts.csv`):
+Old Compton street (418-419), Dean street, Greek street, Frith street, Wardour street, Brewer
+street, Great Windmill street, Denman street, Gerrard street, Macclesfield street, Bateman street,
+Berwick street, D'Arblay street, High Holborn, New Oxford street, Museum street, Oxford street
+(east end), Tottenham Court road (south end), Rathbone place, Charing Cross (S.W.1), Haymarket,
+Panton street. Their pages have not been located.
+
 Still to read. Streets with pubs not yet seen on the page: Lisle street (2), High street (2),
 Chancery lane (2), Southampton buildings, Endell street, Neal street, Duncannon street, Milford lane,
 Essex street, King street, Burleigh street, King William street, George court, Portugal street,

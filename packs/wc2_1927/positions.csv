@@ -122,7 +122,7 @@ pub|Black Horse|6 Rathbone place W1|51.516728|-0.133039|same place today|OSM way
 pub|Blackamoors Head|8 Whitcomb street WC2|51.508427|-0.129864|1927 directory|1927 directory p.683: east side, between the street's end and St Martin's street||51.507300|-0.127700
 pub|Bloomsbury Wine Lodge|236 Shaftesbury avenue WC2|51.516892|-0.125831|1927 directory|1927 directory p.592: south side, between Grape street and New Oxford street||51.516000|-0.125600
 pub|Blue Anchor|35 Chancery lane WC2|51.516231|-0.111967|numbered neighbour|OSM node 12871313079: no. 36, standing in for no. 35||51.513700|-0.111800
-pub|Blue Post|14 Rupert street W1|51.510798|-0.132330|house number|OSM node 11926973569: no. 14|||
+pub|Blue Post|14 Rupert street W1|51.511122|-0.132640|1927 directory|1927 directory p.570: east side, between Rupert court and Shaftesbury avenue|street renumbered since 1927: Rupert street||
 pub|Blue Posts|6 Tottenham court road W1|51.517305|-0.131544|house number|OSM way 425013541: no. 6|||
 pub|Blue Posts|81 Newman street W1|51.516972|-0.135508|same place today|OSM way 97209483: The Blue Posts|||
 pub|Bricklayers Arms|31 Gresse street, Rathbone place W1|51.517691|-0.133371|same place today|OSM node 12045676386: Bricklayers Arms|||
@@ -204,7 +204,7 @@ pub|Lion Tap|16 Ingestre place, Golden square W1|51.513259|-0.135875|house numbe
 pub|Lord Belgrave|60 & 62 Whitcomb street WC2|51.509913|-0.130970|1927 directory|1927 directory p.683: east side, between Panton street and the street's end||51.510400|-0.132200
 pub|Lyric tavern|37 Great Windmill street W1|51.511304|-0.134380|same place today|OSM way 249343304: The Lyric|||
 pub|Macclesfield|11 Macclesfield street, Soho W1|51.512083|-0.131280|house number|OSM node 14278232102: no. 11|||
-pub|Market House|9 Russell street, Covent Garden WC2|51.512246|-0.121579|numbered neighbour|OSM way 257262446: no. 10, standing in for no. 9||51.512000|-0.122800
+pub|Market House|9 Russell street, Covent Garden WC2|51.512473|-0.121403|1927 directory|1927 directory p.571: south side, between Wellington street and the street's end||51.512000|-0.122800
 pub|Marlborough Head|36 Drury Lane WC2|51.514707|-0.122479|same place today|OSM way 98535866: The Marlborough Head|more than one candidate on the map; nearest to the old estimate taken|51.514800|-0.121700
 pub|Marquis of Anglesea|39 Bow street WC2|51.512847|-0.121217|house number|OSM node 25471087: no. 39||51.513000|-0.122200
 pub|Marquis of Granby|10 & 11 Drury Lane WC2|51.515658|-0.124159|house number|OSM way 40470543: no. 10||51.516500|-0.123200
@@ -274,6 +274,7 @@ pub|White Bear|30 Lisle street, Leicester square WC2|51.511784|-0.129686|house n
 pub|White Horse|100 High Holborn WC1|51.517813|-0.119387|house number|OSM node 338507313: no. 100|||
 pub|White Horse|105 Long acre WC2|51.513366|-0.124086|house number|OSM node 840186640: no. 105||51.513000|-0.124300
 pub|White Horse|2 Twining street, Portugal street WC2|51.515712|-0.117907|hand estimate||street not on the modern map: Twining street|51.515800|-0.117600
+pub|White Horse|37 Rupert street W1|51.511853|-0.133512|same place today|OSM node 348911273: White Horse|street renumbered since 1927: Rupert street||
 pub|White Lion|15 High street, Bloomsbury WC2 & 15 Arthur street, New Oxford street WC2|51.515967|-0.129000|house number|OSM node 5943044203: no. 15|street renamed: High Street is now St Giles High Street|51.516200|-0.130600
 pub|White Lion|24 James street, Covent Garden WC2|51.512785|-0.123910|same place today|OSM way 173544268: The White Lion||51.513000|-0.124300
 pub|White Swan|14 New street, Covent Garden WC2|51.511106|-0.125528|same place today|OSM node 305760823: The White Swan|street renamed: New street is now New Row|51.511600|-0.125000

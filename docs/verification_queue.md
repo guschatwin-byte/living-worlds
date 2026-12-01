@@ -2,7 +2,7 @@
 
 Generated from the world database by `tools/queue.py`. Do not edit by hand.
 
-Premises: 283. Documented 197, not yet checked 65, placeholder 21.
+Premises: 284. Documented 199, not yet checked 64, placeholder 21.
 
 Rule constants: 165. Documented 8, not yet checked 144, stand-in 13.
 
@@ -47,7 +47,6 @@ Rule constants: 165. Documented 8, not yet checked 144, stand-in 13.
 - [ ] Apollo Theatre (theatre), Shaftesbury Avenue
 - [ ] Comedy Theatre (theatre), Panton Street
 - [ ] Criterion Theatre (theatre), Piccadilly Circus
-- [ ] Fortune Theatre (theatre), Russell Street
 - [ ] Gaiety Theatre (theatre), Aldwych
 - [ ] Garrick Theatre (theatre), Charing Cross Road
 - [ ] Globe Theatre (theatre), Shaftesbury Avenue
@@ -269,16 +268,17 @@ Rule constants: 165. Documented 8, not yet checked 144, stand-in 13.
 
 ## The pack against the printed 1927 street directory (`python tools/confirm.py`)
 
-- [x] 86 of 173 pubs found on the pages read so far, 53 of them at high zoom. Sign and number agree for 84.
-- [ ] 87 pubs are on streets not yet read, or not yet found on their street.
+- [x] 90 of 174 pubs found on the pages read so far, 57 of them at high zoom. Sign and number agree for 88.
+- [ ] 84 pubs are on streets not yet read, or not yet found on their street.
 - [ ] 33 pubs and 37 other premises were read at low zoom only. Re-read each at high zoom; nothing is raised to 'documented' on a low-zoom reading.
-- [x] 22 other premises found by name at high zoom and raised from 'not yet checked' to 'documented'.
+- [x] 23 other premises found by name at high zoom and raised from 'not yet checked' to 'documented'.
 - [x] Globe Tavern, 37 Bow street WC2: licensee corrected from the printed page to Benjamin Foley (the transcription has Benjamin Roley).
 - [x] Griffin Tavern, 31 Villiers street, Strand WC2: licensee corrected from the printed page to Knowland Brothers (the transcription has Kuowland Brothers).
 - [x] Horse & Groom, 22 Whitcomb street WC2: added from the printed page; it is missing from the transcription.
 - [x] Horse & Groom, 25 Whetstone park WC2: licensee corrected from the printed page to Hugh Algernon Dowding (the transcription has Mrs Mary Eklizh Garrod).
 - [x] Prince Albert, 5 Upper St Martin's lane WC2: added from the printed page; it is missing from the transcription.
 - [x] Rose & Crown, 119A Charing Cross road WC2: licensee corrected from the printed page to John Battista Pecorini (the transcription has John Battista Peccorini).
+- [x] White Horse, 37 Rupert street W1: added from the printed page; it is missing from the transcription.
 - [ ] Craven Arms, Craven passage, Strand WC2: sign agrees; no number in the pack. The list has 'John Alfred Newman', the page prints 'Jno. Alfd. Newman'.
 - [ ] Freemasons Arms, 81 & 82 Long acre WC2: sign and number agree. The list has 'Modern Inns & Taverns Ltd', the page prints 'Levy & Franks Ltd'.
 - [ ] Kings Head, 264 Strand WC2: number agrees; the street section prints it as Carrs' Restaurant, not under its sign. The list has 'Carrs (London) Ltd', the page prints 'Carrs' (London) Ltd'.
@@ -398,8 +398,8 @@ Gus's decision of 1 December 2026: a pub located within the current map goes in,
 
 ## The 1927 street directory
 
-- [ ] Second reading at high zoom of the 39 streets read so far (Bear street, Bedford street, Bedfordbury, Bow street, Broad street, Catherine street, Chandos street, Charing Cross road, Covent garden, Coventry street, Cranbourn street, Craven passage, Drury lane, Great Queen street, Great St Andrew street, James street, Lisle street, Little Earl street, Little Essex street, Little Newport street, Little St Andrew street, Long acre, Maiden lane, Savoy court, Savoy hill, Savoy street, Shaftesbury avenue, St Martin's court, St Martin's lane, St Martin's place, St Martin's street, Strand, Tower street, Trafalgar square, Upper St Martin's lane, Villiers street, Wellington street, Whetstone park, Whitcomb street). They were read once at low zoom, and a zoomed check of one line found two slips in it.
-- [ ] Streets with premises in the pack still to read: 85.
+- [ ] Second reading at high zoom of the 42 streets read so far (Bear street, Bedford street, Bedfordbury, Bow street, Broad street, Catherine street, Chandos street, Charing Cross road, Covent garden, Coventry street, Cranbourn street, Craven passage, Drury lane, Great Queen street, Great St Andrew street, James street, Leicester street, Lisle street, Little Earl street, Little Essex street, Little Newport street, Little St Andrew street, Long acre, Maiden lane, Rupert street, Russell street, Savoy court, Savoy hill, Savoy street, Shaftesbury avenue, St Martin's court, St Martin's lane, St Martin's place, St Martin's street, Strand, Tower street, Trafalgar square, Upper St Martin's lane, Villiers street, Wellington street, Whetstone park, Whitcomb street). They were read once at low zoom, and a zoomed check of one line found two slips in it.
+- [ ] Streets with premises in the pack still to read: 83.
 - [ ] The publicans are now the licensees the transcribed pub list names, where it names a person. Their names are as transcribed, slips included (one reads 'Mary Eklizh'); check each against the printed page.
 - [ ] A person named at more than one house is taken to be one person if first name and surname match (William H. and William Henry Hislop). That is an assumption.
 - [ ] Occupiers of other premises on the streets read are recorded but not yet people in the simulation.
@@ -426,6 +426,7 @@ Gus's decision of 1 December 2026: a pub located within the current map goes in,
 - [ ] King William street is taken to be today's William IV Street
 - [ ] New street is taken to be today's New Row
 - [ ] Villiers street is taken to be today's Villiers Street; house numbers assumed changed, so not used
+- [ ] Rupert street is taken to be today's Rupert Street; house numbers assumed changed, so not used
 
 ### Places matched to a different name today (from general knowledge)
 
