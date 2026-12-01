@@ -73,7 +73,7 @@ The full work list is `docs/verification_queue.md` (400 lines).
 
 Averages over the 30 days: people sleep 8.2 hours a night, those in work put in
 50 hours a week, eat 2.3 meals a day, and make about 107 pub visits a day
-between them. About 45 times a day someone goes without a meal they wanted,
+between them. About 50 times a day someone goes without a meal they wanted,
 mostly the 60 men with no regular work who depend on casual mornings at the market.
 
 **None of this has been checked against a period statistic.** The figures show
