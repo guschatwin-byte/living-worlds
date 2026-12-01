@@ -102,6 +102,11 @@ Berwick street, D'Arblay street, High Holborn, New Oxford street, Museum street,
 (east end), Tottenham Court road (south end), Rathbone place, Charing Cross (S.W.1), Haymarket,
 Panton street. Their pages have not been located.
 
+Old Compton street is on PDF 418 (read, high zoom). After each batch now also run
+`python tools/directory_premises.py` BEFORE `place_premises.py`: it turns every eating place, shop
+and street trade read at high zoom into a premises with its keeper (see its docstring), so the map
+fills as streets are read. Entries left at low zoom stay out, which is one more reason to zoom.
+
 Still to read. Streets with pubs not yet seen on the page: Lisle street (2), High street (2),
 Chancery lane (2), Southampton buildings, Endell street, Neal street, Duncannon street, Milford lane,
 Essex street, King street, Burleigh street, King William street, George court, Portugal street,

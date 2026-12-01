@@ -165,7 +165,7 @@ uploaded again, because the copy lives only in that session's workspace.
 | Loop | Bar |
 |---|---|
 | Street geometry from surveyed data | Network **done 1 December**. Door bar (a sample of 30 premises each within 25 metres of its true door, or inside the outline of a building over 50 metres across) **not met: 23 of 30** blind, 26 of 30 after the first nine streets. |
-| The printed street directory | Every street in the district read twice (once at high zoom), with the two readings agreeing; every numbered door placed from it; real occupiers wired into the population. 42 streets read so far; 90 of 174 pubs checked against the page. |
+| The printed street directory | Every street in the district read twice (once at high zoom), with the two readings agreeing; every numbered door placed from it; real occupiers wired into the population. 43 streets read so far; 93 of 174 pubs checked against the page; 204 shops and eating places on the map, 157 of them kept by the person the page names. |
 | Directory audit | **Done 1 December.** Two independent readings agree on every WC2 pub; D and P complete |
 | Verification queue | Under 20 items left, none a visitor would notice |
 | Population from the 1921 census | District job mix within 5 points of the census |
