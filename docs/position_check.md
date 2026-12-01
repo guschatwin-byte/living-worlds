@@ -83,9 +83,36 @@ Passed over as impossible to check:
 - No. 15, Foyles, Charing Cross Road: the shop has moved along the road since 1927.
 - No. 31, Strand Underground Station: the 1927 station has no clear equivalent today.
 
+## Evening of 1 December: after the street directory arrived
+
+**This is not a blind test.** It is the same 30 doors, measured again after doors on nine
+streets were placed from the printed 1927 directory (its side of the street and the cross
+streets it marks either side). Result: **23 of 30 within 25 metres**, up from 20.
+
+| Premises | Morning | Evening | Now placed by |
+|---|---|---|---|
+| Marquis of Granby, Chandos street | 16 m | 8 m | 1927 directory |
+| Blackamoors Head, Whitcomb street | 50 m | 22 m | 1927 directory |
+| Horse & Dolphin, St Martin's street | 119 m | 23 m | 1927 directory |
+| Sandringham Buildings | 81 m | 17 m | 1927 directory |
+| Aldwych Underground Station | 137 m | 36 m | 1927 directory |
+| British Broadcasting Corporation, Savoy Hill | 61 m | 53 m | 1927 directory (no number printed; middle of the street) |
+| Horse & Groom, Whetstone Park | 162 m | 162 m | still from memory: the directory cannot place it yet |
+
+A separate check of the method, on doors it was not needed for: nine numbered doors on these
+streets already have a position from the modern map (a mapped house number or the pub still
+standing). The directory put them 7 to 29 metres from that position; eight of nine within 25
+metres, middle value 14. For large buildings with no number (the Savoy, the Strand churches,
+Charing Cross Station) it was 13 to 160 metres out, so it is weak for those.
+
+A caution about the reference points: four of the morning's address look-ups (25 Whetstone Park,
+8 Whitcomb Street, 105 Long Acre, 25 St Martin's Street) returned an address worked out by
+interpolation, not a mapped building. Those four reference points are estimates themselves.
+
 ## What would meet the bar
 
-1. The street directory, for the street numbers of the 64 premises placed from memory.
+1. The rest of the district's streets read from the directory (nine are done), and a second
+   reading of each at high zoom.
 2. A period map (the Ordnance Survey 25-inch sheets), for buildings that have gone.
 3. A fairer test for very large buildings: within 25 metres, or inside the building's outline.
    That is a change to the bar, so it is Gus's decision.

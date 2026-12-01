@@ -292,9 +292,8 @@ Rule constants: 165. Documented 8, not yet checked 144, stand-in 13.
 
 ## Where things stand: doors still placed from memory
 
-64 premises could not be placed from the map. In the check of 1 December 2026 (`docs/position_check.md`) such doors were 16 to 162 metres out. Each needs its street number from the directory, or a period map.
+47 premises could not be placed from the map. In the check of 1 December 2026 (`docs/position_check.md`) such doors were 16 to 162 metres out. Each needs its street read in the printed directory, or a period map.
 
-- [ ] British Broadcasting Corporation, Savoy Hill (broadcaster), 2 Savoy Hill
 - [ ] Dining rooms, Bedfordbury (placeholder) (cafe), Bedfordbury
 - [ ] Dining rooms, Covent Garden (placeholder) (cafe), Covent Garden
 - [ ] Dining rooms, Drury Lane (placeholder) (cafe), Drury Lane
@@ -306,21 +305,12 @@ Rule constants: 165. Documented 8, not yet checked 144, stand-in 13.
 - [ ] Coffee stall, Charing Cross (placeholder) (coffee stall), Strand
 - [ ] Coffee stall, Covent Garden (placeholder) (coffee stall), Covent Garden
 - [ ] Lyons Corner House, Coventry Street (corner house), Coventry Street
-- [ ] Lyons Corner House, Strand (corner house), Strand
-- [ ] Royal Courts of Justice (court), Strand
 - [ ] Peabody Buildings, Bedfordbury (dwelling), Bedfordbury
 - [ ] Peabody Buildings, Wild Street (dwelling), Wild Street
-- [ ] Sandringham Buildings (dwelling), Charing Cross Road
 - [ ] Charing Cross Hospital (hospital), Agar Street
-- [ ] Hotel Cecil (hotel), Strand
 - [ ] Bruce House (London County Council lodging house) (lodging house), Kemble Street
-- [ ] Australia House (office), Strand
-- [ ] Bush House (office), Aldwych
-- [ ] King's College London (office), Strand
-- [ ] Somerset House (office), Strand
 - [ ] Odhams Press (press), Long Acre
 - [ ] Bedford (pub), 4 Southampton buildings WC2
-- [ ] Blackamoors Head (pub), 8 Whitcomb street WC2
 - [ ] Brown Bear (pub), 65 Broad street, Bloomsbury WC2
 - [ ] Bunch of Grapes (pub), 29 Little Earl street WC2
 - [ ] Charing Cross Hotel Shades (pub), 1 Villiers street WC2
@@ -328,11 +318,8 @@ Rule constants: 165. Documented 8, not yet checked 144, stand-in 13.
 - [ ] Excelsior (pub), 153 Charing Cross road WC2
 - [ ] George (pub), George court, Strand WC2
 - [ ] Grapes (pub), 1 Bow street, Covent garden WC2
-- [ ] Horse & Dolphin (pub), 25 St Martins street WC2
 - [ ] Horse & Groom (pub), 25 Whetstone park WC2
 - [ ] Kingsway Tavern (pub), 51 Market street WC2
-- [ ] Lord Belgrave (pub), 60 & 62 Whitcomb street WC2
-- [ ] Marquis of Granby (pub), 51 & 52 Chandos street WC2
 - [ ] Newton Arms (pub), 31 Newton Street, High Holborn WC2
 - [ ] Oporto Stores (pub), 44 Broad street, Bloomsbury WC2
 - [ ] St Martins (pub), 12 & 13 Duke Street, Adelphi WC2
@@ -340,7 +327,6 @@ Rule constants: 165. Documented 8, not yet checked 144, stand-in 13.
 - [ ] Three Tuns (pub), 13 & 14 Houghton Street, Aldwych WC2
 - [ ] White Bear (pub), 28 Little Newport street WC2
 - [ ] White Horse (pub), 2 Twining street, Portugal street WC2
-- [ ] Gatti's Adelaide Gallery (restaurant), Strand
 - [ ] Rooms over shops, Drury Lane (placeholder) (rooms), Drury Lane
 - [ ] Rooms, Old Compton Street (placeholder) (rooms), Old Compton Street
 - [ ] Rooms, Seven Dials (placeholder) (rooms), Seven Dials
@@ -351,13 +337,18 @@ Rule constants: 165. Documented 8, not yet checked 144, stand-in 13.
 - [ ] Stanfords (shop), Long Acre
 - [ ] Daly's Theatre (theatre), Cranbourn Street
 - [ ] Duke of York's Theatre (theatre), St Martin's Lane
-- [ ] Gaiety Theatre (theatre), Aldwych
 - [ ] Kingsway Theatre (theatre), Great Queen Street
 - [ ] Little Theatre (theatre), John Street, Adelphi
 - [ ] Shaftesbury Theatre (theatre), Shaftesbury Avenue
-- [ ] Aldwych Underground Station (tube station), Strand
-- [ ] Strand Underground Station (tube station), Strand
 - [ ] Trafalgar Square Underground Station (tube station), Trafalgar Square
+
+## The 1927 street directory
+
+- [ ] Second reading at high zoom of the 9 streets read so far (Chandos street, Charing Cross road, Savoy court, Savoy hill, Savoy street, St Martin's street, Strand, Whetstone park, Whitcomb street). They were read once at low zoom, and a zoomed check of one line found two slips in it.
+- [ ] Streets with premises in the pack still to read: 80.
+- [ ] Occupiers' names are recorded as printed but the people in the simulation are still invented; wire the real names in (Gus's decision of 1 December 2026).
+- [ ] Very large buildings without a number (Somerset House, the churches, Charing Cross Station) are placed only roughly by the directory; the method was 13 to 160 metres out for them.
+- [ ] Whetstone Park: the courts it marks are gone, so the direction of its listing is unknown.
 
 ## Where things stand: assumptions to check against a period map
 

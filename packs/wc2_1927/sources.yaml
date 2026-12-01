@@ -85,3 +85,13 @@
     appeared since 1927 are not yet reconciled against a period map, and a door is
     placed on the assumption that a building keeps its house number. Positions from
     it are therefore graded approximate.
+- id: po-directory-1927-streets
+  title: Post Office London Directory 1927, street directory, from the S&N Genealogy Supplies scan of Volume 1
+  url: https://genealogysupplies.com/product/Directories/London-1927-Post-Office-Directory-Volume-1
+  kind: period directory
+  note: >-
+    Bought by Gus on 1 December 2026. The publisher has locked text-copying in the file, so it is
+    read as page images and never unlocked; the file and its pages stay outside the repo and only
+    facts read from it are kept. A door placed from it lies between the cross streets the directory
+    marks, on the surveyed street line, so its position also rests on the modern survey. Read once
+    at low zoom so far; numbers and names await a second reading.

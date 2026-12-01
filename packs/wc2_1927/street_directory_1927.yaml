@@ -1,0 +1,250 @@
+# What the Post Office London Directory for 1927 (street section) shows for streets in the
+# district: each side in the order printed, with the cross streets it marks, and the premises
+# of interest at their numbers. Read from page images of the S&N scan, one reading so far.
+# Occupiers' names are recorded as printed (Gus's decision of 1 December 2026: use real names).
+# Everything here was read once from page images at low zoom. A high-zoom check of one line found
+# two slips in it (a house number and a surname), so numbers and names need a second, zoomed reading
+# before they are relied on. The cross streets, printed in bold, are the firmer part.
+# "runs" are in printed order. A string starting ">" is a cross street the directory marks
+# ("here is ..."); "a-b" is a run of house numbers; "@Name" is an unnumbered building.
+- street: Chandos street
+  printed_page: 198
+  from: St Martin's lane
+  to: Bedford street
+  sides:
+    - side: south
+      starts_at: to          # no. 1 is at the Bedford street end
+      runs: ["1-6", ">Agar street", ">King William street", "20-28"]
+    - side: north
+      starts_at: from
+      runs: ["36-46", ">Taylor's buildings", "47-53", ">Bedfordbury", "60-68"]
+  premises:
+    - {number: "36 & 37", kind: pub, name: Chandos, occupier: "Carrs (London) Ltd"}
+    - {number: "39", kind: cafe, name: "J. Lyons & Co. Ltd"}
+    - {number: "40 to 43", kind: restaurant, name: "Miles (Busses) Restaurants Ltd"}
+    - {number: "43", kind: restaurant, occupier: "Ciani Luigi & Mrs. Mianie"}
+    - {number: "47", kind: pub, name: Welsh Harp, occupier: "Wm. Henry Hislop"}
+    - {number: "50", kind: coffee_rooms, occupier: "Beasley Charles P."}
+    - {number: "51 & 52", kind: pub, name: Marquis of Granby, occupier: "Harry Fortescue"}
+    - {number: "62 to 65", kind: institution, name: "Charing Cross Hospital Medical School & Institute of Pathology"}
+    - {number: "24", kind: offices, name: Coliseum Chambers}
+    - {number: "1 to 5", kind: shop, name: "Civil Service Supply Association Ltd"}
+- street: Charing Cross road
+  printed_page: 200
+  from: St Martin's place
+  to: Oxford street
+  sides:
+    - side: east
+      parity: even
+      starts_at: from
+      runs: ["@City Hall", "2-18", ">Cecil court", "24-30", ">St Martin's court", "@Wyndham's Theatre",
+             ">Cranbourn street", "48-48", ">Great Newport street", "48A-80", ">Litchfield street", "82-82A",
+             ">Shaftesbury avenue", "84-94", ">New Compton street", "96-102", ">Phoenix street", "104-112",
+             ">Little Denmark street", "114-124", ">Denmark street", "126-136", ">Denmark place", "138-178"]
+    - side: west
+      parity: odd
+      starts_at: from
+      complete: false        # read as far as no. 77; the rest is on the next page
+      runs: [">Orange street", "1-5", ">Green street", "7-33", ">Hunts court", "35-37", ">Bear street", "39-41B",
+             ">Cranbourn street", "43A-43", ">Little Newport street", "45-49", ">Newport court", "51-77"]
+  premises:
+    - {number: "2", kind: theatre, name: Garrick Theatre}
+    - {after: ">St Martin's court", kind: theatre, name: Wyndham's Theatre, side: east}
+    - {number: "48", kind: pub, name: Porcupine, occupier: "Levy & Franks Ltd"}
+    - {number: "56 to 72", kind: dwelling, name: Sandringham Buildings, note: "east side entrances for flats 1 to 74 and 75 to 169 are printed between nos. 56 and 58 and between nos. 70 and 72; west side entrances between nos. 59 and 61 and between nos. 73 and 75"}
+    - {number: "82", kind: police, name: Police Section House}
+    - {number: "104", kind: cafe, name: Caravan Café}
+    - {number: "106", kind: shop, name: "Marks & Co.", trade: secondhand booksellers}
+    - {number: "112", kind: amusement_arcade, name: Alcazar}
+    - {number: "114", kind: cafe, name: "J. Lyons & Co. Ltd"}
+    - {number: "152", kind: restaurant, name: "J. P. Restaurants Ltd"}
+    - {number: "3 & 5", kind: hotel, name: Garrick Hotel & Restaurant}
+    - {number: "15", kind: school, name: St Martin's High School for Girls}
+    - {number: "19A", kind: restaurant, occupier: "Lewis & Capell"}
+    - {number: "27", kind: cafe, occupier: "Capella Jsph."}
+    - {number: "35 & 37", kind: cinema, name: Cameo Cinema Theatre}
+    - {number: "39", kind: post_office, name: Leicester Square Post Office}
+    - {number: "43", kind: pub, name: Crown, occupier: "Levy & Franks Ltd"}
+    - {number: "71", kind: cafe, occupier: "Lala Antonio"}
+- street: St Martin's street
+  printed_page: 582
+  from: Leicester square
+  numbering: {style: consecutive, highest: 48}   # no sides or cross streets are printed for it
+  sides: []
+  premises:
+    - {number: "25", kind: pub, name: Horse & Dolphin, occupier: "Knewland Bros"}
+    - {number: "10-15", kind: offices, name: "Macmillan & Co. Ltd", trade: publishers}
+    - {number: "17", kind: club, name: St Martin's Social Club}
+- street: Savoy court
+  printed_page: 588
+  from: Strand                 # "94 Strand"
+  sides: []
+  premises:
+    - {kind: hotel, name: Savoy Hotel, note: "entered from Savoy court, which opens at 94 Strand"}
+    - {kind: theatre, name: Savoy Theatre}
+    - {kind: restaurant, name: Savoy Hotel Restaurant & Grill}
+- street: Savoy hill
+  printed_page: 588
+  from: Savoy place
+  sides: []
+  premises:
+    - {kind: broadcaster, name: British Broadcasting Corporation, note: "the only occupier printed for Savoy hill; no number given"}
+- street: Savoy street
+  printed_page: 588
+  from: Strand                 # "125 Strand to Victoria embankment"
+  to: Victoria embankment
+  sides:
+    - side: unstated
+      starts_at: from
+      runs: ["3-15", ">Savoy hill", "@The Chapel of the Savoy", ">Church row"]
+      complete: false
+  premises:
+    - {number: "4", kind: confectioner, occupier: "Bertocchi Francesco"}
+    - {number: "6", kind: refreshment_rooms, occupier: "Fitch Henry"}
+    - {after: ">Savoy hill", kind: church, name: The Chapel of the Savoy}
+- street: Whetstone park
+  printed_page: 683
+  from: Gate street
+  to: Great Turnstile
+  sides:
+    - side: unstated
+      starts_at: unknown     # neither court it marks is on the modern map, so the direction cannot be told
+      runs: ["25-25", ">Tichborne court", "29-33", ">Holborn place", "36-42"]
+  premises:
+    - {number: "25", kind: pub, name: Horse & Groom, occupier: "Hugh Algernon Dowding"}
+    - {number: "29", kind: refreshment_bar, name: "Coffee Palaces Ltd"}
+- street: Whitcomb street
+  printed_page: 683
+  from: Pall Mall east
+  to: Coventry street
+  sides:
+    - side: east
+      parity: even
+      starts_at: from
+      runs: ["2-8", ">Monmouth court", "10-20", ">St Martin's street", "22-26", ">Orange street", "48-58",
+             ">Panton street", "60-64", ">New Coventry street"]
+    - side: west
+      parity: odd
+      starts_at: from
+      runs: [">Pall Mall east", "1-33", ">Orange street", "37-43", ">Panton street", "45-51"]
+  premises:
+    - {number: "8", kind: pub, name: Blackamoor's Head, occupier: "William Cecil Knight"}
+    - {number: "22", kind: pub, name: Horse & Groom, occupier: "Mrs. E. Mry. Garrod"}
+    - {number: "24 & 26", kind: restaurant, occupier: "Lev Mrs. Miriam"}
+    - {number: "48", kind: pub, name: Hand & Racquet, occupier: "Pierce Egan"}
+    - {number: "60 & 62", kind: pub, name: The Lord Belgrave, occupier: "William John Jarvis"}
+    - {number: "2 to 6", kind: shop, name: "Hampton & Sons Ltd", trade: decorators}
+    - {number: "10 to 20", kind: shop, name: "Hampton & Sons Ltd", trade: furniture showrooms}
+    - {number: "15", kind: refreshment_rooms, occupier: "Barnett Percy"}
+    - {number: "25", kind: dining_rooms, occupier: "Rossi Mrs. Emilia"}
+    - {number: "41", kind: restaurant, occupier: "Bertodo Antonio"}
+    - {number: "43", kind: dining_rooms, occupier: "Harris Wm."}
+    - {number: "47 & 49", kind: club, name: Engineers' Club (annexe)}
+- street: Strand
+  printed_page: 614
+  from: Trafalgar square
+  to: Fleet street
+  sides:
+    - side: south
+      starts_at: from
+      runs: [">Northumberland avenue", "@Grand Hotel", "1-11", ">Northumberland street", "5-6",
+             "@Lyons Strand Corner House", ">Craven street", "11-15", ">Brewer's lane",
+             "@Strand Underground Station", "16-16", "@Charing Cross Station", "@Charing Cross Hotel",
+             ">Villiers street", "32-38", ">Buckingham street", "39-50A", ">George court", "51-64", ">Durham house street",
+             "@Tivoli Palace", ">Adam street", "73-81", "@Hotel Cecil", "82-88", ">Carting lane", "89-95",
+             ">Savoy court", "96-103", ">Savoy buildings", "104-114", "@Savoy House", ">Savoy street", "125-130",
+             ">Wellington street", "133-151", "@Somerset House", "152-162A", ">Strand lane", "163A-171",
+             ">Surrey street", ">Angel court", "173-179", ">Norfolk street", "180-186", ">Arundel street",
+             "188-196", ">Milford lane", "199-203", ">Essex street", "210-213", ">Devereux court",
+             "215-234", ">Fleet street"]
+    - side: north
+      starts_at: to            # printed from the Temple Bar end back towards Charing Cross
+      runs: ["@Royal Courts of Justice", ">Clement's inn", "@St Clement Danes Church", "264-265", ">Aldwych",
+             "@Australia House", ">Melbourne place", "@Bush House", "@St Mary le Strand Church", "335-335",
+             "@Marconi House", "@Gaiety Theatre", ">Aldwych", "345-346", ">Wellington street", "351-359",
+             ">Burleigh street", "366-375", ">Exeter street", "376-379", ">Southampton street", "388-401",
+             ">Lumley court", "402-407", ">Bull inn court", "408-416", ">Heathcock court", "417-417",
+             ">Thatched House court", ">New Exchange court", "418-422", ">Bedford street", "423-426",
+             ">Harvey's buildings", "427-429", ">Agar street", "430-449", ">Adelaide street", "450-457"]
+  premises:
+    - {number: "45", kind: pub, name: Bunch of Grapes, occupier: "Anstiss & Co", checked: "re-read at high zoom: first read as no. 40, Austins"}
+    - {after: ">Durham house street", kind: theatre, name: Tivoli, occupier: "Tivoli Palace Ltd", side: south}
+    - {after: "81", kind: hotel, name: Hotel Cecil, occupier: "Hotel Cecil Limited", side: south}
+    - {number: "89 to 91", kind: wine_merchants, name: "Patrick & McGregor Limited", note: "91 Strand is the address of the Coal Hole; the directory prints wine merchants here, which may be why the pub list lacks it"}
+    - {number: "100 to 102", kind: restaurant, name: Simpson's}
+    - {number: "105 to 109", kind: shop, name: "F. W. Woolworth & Co. Ltd", trade: bazaar}
+    - {after: "114", kind: offices, name: Savoy House, side: south}
+    - {after: "114", kind: tea_rooms, name: Black Swan Tea Rooms, side: south}
+    - {number: "142", kind: restaurant, name: "Slaters Ltd"}
+    - {number: "143", kind: cafe, name: "J. Lyons & Co. Ltd"}
+    - {number: "143 & 145", kind: hotel, name: Strand Imperial Hotel}
+    - {number: "149", kind: cafe, name: "Aerated Bread Co. Ltd"}
+    - {after: "151", kind: office, name: Somerset House, side: south}
+    - {number: "154", kind: cafe, name: "J. Lyons & Co. Ltd"}
+    - {number: "160", kind: college, name: King's College (University of London)}
+    - {number: "162", kind: pub, name: The Somerset, occupier: "Henry Finch Ltd"}
+    - {number: "162A", kind: hotel, name: Birch's hotel}
+    - {number: "165A", kind: restaurant, name: "J. P. Restaurants Ltd"}
+    - {number: "167", kind: restaurant, occupier: "Rodney Reginald G."}
+    - {after: "167", kind: tube_station, name: Aldwych station, occupier: "Great Northern, Piccadilly & Brompton Railway", side: south}
+    - {number: "173 & 174", kind: post_office, name: East Strand Post Office}
+    - {number: "186", kind: press, name: Sunday Times}
+    - {number: "186", kind: offices, name: "Kelly's Directories Ltd"}
+    - {number: "188", kind: cafe, name: "Aerated Bread Co. Ltd"}
+    - {number: "210", kind: dairy, name: "Express Dairy Co. Ltd"}
+    - {number: "213", kind: pub, name: George hotel, occupier: "Wm. H. Hislop & Fredk. Arth. Hall Simmons"}
+    - {number: "216", kind: shop, name: "R. Twining & Co. Ltd", trade: teamen}
+    - {number: "227 & 228", kind: restaurant, name: Temple Bar Restaurant}
+    - {number: "230", kind: restaurant, occupier: "Wilson Anette (Mrs.)"}
+    - {number: "232", kind: cafe, name: "Aerated Bread Co. Ltd"}
+    - {before: ">Clement's inn", kind: court, name: Royal Courts of Justice, side: north}
+    - {after: ">Clement's inn", kind: church, name: St Clement Danes Church, side: north, note: "printed as central, that is, standing in the roadway"}
+    - {number: "264", kind: restaurant, name: Carrs' Restaurant, occupier: "Carrs' (London) Ltd"}
+    - {after: ">Aldwych", kind: office, name: Australia House, side: north}
+    - {after: ">Melbourne place", kind: office, name: Bush House, side: north}
+    - {after: ">Melbourne place", kind: church, name: St Mary le Strand Church, side: north, note: "printed as central"}
+    - {number: "335", kind: wine_merchants, name: "Short's Limited"}
+    - {after: "335", kind: office, name: Marconi House, occupier: "Marconi's Wireless Telegraph Co. Ltd", side: north}
+    - {after: "335", kind: theatre, name: Gaiety Theatre, side: north, note: "printed last before the western arm of Aldwych"}
+    - {number: "346", kind: press, name: Morning Post Buildings}
+    - {number: "351", kind: pub, name: Wellington, occupier: "George Whitehead & Sons (London) Ltd"}
+    - {number: "352 & 353", kind: restaurant, name: "Cabins (1917) Ltd"}
+    - {number: "354", kind: pub, name: Henekeys, occupier: "Henekeys Ltd"}
+    - {number: "355", kind: cafe, name: "Aerated Bread Co. Ltd"}
+    - {number: "357", kind: restaurant, name: Gow's Restaurant}
+    - {number: "358", kind: confectioner, name: "Fuller's Limited"}
+    - {number: "369", kind: cafe, name: "J. Lyons & Co. Ltd"}
+    - {number: "372", kind: hotel, name: Strand Palace Hotel}
+    - {number: "369 to 375", kind: hotel, name: Haxell's Family Hotel}
+    - {number: "378", kind: shop, name: "Thomas Cook & Son Ltd", trade: excursion agents}
+    - {number: "391", kind: shop, name: "Stanley Gibbons Limited", trade: postage stamp dealers}
+    - {number: "393", kind: restaurant, name: "Slaters Ltd"}
+    - {number: "395", kind: pub, name: Irish House, occupier: "J. G. Mooney & Co. Ltd"}
+    - {number: "396", kind: cafe, name: "J. Lyons & Co. Ltd"}
+    - {number: "399 & 400", kind: restaurant, name: Romano's Restaurant}
+    - {number: "404", kind: theatre, name: Vaudeville Theatre}
+    - {number: "405", kind: restaurant, name: "Sam Isaacs Ltd", trade: fish restaurant}
+    - {number: "407", kind: cafe, name: "Aerated Bread Co. Ltd"}
+    - {number: "408", kind: tea_rooms, name: "Cottage Tea Rooms Ltd"}
+    - {number: "410 & 411", kind: theatre, name: Adelphi Theatre}
+    - {number: "417", kind: pub, name: Bun Shop, occupier: "Fdk. Crookes Smith"}
+    - {before: "1", kind: hotel, name: Grand Hotel, side: south, note: "first on the south side, at Northumberland avenue"}
+    - {after: ">Northumberland street", kind: corner_house, name: Lyons Strand Corner House, occupier: "J. Lyons & Co. Ltd", side: south, note: "printed last before Craven street"}
+    - {number: "14", kind: cafe, name: "Aerated Bread Co. Ltd"}
+    - {after: ">Brewer's lane", kind: tube_station, name: Strand Underground Station, occupier: "Charing Cross, Euston & Hampstead Railway", side: south}
+    - {after: "16", kind: station, name: Charing Cross Station, occupier: Southern Railway, side: south}
+    - {after: "16", kind: hotel, name: Charing Cross Hotel & Restaurant, side: south, note: "printed last before Villiers street"}
+    - {number: "35", kind: cafe, name: "J. Lyons & Co. Ltd"}
+    - {number: "35", kind: hotel, name: temperance hotel, occupier: "Cain Mrs. Clara"}
+    - {number: "425", kind: shop, name: "Civil Service Supply Association Ltd"}
+    - {number: "427", kind: pub, name: Windsor, occupier: "William H. Hislop & Mrs. Edith Cater"}
+    - {number: "429", kind: tea_rooms, occupier: "Goodall Miss M."}
+    - {number: "436", kind: restaurant, name: "Gatti's Restaurant Ltd (Royal Adelaide Gallery)"}
+    - {number: "440", kind: bank, name: "Coutts & Co."}
+    - {number: "445", kind: cafe, name: "J. Lyons & Co. Ltd"}
+    - {number: "445", kind: oyster_rooms, occupier: "White & Co."}
+    - {number: "447", kind: post_office, name: West Strand Post Office}
+    - {number: "450", kind: cafe, name: "J. Lyons & Co. Ltd"}
+    - {number: "452", kind: hotel, name: Golden Cross hotel}
+    - {number: "453", kind: refreshment_rooms, name: "W. Hill & Son Ltd"}
+    - {number: "454", kind: cafe, name: "Aerated Bread Co. Ltd"}

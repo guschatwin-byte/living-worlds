@@ -74,7 +74,9 @@ def load_pack(folder: str | Path, store: Store) -> dict:
         attrs = {"type": ptype, "address": address, "junction": nearest_point(lat, lon),
                  "lat": lat, "lon": lon,
                  "position_grade": "unverified" if from_memory else "approximate",
-                 "position_source": "estimate-geometry" if from_memory else "osm-survey-2026",
+                 "position_source": ("estimate-geometry" if from_memory else
+                                     "po-directory-1927-streets" if where["method"] == "1927 directory"
+                                     else "osm-survey-2026"),
                  "position_method": where["method"]}
         for k in ("evidence", "note"):
             if where[k]:

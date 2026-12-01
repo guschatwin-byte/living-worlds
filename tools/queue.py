@@ -68,10 +68,26 @@ memory = sorted((p for p in prem if p.attrs.get("position_method", "").startswit
                 key=lambda p: (p.type, p.name))
 out += ["", "## Where things stand: doors still placed from memory", "",
         f"{len(memory)} premises could not be placed from the map. In the check of 1 December 2026 "
-        "(`docs/position_check.md`) such doors were 16 to 162 metres out. Each needs its street number "
-        "from the directory, or a period map.", ""]
+        "(`docs/position_check.md`) such doors were 16 to 162 metres out. Each needs its street read "
+        "in the printed directory, or a period map.", ""]
 for p in memory:
     out.append(f"- [ ] {p.name} ({p.type.replace('_', ' ')}), {p.address or 'address unknown'}")
+import yaml  # noqa: E402
+records = yaml.safe_load((PACK / "street_directory_1927.yaml").read_text())
+read = sorted(r["street"] for r in records)
+def _street(address):
+    first = address.split(" WC")[0].split(",")[0].strip()
+    return " ".join(w for w in first.split() if not w[0].isdigit() and w not in ("&", "to")).lower()
+wanted = sorted({_street(p.address) for p in prem if p.address} - {s.lower() for s in read} - {""})
+out += ["", "## The 1927 street directory", "",
+        f"- [ ] Second reading at high zoom of the {len(read)} streets read so far ({', '.join(read)}). They were "
+        "read once at low zoom, and a zoomed check of one line found two slips in it.",
+        f"- [ ] Streets with premises in the pack still to read: {len(wanted)}.",
+        "- [ ] Occupiers' names are recorded as printed but the people in the simulation are still invented; "
+        "wire the real names in (Gus's decision of 1 December 2026).",
+        "- [ ] Very large buildings without a number (Somerset House, the churches, Charing Cross Station) are "
+        "placed only roughly by the directory; the method was 13 to 160 metres out for them.",
+        "- [ ] Whetstone Park: the courts it marks are gone, so the direction of its listing is unknown."]
 out += ["", "## Where things stand: assumptions to check against a period map", "",
         "- [ ] The street network is a modern survey. Reconcile it with the Ordnance Survey 25-inch map of the "
         "period: streets since moved, closed or cut through.",

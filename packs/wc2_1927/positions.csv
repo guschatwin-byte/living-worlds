@@ -1,20 +1,20 @@
 type|name|address|lat|lon|method|evidence|note|hand_lat|hand_lon
 hotel|Savoy Hotel|Strand|51.510219|-0.120405|same place today|OSM way 95199889: Savoy Hotel||51.510700|-0.120700
-hotel|Hotel Cecil|Strand|51.510319|-0.121919|hand estimate, on its street|moved 2 m onto the street||51.510300|-0.121900
-hotel|Strand Palace Hotel|372 Strand|51.510977|-0.120444|numbered neighbour|OSM node 3827161418: no. 369, standing in for no. 372||51.510700|-0.120700
+hotel|Hotel Cecil|Strand|51.510110|-0.122003|1927 directory|1927 directory p.614: south side, between Adam street and Carting lane||51.510300|-0.121900
+hotel|Strand Palace Hotel|372 Strand|51.510788|-0.120782|1927 directory|1927 directory p.614: north side, between Burleigh street and Exeter street||51.510700|-0.120700
 hotel|Charing Cross Hotel|Strand|51.508399|-0.124718|same place today|OSM node 346430283: The Clermont|same building as today's The Clermont (general knowledge: the station hotel, since renamed)|51.508600|-0.124200
 hotel|Waldorf Hotel|Aldwych|51.512756|-0.119090|same place today|OSM way 484870412: The Waldorf Hilton, London|same building as today's The Waldorf Hilton, London (general knowledge)|51.512200|-0.119500
 hotel|Grand Hotel|Northumberland Avenue|51.507471|-0.126174|same site today|OSM way 179717015: Grand Buildings|same site as today's Grand Buildings (general knowledge: the Grand Hotel was rebuilt as Grand Buildings)|51.507300|-0.127700
 hotel|Morley's Hotel|Trafalgar Square|51.508194|-0.126796|same site today|OSM way 30734455: South Africa House|same site as today's South Africa House (general knowledge: Morley's was demolished in 1936 for South Africa House)|51.509000|-0.126700
 restaurant|Simpson's-in-the-Strand|100 Strand|51.510505|-0.120636|same place today|OSM node 554138077: Simpson's-in-the-Strand||51.510700|-0.120700
 restaurant|Rules|35 Maiden Lane|51.510824|-0.123186|house number|OSM way 558928361: no. 35||51.510600|-0.124100
-restaurant|Romano's|399 Strand|51.510434|-0.121996|numbered neighbour|OSM node 10692090536: no. 397, standing in for no. 399||51.510300|-0.121900
-restaurant|Gatti's Adelaide Gallery|Strand|51.508394|-0.125730|hand estimate, on its street|moved 14 m onto the street||51.508300|-0.125600
+restaurant|Romano's|399 Strand|51.510287|-0.122041|1927 directory|1927 directory p.614: north side, between Southampton street and Lumley court||51.510300|-0.121900
+restaurant|Gatti's Adelaide Gallery|Strand|51.509105|-0.124589|1927 directory|1927 directory p.614: north side, between Agar street and Adelaide street||51.508300|-0.125600
 restaurant|Kettner's|Romilly Street|51.513103|-0.130577|same place today|OSM node 13968960257: Kettner's|same building as today's Kettner's (general knowledge)|51.513300|-0.131500
 restaurant|The Ivy|West Street|51.512865|-0.128133|same place today|OSM way 349340733: The Ivy|same building as today's The Ivy (general knowledge)|51.513200|-0.128800
 restaurant|Trocadero Restaurant|Shaftesbury Avenue|51.510873|-0.133098|same place today|OSM way 33719501: London Trocadero|same building as today's London Trocadero (general knowledge)|51.510000|-0.134500
 corner_house|Lyons Corner House, Coventry Street|Coventry Street|51.510311|-0.132162|hand estimate, on its street|moved 10 m onto the street||51.510400|-0.132200
-corner_house|Lyons Corner House, Strand|Strand|51.508394|-0.125730|hand estimate, on its street|moved 14 m onto the street||51.508300|-0.125600
+corner_house|Lyons Corner House, Strand|Strand|51.508046|-0.126187|1927 directory|1927 directory p.614: south side, between Northumberland street and Craven street||51.508300|-0.125600
 theatre|Royal Opera House|Bow Street|51.512754|-0.122500|same place today|OSM way 33721672: Royal Opera House||51.513000|-0.122200
 theatre|Theatre Royal Drury Lane|Catherine Street|51.513020|-0.120113|same place today|OSM way 81071485: Theatre Royal, Drury Lane||51.513300|-0.120300
 theatre|Fortune Theatre|Russell Street|51.513300|-0.120828|same place today|OSM way 80207930: Fortune Theatre||51.513300|-0.120300
@@ -22,7 +22,7 @@ theatre|Lyceum Theatre|Wellington Street|51.511535|-0.119871|same place today|OS
 theatre|Adelphi Theatre|Strand|51.510183|-0.123141|same place today|OSM way 313005904: Adelphi Theatre||51.509700|-0.123100
 theatre|Vaudeville Theatre|Strand|51.510466|-0.122550|same place today|OSM way 99952331: The Vaudeville Theatre||51.510300|-0.121900
 theatre|Savoy Theatre|Strand|51.510159|-0.120905|same place today|OSM way 490638255: Savoy Theatre|same building as today's Savoy Theatre (general knowledge: entered from Savoy Court, off the Strand)|51.510700|-0.120700
-theatre|Gaiety Theatre|Aldwych|51.511837|-0.118952|hand estimate, on its street|moved 94 m onto the street||51.511800|-0.117600
+theatre|Gaiety Theatre|Aldwych|51.511929|-0.117671|1927 directory|1927 directory p.614: north side, between Melbourne place and Aldwych||51.511800|-0.117600
 theatre|Aldwych Theatre|Aldwych|51.513040|-0.118798|same place today|OSM way 148386208: Aldwych Theatre||51.512200|-0.119500
 theatre|Strand Theatre|Aldwych|51.512402|-0.119329|same place today|OSM way 322465230: Novello|same building as today's Novello (general knowledge: the Strand Theatre was renamed)|51.512200|-0.119500
 theatre|Garrick Theatre|Charing Cross Road|51.510012|-0.127797|same place today|OSM way 149173464: Garrick||51.510100|-0.128700
@@ -53,7 +53,7 @@ theatre|Little Theatre|John Street, Adelphi|51.509319|-0.122626|hand estimate, o
 market|Covent Garden Market|Covent Garden|51.511946|-0.122831|same place today|OSM way 633369346: Covent Garden Market|same building as today's Covent Garden Market (general knowledge: the central market building)|51.512000|-0.122800
 police_station|Bow Street Police Station|Bow Street|51.513490|-0.121726|same place today|OSM node 12064506169: Bow Street Police Museum|same building as today's Bow Street Police Museum (general knowledge: the museum occupies part of the old station)|51.513000|-0.122200
 court|Bow Street Police Court|Bow Street|51.513542|-0.122026|same place today|OSM way 80119137: NoMad London|same building as today's NoMad London (general knowledge: the hotel occupies the old court and station)|51.513000|-0.122200
-court|Royal Courts of Justice|Strand|51.513672|-0.112009|hand estimate, on its street|moved 15 m onto the street||51.513700|-0.111800
+court|Royal Courts of Justice|Strand|51.513597|-0.112658|1927 directory|1927 directory p.614: north side, between the street's end and Aldwych||51.513700|-0.111800
 hospital|Charing Cross Hospital|Agar Street|51.509964|-0.124634|hand estimate, on its street|moved 55 m onto the street||51.509700|-0.125300
 church|St Paul's Church, Covent Garden|Covent Garden|51.511510|-0.123773|same place today|OSM way 173544229: St Paul's Church|same building as today's St Paul's Church (general knowledge)|51.512000|-0.122800
 church|St Martin-in-the-Fields|Trafalgar Square|51.508838|-0.126827|same place today|OSM way 30734422: St Martin-in-the-Fields||51.509000|-0.126700
@@ -63,20 +63,20 @@ church|Corpus Christi Church|Maiden Lane|51.510781|-0.122392|same place today|OS
 church|St Giles-in-the-Fields|High Street, St Giles|51.515313|-0.128454|same place today|OSM way 40463234: St Giles-in-the-Fields|street renamed: High Street is now St Giles High Street|51.516200|-0.130600
 shelter|St Martin-in-the-Fields crypt shelter|Trafalgar Square|51.508574|-0.127180|hand estimate, on its street|moved 58 m onto the street||51.509000|-0.126700
 station|Charing Cross Station|Strand|51.507497|-0.123689|same place today|OSM node 7140186755: Charing Cross||51.508600|-0.124200
-tube_station|Strand Underground Station|Strand|51.508957|-0.124672|hand estimate, on its street|moved 51 m onto the street||51.508600|-0.124200
+tube_station|Strand Underground Station|Strand|51.508342|-0.125628|1927 directory|1927 directory p.614: south side, between Craven street and Villiers street||51.508600|-0.124200
 tube_station|Charing Cross Underground Station|Victoria Embankment|51.508129|-0.121098|same place today|OSM node 3876825296: Embankment Station|more than one candidate on the map; nearest to the old estimate taken; same place as today's Embankment Station (general knowledge: the station called Charing Cross in 1927 is today's Embankment)|51.507200|-0.122600
 tube_station|Trafalgar Square Underground Station|Trafalgar Square|51.507289|-0.128015|hand estimate, on its street|moved 22 m onto the street||51.507300|-0.127700
 tube_station|Covent Garden Underground Station|Long Acre|51.513094|-0.124270|same place today|OSM node 6400752013: Covent Garden||51.513000|-0.124300
 tube_station|Leicester Square Underground Station|Cranbourn Street|51.511464|-0.128264|same place today|OSM node 3370671078: Leicester Square||51.511300|-0.128200
-tube_station|Aldwych Underground Station|Strand|51.511851|-0.117634|hand estimate, on its street|moved 6 m onto the street||51.511800|-0.117600
+tube_station|Aldwych Underground Station|Strand|51.512169|-0.116174|1927 directory|1927 directory p.614: south side, between Wellington street and Surrey street||51.511800|-0.117600
 tube_station|Holborn Underground Station|Kingsway|51.517115|-0.120066|same place today|OSM node 3693265703: Holborn||51.517400|-0.120000
 tube_station|Piccadilly Circus Underground Station|Piccadilly Circus|51.509819|-0.134548|same place today|OSM node 3638779316: Piccadilly Circus||51.510000|-0.134500
 tube_station|Tottenham Court Road Underground Station|Oxford Street|51.515971|-0.130513|same place today|OSM node 5462552522: Tottenham Court Road||51.516200|-0.130600
-broadcaster|British Broadcasting Corporation, Savoy Hill|2 Savoy Hill|51.510090|-0.119829|hand estimate, on its street|moved 2 m onto the street||51.510100|-0.119800
-office|Bush House|Aldwych|51.513238|-0.117157|hand estimate, on its street|moved 16 m onto the street||51.513100|-0.117100
-office|Australia House|Strand|51.513229|-0.114161|hand estimate, on its street|moved 15 m onto the street||51.513100|-0.114100
-office|Somerset House|Strand|51.511851|-0.117634|hand estimate, on its street|moved 6 m onto the street||51.511800|-0.117600
-office|King's College London|Strand|51.511851|-0.117634|hand estimate, on its street|moved 6 m onto the street||51.511800|-0.117600
+broadcaster|British Broadcasting Corporation, Savoy Hill|2 Savoy Hill|51.510219|-0.119935|1927 directory|1927 directory p.588: listed under Savoy hill, no number printed; placed at the middle of that street||51.510100|-0.119800
+office|Bush House|Aldwych|51.512328|-0.116245|1927 directory|1927 directory p.614: north side, between Melbourne place and Aldwych||51.513100|-0.117100
+office|Australia House|Strand|51.512684|-0.115294|1927 directory|1927 directory p.614: north side, between Aldwych and Melbourne place||51.513100|-0.114100
+office|Somerset House|Strand|51.512236|-0.118370|1927 directory|1927 directory p.614: south side, between Wellington street and Surrey street||51.511800|-0.117600
+office|King's College London|Strand|51.511901|-0.117070|1927 directory|1927 directory p.614: south side, between Wellington street and Surrey street||51.511800|-0.117600
 office|Coutts and Co|440 Strand|51.509149|-0.125166|house number|OSM node 2066862842: no. 440||51.508300|-0.125600
 press|Odhams Press|Long Acre|51.513876|-0.123092|hand estimate, on its street|moved 8 m onto the street||51.513900|-0.123200
 shop|Foyles|Charing Cross Road|51.513140|-0.129054|hand estimate, on its street|moved 19 m onto the street||51.513200|-0.128800
@@ -86,7 +86,7 @@ museum|National Gallery|Trafalgar Square|51.508817|-0.128900|same place today|OS
 museum|National Portrait Gallery|St Martin's Place|51.509328|-0.128118|same place today|OSM way 59161723: National Portrait Gallery||51.509000|-0.126700
 dwelling|Peabody Buildings, Wild Street|Wild Street|51.514645|-0.120552|hand estimate, on its street|moved 86 m onto the street||51.513900|-0.120900
 dwelling|Peabody Buildings, Bedfordbury|Bedfordbury|51.509827|-0.125450|hand estimate, on its street|moved 18 m onto the street||51.509700|-0.125300
-dwelling|Sandringham Buildings|Charing Cross Road|51.513140|-0.129054|hand estimate, on its street|moved 19 m onto the street||51.513200|-0.128800
+dwelling|Sandringham Buildings|Charing Cross Road|51.512349|-0.128438|1927 directory|1927 directory p.200: east side, between Great Newport street and Litchfield street||51.513200|-0.128800
 lodging_house|Bruce House (London County Council lodging house)|Kemble Street|51.513712|-0.120075|hand estimate, on its street|moved 61 m onto the street||51.513900|-0.120900
 rooms|Rooms over shops, Drury Lane (placeholder)|Drury Lane|51.514607|-0.122041|hand estimate, on its street|moved 32 m onto the street||51.514800|-0.121700
 rooms|Rooms, Seven Dials (placeholder)|Seven Dials|51.513712|-0.127002|hand estimate, on its street|moved 1 m onto the street||51.513700|-0.127000
@@ -116,11 +116,11 @@ pub|Bedford Head Hotel|41 Maiden lane, Covent garden WC2|51.511052|-0.122753|hou
 pub|Bear & Staff|11 Bear street, Leicester square WC2|51.510844|-0.128662|same place today|OSM way 249340692: The Bear & Staff||51.510100|-0.128700
 pub|Bird in Hand|17 Long Acre WC2|51.512220|-0.125362|numbered neighbour|OSM way 1178307201: no. 19, standing in for no. 17||51.511900|-0.127000
 pub|Black Horse|11 & 12 Bedfordbury WC2|51.510377|-0.125842|between numbered neighbours|OSM no. 4 and no. 20||51.509700|-0.125300
-pub|Blackamoors Head|8 Whitcomb street WC2|51.508158|-0.129766|hand estimate, on its street|moved 172 m onto the street||51.507300|-0.127700
+pub|Blackamoors Head|8 Whitcomb street WC2|51.508427|-0.129864|1927 directory|1927 directory p.683: east side, between the street's end and St Martin's street||51.507300|-0.127700
 pub|Bloomsbury Wine Lodge|236 Shaftesbury avenue WC2|51.516498|-0.126821|numbered neighbour|OSM way 96237061: no. 235, standing in for no. 236||51.516000|-0.125600
 pub|Blue Anchor|35 Chancery lane WC2|51.516231|-0.111967|numbered neighbour|OSM node 12871313079: no. 36, standing in for no. 35||51.513700|-0.111800
 pub|Bun Shop|417 Strand WC2|51.509914|-0.123126|house number|OSM node 4800206587: no. 417||51.509700|-0.123100
-pub|Bunch of Grapes|45 Strand WC2|51.509114|-0.123945|numbered neighbour|OSM way 71562561: no. 48, standing in for no. 45||51.508600|-0.124200
+pub|Bunch of Grapes|45 Strand WC2|51.509102|-0.124185|1927 directory|1927 directory p.614: south side, between Villiers street and George court||51.508600|-0.124200
 pub|Bunch of Grapes|29 Little Earl street WC2|51.513751|-0.126905|hand estimate, on its street|moved 9 m onto the street|street renamed: Little Earl street is now Earlham Street|51.513700|-0.127000
 pub|Brown Bear|65 Broad street, Bloomsbury WC2|51.515933|-0.125560|hand estimate, on its street|moved 8 m onto the street|street renamed: Broad street is now High Holborn|51.516000|-0.125600
 pub|Cambridge|93 Charing Cross road WC2|51.513580|-0.129550|same place today|OSM way 157767121: The Cambridge||51.513200|-0.128800
@@ -154,25 +154,25 @@ pub|Grapes|1 Bow street, Covent garden WC2|51.513807|-0.123126|hand estimate, on
 pub|Green Man|45 Bedford street, Strand WC2|51.510153|-0.123683|house number|OSM way 99952307: no. 45||51.510600|-0.124100
 pub|Green Man & French Horn|54 St Martin's lane WC2|51.510840|-0.126704|house number|OSM way 160683914: no. 54||51.510900|-0.126900
 pub|Griffin Tavern|31 Villiers street, Strand WC2|51.508098|-0.123618|house number|OSM way 71408538: no. 31||51.507200|-0.122600
-pub|Hand & Racquet|48 Whitcomb street WC2|51.509944|-0.131390|numbered neighbour|OSM node 13892188725: no. 47, standing in for no. 48||51.510400|-0.132200
+pub|Hand & Racquet|48 Whitcomb street WC2|51.509430|-0.130570|1927 directory|1927 directory p.683: east side, between Orange street and Panton street||51.510400|-0.132200
 pub|Henekeys|354 Strand WC2|51.511298|-0.119734|house number|OSM way 99952332: no. 354||51.511300|-0.119300
 pub|Hercules Pillars|18 Great Queen street WC2|51.515853|-0.121013|same place today|OSM way 277929202: Hercules Pillars||51.515300|-0.119400
-pub|Horse & Dolphin|25 St Martins street WC2|51.509988|-0.130104|hand estimate, on its street|moved 46 m onto the street||51.510400|-0.130100
+pub|Horse & Dolphin|25 St Martins street WC2|51.508841|-0.130160|1927 directory|1927 directory p.582: no. 25 of 48, taking the numbers to run up one side and back down the other||51.510400|-0.130100
 pub|Horse & Groom|25 Whetstone park WC2|51.516977|-0.118363|hand estimate, on its street|moved 141 m onto the street||51.515800|-0.117600
 pub|Imperial|5 Leicester street WC2|51.510975|-0.131033|same place today|OSM node 13550924140: The Imperial||51.510400|-0.130100
-pub|Irish House|395 Strand WC2|51.510434|-0.121996|numbered neighbour|OSM node 10692090536: no. 397, standing in for no. 395||51.510300|-0.121900
+pub|Irish House|395 Strand WC2|51.510360|-0.121859|1927 directory|1927 directory p.614: north side, between Southampton street and Lumley court||51.510300|-0.121900
 pub|Kembles Head Tavern|61 & 62 Long Acre WC2|51.513712|-0.123142|house number|OSM way 109548831: no. 61||51.513900|-0.123200
 pub|Kings Arms|34 Long Acre WC2|51.512726|-0.124743|house number|OSM way 175151253: no. 34||51.513000|-0.124300
-pub|Kings Head|264 Strand WC2|51.513475|-0.114749|numbered neighbour|OSM way 309558916: no. 265, standing in for no. 264||51.513700|-0.111800
+pub|Kings Head|264 Strand WC2|51.512923|-0.114167|1927 directory|1927 directory p.614: north side, between the street's end and Aldwych||51.513700|-0.111800
 pub|Kingsway Tavern|51 Market street WC2|51.514077|-0.118929|hand estimate||street not on the modern map: Market street|51.514200|-0.118800
 pub|Lamb & Flag|33 Rose street, Covent garden WC2|51.511739|-0.125658|same place today|OSM way 565171598: The Lamb and Flag||51.511600|-0.125000
 pub|Lemon Tree|4 Bedfordbury WC2|51.509999|-0.125727|same place today|OSM way 107035580: The Lemon Tree||51.509700|-0.125300
-pub|Lord Belgrave|60 & 62 Whitcomb street WC2|51.510433|-0.131465|hand estimate, on its street|moved 51 m onto the street||51.510400|-0.132200
+pub|Lord Belgrave|60 & 62 Whitcomb street WC2|51.509913|-0.130970|1927 directory|1927 directory p.683: east side, between Panton street and the street's end||51.510400|-0.132200
 pub|Market House|9 Russell street, Covent Garden WC2|51.512246|-0.121579|numbered neighbour|OSM way 257262446: no. 10, standing in for no. 9||51.512000|-0.122800
 pub|Marlborough Head|36 Drury Lane WC2|51.514707|-0.122479|same place today|OSM way 98535866: The Marlborough Head|more than one candidate on the map; nearest to the old estimate taken|51.514800|-0.121700
 pub|Marquis of Anglesea|39 Bow street WC2|51.512847|-0.121217|house number|OSM node 25471087: no. 39||51.513000|-0.122200
 pub|Marquis of Granby|10 & 11 Drury Lane WC2|51.515658|-0.124159|house number|OSM way 40470543: no. 10||51.516500|-0.123200
-pub|Marquis of Granby|51 & 52 Chandos street WC2|51.509830|-0.125442|hand estimate, on its street|moved 18 m onto the street|street renamed: Chandos street is now Chandos Place|51.509700|-0.125300
+pub|Marquis of Granby|51 & 52 Chandos street WC2|51.509849|-0.125616|1927 directory|1927 directory p.198: north side, between the street's end and Bedfordbury|street renamed: Chandos street is now Chandos Place|51.509700|-0.125300
 pub|Marquis of Granby|142 Shaftesbury Avenue WC2|51.513393|-0.128659|house number|OSM way 347393523: no. 142||51.513200|-0.128800
 pub|Mercers Arms|17 Mercer street, Long acre WC2|51.514080|-0.127088|numbered neighbour|OSM node 5454295810: no. 20, standing in for no. 17||51.513700|-0.127000
 pub|Mitre|68 St Martins Lane WC2|51.511530|-0.126949|house number|OSM node 600928930: no. 68||51.510900|-0.126900
@@ -201,7 +201,7 @@ pub|Scotch Stores|37 Cranbourn Street WC2|51.511348|-0.128063|house number|OSM n
 pub|Seven Stars|53 & 54 Carey Street WC2|51.514970|-0.113522|same place today|OSM way 185312889: The Seven Stars||51.513700|-0.111800
 pub|Ship|12 Gate Street, Kingsway WC2|51.517252|-0.119179|same place today|OSM node 21593236: Ship Tavern||51.517400|-0.120000
 pub|Sir John Falstaff|29 Catherine street, Strand WC2|51.512591|-0.120628|house number|OSM way 986920651: no. 29||51.512200|-0.119500
-pub|Somerset|162 Strand WC2|51.512035|-0.116398|between numbered neighbours|OSM no. 153 and no. 170||51.511800|-0.117600
+pub|Somerset|162 Strand WC2|51.511959|-0.116826|1927 directory|1927 directory p.614: south side, between Wellington street and Surrey street||51.511800|-0.117600
 pub|Sugar Loaf|40 Great Queen Street WC2|51.515014|-0.122009|house number|OSM way 277929211: no. 40||51.514800|-0.121700
 pub|Sun|66 Long Acre WC2|51.513988|-0.122621|same place today|OSM way 80208385: The Sun Tavern||51.514800|-0.121700
 pub|Sun Tavern|21 Drury Lane WC2|51.515227|-0.123251|same place today|OSM way 560417509: The Sun||51.516500|-0.123200

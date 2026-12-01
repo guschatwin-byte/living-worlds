@@ -10,10 +10,14 @@ plainly what is verified, what is your inference, and what you are unsure of.
    The store enforces this. Do not weaken it. If you only believe something,
    grade it `unverified` with the `general-knowledge` source so it lands in the
    verification queue.
-2. **Real places, invented residents.** Never load a real private individual as
-   a character, and never load licensee, tenant or staff names from directories
-   or the census. Real public figures, when they are added, may only do what
-   the historical record says they did. Never invent words or actions for them.
+2. **Real places and real names.** Gus's decision of 1 December 2026: use the real
+   people the sources name (licensees, shopkeepers, occupiers), not invented
+   stand-ins. A name, trade and address read from a source are graded from that
+   source. Everything else about such a person (age, habits, wages, what they say
+   and do) is invented and must be graded `synthetic` and shown as invented. Do not
+   stage scenes; people do what the simulation makes of them. Real public figures
+   may only do what the historical record says they did. Never invent words or
+   actions for them. Where the sources name nobody, invented people still fill in.
 3. **The engine never invents.** Minds return intents. The referee decides what
    happens from rules and seeded dice. Reports and diaries are written from the
    event log, never the other way round.
@@ -40,3 +44,6 @@ plainly what is verified, what is your inference, and what you are unsure of.
   `positions.csv` from saved OpenStreetMap tiles; `audit_pubs.py` re-reads the pub directory. Downloaded
   material (map tiles, directory pages) stays outside the repo. Never commit it.
 - A door placed from memory must say so: do not grade a hand estimate as survey.
+- The 1927 directory PDF has text-copying locked by its publisher. Do not unlock it or extract
+  its text layer. Read pages as images (`pdftoppm`), re-read numbers and names at 300 dpi before
+  relying on them, and keep the file and page images out of the repo.

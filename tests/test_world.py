@@ -223,7 +223,18 @@ def test_every_door_says_how_it_was_placed(built):
     for p in world.premises.values():                             # memory is never dressed up as survey
         from_memory = p.attrs["position_method"].startswith("hand")
         assert p.attrs["position_grade"] == ("unverified" if from_memory else "approximate")
-        assert p.attrs["position_source"] == ("estimate-geometry" if from_memory else "osm-survey-2026")
+        want = ("estimate-geometry" if from_memory else
+                "po-directory-1927-streets" if p.attrs["position_method"] == "1927 directory" else "osm-survey-2026")
+        assert p.attrs["position_source"] == want
+
+
+def test_the_printed_directory_places_a_door_between_its_cross_streets(built):
+    store, world, eng = built
+    granby = next(p for p in world.premises.values() if p.name == "Marquis of Granby" and "Chandos" in p.address)
+    assert granby.attrs["position_method"] == "1927 directory"
+    assert "north side" in granby.attrs["position_evidence"] and "Bedfordbury" in granby.attrs["position_evidence"]
+    hand = next(p for p in world.premises.values() if p.name == "Horse & Groom" and "Whetstone" in p.address)
+    assert hand.attrs["position_method"].startswith("hand")       # direction of the listing unknown: not guessed
 
 
 def test_a_known_walk_is_about_the_right_length(built):

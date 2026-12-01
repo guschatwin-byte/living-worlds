@@ -7,6 +7,8 @@ used and the evidence for it. Methods, strongest first:
 
   same place today      a place of the same name and kind stands on that street now
   house number          that number on that street is on the modern map
+  1927 directory        the printed street directory gives its side of the street and the
+                        cross streets either side; it is placed between those corners
   numbered neighbour    a number within four of it on that street is on the map
   between numbered neighbours   it lies between two mapped numbers on that street, each within ten
   hand estimate, on its street   the old estimate from memory, moved onto the right street
@@ -32,6 +34,7 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import osm  # noqa: E402
+from directory import Directory  # noqa: E402
 
 PACK = Path(__file__).resolve().parent.parent / "packs" / "wc2_1927"
 NEAR_STREET_M = 45        # a same-named place counts only if it is this close to the premises' street
@@ -110,7 +113,9 @@ def main() -> int:
     junction = {r["id"]: (float(r["lat"]), float(r["lon"])) for r in csv.DictReader(open(PACK / "junctions.csv"))}
     street_segments = defaultdict(list)
     all_segments = []
+    named_segments = []
     for r in csv.DictReader(open(PACK / "segments.csv")):
+        named_segments.append((r["a"], r["b"], r["street"]))
         seg = (*junction[r["a"]], *junction[r["b"]])
         all_segments.append(seg)
         if r["street"]:
@@ -126,6 +131,11 @@ def main() -> int:
 
     renames = {norm(r["old"]): r for r in csv.DictReader(open(PACK / "street_renames.csv"), delimiter="|")}
     aliases = {(r["type"], r["name"]): r for r in csv.DictReader(open(PACK / "place_aliases.csv"), delimiter="|")}
+    crossings = {norm(old): [norm(r["new"])] for old, r in ((r["old"], r) for r in renames.values())}
+    for r in csv.DictReader(open(PACK / "cross_street_names.csv"), delimiter="|"):
+        crossings[norm(r["old"])] = [norm(x) for x in r["today"].split(";")]
+    records = yaml.safe_load((PACK / "street_directory_1927.yaml").read_text())
+    directory = Directory(records, junction, named_segments, crossings, tokens)
 
     # Everything on the modern map with a name or a house number.
     named, numbered = [], defaultdict(list)
@@ -170,7 +180,7 @@ def main() -> int:
         if legacy and r.get("junction") in legacy:
             hand[key] = legacy[r["junction"]]
 
-    out, methods, agree = [], Counter(), []
+    out, methods, agree, agree_dir = [], Counter(), [], []
     for ptype, name, address in premises:
         key = (ptype, name, address)
         number, street = parse_address(address) if address else (None, "")
@@ -247,11 +257,17 @@ def main() -> int:
                 between = (a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f, f"OSM no. {a[0]} and no. {b[0]}")
         if same and exact:
             agree.append((name, round(osm.metres(same[0], same[1], exact[0], exact[1]))))
+        printed = directory.locate(ptype, name, number, street)
+        if printed and (same_method == "same place today" and same or exact):
+            known = exact or same
+            agree_dir.append((name, round(osm.metres(known[0], known[1], printed[0], printed[1]))))
 
         if same:
             la, lo, ev, method = *same, same_method
         elif exact:
             la, lo, ev, method = *exact, "house number"
+        elif printed:
+            la, lo, ev, method = *printed, "1927 directory"
         elif near:
             la, lo, ev, method = *near, "numbered neighbour"
         elif between:
@@ -284,6 +300,11 @@ def main() -> int:
         within = sum(1 for _n, d in agree if d <= 25)
         print(f"where both a same-named place and its house number were found ({len(agree)}): "
               f"{within} agree within 25 m; worst: {sorted(agree, key=lambda x: -x[1])[:5]}")
+    if agree_dir:
+        ds = sorted(d for _n, d in agree_dir)
+        print(f"directory placement against a door already known from the map ({len(ds)}): "
+              f"{sum(1 for d in ds if d <= 25)} within 25 m; median {ds[len(ds) // 2]} m; "
+              f"worst: {sorted(agree_dir, key=lambda x: -x[1])[:6]}")
     return 0
 
 
