@@ -9,6 +9,7 @@ yet from the census. The world database marks every person 'synthetic'.
 """
 from __future__ import annotations
 
+import re
 import random
 from collections import defaultdict
 
@@ -60,6 +61,30 @@ def populate(store: Store, world: World, seed: int = 1927) -> tuple[list[Agent],
             return None
         return rng.choice(world.nearest(base, pubs)[:3])
 
+    claimed: set[tuple[str, str]] = set()
+
+    def real_people(text: str) -> list[tuple[str, str]]:
+        """The people a licensee entry names, as (name, sex). A company or a firm names nobody."""
+        if not text or re.search(r"\b(Ltd|Limited|Co|Company|Sons|Bros|Brothers)\b", text, re.I):
+            return []
+        parts = [p.strip() for p in text.split(" & ") if p.strip()]
+        bare_last = re.sub(r"^(Mrs|Miss|Mr)\.?\s+", "", parts[-1]) if parts else ""
+        if len(bare_last.split()) < 2:                # 'Levy & Franks': surnames only, so a firm
+            return []
+        surname = bare_last.split()[-1]
+        people = []
+        for part in parts:
+            bare = re.sub(r"^(Mrs|Miss|Mr)\.?\s+", "", part)
+            if len(bare.split()) < 2:                 # 'John & Miss Elizabeth Worster': a shared surname
+                part = f"{part} {surname}"
+            people.append((part, "f" if re.match(r"(Mrs|Miss)\b", part) else "m"))
+        return people
+
+    def same_person(name: str) -> tuple[str, str]:
+        """'William H Hislop' and 'William Henry Hislop' are taken to be one man: first name and surname."""
+        words = re.sub(r"^(Mrs|Miss|Mr)\.?\s+", "", name).lower().replace(".", "").split()
+        return words[0], words[-1]
+
     def add(name, sex, age, home, job=None, employer=None, shift=None, wage=0, wake=420, local=True):
         idx = len(agents)
         in_district = world.premises[home].type != "gateway"
@@ -83,9 +108,21 @@ def populate(store: Store, world: World, seed: int = 1927) -> tuple[list[Agent],
             for k in range(int(round(count * scale))):
                 sex = jcfg["sex"] if jcfg["sex"] in ("m", "f") else rng.choice("mf")
                 home = pid if jcfg.get("live_in") else find_home(pid, rng.random() < live_share)
-                add(new_name(sex), sex, rng.randint(*jcfg["age"]), home, job=job, employer=pid,
-                    shift=jcfg["shifts"][k % len(jcfg["shifts"])], wage=world.amount(jcfg["wage"]),
-                    wake=int(jcfg.get("wake", 420)), local=p.type != "pub")
+                name = new_name(sex)
+                # The publican is the licensee the directory names, where it names a person who is
+                # not already keeping another house. Only the name and the house are real.
+                real = None
+                if job == "publican" and k == 0:
+                    real = next(((n, s) for n, s in real_people(p.attrs.get("licensee", ""))
+                                 if same_person(n) not in claimed), None)
+                if real:
+                    name, sex = real
+                    claimed.add(same_person(name))
+                a = add(name, sex, rng.randint(*jcfg["age"]), home, job=job, employer=pid,
+                        shift=jcfg["shifts"][k % len(jcfg["shifts"])], wage=world.amount(jcfg["wage"]),
+                        wake=int(jcfg.get("wake", 420)), local=p.type != "pub")
+                if real:
+                    a.named_in = p.source
 
     # ---- men in the district without regular work
     for _ in range(int(world.number("pop.unemployed_residents"))):
@@ -125,7 +162,10 @@ def populate(store: Store, world: World, seed: int = 1927) -> tuple[list[Agent],
 
     # ---- write them into the world database
     for a in agents:
-        store.add_node(a.id, "person", a.name, "synthetic", "popsynth", a.card())
+        if a.named_in:      # a real person: the name is from the source, the rest of the card is invented
+            store.add_node(a.id, "person", a.name, "documented", a.named_in, a.card())
+        else:
+            store.add_node(a.id, "person", a.name, "synthetic", "popsynth", a.card())
         store.add_edge(a.id, a.home, "lives_at", "synthetic", "popsynth")
         if a.employer:
             store.add_edge(a.id, a.employer, "works_at", "synthetic", "popsynth", {"job": a.job})

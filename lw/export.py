@@ -44,7 +44,8 @@ def export_days(store, world, engine, days: list[int]) -> dict:
         people.append({"n": a.name, "x": a.sex, "a": a.age, "j": (a.job or "no regular work").replace("_", " "),
                        "e": p_index[a.employer] if a.employer else -1, "h": p_index[a.home],
                        "w": money.fmt(a.wage) if a.wage else "", "r": money.fmt(a.rent) if a.rent else "",
-                       "p": p_index[a.local_pub] if a.local_pub else -1})
+                       "p": p_index[a.local_pub] if a.local_pub else -1,
+                       **({"rn": sources[a.named_in]["title"]} if a.named_in else {})})
 
     out_days = []
     for d in days:

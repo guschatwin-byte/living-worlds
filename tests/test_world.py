@@ -91,11 +91,24 @@ def test_pack_refers_only_to_things_that_exist(built):
             assert world.amount(key) > 0
 
 
-def test_people_are_invented_and_complete(built):
+def test_people_are_complete_and_real_ones_are_marked(built):
     store, world, eng = built
     assert len(eng.agents) > 1000
-    grades = {r[0] for r in store.db.execute("SELECT DISTINCT grade FROM node WHERE kind='person'")}
-    assert grades == {"synthetic"}
+    real = [a for a in eng.agents.values() if a.named_in]
+    assert len(real) >= 60                                        # licensees the 1927 directory names
+    assert all(a.job == "publican" and a.named_in == "po-directory-1927-pubs" for a in real)
+    assert len({a.name.lower() for a in real}) == len(real)       # one real person, one house
+    assert sum(1 for a in real if a.name.endswith("Hislop")) == 1  # named at three houses, kept as one man
+    knight = next(a for a in real if a.name == "William Cecil Knight")
+    assert world.premises[knight.employer].name == "Blackamoors Head"
+    assert not any(a.name.startswith("Levy") or "bros" in a.name.lower() for a in real)   # a firm is not a person
+    import json
+    for name, grade, source, attrs in store.db.execute("SELECT name, grade, source_id, attrs FROM node WHERE kind='person'"):
+        card = json.loads(attrs)
+        if card.get("named_in"):                                  # the name is sourced, the life is declared invented
+            assert (grade, source) == ("documented", "po-directory-1927-pubs") and "invented" in card
+        else:
+            assert (grade, source) == ("synthetic", "popsynth")
     for a in eng.agents.values():
         assert a.home in world.premises
         assert (a.employer is None) or (a.employer in world.premises and a.wage > 0 and a.shift)

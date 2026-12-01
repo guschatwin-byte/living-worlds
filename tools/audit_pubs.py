@@ -8,8 +8,10 @@ pack, and every pub in the pack is in the directory.
     python tools/audit_pubs.py CACHE_DIR            compare and report
     python tools/audit_pubs.py CACHE_DIR --fetch    download the pages first
 
-The saved pages stay outside the repo. Licensee names are dropped while
-parsing and are never printed or stored (standing rule 2).
+    python tools/audit_pubs.py CACHE_DIR --licensees   also write each pub's licensee into the pack
+
+The saved pages stay outside the repo. Since Gus's decision of 1 December 2026 the
+licensee the directory names is kept (standing rule 2).
 """
 from __future__ import annotations
 
@@ -71,12 +73,12 @@ def lines(path: str):
             yield s
 
 
-def name_and_address(line: str) -> tuple[str, str]:
-    """'Name, licensee, address' -> (name, address). The licensee is discarded here."""
+def name_and_address(line: str) -> tuple[str, str, str]:
+    """'Name, licensee, address' -> (name, address, licensee)."""
     fields = [x.strip() for x in line.split(",")]
     first_numbered = next((i for i in range(1, len(fields)) if re.match(r"\d", fields[i])), None)
     start = first_numbered if first_numbered is not None else (2 if len(fields) >= 3 else 1)
-    return fields[0], ", ".join(fields[start:])
+    return fields[0], ", ".join(fields[start:]), ", ".join(fields[1:start])
 
 
 def read_directory(cache: Path):
@@ -87,7 +89,7 @@ def read_directory(cache: Path):
             m = ENDS_WITH_DISTRICT.search(s)
             if m:
                 total += 1
-            name, address = name_and_address(s)
+            name, address, licensee = name_and_address(s)
             ends_ours = bool(m) and re.sub(r"[\s.]", "", m.group(1)).upper() == DISTRICT
             if ends_ours:
                 kind = "plain"
@@ -97,7 +99,8 @@ def read_directory(cache: Path):
                 kind = "district number missing"
             else:
                 continue
-            found.append({"name": name, "address": address, "kind": kind, "page": os.path.basename(page)})
+            found.append({"name": name, "address": address, "kind": kind, "page": os.path.basename(page),
+                          "licensee": licensee if kind != "several addresses" and not re.search(r"\d", licensee) else ""})
     return found, total, len(pages)
 
 
@@ -136,6 +139,7 @@ def main() -> int:
                     and norm(r["said_address"]) in norm(d["address"])), None)
         if hit:
             unmatched_pack.remove(hit)
+            hit["licensee"] = d["licensee"]
         else:
             missing.append(d)
 
@@ -151,6 +155,13 @@ def main() -> int:
     print(f"in the pack but not the directory: {len(unmatched_pack)}")
     for r in unmatched_pack:
         print(f'   {r["name"]} | {r["address"]}')
+    if "--licensees" in sys.argv and not missing and not unmatched_pack:
+        with open(PACK, "w", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=["name", "address", "licensee", "transcribed_as", "note"],
+                               delimiter="|", lineterminator="\n", extrasaction="ignore")
+            w.writeheader()
+            w.writerows(rows)
+        print(f"licensees written: {sum(1 for r in rows if r.get('licensee'))} of {len(rows)}")
     ok = not missing and not unmatched_pack
     print("AUDIT", "PASSED: the two readings agree on every pub" if ok else "FAILED")
     return 0 if ok else 1

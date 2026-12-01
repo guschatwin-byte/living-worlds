@@ -37,6 +37,7 @@ class Agent:
     arrears: int = 0              # unpaid rent, farthings
     decisions: int = 0            # how many decisions made so far (feeds the dice)
     flags: dict = field(default_factory=dict)   # per-day notes such as 'pub', 'church', 'sought_work'
+    named_in: str | None = None   # the source that names this real person; None for an invented one
 
     @property
     def employed(self) -> bool:
@@ -47,4 +48,6 @@ class Agent:
         return {"id": self.id, "name": self.name, "sex": self.sex, "age": self.age,
                 "job": self.job, "employer": self.employer, "home": self.home,
                 "wage": self.wage, "rent": self.rent, "local_pub": self.local_pub,
-                "mind": self.mind}
+                "mind": self.mind,
+                **({"named_in": self.named_in,
+                    "invented": "age, wage, home and everything this person does"} if self.named_in else {})}

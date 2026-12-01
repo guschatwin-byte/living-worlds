@@ -56,7 +56,7 @@ every day, which exposed four separate mistakes in how routines handled time.
 | Other premises (theatres, hotels, stations, churches, offices) | 87 | Not yet checked. Loaded from general knowledge that they stood there in January 1927. |
 | Placeholder premises (dining rooms, rooms to let, coffee stalls) | 14 | Invented so people can eat and sleep. To be replaced from the street directory. |
 | Ways out of the district | 7 | A modelling device for people who live elsewhere |
-| People | 1,462 | Still all invented. Gus decided on 1 December to use the real people the sources name; occupiers are now recorded for the nine streets read, but not yet wired into the population. |
+| People | 1,462 | 76 are real: the publicans the 1927 pub list names as licensees, by Gus's decision of 1 December to use real people. Only the name and the house are from the source; age, wage, home and behaviour are invented and marked so. The other pubs are held by firms, or by someone already keeping another house, and keep an invented publican. Everyone else is still invented. |
 | Street network | 2,031 points, 60 km, 385 named streets | Surveyed centre-lines from OpenStreetMap. A modern survey: not yet reconciled with a 1927 map. |
 | Doors placed from the map | 145 | By house number (37), a numbered neighbour (18), or because the same place or its site is on the map today (90). In the check, house numbers were within 11 metres and ordinary surviving buildings within 13. |
 | Doors placed from the printed 1927 directory | 24 | Between the cross streets it marks, on its side of the road. Against nine doors already known from the map it was 7 to 29 metres out (middle value 14). Weak for very large unnumbered buildings. |
@@ -67,7 +67,7 @@ every day, which exposed four separate mistakes in how routines handled time.
 | Prices, wages, hours and templates not yet checked | 144 | In the verification queue |
 | Stand-ins | 13 | For things not yet modelled, such as households |
 
-The full work list is `docs/verification_queue.md` (398 lines).
+The full work list is `docs/verification_queue.md` (400 lines).
 
 ## What the run shows, and what it does not
 

@@ -92,7 +92,7 @@ def load_pack(folder: str | Path, store: Store) -> dict:
         for row in csv.DictReader(f, delimiter="|"):
             # Where the cleaned name or address differs from the transcription,
             # keep what the transcription says beside it, and why.
-            extra = {k: row[k] for k in ("transcribed_as", "note") if row.get(k)}
+            extra = {k: row[k] for k in ("licensee", "transcribed_as", "note") if row.get(k)}
             add_premises(row["name"], "pub", row["address"],
                          "documented", "po-directory-1927-pubs", extra or None)
 

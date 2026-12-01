@@ -431,7 +431,10 @@ td.amt { text-align: right; white-space: nowrap; padding-left: 8px; }
     }
     if (sel.kind === "person") {
       var p = people[sel.i], d = p.d[day.key], seg = segAt(sel.i, T);
-      html += "<h3>" + esc(p.n) + '</h3><span class="pill synthetic">Invented person</span>';
+      html += "<h3>" + esc(p.n) + "</h3>" + (p.rn
+        ? '<span class="pill documented">Real person, named in the 1927 directory</span>' +
+          '<p class="note">Only the name and the house come from the directory. Age, wage, home and everything this person does here are invented.</p>'
+        : '<span class="pill synthetic">Invented person</span>');
       html += '<dl class="kv"><dt>Age</dt><dd>' + p.a + "</dd><dt>Work</dt><dd>" + esc(p.j) +
         (p.e >= 0 ? ', <button class="linkish" data-pick="place:' + p.e + '">' + esc(places[p.e].n) + "</button>" : "") +
         "</dd><dt>Home</dt><dd>" + (places[p.h].t === "gateway" ? "Beyond the district" :
@@ -481,6 +484,7 @@ td.amt { text-align: right; white-space: nowrap; padding-left: 8px; }
   }
   function realPanel() {
     var g = meta.premises_by_grade, c = meta.consts_by_grade, pubs = places.filter(function (p) { return p.t === "pub"; }).length;
+    var realPeople = people.filter(function (q) { return q.rn; }).length;
     var fromMemory = places.filter(function (q) { return (q.pm || "").indexOf("hand") === 0 && q.t !== "gateway"; }).length;
     var fromMap = places.filter(function (q) { return q.pm && q.pm.indexOf("hand") !== 0; }).length;
     var items = [
@@ -488,7 +492,7 @@ td.amt { text-align: right; white-space: nowrap; padding-left: 8px; }
       "<strong>" + ((g.documented || 0) - pubs) + " other places</strong> rest on a checked source.",
       "<strong>" + (g.unverified || 0) + " places</strong> are here on general knowledge and wait to be checked.",
       "<strong>" + (g.synthetic || 0) + " places</strong> are placeholders, mostly cheap dining rooms and rooms to let.",
-      "<strong>All " + people.length + " people</strong> are invented. No real individual is represented.",
+      "<strong>" + realPeople + " publicans</strong> are the licensees the 1927 directory names. Only their names and houses are real; their lives here are invented. <strong>The other " + (people.length - realPeople) + " people</strong> are invented outright.",
       "<strong>The streets</strong> come from a modern survey, not yet reconciled with a 1927 map.",
       "<strong>" + fromMap + " doors</strong> are placed from the modern map or the printed 1927 directory. <strong>" + fromMemory + "</strong> are still placed from memory and can be 50 to 150 metres out.",
       "<strong>Prices, wages and hours:</strong> " + (c.documented || 0) + " checked against a source, " + (c.unverified || 0) + " not yet checked, " + (c.synthetic || 0) + " stand-ins."

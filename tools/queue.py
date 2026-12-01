@@ -83,8 +83,11 @@ out += ["", "## The 1927 street directory", "",
         f"- [ ] Second reading at high zoom of the {len(read)} streets read so far ({', '.join(read)}). They were "
         "read once at low zoom, and a zoomed check of one line found two slips in it.",
         f"- [ ] Streets with premises in the pack still to read: {len(wanted)}.",
-        "- [ ] Occupiers' names are recorded as printed but the people in the simulation are still invented; "
-        "wire the real names in (Gus's decision of 1 December 2026).",
+        "- [ ] The publicans are now the licensees the transcribed pub list names, where it names a person. Their "
+        "names are as transcribed, slips included (one reads 'Mary Eklizh'); check each against the printed page.",
+        "- [ ] A person named at more than one house is taken to be one person if first name and surname match "
+        "(William H. and William Henry Hislop). That is an assumption.",
+        "- [ ] Occupiers of other premises on the streets read are recorded but not yet people in the simulation.",
         "- [ ] Very large buildings without a number (Somerset House, the churches, Charing Cross Station) are "
         "placed only roughly by the directory; the method was 13 to 160 metres out for them.",
         "- [ ] Whetstone Park: the courts it marks are gone, so the direction of its listing is unknown."]
