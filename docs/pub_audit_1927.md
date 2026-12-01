@@ -96,3 +96,20 @@ Horse & Dolphin; at 420 dpi it is "Knowland Bros", as the transcription says.
 
 What this means for the other 69 pubs: any sign that occurs more than once in London could have been
 run together in the same way. Only the printed page settles it.
+
+### Later the same night, after 38 streets
+
+81 of 115 pubs found on the printed page; sign and number agree for 79; 49 read at high zoom.
+Four more things the page settled, each at high zoom:
+
+| Printed page | Transcription | What was done |
+|---|---|---|
+| p.648, Upper St Martin's lane, west side: "5 Prince Albert, Henry & Reginald Levy" | The same house and licensees, but under postal district EC2 | Pub added (115 in all). The WC2 filter had never seen it. A scan of the whole transcription for this district's street names found no other such case on a street with a distinctive name. |
+| p.661, Villiers street: "31 Griffin tavern, Knowland Bros" | "Kuowland Brothers" | Spelling corrected. |
+| p.201, Charing Cross road: "119 Rose & Crown, John Battista Pecorini" | "Peccorini", at 119A | Surname corrected; the number is left as the transcription has it, with a note. |
+| p.427, Little Essex street: "5 Ye Olde Cheshire Cheese, Alfred Edwin Murrell & Mrs. Martha Mary Nicholson" | "Alfred Edwin Murrell & William Henry Queen" | Not settled. Murrell, common to both, keeps the house in the simulation. |
+
+On the page but not in the pack: the Bodega, 2 Bedford street, and four houses on the stretch of
+Shaftesbury avenue that the page puts in postal district W.1 (Irish House at 8, George & Dragon at
+64, Shaftesbury Tavern at 93, Cock tavern at 134). The transcription has those four, correctly,
+under W1. Whether they belong in the district is Gus's decision.

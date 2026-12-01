@@ -1,6 +1,6 @@
 # Living Worlds: where the build stands
 
-Updated 1 December 2026 (night), after 32 streets were read from the printed directory and the pack was checked against them. This file is the
+Updated 1 December 2026 (night), after 38 streets were read from the printed directory and the pack was checked against them. This file is the
 current state in plain English. The numbers below come from
 `reports/soak_30_days.json` and `python -m lw.cli info`.
 
@@ -28,7 +28,7 @@ world first, minds later.
 
 ## The bars it cleared
 
-Thirty simulated days, 1,462 people, 343,985 events, 90,530 payments, 15 seconds to run.
+Thirty simulated days, 1,462 people, 343,985 events, 90,529 payments, 15 seconds to run.
 
 | Bar | Result |
 |---|---|
@@ -42,7 +42,7 @@ Thirty simulated days, 1,462 people, 343,985 events, 90,530 payments, 15 seconds
 | Rule violations in 30 days | 0 |
 | Automated tests | 46 of 46 pass |
 | Pub list audit: two independent readings of the transcription agree on every pub taken from it | Yes, all 113 |
-| Pubs on the streets read so far: sign and number agree with the printed page | 62 of 64 (one is printed under its owner's name, not its sign; one has no number in either) |
+| Pubs on the streets read so far: sign and number agree with the printed page | 79 of 81 (one is printed under its owner's name, not its sign; one has no number in either) |
 | Door positions: a sample of 30, each within 25 metres of its true door, or inside its outline for a building over 50 metres across | **Not met: 23 of 30** in the blind check; 26 of 30 on the same sample after nine streets were read from the directory (`docs/position_check.md`). Not re-run since; a fresh blind sample is due once more streets are read. |
 
 Lateness earned its place as a bar: the first runs had hundreds of people late
@@ -52,26 +52,26 @@ every day, which exposed four separate mistakes in how routines handled time.
 
 | | Count | Standing |
 |---|---|---|
-| Pubs | 115 | 113 from a transcription of the 1927 Post Office Directory, audited (two independent readings of the transcription agree, `docs/pub_audit_1927.md`), and 2 added from the printed page. **Being checked against the printed street pages:** 64 found so far, sign and number agreeing for 62; 33 of the 64 read at high zoom. Where both name a licensee they agree for 60 of 62. 51 pubs are on streets still to read. |
-| Corrections from the printed page | 6 | Each read at high zoom. (1) Horse & Groom, 25 Whetstone park: the page prints Hugh Algernon Dowding; the transcription had Mrs Mary Eklizh Garrod. (2) The page puts a Mrs E. Mary Garrod at a second Horse & Groom, 22 Whitcomb street, which the transcription lacks: added. (3) Prince Albert, 5 Upper St Martin's lane (Henry & Reginald Levy): in the transcription under the wrong postal district, EC2, so the WC2 list never had it: added. (4) Globe Tavern, Bow street: Benjamin Foley, not Roley. (5) Griffin Tavern, Villiers street: Knowland Brothers, not Kuowland. (6) Trafalgar square: the page prints Union of South Africa on the east side and no hotel, so Morley's Hotel (in the pack from memory) is replaced. |
+| Pubs | 115 | 113 from a transcription of the 1927 Post Office Directory, audited (two independent readings of the transcription agree, `docs/pub_audit_1927.md`), and 2 added from the printed page. **Being checked against the printed street pages:** 81 found so far, sign and number agreeing for 79; 49 of the 81 read at high zoom. 34 pubs are on streets still to read. |
+| Corrections from the printed page | 7 | Each read at high zoom. (1) Horse & Groom, 25 Whetstone park: the page prints Hugh Algernon Dowding; the transcription had Mrs Mary Eklizh Garrod. (2) The page puts a Mrs E. Mary Garrod at a second Horse & Groom, 22 Whitcomb street, which the transcription lacks: added. (3) Prince Albert, 5 Upper St Martin's lane (Henry & Reginald Levy): in the transcription under the wrong postal district, EC2, so the WC2 list never had it: added. (4) Globe Tavern, Bow street: Benjamin Foley, not Roley. (5) Griffin Tavern, Villiers street: Knowland Brothers, not Kuowland. (6) Rose & Crown, Charing Cross road: John Battista Pecorini, not Peccorini. (7) Trafalgar square: the page prints Union of South Africa on the east side and no hotel, so Morley's Hotel (in the pack from memory) is replaced. |
 | Open disagreements with the printed page | 3 | Freemasons Arms, Long acre: page prints Levy & Franks Ltd, transcription Modern Inns & Taverns Ltd (both firms). Ye Olde Cheshire Cheese, Little Essex street: page prints Alfred Edwin Murrell & Mrs Martha Mary Nicholson, transcription Murrell & William Henry Queen (Murrell keeps the house here either way). King's Head, 264 Strand: the street page prints it as Carrs' Restaurant under the same owner (low zoom). |
 | On the printed page but not in the pack | 5 | The Bodega, 2 Bedford street; and four on Shaftesbury avenue (Irish House at 8, George & Dragon at 64, Shaftesbury Tavern at 93, Cock tavern at 134). The page puts those Shaftesbury avenue numbers in postal district W.1, so they were never in a WC2 list, though the district's map covers them. All five read at low zoom. **A question for Gus, below.** |
 | Lyons Corner Houses | 2 | Documented in your 1926 research doc |
-| Other premises (theatres, hotels, stations, churches, offices) | 87 | 17 now documented: their names read on the printed page at high zoom (among them the Royal Opera House, Coliseum, New Theatre, Duke of York's, Winter Garden, Daly's, the Hippodrome, Kingsway Theatre, Bow Street court and police station, St Martin-in-the-Fields, the National Gallery and Portrait Gallery, Leicester Square station, Odhams Press, Stanfords, Union of South Africa). 37 more were seen on the page at low zoom only and wait for a second reading. The other 33 are on streets not yet read. All 70 unraised ones are still from general knowledge. |
+| Other premises (theatres, hotels, stations, churches, offices) | 87 | 22 now documented: their names read on the printed page at high zoom (among them the Royal Opera House, Theatre Royal Drury Lane, the Lyceum, Coliseum, New Theatre, Duke of York's, Winter Garden, Daly's, the Hippodrome, Kingsway Theatre, Bow Street court and police station, St Martin-in-the-Fields, the National Gallery and Portrait Gallery, Leicester Square station, Odhams Press, Stanfords, Foyles, Rules, Union of South Africa). 37 more were seen on the page at low zoom only and wait for a second reading. The other 28 are on streets not yet read. All 65 unraised ones are still from general knowledge. |
 | Placeholder premises (dining rooms, rooms to let, coffee stalls) | 14 | Invented so people can eat and sleep. To be replaced from the street directory. |
 | Ways out of the district | 7 | A modelling device for people who live elsewhere |
-| People | 1,462 | 78 are real: the publicans the 1927 pub list names as licensees, by Gus's decision of 1 December to use real people. Only the name and the house are from the source; age, wage, home and behaviour are invented and marked so. The other pubs are held by firms, or by someone already keeping another house, and keep an invented publican. Everyone else is still invented. |
+| People | 1,462 | 78 are real (5 of them named from the printed page, not the transcription): the publicans the 1927 pub list names as licensees, by Gus's decision of 1 December to use real people. Only the name and the house are from the source; age, wage, home and behaviour are invented and marked so. The other pubs are held by firms, or by someone already keeping another house, and keep an invented publican. Everyone else is still invented. |
 | Street network | 2,031 points, 60 km, 385 named streets | Surveyed centre-lines from OpenStreetMap. A modern survey: not yet reconciled with a 1927 map. |
-| Doors placed from the map | 140 | By house number (37), a numbered neighbour (13), or because the same place or its site is on the map today (90). In the check, house numbers were within 11 metres and ordinary surviving buildings within 13. |
-| Doors placed from the printed 1927 directory | 45 | Between the cross streets it marks, on its side of the road. Against 39 numbered doors already known from the map it was 1 to 44 metres out, 34 of them within 25 metres (middle value 14). Weak for very large unnumbered buildings, and rough where a side has no cross street (one door, which says so). It also showed that Villiers street has been renumbered since 1927, so house numbers on today's map are no longer used there. |
-| Doors still placed from memory | 33, plus the 7 ways out | 50 to 160 metres out in the check. Each needs its street read in the directory. |
-| Streets read from the printed directory | 32 of about 90 | The first nine at low zoom (Strand, Charing Cross road with its west side unfinished, Chandos, Whitcomb, St Martin's and Savoy streets, Savoy court and hill, Whetstone park). Read on the night of 1 December with names and numbers zoomed where each entry says so: Long acre, Drury lane, Bedford street, Bedfordbury, Bow street, St Martin's lane and place, Trafalgar square, Tower street, Cranbourn street, Craven passage, Villiers street, Great Queen street, Great and Little St Andrew streets, Little Earl street, Little Newport street, Little Essex street, Broad street, Upper St Martin's lane; and at low zoom: Coventry street, Covent garden, Shaftesbury avenue. 385 entries recorded, 221 with a named occupier (the butchers, bakers, dining-room keepers and tobacconists of Seven Dials among them). |
+| Doors placed from the map | 137 | By house number (37), a numbered neighbour (10), or because the same place or its site is on the map today (90). In the check, house numbers were within 11 metres and ordinary surviving buildings within 13. |
+| Doors placed from the printed 1927 directory | 50 | Between the cross streets it marks, on its side of the road. Against 52 numbered doors already known from the map it was 1 to 58 metres out, 44 of them within 25 metres (middle value about 12); the worst are beside wide junctions such as Cambridge Circus. Weak for very large unnumbered buildings, and rough where a side has no cross street (one door, which says so). It also showed that Villiers street has been renumbered since 1927, so house numbers on today's map are no longer used there. |
+| Doors still placed from memory | 31, plus the 7 ways out | 50 to 160 metres out in the check. Each needs its street read in the directory. |
+| Streets read from the printed directory | 38 of about 90 | The first nine at low zoom (Strand, Charing Cross road to no. 77 on its west side, Chandos, Whitcomb, St Martin's and Savoy streets, Savoy court and hill, Whetstone park). Read on the night of 1 December with names and numbers zoomed where each entry says so: Long acre, Drury lane, Bedford street, Bedfordbury, Bow street, St Martin's lane, place and court, Trafalgar square, Tower street, Cranbourn street, Craven passage, Villiers street, Great Queen street, Great and Little St Andrew streets, Little Earl street, Little Newport street, Little Essex street, Broad street, Upper St Martin's lane, the rest of Charing Cross road, James street, Bear street, Maiden lane, Catherine street, Wellington street; and at low zoom: Coventry street, Covent garden, Shaftesbury avenue. 465 entries recorded, 289 with a named occupier: the fruit and potato salesmen of James street, the florists of Wellington street, the butchers, bakers and dining-room keepers of Seven Dials. None of these occupiers is a person in the simulation yet. |
 | Assumptions behind the positions | 35 | 10 street renamings, 1 renumbering and 24 matches to a place's present name, all from general knowledge and all in the verification queue |
 | Prices and wages checked against a source | 8 | Pint of mild and bitter, the 4-lb loaf, four wage rates, the Corner House's hours |
 | Prices, wages, hours and templates not yet checked | 144 | In the verification queue |
 | Stand-ins | 13 | For things not yet modelled, such as households |
 
-The full work list is `docs/verification_queue.md` (393 lines).
+The full work list is `docs/verification_queue.md` (387 lines).
 
 ## What the run shows, and what it does not
 
@@ -152,7 +152,7 @@ uploaded again, because the copy lives only in that session's workspace.
 | Loop | Bar |
 |---|---|
 | Street geometry from surveyed data | Network **done 1 December**. Door bar (a sample of 30 premises each within 25 metres of its true door, or inside the outline of a building over 50 metres across) **not met: 23 of 30** blind, 26 of 30 after the first nine streets. |
-| The printed street directory | Every street in the district read twice (once at high zoom), with the two readings agreeing; every numbered door placed from it; real occupiers wired into the population. 32 streets read so far; 64 of 115 pubs checked against the page. |
+| The printed street directory | Every street in the district read twice (once at high zoom), with the two readings agreeing; every numbered door placed from it; real occupiers wired into the population. 38 streets read so far; 81 of 115 pubs checked against the page. |
 | Directory audit | **Done 1 December.** Two independent readings agree on every WC2 pub; D and P complete |
 | Verification queue | Under 20 items left, none a visitor would notice |
 | Population from the 1921 census | District job mix within 5 points of the census |

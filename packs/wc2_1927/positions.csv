@@ -79,7 +79,7 @@ office|Somerset House|Strand|51.512236|-0.118370|1927 directory|1927 directory p
 office|King's College London|Strand|51.511901|-0.117070|1927 directory|1927 directory p.614: south side, between Wellington street and Surrey street||51.511800|-0.117600
 office|Coutts and Co|440 Strand|51.509149|-0.125166|house number|OSM node 2066862842: no. 440||51.508300|-0.125600
 press|Odhams Press|Long Acre|51.514010|-0.123085|1927 directory|1927 directory p.435: north side, between Arne street and Endell street||51.513900|-0.123200
-shop|Foyles|Charing Cross Road|51.513140|-0.129054|hand estimate, on its street|moved 19 m onto the street||51.513200|-0.128800
+shop|Foyles|Charing Cross Road|51.514949|-0.130048|1927 directory|1927 directory p.200: west side, between Manette street and George yard||51.513200|-0.128800
 shop|Stanfords|Long Acre|51.512114|-0.126072|1927 directory|1927 directory p.435: south side, between Rose street and Conduit court||51.513000|-0.124300
 shop|Moss Bros|King Street|51.511476|-0.124856|hand estimate, on its street|moved 17 m onto the street||51.511600|-0.125000
 museum|National Gallery|Trafalgar Square|51.508817|-0.128900|same place today|OSM way 4372002: National Gallery||51.507300|-0.127700
@@ -139,7 +139,7 @@ pub|Edinburgh Stores|1 Milford lane, Strand WC2|51.512794|-0.113545|house number
 pub|Enterprise|96 Long Acre WC2|51.513871|-0.123374|1927 directory|1927 directory p.435: north side, between Endell street and Neal street||51.513900|-0.123200
 pub|Essex Head|40 & 41 Essex street WC2|51.512722|-0.112790|house number|OSM way 244884785: no. 40||51.513700|-0.111800
 pub|Essex Serpent|6 King street, Covent garden WC2|51.511678|-0.124089|house number|OSM node 3688159769: no. 6||51.512000|-0.122800
-pub|Excelsior|153 Charing Cross road WC2|51.516216|-0.130337|hand estimate, on its street|moved 18 m onto the street||51.516200|-0.130600
+pub|Excelsior|153 Charing Cross road WC2|51.516360|-0.130491|1927 directory|1927 directory p.200: west side, between George yard and the street's end||51.516200|-0.130600
 pub|Exeter Arms|1 & 3 Burleigh street, Strand WC2|51.511126|-0.120448|numbered neighbour|OSM node 4778412049: no. 2, standing in for no. 1||51.510700|-0.120700
 pub|Falcon|1 Lisle street WC2 & 20 Wardour street W1|51.511182|-0.131641|numbered neighbour|OSM way 993781418: no. 2, standing in for no. 1||51.510400|-0.132200
 pub|Final|6 King William street WC2|51.509361|-0.125131|numbered neighbour|OSM node 2542069882: no. 5, standing in for no. 6|street renamed: King William street is now William IV Street|51.509000|-0.126700
@@ -150,7 +150,7 @@ pub|George Hotel|213 Strand WC2|51.513150|-0.113037|same place today|OSM way 161
 pub|George IV|Portugal street WC2|51.514706|-0.116842|same place today|OSM node 255747947: The George IV||51.515800|-0.117600
 pub|Globe Tavern|37 Bow street WC2|51.512945|-0.121313|house number|OSM way 986906891: no. 37||51.513000|-0.122200
 pub|Grapes|1 Bow street, Covent garden WC2|51.512699|-0.121403|1927 directory|1927 directory p.156: west side, between the street's end and Floral street||51.513900|-0.123200
-pub|Grapes|21 James street, Covent garden WC2|51.512785|-0.123910|numbered neighbour|OSM way 173544268: no. 24, standing in for no. 21||51.512000|-0.122800
+pub|Grapes|21 James street, Covent garden WC2|51.513043|-0.123979|1927 directory|1927 directory p.386: between the street's end and Floral street||51.512000|-0.122800
 pub|Green Man|45 Bedford street, Strand WC2|51.510153|-0.123683|house number|OSM way 99952307: no. 45||51.510600|-0.124100
 pub|Green Man & French Horn|54 St Martin's lane WC2|51.510840|-0.126704|house number|OSM way 160683914: no. 54||51.510900|-0.126900
 pub|Griffin Tavern|31 Villiers street, Strand WC2|51.508516|-0.124410|1927 directory|1927 directory p.660: east side, between Duke street and York place|street renumbered since 1927: Villiers street|51.507200|-0.122600
@@ -182,7 +182,7 @@ pub|Nell Gwynne Tavern|1 & 2 Bull Inn Court, Strand WC2|51.510247|-0.122865|same
 pub|Newton Arms|31 Newton Street, High Holborn WC2|51.516900|-0.121558|hand estimate, on its street|moved 122 m onto the street||51.516500|-0.123200
 pub|Northumberland|10 & 11 Northumberland Street, Strand WC2|51.507372|-0.125194|house number|OSM way 140517896: no. 10||51.507100|-0.125400
 pub|Old Bell|23 Wellington street WC2|51.511800|-0.120159|house number|OSM way 99952327: no. 23||51.511900|-0.120700
-pub|Old Kings Head|18 Bear street WC2|51.510883|-0.128873|numbered neighbour|OSM node 7741904802: no. 17, standing in for no. 18||51.510100|-0.128700
+pub|Old Kings Head|18 Bear street WC2|51.510942|-0.129353|1927 directory|1927 directory p.131: south side, between the street's end and the street's end||51.510100|-0.128700
 pub|Opera Tavern|23 Catherine street, Strand WC2|51.512480|-0.120412|house number|OSM way 986920644: no. 23||51.513300|-0.120300
 pub|Oporto Stores|44 Broad street, Bloomsbury WC2|51.515701|-0.126096|1927 directory|1927 directory p.162: south side, between Endell street and Drury lane|street renamed: Broad street is now High Holborn|51.516000|-0.125600
 pub|Palace Tavern|103 Charing Cross road WC2|51.513993|-0.129709|house number|OSM node 3637343077: no. 103||51.513200|-0.128800
@@ -194,7 +194,7 @@ pub|Prince of Wales|154 Drury Lane WC2|51.514579|-0.121732|same place today|OSM 
 pub|Princes Head|2 Buckingham street, Strand WC2|51.508531|-0.123860|numbered neighbour|OSM way 71507470: no. 6, standing in for no. 2||51.508600|-0.124200
 pub|Princess of Wales|24 Villiers street, Strand WC2|51.508171|-0.123747|same place today|OSM way 71408542: Princess of Wales|street renumbered since 1927: Villiers street|51.507200|-0.122600
 pub|Red Lion|29 Floral street WC2|51.512067|-0.125260|numbered neighbour|OSM node 968589636: no. 28, standing in for no. 29||51.513000|-0.124300
-pub|Rose & Crown|119A Charing Cross road WC2|51.514942|-0.130152|numbered neighbour|OSM way 279088482: no. 121, standing in for no. 119||51.513700|-0.129600
+pub|Rose & Crown|119A Charing Cross road WC2|51.514848|-0.130001|1927 directory|1927 directory p.200: west side, between Old Compton street and Manette street||51.513700|-0.129600
 pub|Round Table Tavern|26 St Martins court, Leicester square WC2|51.510913|-0.128062|same place today|OSM node 691636621: Round Table||51.510900|-0.126900
 pub|Royal George|133 Charing Cross Road WC2|51.515139|-0.130809|same place today|OSM node 565470149: Royal George||51.513700|-0.129600
 pub|Salisbury|90 St Martins Lane WC2|51.510918|-0.127208|same place today|OSM way 151297126: The Salisbury||51.510900|-0.126900

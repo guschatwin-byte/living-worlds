@@ -1,5 +1,7 @@
 type|name|address|printed_page|printed_under|printed_as|found|reading|licensee_listed|occupier_printed|licensee_agrees
 pub|Angel & Crown|58 St Martin's lane WC2|581|St Martin's lane|Angel & Crown|sign and number agree|high zoom|Solomon Jesky|Solomon Jesky|yes
+pub|Bear & Staff|11 Bear street, Leicester square WC2|131|Bear street|Bear & Staff|sign and number agree|high zoom|Pioneer Catering Co Ltd|Pioneer Catering Co. Ltd|yes
+pub|Bedford Head Hotel|41 Maiden lane, Covent garden WC2|445|Maiden lane|Bedford Head hotel|sign and number agree|high zoom|James Russell|James Russell|yes
 pub|Bird in Hand|17 Long Acre WC2|435|Long acre|Bird-in-Hand|sign and number agree|high zoom|Lawrence Hill & Henry J Bubb|Lawrence Hill & Henry J. Bubb|yes
 pub|Black Horse|11 & 12 Bedfordbury WC2|134|Bedfordbury|Black Horse|sign and number agree|low zoom|Henry Patten Hodgkinson|Henry Patten Hodgkinson|yes
 pub|Blackamoors Head|8 Whitcomb street WC2|683|Whitcomb street|Blackamoor's Head|sign and number agree|low zoom|William Cecil Knight|William Cecil Knight|yes
@@ -8,19 +10,23 @@ pub|Brown Bear|65 Broad street, Bloomsbury WC2|162|Broad street|Brown Bear|sign 
 pub|Bun Shop|417 Strand WC2|614|Strand|Bun Shop|sign and number agree|low zoom|Frederick Crookes Smith|Fdk. Crookes Smith|yes
 pub|Bunch of Grapes|29 Little Earl street WC2|427|Little Earl street|Bunch of Grapes|sign and number agree|high zoom|Robert William Fryett|Robt. Wm. Fryett|yes
 pub|Bunch of Grapes|45 Strand WC2|614|Strand|Bunch of Grapes|sign and number agree|low zoom|Anstiss & Co|Anstiss & Co|yes
+pub|Cambridge|93 Charing Cross road WC2|200|Charing Cross road|Cambridge|sign and number agree|high zoom|William Mullally|William Mullally|yes
 pub|Chandos|28 St Martins lane WC2 & 36 & 37 Chandos Street WC2|581|St Martin's lane|Chandos|sign and number agree|high zoom|Carrs (London) Ltd|Carrs (London) Ltd|yes
 pub|Charing Cross Hotel Shades|1 Villiers street WC2|660|Villiers street|Charing Cross Hotel Shades|sign and number agree|high zoom|||
+pub|Coach & Horses|42 Wellington street, Strand WC2|674|Wellington street|Coach & Horses|sign and number agree|low zoom|Mrs Daisy Phillips|Mrs. Daisy Phillips|yes
 pub|Cranbourne|1 Upper St Martin's lane WC2|648|Upper St Martin's lane|Cranbourne|sign and number agree|high zoom|Patrick & McGregor Ltd|Patrick & McGregor Ltd|yes
 pub|Craven Arms|Craven passage, Strand WC2|238|Craven passage|Craven Arms|sign agrees; no number in the pack|high zoom|John Alfred Newman|Jno. Alfd. Newman|yes
 pub|Crown|1 Great St Andrew Street WC2|330|Great St Andrew street|Crown|sign and number agree|high zoom|Charles Mortimer|Charles Mortimer|yes
 pub|Crown & Grapes|7 Little Newport street WC2|428|Little Newport street|Crown & Grapes|sign and number agree|high zoom|Patrick & McGregor|Patrick & McGregor Ltd|yes
 pub|Crown Hotel|43 Charing Cross road WC2|200|Charing Cross road|Crown|sign and number agree|low zoom|Levy & Franks Ltd|Levy & Franks Ltd|yes
 pub|Enterprise|96 Long Acre WC2|435|Long acre|Enterprise|sign and number agree|low zoom|Arthur Claxton|Arthur Claxton|yes
+pub|Excelsior|153 Charing Cross road WC2|200|Charing Cross road|Excelsior|sign and number agree|high zoom|Richard Henry Ead|Richard Hy. Ead|yes
 pub|Freemasons Arms|81 & 82 Long acre WC2|435|Long acre|Freemason's Arms|sign and number agree|high zoom|Modern Inns & Taverns Ltd|Levy & Franks Ltd|no
 pub|George|9 Great Queen street WC2|329|Great Queen street|George|sign and number agree|high zoom|Patrick & McGregor|Patrick & McGregor Ltd|yes
 pub|George Hotel|213 Strand WC2|614|Strand|George hotel|sign and number agree|low zoom|William H Hislop & Frederick Arthur Hall Simmons|Wm. H. Hislop & Fredk. Arth. Hall Simmons|yes
 pub|Globe Tavern|37 Bow street WC2|156|Bow street|Globe tavern|sign and number agree|high zoom|Benjamin Foley|Benjamin Foley|yes
 pub|Grapes|1 Bow street, Covent garden WC2|156|Bow street|Grapes|sign and number agree|high zoom|Frank Fortescue|Frank Fortescue|yes
+pub|Grapes|21 James street, Covent garden WC2|386|James street|Grapes|sign and number agree|high zoom|Harry Church|Harry Church|yes
 pub|Green Man|45 Bedford street, Strand WC2|134|Bedford street|Green Man|sign and number agree|low zoom|Bertie Norman Trimmer|Bertie Norman Trimmer|yes
 pub|Green Man & French Horn|54 St Martin's lane WC2|581|St Martin's lane|Green Man & French Horn|sign and number agree|high zoom|David J Gillings|David J. Gillings|yes
 pub|Griffin Tavern|31 Villiers street, Strand WC2|660|Villiers street|Griffin tavern|sign and number agree|high zoom|Knowland Brothers|Knowland Bros|yes
@@ -42,13 +48,23 @@ pub|Marquis of Granby|10 & 11 Drury Lane WC2|257|Drury lane|Marquis of Granby|si
 pub|Marquis of Granby|142 Shaftesbury Avenue WC2|592|Shaftesbury avenue|Marquis of Granby|sign and number agree|low zoom|Levy & Franks Ltd|Levy & Franks Ltd|yes
 pub|Marquis of Granby|51 & 52 Chandos street WC2|198|Chandos street|Marquis of Granby|sign and number agree|low zoom|Harry Fortescue|Harry Fortescue|yes
 pub|Mitre|68 St Martins Lane WC2|581|St Martin's lane|Mitre|sign and number agree|high zoom|John Chapman Guillan|Jn. Chapman Guillan|yes
+pub|Nags Head Hotel|10 James Street, Covent Garden WC2|386|James street|Nag's Head hotel|sign and number agree|high zoom|William Henry Wright & Percy William Prudhomme|Wm. Hy. Wright & Percy Wm. Prudhomme|yes
+pub|Old Bell|23 Wellington street WC2|674|Wellington street|Old Bell|sign and number agree|high zoom|Isaac Levy|Isaac Levy|yes
+pub|Old Kings Head|18 Bear street WC2|131|Bear street|Old King's Head|sign and number agree|high zoom|Mrs Beatrice Ethel Hare|Mrs. Beatrice Ethel Hare|yes
+pub|Opera Tavern|23 Catherine street, Strand WC2|193|Catherine street|Opera tavern|sign and number agree|high zoom|Mrs Mary Smallcorn & William S Hawley|Mrs. M. Smallcorn & William S. Hawley|yes, one gives more of the name
 pub|Oporto Stores|44 Broad street, Bloomsbury WC2|162|Broad street|Oporto Stores|sign and number agree|high zoom|Rd S Allen|Rd. S. Allen|yes
+pub|Palace Tavern|103 Charing Cross road WC2|200|Charing Cross road|Palace Tavern|sign and number agree|high zoom|Mrs Ada Lilian Kingston|Mrs. Ada Lilian Kingston|yes
+pub|Peacock|13 Maiden Lane WC2|445|Maiden lane|Peacock|sign and number agree|high zoom|Mrs Emma Jane Minter|Mrs. Emma Jane Minter|yes
 pub|Porcupine|48 Charing Cross road WC2|200|Charing Cross road|Porcupine|sign and number agree|low zoom|Levy & Franks Ltd|Levy & Franks Ltd|yes
 pub|Prince Albert|5 Upper St Martin's lane WC2|648|Upper St Martin's lane|Prince Albert|sign and number agree|high zoom|Henry & Reginald Levy|Henry & Reginald Levy|yes
 pub|Prince of Wales|154 Drury Lane WC2|257|Drury lane|Prince of Wales|sign and number agree|high zoom|Levy Bros|Levy Bros|yes
 pub|Princess of Wales|24 Villiers street, Strand WC2|660|Villiers street|Princess of Wales|sign and number agree|high zoom|Baker & Co|Baker & Co.|yes
+pub|Rose & Crown|119A Charing Cross road WC2|200|Charing Cross road|Rose & Crown|sign and number agree|high zoom|John Battista Pecorini|John Battista Pecorini|yes
+pub|Round Table Tavern|26 St Martins court, Leicester square WC2|581|St Martin's court|Round Table tavern|sign and number agree|high zoom|Henry James Davey & Arthur Edward Camp|Henry James Davey & Arthur Edward Camp|yes
+pub|Royal George|133 Charing Cross Road WC2|200|Charing Cross road|Royal George|sign and number agree|high zoom|Mrs Hannah Isaacs|Mrs. Hannah Isaacs|yes
 pub|Salisbury|90 St Martins Lane WC2|581|St Martin's lane|Salisbury|sign and number agree|high zoom|William P Holmes|William P. Holmes|yes
 pub|Scotch Stores|37 Cranbourn Street WC2|237|Cranbourn street|Scotch Stores|sign and number agree|high zoom|Sutton & Tyler|Sutton & Tyler|yes
+pub|Sir John Falstaff|29 Catherine street, Strand WC2|193|Catherine street|Sir John Falstaff|sign and number agree|high zoom|Arthur Reginald Stack|Arthur Reginald Stack|yes
 pub|Somerset|162 Strand WC2|614|Strand|The Somerset|sign and number agree|low zoom|Henry Finch Ltd|Henry Finch Ltd|yes
 pub|Sugar Loaf|40 Great Queen Street WC2|329|Great Queen street|Sugar Loaf|sign and number agree|high zoom|Cribbin Brothers|Cribbin Bros|yes
 pub|Sun|66 Long Acre WC2|435|Long acre|Sun|sign and number agree|low zoom|Mrs Jessie Franks|Mrs. Jessie Franks|yes
@@ -60,10 +76,12 @@ pub|Wellington|351 Strand WC2|614|Strand|Wellington|sign and number agree|low zo
 pub|Welsh Harp|47 Chandos Place WC2|198|Chandos street|Welsh Harp|sign and number agree|low zoom|William Henry Hislop|Wm. Henry Hislop|yes
 pub|White Bear|28 Little Newport street WC2|428|Little Newport street|White Bear|sign and number agree|high zoom|H & F Frost|H. & F. Frost|yes
 pub|White Horse|105 Long acre WC2|435|Long acre|White Horse|sign and number agree|low zoom|Patrick & McGregor Ltd|Patrick & McGregor Ltd|yes
+pub|White Lion|24 James street, Covent Garden WC2|386|James street|White Lion|sign and number agree|high zoom|Samuel Woolf|Samuel Woolf|yes
 pub|Windsor|427 Strand WC2|614|Strand|Windsor|sign and number agree|low zoom|William H Hislop & Mrs Edith Cater|William H. Hislop & Mrs. Edith Cater|yes
 pub|Ye Olde Cheshire Cheese|5 Little Essex Street, Strand WC2|427|Little Essex street|Ye Olde Cheshire Cheese|sign and number agree|high zoom|Alfred Edwin Murrell & William Henry Queen|Alfred Edwin Murrell & Mrs. Martha Mary Nicholson|partly
 pub|Ye Olde Whyte Harte|191 Drury Lane WC2|257|Drury lane|Ye Olde Whyte Harte|sign and number agree|high zoom|Mrs Caroline Conquest|Mrs. Caroline Conquest|yes
 broadcaster|British Broadcasting Corporation, Savoy Hill|2 Savoy Hill|588|Savoy hill|British Broadcasting Corporation|name on the page|low zoom|||
+church|Corpus Christi Church|Maiden Lane|445|Maiden lane|Corpus Christi Chapel|name on the page|high zoom|||
 church|St Clement Danes|Strand|614|Strand|St Clement Danes Church|name on the page|low zoom|||
 church|St Martin-in-the-Fields|Trafalgar Square|638|Trafalgar square|St Martin-in-the-Fields|name on the page|high zoom|||
 church|St Mary le Strand|Strand|614|Strand|St Mary le Strand Church|name on the page|low zoom|||
@@ -94,7 +112,9 @@ pub not in the pack|Irish House|8 Shaftesbury avenue|592|Shaftesbury avenue|Iris
 pub not in the pack|Shaftesbury Tavern|93 Shaftesbury avenue|592|Shaftesbury avenue|Shaftesbury Tavern|on the page; not in the pack|low zoom||Hy. Cole|
 restaurant|Gatti's Adelaide Gallery|Strand|614|Strand|Gatti's Restaurant Ltd (Royal Adelaide Gallery)|name on the page|low zoom|||
 restaurant|Romano's|399 Strand|614|Strand|Romano's Restaurant|name on the page|low zoom|||
+restaurant|Rules|35 Maiden Lane|445|Maiden lane|Rule's Restaurant|name on the page|high zoom|||
 restaurant|Trocadero Restaurant|Shaftesbury Avenue|592|Shaftesbury avenue|Trocadero Restaurant|name on the page|low zoom||J. Lyons & Co. Ltd|
+shop|Foyles|Charing Cross Road|200|Charing Cross road|Foyle W. & G. Ltd|name on the page|high zoom|||
 shop|Stanfords|Long Acre|435|Long acre|Edward Stanford Ltd|name on the page|high zoom|||
 station|Charing Cross Station|Strand|614|Strand|Charing Cross Station|name on the page|low zoom||Southern Railway|
 theatre|Adelphi Theatre|Strand|614|Strand|Adelphi Theatre|name on the page|low zoom|||
@@ -108,6 +128,7 @@ theatre|Kingsway Theatre|Great Queen Street|329|Great Queen street|Kingsway Thea
 theatre|London Coliseum|St Martin's Lane|581|St Martin's lane|London Coliseum|name on the page|high zoom|||
 theatre|London Hippodrome|Cranbourn Street|237|Cranbourn street|London Hippodrome|name on the page|high zoom|||
 theatre|London Pavilion|Piccadilly Circus|592|Shaftesbury avenue|London Pavilion|name on the page|low zoom||London Pavilion Ltd|
+theatre|Lyceum Theatre|Wellington Street|674|Wellington street|Lyceum Theatre|name on the page|high zoom|||
 theatre|Lyric Theatre|Shaftesbury Avenue|592|Shaftesbury avenue|Lyric Theatre|name on the page|low zoom|||
 theatre|New Theatre|St Martin's Lane|581|St Martin's lane|New Theatre|name on the page|high zoom|||
 theatre|Prince of Wales Theatre|Coventry Street|236|Coventry street|Prince of Wales' Theatre|name on the page|low zoom|||
@@ -115,6 +136,7 @@ theatre|Queen's Theatre|Shaftesbury Avenue|592|Shaftesbury avenue|Queen's Theatr
 theatre|Royal Opera House|Bow Street|156|Bow street|Royal Opera House|name on the page|high zoom|||
 theatre|Savoy Theatre|Strand|588|Savoy court|Savoy Theatre|name on the page|low zoom|||
 theatre|Shaftesbury Theatre|Shaftesbury Avenue|592|Shaftesbury avenue|Shaftesbury Theatre|name on the page|low zoom|||
+theatre|Theatre Royal Drury Lane|Catherine Street|193|Catherine street|Theatre Royal Drury Lane|name on the page|high zoom||Theatre Royal Drury Lane Ltd|
 theatre|Vaudeville Theatre|Strand|614|Strand|Vaudeville Theatre|name on the page|low zoom|||
 theatre|Winter Garden Theatre|Drury Lane|257|Drury lane|Winter Garden Theatre|name on the page|high zoom|||
 theatre|Wyndham's Theatre|Charing Cross Road|200|Charing Cross road|Wyndham's Theatre|name on the page|low zoom|||

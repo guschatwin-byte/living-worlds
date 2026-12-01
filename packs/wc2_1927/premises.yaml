@@ -16,7 +16,7 @@
 
 # ---- restaurants and the Corner Houses
 - [Simpson's-in-the-Strand, restaurant, "100 Strand", unverified, general-knowledge]
-- [Rules, restaurant, "35 Maiden Lane", unverified, general-knowledge]
+- [Rules, restaurant, "35 Maiden Lane", documented, po-directory-1927-streets]
 - [Romano's, restaurant, "399 Strand", unverified, general-knowledge]
 - [Gatti's Adelaide Gallery, restaurant, "Strand", unverified, general-knowledge]
 - [Kettner's, restaurant, "Romilly Street", unverified, general-knowledge]
@@ -27,9 +27,9 @@
 
 # ---- theatres and halls
 - [Royal Opera House, theatre, "Bow Street", documented, po-directory-1927-streets]
-- [Theatre Royal Drury Lane, theatre, "Catherine Street", unverified, general-knowledge]
+- [Theatre Royal Drury Lane, theatre, "Catherine Street", documented, po-directory-1927-streets]
 - [Fortune Theatre, theatre, "Russell Street", unverified, general-knowledge]
-- [Lyceum Theatre, theatre, "Wellington Street", unverified, general-knowledge]
+- [Lyceum Theatre, theatre, "Wellington Street", documented, po-directory-1927-streets]
 - [Adelphi Theatre, theatre, "Strand", unverified, general-knowledge]
 - [Vaudeville Theatre, theatre, "Strand", unverified, general-knowledge]
 - [Savoy Theatre, theatre, "Strand", unverified, general-knowledge]
@@ -72,7 +72,7 @@
 - [St Martin-in-the-Fields, church, "Trafalgar Square", documented, po-directory-1927-streets]
 - [St Clement Danes, church, "Strand", unverified, general-knowledge]
 - [St Mary le Strand, church, "Strand", unverified, general-knowledge]
-- [Corpus Christi Church, church, "Maiden Lane", unverified, general-knowledge]
+- [Corpus Christi Church, church, "Maiden Lane", documented, po-directory-1927-streets]
 - [St Giles-in-the-Fields, church, "High Street, St Giles", unverified, general-knowledge]
 - [St Martin-in-the-Fields crypt shelter, shelter, "Trafalgar Square", unverified, general-knowledge]
 
@@ -97,7 +97,7 @@
 - ["King's College London", office, "Strand", unverified, general-knowledge]
 - [Coutts and Co, office, "440 Strand", unverified, general-knowledge]
 - [Odhams Press, press, "Long Acre", documented, po-directory-1927-streets]
-- [Foyles, shop, "Charing Cross Road", unverified, general-knowledge]
+- [Foyles, shop, "Charing Cross Road", documented, po-directory-1927-streets]
 - [Stanfords, shop, "Long Acre", documented, po-directory-1927-streets]
 - [Moss Bros, shop, "King Street", unverified, general-knowledge]
 - [National Gallery, museum, "Trafalgar Square", documented, po-directory-1927-streets]

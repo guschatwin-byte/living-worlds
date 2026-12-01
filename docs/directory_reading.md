@@ -58,12 +58,16 @@ These pages are estimates from the header sheets; a street may start a page earl
 
 ## Progress
 
-Recorded so far (21 streets): Strand, Charing Cross road (east side complete, west side to no. 77),
-Chandos street, Whitcomb street, St Martin's street, Savoy court, Savoy hill, Savoy street,
-Whetstone park (all nine at low zoom, awaiting a second reading); then, on the night of 1 December,
-Long acre, Drury lane, Bedford street, Bedfordbury, Bow street, St Martin's lane, St Martin's place,
-Trafalgar square, Tower street (numbers and names zoomed where the entry says `checked: zoomed`),
-and Coventry street, Covent garden, Shaftesbury avenue (low zoom).
+Recorded so far (38 streets): Strand, Charing Cross road (west side to no. 77), Chandos street,
+Whitcomb street, St Martin's street, Savoy court, Savoy hill, Savoy street, Whetstone park (these at
+low zoom, awaiting a second reading); then, on the night of 1 December, with numbers and names
+zoomed where the entry says `checked: zoomed`: Long acre, Drury lane, Bedford street, Bedfordbury,
+Bow street, St Martin's lane, place and court, Trafalgar square, Tower street, Cranbourn street,
+Craven passage, Villiers street, Great Queen street, Great St Andrew street (east side to no. 21
+only), Little St Andrew street, Little Earl street, Little Newport street, Little Essex street,
+Broad street, Upper St Martin's lane, Charing Cross road nos. 79 to 153, James street, Bear street,
+Maiden lane, Catherine street, Wellington street; and at low zoom only: Coventry street,
+Covent garden, Shaftesbury avenue.
 
 After each batch also run `python tools/confirm.py`: it looks every pub and premises in the pack up
 on the pages read, writes `seen_in_print.csv`, and raises a premises to `documented` only when its
@@ -78,9 +82,20 @@ On zooming: `/home/claude/tools_scratch/zoom.py PAGE col,y0,y1` crops at 250 dpi
 for a doubtful letter). Positions judged by eye from the 130 dpi page are often 3 to 6 per cent of
 the page height too high, so take a window at least a tenth of the page tall.
 
-Still to read, streets with doors placed from memory first: Cranbourn street, Great Queen street,
-John street (Adelphi), Agar street, Aldwych, King street, Wild street, Kemble street,
-Southampton buildings, Little Earl street, Broad street, Villiers street, Craven passage,
-George court, the rest of Charing Cross road's west side, Newton street, Duke street (Adelphi),
-Upper St Martin's lane, Houghton street, Little Newport street, Market street, Twining street;
-then High street (Bloomsbury), Old Compton street, Seven Dials, Kingsway and the others.
+More page corrections: Cranbourn street is on PDF 154 and Craven passage on 155; Great Queen street
+is on 246 and Great St Andrew street on 247; Broad street (Bloomsbury) is on 79; James street
+(Covent garden) is on 303; Bear street on 48; Villiers street runs from 577 on to 578.
+
+Quickest way found: render the page at 95 dpi (`pdftoppm -r 95 -gray -f N -l N -png FILE lo`) only
+to find the street, then zoom its columns. A street can also be only part of a modern one: give the
+record `begins_at` / `ends_at` (see Great St Andrew street, Broad street).
+
+Still to read. Streets with pubs not yet seen on the page: Lisle street (2), High street (2),
+Chancery lane (2), Southampton buildings, Endell street, Neal street, Duncannon street, Milford lane,
+Essex street, King street, Burleigh street, King William street, George court, Portugal street,
+Leicester street, Market street, Rose street, Russell street, Mercer street, Bull Inn court,
+Newton street, Northumberland street, Garrick street, Buckingham street, Floral street, Carey street,
+Gate street, Duke street (Adelphi), Houghton street, Twining street, New street. Streets with a door
+still placed from memory and no pub: John street (Adelphi), Agar street, Aldwych, Wild street,
+Kemble street, Kingsway, Old Compton street, Seven Dials. Then the second, zoomed reading of the
+first nine streets and of Shaftesbury avenue, Coventry street and Covent garden.

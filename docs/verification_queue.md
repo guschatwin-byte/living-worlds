@@ -2,14 +2,13 @@
 
 Generated from the world database by `tools/queue.py`. Do not edit by hand.
 
-Premises: 225. Documented 134, not yet checked 70, placeholder 21.
+Premises: 225. Documented 139, not yet checked 65, placeholder 21.
 
 Rule constants: 165. Documented 8, not yet checked 144, stand-in 13.
 
 ## Premises to check: did it exist at this address in January 1927?
 
 - [ ] British Broadcasting Corporation, Savoy Hill (broadcaster), 2 Savoy Hill
-- [ ] Corpus Christi Church (church), Maiden Lane
 - [ ] St Clement Danes (church), Strand
 - [ ] St Giles-in-the-Fields (church), High Street, St Giles
 - [ ] St Mary le Strand (church), Strand
@@ -35,12 +34,10 @@ Rule constants: 165. Documented 8, not yet checked 144, stand-in 13.
 - [ ] Gatti's Adelaide Gallery (restaurant), Strand
 - [ ] Kettner's (restaurant), Romilly Street
 - [ ] Romano's (restaurant), 399 Strand
-- [ ] Rules (restaurant), 35 Maiden Lane
 - [ ] Simpson's-in-the-Strand (restaurant), 100 Strand
 - [ ] The Ivy (restaurant), West Street
 - [ ] Trocadero Restaurant (restaurant), Shaftesbury Avenue
 - [ ] St Martin-in-the-Fields crypt shelter (shelter), Trafalgar Square
-- [ ] Foyles (shop), Charing Cross Road
 - [ ] Moss Bros (shop), King Street
 - [ ] Charing Cross Station (station), Strand
 - [ ] Adelphi Theatre (theatre), Strand
@@ -56,7 +53,6 @@ Rule constants: 165. Documented 8, not yet checked 144, stand-in 13.
 - [ ] Globe Theatre (theatre), Shaftesbury Avenue
 - [ ] Little Theatre (theatre), John Street, Adelphi
 - [ ] London Pavilion (theatre), Piccadilly Circus
-- [ ] Lyceum Theatre (theatre), Wellington Street
 - [ ] Lyric Theatre (theatre), Shaftesbury Avenue
 - [ ] Palace Theatre (theatre), Cambridge Circus
 - [ ] Playhouse Theatre (theatre), Northumberland Avenue
@@ -67,7 +63,6 @@ Rule constants: 165. Documented 8, not yet checked 144, stand-in 13.
 - [ ] St Martin's Theatre (theatre), West Street
 - [ ] Stoll Picture Theatre (theatre), Kingsway
 - [ ] Strand Theatre (theatre), Aldwych
-- [ ] Theatre Royal Drury Lane (theatre), Catherine Street
 - [ ] Vaudeville Theatre (theatre), Strand
 - [ ] Wyndham's Theatre (theatre), Charing Cross Road
 - [ ] Aldwych Underground Station (tube station), Strand
@@ -274,15 +269,16 @@ Rule constants: 165. Documented 8, not yet checked 144, stand-in 13.
 
 ## The pack against the printed 1927 street directory (`python tools/confirm.py`)
 
-- [x] 64 of 115 pubs found on the pages read so far, 33 of them at high zoom. Sign and number agree for 62.
-- [ ] 51 pubs are on streets not yet read, or not yet found on their street.
-- [ ] 31 pubs and 37 other premises were read at low zoom only. Re-read each at high zoom; nothing is raised to 'documented' on a low-zoom reading.
-- [x] 17 other premises found by name at high zoom and raised from 'not yet checked' to 'documented'.
+- [x] 81 of 115 pubs found on the pages read so far, 49 of them at high zoom. Sign and number agree for 79.
+- [ ] 34 pubs are on streets not yet read, or not yet found on their street.
+- [ ] 32 pubs and 37 other premises were read at low zoom only. Re-read each at high zoom; nothing is raised to 'documented' on a low-zoom reading.
+- [x] 22 other premises found by name at high zoom and raised from 'not yet checked' to 'documented'.
 - [x] Globe Tavern, 37 Bow street WC2: licensee corrected from the printed page to Benjamin Foley (the transcription has Benjamin Roley).
 - [x] Griffin Tavern, 31 Villiers street, Strand WC2: licensee corrected from the printed page to Knowland Brothers (the transcription has Kuowland Brothers).
 - [x] Horse & Groom, 22 Whitcomb street WC2: added from the printed page; it is missing from the transcription.
 - [x] Horse & Groom, 25 Whetstone park WC2: licensee corrected from the printed page to Hugh Algernon Dowding (the transcription has Mrs Mary Eklizh Garrod).
 - [x] Prince Albert, 5 Upper St Martin's lane WC2: added from the printed page; it is missing from the transcription.
+- [x] Rose & Crown, 119A Charing Cross road WC2: licensee corrected from the printed page to John Battista Pecorini (the transcription has John Battista Peccorini).
 - [ ] Craven Arms, Craven passage, Strand WC2: sign agrees; no number in the pack. The list has 'John Alfred Newman', the page prints 'Jno. Alfd. Newman'.
 - [ ] Freemasons Arms, 81 & 82 Long acre WC2: sign and number agree. The list has 'Modern Inns & Taverns Ltd', the page prints 'Levy & Franks Ltd'.
 - [ ] Kings Head, 264 Strand WC2: number agrees; the street section prints it as Carrs' Restaurant, not under its sign. The list has 'Carrs (London) Ltd', the page prints 'Carrs' (London) Ltd'.
@@ -298,7 +294,7 @@ Rule constants: 165. Documented 8, not yet checked 144, stand-in 13.
 
 ## Where things stand: doors still placed from memory
 
-33 premises could not be placed from the map. In the check of 1 December 2026 (`docs/position_check.md`) such doors were 16 to 162 metres out. Each needs its street read in the printed directory, or a period map.
+31 premises could not be placed from the map. In the check of 1 December 2026 (`docs/position_check.md`) such doors were 16 to 162 metres out. Each needs its street read in the printed directory, or a period map.
 
 - [ ] Dining rooms, Bedfordbury (placeholder) (cafe), Bedfordbury
 - [ ] Dining rooms, Covent Garden (placeholder) (cafe), Covent Garden
@@ -315,7 +311,6 @@ Rule constants: 165. Documented 8, not yet checked 144, stand-in 13.
 - [ ] Bruce House (London County Council lodging house) (lodging house), Kemble Street
 - [ ] Bush House (office), Aldwych
 - [ ] Bedford (pub), 4 Southampton buildings WC2
-- [ ] Excelsior (pub), 153 Charing Cross road WC2
 - [ ] George (pub), George court, Strand WC2
 - [ ] Horse & Groom (pub), 25 Whetstone park WC2
 - [ ] Kingsway Tavern (pub), 51 Market street WC2
@@ -329,15 +324,14 @@ Rule constants: 165. Documented 8, not yet checked 144, stand-in 13.
 - [ ] Rooms, Seven Dials (placeholder) (rooms), Seven Dials
 - [ ] Rooms, St Giles High Street (placeholder) (rooms), High Street, St Giles
 - [ ] St Martin-in-the-Fields crypt shelter (shelter), Trafalgar Square
-- [ ] Foyles (shop), Charing Cross Road
 - [ ] Moss Bros (shop), King Street
 - [ ] Little Theatre (theatre), John Street, Adelphi
 - [ ] Trafalgar Square Underground Station (tube station), Trafalgar Square
 
 ## The 1927 street directory
 
-- [ ] Second reading at high zoom of the 32 streets read so far (Bedford street, Bedfordbury, Bow street, Broad street, Chandos street, Charing Cross road, Covent garden, Coventry street, Cranbourn street, Craven passage, Drury lane, Great Queen street, Great St Andrew street, Little Earl street, Little Essex street, Little Newport street, Little St Andrew street, Long acre, Savoy court, Savoy hill, Savoy street, Shaftesbury avenue, St Martin's lane, St Martin's place, St Martin's street, Strand, Tower street, Trafalgar square, Upper St Martin's lane, Villiers street, Whetstone park, Whitcomb street). They were read once at low zoom, and a zoomed check of one line found two slips in it.
-- [ ] Streets with premises in the pack still to read: 58.
+- [ ] Second reading at high zoom of the 38 streets read so far (Bear street, Bedford street, Bedfordbury, Bow street, Broad street, Catherine street, Chandos street, Charing Cross road, Covent garden, Coventry street, Cranbourn street, Craven passage, Drury lane, Great Queen street, Great St Andrew street, James street, Little Earl street, Little Essex street, Little Newport street, Little St Andrew street, Long acre, Maiden lane, Savoy court, Savoy hill, Savoy street, Shaftesbury avenue, St Martin's court, St Martin's lane, St Martin's place, St Martin's street, Strand, Tower street, Trafalgar square, Upper St Martin's lane, Villiers street, Wellington street, Whetstone park, Whitcomb street). They were read once at low zoom, and a zoomed check of one line found two slips in it.
+- [ ] Streets with premises in the pack still to read: 53.
 - [ ] The publicans are now the licensees the transcribed pub list names, where it names a person. Their names are as transcribed, slips included (one reads 'Mary Eklizh'); check each against the printed page.
 - [ ] A person named at more than one house is taken to be one person if first name and surname match (William H. and William Henry Hislop). That is an assumption.
 - [ ] Occupiers of other premises on the streets read are recorded but not yet people in the simulation.

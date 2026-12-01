@@ -44,10 +44,31 @@
     - side: west
       parity: odd
       starts_at: from
-      complete: false        # read as far as no. 77; the rest is on the next page
+      # nos. 1 to 77 read at low zoom from p.200; nos. 79 to 153 read at high zoom from p.201
       runs: [">Orange street", "1-5", ">Green street", "7-33", ">Hunts court", "35-37", ">Bear street", "39-41B",
-             ">Cranbourn street", "43A-43", ">Little Newport street", "45-49", ">Newport court", "51-77"]
+             ">Cranbourn street", "43A-43", ">Little Newport street", "45-49", ">Newport court", "51-77",
+             "79-85", "@Welsh Calvinistic Methodist Chapel", "87-87", ">Shaftesbury avenue", "93-99", ">Old Compton street",
+             "101-107", "@St Mary the Virgin's Church", "113-119", ">Manette street", "121-133", ">George yard",
+             "135-145", ">Sutton street", "153-153"]
   premises:
+    - {number: "81", kind: wine_merchant, occupier: "Belloni G. & Co. Ltd", checked: "zoomed"}
+    - {number: "85", kind: confectioner, occupier: "Necchi Pietro & Co.", checked: "zoomed"}
+    - {after: "85", kind: chapel, name: Welsh Calvinistic Methodist Chapel, side: west, checked: "zoomed"}
+    - {number: "93", kind: pub, name: Cambridge, occupier: "William Mullally", checked: "zoomed; agrees with the pub list"}
+    - {number: "99", kind: provision_dealer, occupier: "Challou Robert", checked: "zoomed"}
+    - {number: "99B", kind: jeweller, occupier: "Grunwurzel Mandel", checked: "zoomed"}
+    - {number: "99A", kind: trunk_maker, occupier: "Askew Alfred", checked: "zoomed"}
+    - {number: "101 & 103", kind: confectioner, occupier: "Morelli G. & Co.", checked: "zoomed"}
+    - {number: "103", kind: pub, name: Palace Tavern, occupier: "Mrs. Ada Lilian Kingston", checked: "zoomed; agrees with the pub list"}
+    - {number: "105", kind: cinema, occupier: "Lesser Lesser", note: "printed as cinema theatre", checked: "zoomed"}
+    - {number: "107", kind: school, name: St Martin's School of Art, checked: "zoomed"}
+    - {after: "107", kind: church, name: St Mary the Virgin's Church, side: west, checked: "zoomed"}
+    - {number: "119", kind: pub, name: Rose & Crown, occupier: "John Battista Pecorini", checked: "zoomed; the pub list has 119A and Peccorini"}
+    - {number: "121 to 125", kind: shop, name: "Foyle W. & G. Ltd", pack_name: Foyles, trade: booksellers, checked: "zoomed"}
+    - {number: "133", kind: pub, name: Royal George, occupier: "Mrs. Hannah Isaacs", checked: "zoomed; agrees with the pub list"}
+    - {number: "135A", kind: confectioner, name: "Partner's", checked: "zoomed"}
+    - {number: "143", kind: restaurant, occupier: "Severn Clifford B.", checked: "zoomed"}
+    - {number: "153", kind: pub, name: Excelsior, occupier: "Richard Hy. Ead", note: "printed as The Excelsior", checked: "zoomed; agrees with the pub list"}
     - {number: "2", kind: theatre, name: Garrick Theatre}
     - {after: ">St Martin's court", kind: theatre, name: Wyndham's Theatre, side: east}
     - {number: "48", kind: pub, name: Porcupine, occupier: "Levy & Franks Ltd"}
@@ -777,3 +798,142 @@
     - {number: "15", kind: restaurant, occupier: "Ruta Carlo", checked: "zoomed"}
     - {number: "17 to 19", kind: saddler, occupier: "Parker George & Sons", checked: "zoomed"}
     - {number: "20", kind: pub, name: Sussex, occupier: "Arthur Green", checked: "low zoom; agrees with the pub list"}
+- street: James street
+  printed_page: 386
+  from: Covent garden
+  to: Long acre
+  note: "printed as James street, Covent garden, to 48 Long acre; no sides are named: the numbers run up one side to Long acre (1 to 16) and back down the other (19 to 33), so doors are placed on the centre line"
+  sides:
+    - side: unstated
+      starts_at: from
+      runs: ["1-9", ">Floral street", "10-16", ">Long acre"]
+    - side: unstated
+      starts_at: to
+      runs: ["19-24", ">Floral street", "25-33"]
+  premises:
+    - {number: "7", kind: banana_merchant, occupier: "Isaacs Edward", checked: "zoomed"}
+    - {number: "8", kind: fruit_salesman, occupier: "Clarke Leonard B.", checked: "zoomed"}
+    - {number: "8", kind: fruit_importer, occupier: "Kattenburg Jsph.", checked: "zoomed"}
+    - {number: "9", kind: fruit_salesman, occupier: "Worman Harry", checked: "zoomed"}
+    - {number: "9", kind: printer, occupier: "Stevens Gilbert S.", checked: "zoomed"}
+    - {number: "10", kind: pub, name: Nag's Head hotel, occupier: "Wm. Hy. Wright & Percy Wm. Prudhomme", checked: "zoomed; agrees with the pub list"}
+    - {number: "15", kind: fruit_salesman, occupier: "Levy Henry, jun.", checked: "zoomed"}
+    - {number: "16", kind: tailor, occupier: "Gold William", checked: "zoomed"}
+    - {number: "19", kind: potato_salesman, occupier: "Sole Arth. J.", checked: "zoomed"}
+    - {number: "21", kind: pub, name: Grapes, occupier: "Harry Church", checked: "zoomed; agrees with the pub list"}
+    - {number: "22 & 23", kind: potato_salesman, occupier: "Grove Wm.", checked: "zoomed"}
+    - {number: "24", kind: pub, name: White Lion, occupier: "Samuel Woolf", checked: "zoomed; agrees with the pub list"}
+- street: St Martin's court
+  printed_page: 581
+  from: St Martin's lane
+  to: Charing cross road
+  placing: false
+  note: "printed as St Martin's court, 90 St Martin's lane, with an east side, an upper north side and a lower south side: a court with a bend, so nothing is placed from it"
+  sides: []
+  premises:
+    - {number: "9", kind: tea_rooms, occupier: "Mitchell Mrs. D. Cooper", checked: "zoomed"}
+    - {number: "9", kind: registry_office, occupier: "Cole John", note: "servants' registry office", checked: "zoomed"}
+    - {number: "10", kind: confectioner, occupier: "Alberts David", checked: "zoomed"}
+    - {number: "13", kind: tea_rooms, occupier: "Nicholls Mrs. Mary", checked: "zoomed"}
+    - {number: "14", kind: pub_back_entrance, name: Scotch Stores, occupier: "Sutton & Tyler", note: "the same house as 37 Cranbourn street", checked: "zoomed"}
+    - {kind: theatre, name: Wyndham's Theatre, note: "printed at the head of the lower south side", checked: "zoomed"}
+    - {number: "24", kind: tobacconist, occupier: "Harris Augustus", checked: "zoomed"}
+    - {number: "25", kind: milliner, occupier: "Joseph Miss Nancie", checked: "zoomed"}
+    - {number: "26", kind: pub, name: Round Table tavern, occupier: "Henry James Davey & Arthur Edward Camp", checked: "zoomed"}
+    - {number: "28", kind: hosier, occupier: "Jones John Lima", checked: "zoomed"}
+    - {number: "29", kind: oyster_rooms, occupier: "Sheekey Joseph", checked: "zoomed"}
+- street: Bear street
+  printed_page: 131
+  from: Cranbourn street
+  to: Charing cross road
+  note: "printed as Bear street, Leicester square, from 48 Cranbourn street to 39 Charing cross road"
+  sides:
+    - side: north
+      starts_at: from
+      runs: ["5-7", ">Cranbourn alley", ">Charing cross road"]
+    - side: south
+      starts_at: to
+      runs: ["11-19"]
+  premises:
+    - {number: "5", kind: dining_rooms, occupier: "Scheggia Mrs. Stefanina", checked: "zoomed"}
+    - {number: "7A", kind: tobacconist, occupier: "Wisher George", checked: "zoomed"}
+    - {number: "11", kind: pub, name: Bear & Staff, occupier: "Pioneer Catering Co. Ltd", checked: "zoomed; agrees with the pub list"}
+    - {number: "12", kind: dining_rooms, occupier: "Appell Joseph", checked: "zoomed"}
+    - {number: "18", kind: pub, name: Old King's Head, occupier: "Mrs. Beatrice Ethel Hare", checked: "zoomed; agrees with the pub list"}
+- street: Maiden lane
+  printed_page: 445
+  from: Southampton street
+  to: Bedford street
+  note: "printed as Maiden lane, Covent garden, from 29 Southampton street to 40 Bedford street; numbers run along the south side and back along the north"
+  sides:
+    - side: south
+      starts_at: from
+      runs: ["@Corpus Christi Chapel", "1-15", ">Bull Inn court", "16-21", ">Exchange court", "23-25"]
+    - side: north
+      starts_at: to
+      runs: ["27-41"]
+  premises:
+    - {before: "1", kind: church, name: Corpus Christi Chapel, side: south, note: "printed as Corpus Christi (Roman Catholic) Chapel", checked: "zoomed"}
+    - {number: "1", kind: clergy, occupier: "Kearney Rev. James Michael", checked: "zoomed"}
+    - {number: "10", kind: office, occupier: "Gatti J. M. & R.", note: "printed as theatre proprietors", checked: "zoomed"}
+    - {number: "11", kind: coffee_rooms, occupier: "Girling George Hy.", checked: "zoomed"}
+    - {number: "13", kind: pub, name: Peacock, occupier: "Mrs. Emma Jane Minter", checked: "zoomed; agrees with the pub list"}
+    - {number: "15", kind: coffee_rooms, occupier: "Sharp James", checked: "zoomed"}
+    - {number: "16", kind: dairyman, occupier: "Edwards John", checked: "zoomed"}
+    - {number: "23", kind: confectioner, occupier: "Clement Thos.", checked: "zoomed"}
+    - {number: "24", kind: watchmaker, occupier: "Glennie Alfred", checked: "zoomed"}
+    - {number: "35", kind: restaurant, name: Rule's Restaurant, pack_name: Rules, checked: "zoomed"}
+    - {number: "41", kind: pub, name: Bedford Head hotel, occupier: "James Russell", checked: "zoomed; agrees with the pub list"}
+- street: Catherine street
+  printed_page: 193
+  from: Aldwych
+  to: Russell street
+  note: "printed as Catherine street, Aldwych, 346 Strand; odd numbers on the west side, even on the east. That it ends at Russell street is general knowledge, not printed. The east side is printed with York street first, then nos. 2 to 6, then the theatre"
+  sides:
+    - side: west
+      parity: odd
+      starts_at: from
+      runs: ["1-15", ">York street", "17-33"]
+    - side: east
+      parity: even
+      starts_at: from
+      runs: [">York street", "2-6", "@Theatre Royal Drury Lane"]
+  premises:
+    - {number: "1", kind: confectioner, occupier: "Terroni & Croci", checked: "zoomed"}
+    - {number: "17", kind: dining_rooms, occupier: "Bee Thos. Jn. Wm.", checked: "zoomed"}
+    - {number: "19", kind: coffee_rooms, occupier: "Head Mrs. Annie", checked: "zoomed"}
+    - {number: "21", kind: florist, occupier: "Gay Henry", checked: "zoomed"}
+    - {number: "23", kind: pub, name: Opera tavern, occupier: "Mrs. M. Smallcorn & William S. Hawley", checked: "zoomed; agrees with the pub list"}
+    - {number: "27", kind: florist, occupier: "Ingamells David", checked: "zoomed"}
+    - {number: "27", kind: typewriting_office, occupier: "Smith Misses Edith & Katherine", checked: "zoomed"}
+    - {number: "29", kind: pub, name: Sir John Falstaff, occupier: "Arthur Reginald Stack", checked: "zoomed; agrees with the pub list"}
+    - {number: "31", kind: confectioner, occupier: "Croci Giuseppe", checked: "zoomed"}
+    - {after: "6", kind: theatre, name: Theatre Royal Drury Lane, occupier: "Theatre Royal Drury Lane Ltd", side: east, checked: "zoomed"}
+- street: Wellington street
+  printed_page: 674
+  from: Strand
+  to: Bow street
+  note: "printed as Wellington street, Strand, from Lancaster place to Bow street, crossing the Strand; odd numbers on the west side, even on the east. The last five lines of the east side (nos. 36 to 42) were read at low zoom only"
+  sides:
+    - side: west
+      parity: odd
+      starts_at: from
+      runs: [">Strand", "@Lyceum Theatre", "21-21", ">Exeter street", "23-31", ">Tavistock street", "33-49"]
+    - side: east
+      parity: even
+      starts_at: from
+      runs: ["2-4", ">Strand", ">Exeter street", "18-26", ">York street", "28-42"]
+  premises:
+    - {after: ">Strand", kind: theatre, name: Lyceum Theatre, side: west, checked: "zoomed"}
+    - {number: "21", kind: refreshment_rooms, occupier: "Morelli Alberto", checked: "zoomed"}
+    - {number: "23", kind: pub, name: Old Bell, occupier: "Isaac Levy", checked: "zoomed; agrees with the pub list"}
+    - {number: "25", kind: dentist, occupier: "Harris Mrs. Alice Mary", checked: "zoomed"}
+    - {number: "27", kind: theatrical_costumier, occupier: "Fox Charles H. Ltd", checked: "zoomed"}
+    - {number: "31", kind: florist, occupier: "Allen Joseph", checked: "zoomed"}
+    - {number: "35", kind: press_office, name: "The Era newspaper", checked: "zoomed"}
+    - {number: "2 & 4", kind: cafe, name: "Aerated Bread Co. Ltd", checked: "zoomed"}
+    - {number: "18", kind: club, name: Victoria Club, checked: "zoomed"}
+    - {number: "26", kind: confectioner, occupier: "Moss George", checked: "zoomed"}
+    - {number: "30", kind: tax_collector, occupier: "Harrison John William", note: "collector of king's taxes", checked: "zoomed"}
+    - {number: "32", kind: florist, occupier: "Curry Frederick William", checked: "zoomed"}
+    - {number: "42", kind: pub, name: Coach & Horses, occupier: "Mrs. Daisy Phillips", checked: "low zoom; agrees with the pub list"}
