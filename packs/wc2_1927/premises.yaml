@@ -9,7 +9,7 @@
 # ---- hotels
 - [Savoy Hotel, hotel, "Strand", unverified, general-knowledge, {staff_scale: 2}]
 - [Hotel Cecil, hotel, "Strand", unverified, general-knowledge]
-- [Strand Palace Hotel, hotel, "372 Strand", unverified, general-knowledge]
+- [Strand Palace Hotel, hotel, "372 Strand", documented, po-directory-1927-streets]
 - [Charing Cross Hotel, hotel, "Strand", unverified, general-knowledge]
 - [Waldorf Hotel, hotel, "Aldwych", unverified, general-knowledge]
 - [Grand Hotel, hotel, "Northumberland Avenue", documented, po-directory-1927-streets]
@@ -68,7 +68,7 @@
 - [Covent Garden Market, market, "Covent Garden", unverified, general-knowledge]
 - [Bow Street Police Station, police_station, "Bow Street", documented, po-directory-1927-streets]
 - [Bow Street Police Court, court, "Bow Street", documented, po-directory-1927-streets]
-- [Royal Courts of Justice, court, "Strand", unverified, general-knowledge]
+- [Royal Courts of Justice, court, "Strand", documented, po-directory-1927-streets]
 - [Charing Cross Hospital, hospital, "Agar Street", unverified, general-knowledge]
 - ["St Paul's Church, Covent Garden", church, "Covent Garden", unverified, general-knowledge]
 - [St Martin-in-the-Fields, church, "Trafalgar Square", documented, po-directory-1927-streets]

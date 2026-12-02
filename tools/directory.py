@@ -258,6 +258,10 @@ class Directory:
         ends = (items[lo][1] if lo is not None else "the street's end", items[hi][1] if hi is not None else "the street's end")
         where = f"{side['side']} side, " if side.get("side") in COMPASS else ""
         rough = "; no cross street is printed on this side, so this is rough" if lo is None and hi is None and cum[-1] > 100 else ""
+        if not rough and total and abs(s_hi - s_lo) / total > 30:
+            # Chancery lane's west side has five numbers in the 280 metres that Lincoln's Inn fronts: spreading them
+            # evenly puts no. 76 a hundred metres from its door.
+            rough = "; few numbers are printed over this long stretch, so this is rough"
         return lat, lon, f"1927 directory p.{rec['printed_page']}: {where}between {ends[0]} and {ends[1]}{rough}"
 
     def _by_number(self, rec, number, only_side=None):

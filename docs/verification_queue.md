@@ -2,7 +2,7 @@
 
 Generated from the world database by `tools/queue.py`. Do not edit by hand.
 
-Premises: 973. Documented 898, not yet checked 57, placeholder 18.
+Premises: 1000. Documented 927, not yet checked 55, placeholder 18.
 
 Rule constants: 171. Documented 8, not yet checked 150, stand-in 13.
 
@@ -13,7 +13,6 @@ Rule constants: 171. Documented 8, not yet checked 150, stand-in 13.
 - [ ] St Giles-in-the-Fields (church), High Street, St Giles
 - [ ] St Mary le Strand (church), Strand
 - [ ] St Paul's Church, Covent Garden (church), Covent Garden
-- [ ] Royal Courts of Justice (court), Strand
 - [ ] Peabody Buildings, Bedfordbury (dwelling), Bedfordbury
 - [ ] Peabody Buildings, Wild Street (dwelling), Wild Street
 - [ ] Sandringham Buildings (dwelling), Charing Cross Road
@@ -21,7 +20,6 @@ Rule constants: 171. Documented 8, not yet checked 150, stand-in 13.
 - [ ] Charing Cross Hotel (hotel), Strand
 - [ ] Hotel Cecil (hotel), Strand
 - [ ] Savoy Hotel (hotel), Strand
-- [ ] Strand Palace Hotel (hotel), 372 Strand
 - [ ] Waldorf Hotel (hotel), Aldwych
 - [ ] Bruce House (London County Council lodging house) (lodging house), Kemble Street
 - [ ] Covent Garden Market (market), Covent Garden
@@ -264,10 +262,11 @@ Rule constants: 171. Documented 8, not yet checked 150, stand-in 13.
 
 ## The pack against the printed 1927 street directory (`python tools/confirm.py`)
 
-- [x] 140 of 180 pubs found on the pages read so far, 107 of them at high zoom. Sign and number agree for 138.
-- [ ] 40 pubs are on streets not yet read, or not yet found on their street.
-- [ ] 33 pubs and 33 other premises were read at low zoom only. Re-read each at high zoom; nothing is raised to 'documented' on a low-zoom reading.
-- [x] 32 other premises found by name at high zoom and raised from 'not yet checked' to 'documented'.
+- [x] 153 of 180 pubs found on the pages read so far, 120 of them at high zoom. Sign and number agree for 150.
+- [ ] 27 pubs are on streets not yet read, or not yet found on their street.
+- [ ] 33 pubs and 31 other premises were read at low zoom only. Re-read each at high zoom; nothing is raised to 'documented' on a low-zoom reading.
+- [x] 34 other premises found by name at high zoom and raised from 'not yet checked' to 'documented'.
+- [x] Duncannon, 3 Duncannon street, Strand WC2: licensee corrected from the printed page to H & F Frost (the transcription has H & P Frost).
 - [x] Globe Tavern, 37 Bow street WC2: licensee corrected from the printed page to Benjamin Foley (the transcription has Benjamin Roley).
 - [x] Griffin Tavern, 31 Villiers street, Strand WC2: licensee corrected from the printed page to Knowland Brothers (the transcription has Kuowland Brothers).
 - [x] Hercules Pillars, 7 Greek street W1: licensee corrected from the printed page to Mrs Sara Rothstein (the transcription has Mrs Sarah Rothstein).
@@ -278,10 +277,13 @@ Rule constants: 171. Documented 8, not yet checked 150, stand-in 13.
 - [x] Newton Arms, 31 Newton Street, High Holborn WC2: licensee corrected from the printed page to Walter Lewis Carter (the transcription has Walt Lewis Charter).
 - [x] Prince Albert, 5 Upper St Martin's lane WC2: added from the printed page; it is missing from the transcription.
 - [x] Rose & Crown, 119A Charing Cross road WC2: licensee corrected from the printed page to John Battista Pecorini (the transcription has John Battista Peccorini).
+- [x] St Martins, 12 & 13 Duke Street, Adelphi WC2: licensee corrected from the printed page to Mrs Sara Elizabeth Pheasant (the transcription has Mrs Sarah Elizabeth Pheasant).
 - [x] Three Greyhounds, 25 Greek street W1: added from the printed page; it is missing from the transcription.
+- [x] Three Tuns, 83 Chancery Lane WC2: licensee corrected from the printed page to Mrs Madeline Yeomans (the transcription has Mrs Madeleine Yeomans).
 - [x] White Horse, 37 Rupert street W1: added from the printed page; it is missing from the transcription.
 - [ ] Craven Arms, Craven passage, Strand WC2: sign agrees; no number in the pack. The list has 'John Alfred Newman', the page prints 'Jno. Alfd. Newman'.
 - [ ] Freemasons Arms, 81 & 82 Long acre WC2: sign and number agree. The list has 'Modern Inns & Taverns Ltd', the page prints 'Levy & Franks Ltd'.
+- [ ] George, George court, Strand WC2: sign agrees; no number in the pack. The list has 'William George Simmonds', the page prints 'William Geo. Simmonds'.
 - [ ] Kings Head, 264 Strand WC2: number agrees; the street section prints it as Carrs' Restaurant, not under its sign. The list has 'Carrs (London) Ltd', the page prints 'Carrs' (London) Ltd'.
 - [ ] White Bear, 28 Little Newport street WC2: taken to be the same house as the White Bear, 30 Lisle street, Leicester square WC2 (same sign, same licensees, where the two streets meet). An inference; a period map would settle it.
 - [ ] On the printed page (p.134, low zoom) but not in the pack: Bodega, 2 Bedford street, Bodega Co. (The) Lim..
@@ -361,7 +363,7 @@ Gus's decision of 1 December 2026: a pub located within the current map goes in,
 
 ## Where things stand: doors still placed from memory
 
-24 premises could not be placed from the map. In the check of 1 December 2026 (`docs/position_check.md`) such doors were 16 to 162 metres out. Each needs its street read in the printed directory, or a period map.
+20 premises could not be placed from the map. In the check of 1 December 2026 (`docs/position_check.md`) such doors were 16 to 162 metres out. Each needs its street read in the printed directory, or a period map.
 
 - [ ] Dining rooms, Bedfordbury (placeholder) (cafe), Bedfordbury
 - [ ] Dining rooms, Kingsway (placeholder) (cafe), Kingsway
@@ -374,11 +376,7 @@ Gus's decision of 1 December 2026: a pub located within the current map goes in,
 - [ ] Charing Cross Hospital (hospital), Agar Street
 - [ ] Bruce House (London County Council lodging house) (lodging house), Kemble Street
 - [ ] Bush House (office), Aldwych
-- [ ] Bedford (pub), 4 Southampton buildings WC2
-- [ ] George (pub), George court, Strand WC2
 - [ ] Horse & Groom (pub), 25 Whetstone park WC2
-- [ ] Kingsway Tavern (pub), 51 Market street WC2
-- [ ] St Martins (pub), 12 & 13 Duke Street, Adelphi WC2
 - [ ] White Horse (pub), 2 Twining street, Portugal street WC2
 - [ ] Rooms over shops, Drury Lane (placeholder) (rooms), Drury Lane
 - [ ] Rooms, Old Compton Street (placeholder) (rooms), Old Compton Street
@@ -390,18 +388,18 @@ Gus's decision of 1 December 2026: a pub located within the current map goes in,
 
 ## The 1927 street directory
 
-- [ ] Second reading at high zoom of the 74 streets read so far (Bateman street, Bear street, Bedford street, Bedfordbury, Berwick street, Bow street, Brewer street, Broad street, Catherine street, Chandos street, Charing Cross road, Covent garden, Coventry street, Cranbourn street, Craven passage, D'Arblay street, Dean street, Denman place, Denman street, Denmark place, Denmark street, Drury lane, Endell street, Essex street, Floral street, Frith street, Garrick street, Gate street, Gerrard street, Great Queen street, Great St Andrew street, Great Windmill street, Greek street, Houghton street, James street, King William street, King street, Leicester street, Lisle street, Little Earl street, Little Essex street, Little Newport street, Little St Andrew street, Long acre, Macclesfield street, Maiden lane, Mercer street, Milford lane, Neal street, New street, Newton street, Northumberland avenue, Northumberland street, Old Compton street, Rose street, Rupert street, Russell street, Savoy court, Savoy hill, Savoy street, Shaftesbury avenue, St Martin's court, St Martin's lane, St Martin's place, St Martin's street, Strand, Tower street, Trafalgar square, Upper St Martin's lane, Villiers street, Wardour street, Wellington street, Whetstone park, Whitcomb street). They were read once at low zoom, and a zoomed check of one line found two slips in it.
-- [ ] Streets with premises in the pack still to read: 57.
+- [ ] Second reading at high zoom of the 86 streets read so far (Bateman street, Bear street, Bedford street, Bedfordbury, Berwick street, Bow street, Brewer street, Broad street, Buckingham street, Bull inn court, Burleigh street, Carey street, Catherine street, Chancery lane, Chandos street, Charing Cross road, Covent garden, Coventry street, Cranbourn street, Craven passage, D'Arblay street, Dean street, Denman place, Denman street, Denmark place, Denmark street, Drury lane, Duke street, Duncannon street, Endell street, Essex street, Floral street, Frith street, Garrick street, Gate street, George court, Gerrard street, Great Queen street, Great St Andrew street, Great Windmill street, Greek street, Houghton street, James street, King William street, King street, Leicester street, Lisle street, Little Earl street, Little Essex street, Little Newport street, Little St Andrew street, Long acre, Macclesfield street, Maiden lane, Mercer street, Milford lane, Neal street, New street, Newton street, Northumberland avenue, Northumberland street, Old Compton street, Parker street, Portugal street, Rose street, Rupert street, Russell street, Savoy court, Savoy hill, Savoy street, Shaftesbury avenue, Southampton buildings, St Martin's court, St Martin's lane, St Martin's place, St Martin's street, Strand, Tower street, Trafalgar square, Twining street, Upper St Martin's lane, Villiers street, Wardour street, Wellington street, Whetstone park, Whitcomb street). They were read once at low zoom, and a zoomed check of one line found two slips in it.
+- [ ] Streets with premises in the pack still to read: 45.
 - [ ] The publicans are now the licensees the transcribed pub list names, where it names a person. Their names are as transcribed, slips included (one reads 'Mary Eklizh'); check each against the printed page.
 - [ ] A person named at more than one house is taken to be one person if first name and surname match (William H. and William Henry Hislop). That is an assumption.
-- [x] 684 shops, trades and eating places read at high zoom are now premises on the map (`python tools/directory_premises.py`); 468 are kept by the person the page names.
+- [x] 711 shops, trades and eating places read at high zoom are now premises on the map (`python tools/directory_premises.py`); 485 are kept by the person the page names.
 - [ ] Each was read once. A second reading of every name and number is still owed.
 - [ ] A keeper's forenames are written out from the directory's abbreviations (Thos. as Thomas, Hy. as Henry). That is a reading of the page's shorthand, not something it prints in full.
 - [ ] That a named occupier kept the place in person, with one assistant (or a cook and a waitress), is a guess, as are their hours and wages. A person named at two addresses keeps only one of them here.
 - [ ] Every costumier, tailor, furrier and the like that the page lists is made a shop with a door on the street. Where several are printed at one number (Wardour street, Gerrard street) many will have been workrooms upstairs. The page does not say which.
 - [ ] Sides the page does not print, taken from where the courts or a known building lie today (inference): Macclesfield street, Floral street, Gate street, Essex street, Houghton street (unsure which side is which) and King William street. Each street's own note says what the inference rests on.
 - [ ] Chinese Restaurants Ltd, printed at 30 Wardour street and at 26 Gerrard street, is taken to be one corner house.
-- [ ] 190 entries read only at low zoom, and 204 of other kinds (offices, agents, clubs, dentists, makers without a shop front) or without a usable number, are recorded but are not yet places or people.
+- [ ] 191 entries read only at low zoom, and 227 of other kinds (offices, agents, clubs, dentists, makers without a shop front) or without a usable number, are recorded but are not yet places or people.
 - [ ] Three invented dining rooms (Drury Lane, Seven Dials, Covent Garden) were retired because real eating places now stand on those streets. Five invented ones remain (Strand, Bedfordbury, Kingsway, Old Compton Street, St Giles).
 - [ ] Very large buildings without a number (Somerset House, the churches, Charing Cross Station) are placed only roughly by the directory; the method was 13 to 160 metres out for them.
 - [ ] Whetstone Park: the courts it marks are gone, so the direction of its listing is unknown.

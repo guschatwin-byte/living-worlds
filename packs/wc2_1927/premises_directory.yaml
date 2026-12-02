@@ -480,6 +480,54 @@
   - documented
   - po-directory-1927-streets
   - {printed_page: 162, trade: dairy}
+- - Marshall's Dairies Ltd
+  - small_shop
+  - 3 Buckingham street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 171, trade: dairy}
+- - John Dupraz, refreshment rooms
+  - dining_rooms
+  - 4 Buckingham street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: John Dupraz, occupier_printed: Dupraz Jn., printed_page: 171, trade: refreshment rooms}
+- - William Gaynor, bootmaker
+  - small_shop
+  - 4 Buckingham street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: William Gaynor, occupier_printed: Gaynor Wm., printed_page: 171, trade: bootmaker}
+- - Frederick Charles Brereton, dining rooms
+  - dining_rooms
+  - 23 Buckingham street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Frederick Charles Brereton, occupier_printed: Brereton Frederick Charles, printed_page: 171, trade: dining rooms}
+- - Page R. (Hampton) Ltd, florist
+  - small_shop
+  - 11 Burleigh street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Page R. (Hampton) Ltd, printed_page: 173, trade: florist}
+- - Mrs Millicent Mewes, dining rooms
+  - dining_rooms
+  - 13 Burleigh street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Mrs Millicent Mewes, occupier_printed: Mewes Mrs. Millicent, printed_page: 173, trade: dining rooms}
+- - Lyons J. & Co. Lim.
+  - dining_rooms
+  - 51 & 52 Carey street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 188, trade: cafe}
+- - Watkins William Augustus (exors. of)
+  - small_shop
+  - 51 & 52 Carey street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 188, trade: watchmaker}
 - - Terroni & Croci, confectioner
   - small_shop
   - 1 Catherine street
@@ -516,6 +564,42 @@
   - documented
   - po-directory-1927-streets
   - {licensee: Giuseppe Croci, occupier_printed: Croci Giuseppe, printed_page: 193, trade: confectioner}
+- - Miss Lilian Parsons, confectioner
+  - small_shop
+  - 32 Chancery lane
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Miss Lilian Parsons, occupier_printed: Parsons Miss Lilian, printed_page: 196, trade: confectioner}
+- - Salmon & Gluckstein Ltd
+  - small_shop
+  - 36 Chancery lane
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 196, trade: tobacconist}
+- - Frank Routolo, confectioner
+  - small_shop
+  - 37 Chancery lane
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Frank Routolo, occupier_printed: Routolo Frank, printed_page: 196, trade: confectioner}
+- - Frederick William Green, tailor
+  - small_shop
+  - 76 Chancery lane
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Frederick William Green, occupier_printed: Green Frederick William, printed_page: 196, trade: tailor}
+- - Kardomah Café
+  - dining_rooms
+  - 76 Chancery lane
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 196, trade: cafe}
+- - John Edward Smith, restaurant
+  - dining_rooms
+  - 79 Chancery lane
+  - documented
+  - po-directory-1927-streets
+  - {licensee: John Edward Smith, occupier_printed: Smith John Edward, printed_page: 196, trade: restaurant}
 - - Belloni G. & Co. Ltd, wine merchant
   - small_shop
   - 81 Charing Cross road
@@ -1014,6 +1098,42 @@
   - documented
   - po-directory-1927-streets
   - {licensee: Angelo Pini, occupier_printed: Pini Angelo, printed_page: 257, trade: confectioner}
+- - Kimber & Wait, wine merchant
+  - small_shop
+  - 3A Duke street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Kimber & Wait, printed_page: 258, trade: wine merchant}
+- - Philip Scammell, tobacconist
+  - small_shop
+  - 10 Duke street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Philip Scammell, occupier_printed: Scammell Philip, printed_page: 258, trade: tobacconist}
+- - Mrs Jane Green, tailor
+  - small_shop
+  - 14 Duke street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Mrs Jane Green, occupier_printed: Green Mrs. Jane, printed_page: 258, trade: tailor}
+- - Bernard Rees, fruiterer
+  - small_shop
+  - 4B Duncannon street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Bernard Rees, occupier_printed: Rees Bernard, printed_page: 260, trade: fruiterer}
+- - Page & Sandeman, wine merchant
+  - small_shop
+  - 6 Duncannon street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Page & Sandeman, printed_page: 260, trade: wine merchant}
+- - Hill & Millard Lim., trunk maker
+  - small_shop
+  - 7 Duncannon street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Hill & Millard Lim., printed_page: 260, trade: trunk maker}
 - - Pask, Cornish & Smart, fruit salesman
   - small_shop
   - 1 Endell street
@@ -1554,6 +1674,24 @@
   - documented
   - po-directory-1927-streets
   - {licensee: James Chapman, occupier_printed: Chapman Jas., printed_page: 306, trade: refreshment rooms}
+- - Charles Joseph Faulkner, chandlers shop
+  - small_shop
+  - 1 George court
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Charles Joseph Faulkner, occupier_printed: Faulkner Chas. Jsph., printed_page: 306, trade: chandlers shop}
+- - George Thomas Head, fishmonger
+  - small_shop
+  - 1 George court
+  - documented
+  - po-directory-1927-streets
+  - {licensee: George Thomas Head, occupier_printed: Head George Thos., printed_page: 306, trade: fishmonger}
+- - John Walter Edwards, greengrocer
+  - small_shop
+  - 2 George court
+  - documented
+  - po-directory-1927-streets
+  - {licensee: John Walter Edwards, occupier_printed: Edwards Jn. Walt., printed_page: 306, trade: greengrocer}
 - - Dugdale & Adams Ltd, baker
   - small_shop
   - 3 Gerrard street
@@ -3174,6 +3312,24 @@
   - documented
   - po-directory-1927-streets
   - {printed_page: 501, trade: cafe}
+- - John Mansell Pockett, dining rooms
+  - dining_rooms
+  - 2 & 3 Portugal street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: John Mansell Pockett, occupier_printed: Pockett John Mansell, printed_page: 535, trade: dining rooms}
+- - Miss Maud Adams, tea rooms
+  - dining_rooms
+  - 17 Portugal street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Miss Maud Adams, occupier_printed: Adams Miss Maud, printed_page: 535, trade: tea rooms}
+- - Miss Gladys Jones, tea rooms
+  - dining_rooms
+  - 25 Portugal street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Miss Gladys Jones, occupier_printed: Jones Miss Gladys, printed_page: 535, trade: tea rooms}
 - - Joe Fresco, fruit salesman
   - small_shop
   - 25 Rose street
@@ -3294,6 +3450,12 @@
   - documented
   - po-directory-1927-streets
   - {licensee: George Alfred Link, occupier_printed: Link Geo. Alfred, printed_page: 571, trade: fruit salesman}
+- - Southampton Restaurant
+  - dining_rooms
+  - 21 Southampton buildings
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 603, trade: restaurant}
 - - J. Lyons & Co. Ltd
   - dining_rooms
   - 30 St Martin's lane

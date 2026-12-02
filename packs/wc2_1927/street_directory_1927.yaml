@@ -2161,3 +2161,213 @@
     - {number: "9", kind: bank, name: Standard Bank of South Africa Ltd, checked: "zoomed"}
     - {after: "9", kind: institution, name: "S.P.C.K. House", note: "Society for Promoting Christian Knowledge", side: west, checked: "zoomed"}
     - {after: ">Great Scotland yard", kind: hotel, name: "Métropole Hôtel", pack_name: Hotel Metropole, side: west, checked: "zoomed"}
+- street: Portugal street
+  printed_page: 535
+  from: Kingsway
+  to: Serle street
+  note: "printed as Portugal street, Kingsway, W.C.2, from 20 Kingsway to Serle street. Numbers run east along the south side and back along the north, which runs on to p.536. H.M. Land Registry stands unnumbered at the head of the north side and St. Clement Danes Parish House at its end. A firm's tea rooms at no. 1 were not written down because the firm's name could not be read with confidence; law stationers and offices were read but mostly not written down"
+  sides:
+    - side: south
+      starts_at: from
+      runs: ["1-4", ">Clare market", "5-5", ">Clements lane", "6-7", ">Carey street", "8-17"]
+    - side: north
+      starts_at: to
+      runs: ["@H.M. Land Registry", "24-26", ">Portsmouth street", "28-31", ">Twining street", "@St. Clement Danes Parish House"]
+  premises:
+    - {number: "2 & 3", kind: dining_rooms, occupier: "Pockett John Mansell", checked: "zoomed"}
+    - {number: "5", kind: office, name: "Newspaper Buildings", note: "St. Clements Press Ltd and Financial Times Ltd", checked: "zoomed"}
+    - {number: "6", kind: publisher, occupier: "Bell G. & Sons Ltd", checked: "zoomed"}
+    - {after: "7", kind: newsagent, name: "Smith W. H. & Son", note: "printed under Strand House, newsagents; their head office", side: south, checked: "zoomed"}
+    - {number: "17", kind: tea_rooms, occupier: "Adams Miss Maud", checked: "zoomed"}
+    - {before: "24", kind: office, name: "H.M. Land Registry", side: north, checked: "zoomed"}
+    - {number: "25", kind: tea_rooms, occupier: "Jones Miss Gladys", checked: "zoomed"}
+    - {number: "28", kind: pub, name: George IV, occupier: "Thomas Saml. Johns", checked: "zoomed"}
+- street: Buckingham street
+  printed_page: 171
+  from: Strand
+  to: Victoria embankment
+  note: "printed as Buckingham street, W.C.2, from 37 Strand. Numbers run down the west side from the Strand past York place and Duke street, and back up the east side. Only the head of the west side and the Duke street corner of the east side were read at high zoom; nearly every number between is chambers and offices. The east side's last entries (a hairdresser at 25, a butcher at 27, York place and the Buckingham Hotel at 28) were seen at low zoom only. Today's map carries the name Buckingham Street only south of John Adam Street, so the head of the street (nos. 2 to 4 and 28, between the Strand and York place) is placed at that corner, perhaps 50 metres too far south"
+  sides:
+    - side: west
+      starts_at: from
+      runs: ["2-4", ">York place", ">Duke street", "6-11"]
+    - side: east
+      starts_at: to
+      runs: ["12-22", ">Duke street", "23-27", ">York place", "28-28"]
+  premises:
+    - {number: "2", kind: pub, name: Prince's Head, occupier: "Whithair Bros. Ltd", checked: "zoomed"}
+    - {number: "3", kind: dairy, name: "Marshall's Dairies Ltd", checked: "zoomed"}
+    - {number: "4", kind: refreshment_rooms, occupier: "Dupraz Jn.", checked: "zoomed"}
+    - {number: "4", kind: bootmaker, occupier: "Gaynor Wm.", note: "boot & shoe maker", checked: "zoomed"}
+    - {number: "23", kind: dining_rooms, occupier: "Brereton Frederick Charles", checked: "zoomed"}
+    - {number: "28", kind: hotel, name: Buckingham Hotel, checked: "low zoom"}
+- street: Duke street
+  printed_page: 258
+  from: Villiers street
+  to: John street
+  ends_at: York buildings
+  note: "printed as Duke st. Adelphi, W.C.2, from 29 Villiers street to 14 John street; today the west part of John Adam Street. Numbers run east along the south side to York buildings and back along the north, which ends with Charing Cross Chambers after Buckingham street. Offices were read but mostly not written down"
+  sides:
+    - side: south
+      starts_at: from
+      runs: ["2-3", ">Buckingham street", "4-6", ">York buildings"]
+    - side: north
+      starts_at: to
+      runs: ["7-14", ">Buckingham street", "@Charing Cross Chambers"]
+  premises:
+    - {number: "3A", kind: wine_merchant, occupier: "Kimber & Wait", checked: "zoomed"}
+    - {number: "5 & 6", kind: office, name: "Horse & Hound Newspaper Office", checked: "zoomed"}
+    - {number: "8", kind: fine_art_dealer, occupier: "Furst Herbert", checked: "zoomed"}
+    - {number: "10", kind: tobacconist, occupier: "Scammell Philip", checked: "zoomed"}
+    - {number: "12 & 13", kind: pub, name: St. Martin's, occupier: "Mrs. Sara Elizabeth Pheasant", checked: "zoomed"}
+    - {number: "14", kind: tailor, occupier: "Green Mrs. Jane", checked: "zoomed"}
+- street: Bull inn court
+  printed_page: 172
+  from: Strand
+  to: Maiden lane
+  note: "printed as Bull inn court, W.C.2, from 407 Strand. One entry only"
+  sides:
+    - side: unstated
+      starts_at: from
+      runs: ["1-2"]
+  premises:
+    - {number: "1 & 2", kind: pub, name: Nell Gwynne tav., pack_name: Nell Gwynne Tavern, occupier: "Owen Ward", checked: "zoomed"}
+- street: Duncannon street
+  printed_page: 260
+  from: Strand
+  to: St Martin's place
+  note: "printed as Duncannon st., W.C.2, from 449 Strand. One run of numbers, 3 to 7, with no sides or cross streets printed"
+  sides:
+    - side: unstated
+      starts_at: from
+      runs: ["3-7"]
+  premises:
+    - {number: "3", kind: pub, name: Duncannon, occupier: "H. & F. Frost", checked: "zoomed"}
+    - {number: "4A", kind: numismatist, occupier: "Baldwin A. H. & Sons Ltd", checked: "zoomed"}
+    - {number: "4B", kind: fruiterer, occupier: "Rees Bernard", checked: "zoomed"}
+    - {number: "4 & 5", kind: manufacturer, occupier: "Wippell J. & Co. Limited", note: "church furniture manufacturers", checked: "zoomed"}
+    - {number: "6", kind: wine_merchant, occupier: "Page & Sandeman", checked: "zoomed"}
+    - {number: "7", kind: trunk_maker, occupier: "Hill & Millard Lim.", note: "bag makers", checked: "zoomed"}
+- street: Burleigh street
+  printed_page: 173
+  from: Strand
+  to: Tavistock street
+  note: "printed as Burleigh street, W.C.2, from 359 Strand. Odd numbers on the west side and even on the east, both from the Strand; Exeter street crosses. The Strand Palace hotel is printed at 3, 5 & 7"
+  sides:
+    - side: west
+      parity: odd
+      starts_at: from
+      runs: ["1-7", ">Exeter street", "9-13"]
+    - side: east
+      parity: even
+      starts_at: from
+      runs: [">Exeter street", "12-14"]
+  premises:
+    - {number: "1 & 3", kind: pub, name: Exeter Arms, occupier: "John Levy", checked: "zoomed"}
+    - {number: "3 to 7", kind: hotel, name: Strand Palace hotel, note: "printed as 3, 5 & 7", checked: "zoomed"}
+    - {number: "9", kind: horticultural_sundriesman, occupier: "Blackburn Joshua John & Co.", checked: "zoomed"}
+    - {number: "11", kind: florist, occupier: "Page R. (Hampton) Ltd", note: "wholesale florists", checked: "zoomed"}
+    - {number: "13", kind: dining_rooms, occupier: "Mewes Mrs. Millicent", checked: "zoomed"}
+- street: George court
+  printed_page: 306
+  from: Strand
+  to: Duke street
+  note: "printed as George ct., W.C.2, from 50 Strand. Four entries, with no sides: two at no. 1, one at no. 2, and the George public house with no number"
+  sides:
+    - side: unstated
+      starts_at: from
+      runs: ["1-2", "@George"]
+  premises:
+    - {number: "1", kind: fishmonger, occupier: "Head George Thos.", checked: "zoomed"}
+    - {number: "1", kind: chandlers_shop, occupier: "Faulkner Chas. Jsph.", checked: "zoomed"}
+    - {number: "2", kind: greengrocer, occupier: "Edwards Jn. Walt.", checked: "zoomed"}
+    - {after: "2", kind: pub, name: George, occupier: "William Geo. Simmonds", checked: "zoomed"}
+- street: Southampton buildings
+  printed_page: 603
+  from: High Holborn
+  to: Chancery lane
+  note: "printed as Southampton buildings, W.C.2, from 52 Chancery lane & 318 High Holborn. No sides are printed: nos. 4 to 21 run to 'here is Chancery lane', then nos. 24 to 46 come back past the gate to Staple inn (the listing runs on to p.604). Patent agents and offices were read but mostly not written down"
+  sides:
+    - side: unstated
+      starts_at: from
+      runs: ["4-21", ">Chancery lane"]
+    - side: unstated
+      starts_at: to
+      runs: ["24-46"]
+  premises:
+    - {number: "4", kind: pub, name: Bedford, occupier: "Victuallers Ltd", note: "printed as The Bedford", checked: "zoomed"}
+    - {number: "5", kind: hotel, occupier: "Lewis Mrs. J. N.", note: "private hotel", checked: "zoomed"}
+    - {number: "21", kind: restaurant, name: Southampton Restaurant, checked: "zoomed"}
+    - {number: "25", kind: office, name: "Patent Office", note: "with its public library", checked: "zoomed"}
+    - {number: "29", kind: bank, name: Westminster Bank Ltd, checked: "zoomed"}
+- street: Carey street
+  printed_page: 188
+  from: Chancery lane
+  to: Portugal street
+  note: "printed as Carey street, Lincoln's inn, W.C.2, between 95 & 100 Chancery lane. The south side runs west from Chancery lane past Bell yard, the Royal Courts of Justice (Carey street entrances) and Bankruptcy Buildings to Portugal street; the north side comes back from no. 38 past New Court, Serle street, Lincoln's inn archway and Star yard, and runs on to p.189. The chambers of New Court and Union Bank Chambers were not written down"
+  sides:
+    - side: south
+      starts_at: from
+      runs: [">Bell yard", "@Royal Courts of Justice", "@Bankruptcy Buildings", ">Grange court", ">Portugal street"]
+    - side: north
+      starts_at: to
+      runs: ["38-40", "@New Court", ">Serle street", "51-57", ">Lincoln's inn archway", "58-60", ">Star yard", "61-61"]
+  premises:
+    - {after: ">Bell yard", kind: court, name: Royal Courts of Justice, note: "Carey street entrances", side: south, checked: "zoomed"}
+    - {after: ">Bell yard", kind: office, name: Bankruptcy Buildings, side: south, checked: "zoomed"}
+    - {number: "40", kind: bank, name: National Provincial Bank Ltd, note: "Lincoln's inn branch", checked: "zoomed"}
+    - {number: "51 & 52", kind: cafe, name: "Lyons J. & Co. Lim.", checked: "zoomed"}
+    - {number: "51 & 52", kind: watchmaker, name: "Watkins William Augustus (exors. of)", checked: "zoomed"}
+    - {number: "53 & 54", kind: pub, name: Seven Stars, occupier: "Robert King", checked: "zoomed"}
+    - {number: "56", kind: silversmith, occupier: "Woodhouse Albert", checked: "zoomed"}
+    - {after: "57", kind: bookseller, name: "Wildy & Sons", note: "law booksellers, Lincoln's inn archway", side: north, checked: "zoomed"}
+- street: Chancery lane
+  printed_page: 196
+  from: Fleet street
+  to: High Holborn
+  ends_at: High Holborn
+  note: "printed as Chancery lane, W.C.2, from 193 Fleet st. to 310 High Holborn, over pp.196 to 198. Numbers run up the east side from Fleet street (1 to 73) and back down the west (74 to 126). Almost every number is chambers full of solicitors, patent agents and law stationers. Only the stretches round the two public houses were read at high zoom (nos. 31 to 40 on the east side, 74 to 84 on the west); the order of the other corners was taken from the page at low zoom, so it is good enough to place doors but nothing else from those stretches is written down. The map's east edge cuts the lane's south end, towards Fleet street"
+  sides:
+    - side: east
+      starts_at: from
+      runs: ["1-32", ">Breams buildings", "33-34", ">Rolls passage", "35-38", ">Cursitor street", "40-47", ">Quality court", "48-52", ">Southampton buildings", "53-73"]
+    - side: west
+      starts_at: to
+      runs: ["74-76", ">Lincoln's inn gateway", "77-78", ">Bishop's court", "79-83", ">Chichester rents", "84-99", ">Carey street", "100-120", ">Crown court", "122-126"]
+  premises:
+    - {number: "32", kind: confectioner, occupier: "Parsons Miss Lilian", checked: "zoomed"}
+    - {number: "35", kind: pub, name: Blue Anchor, occupier: "Levy & Franks Ltd", checked: "zoomed"}
+    - {number: "36", kind: tobacconist, name: "Salmon & Gluckstein Ltd", checked: "zoomed"}
+    - {number: "37", kind: confectioner, occupier: "Routolo Frank", checked: "zoomed"}
+    - {number: "76", kind: tailor, occupier: "Green Frederick William", checked: "zoomed"}
+    - {number: "76", kind: cafe, name: Kardomah Café, checked: "zoomed"}
+    - {number: "78", kind: post_office, name: "Post, Money Order & Telegraph Office & Savings Bank", checked: "zoomed"}
+    - {number: "79", kind: restaurant, occupier: "Smith John Edward", checked: "zoomed"}
+    - {number: "83", kind: pub, name: Three Tuns, occupier: "Mrs. Madeline Yeomans", checked: "zoomed"}
+    - {number: "84", kind: stores, name: "Aërated Bread Co. Ltd", note: "no trade printed", checked: "zoomed"}
+- street: Twining street
+  printed_page: 642
+  from: Portugal street
+  placing: false
+  note: "printed as Twining street, W.C.2, from Portugal st. One entry only. The street is not on today's map; the Portugal street page (p.536) prints its opening on the north side of Portugal street, between King's Chambers (nos. 29 & 31) and St. Clement Danes Parish House, that is between Portsmouth street and Kingsway"
+  premises:
+    - {number: "2", kind: pub, name: White Horse, occupier: "Walter Edwd. Malt", checked: "zoomed"}
+- street: Parker street
+  printed_page: 519
+  from: Drury lane
+  to: Kingsway
+  note: "printed as Parker street, W.C.2, from 161 Drury lane to Kingsway. Odd numbers on the north side, even on the south, both from Drury lane; the listing runs on to p.520. Only the Kingsway end of the north side, from nos. 39 & 41, and the south side were read at high zoom; the first column of the north side (nos. 1 to 37) was seen at low zoom and nothing from it is written down"
+  sides:
+    - side: north
+      parity: odd
+      starts_at: from
+      runs: ["1-41", ">Newton street", "43-51"]
+    - side: south
+      parity: even
+      starts_at: from
+      runs: ["8-50"]
+  premises:
+    - {number: "39 & 41", kind: publisher, occupier: "Pitman Sir Isaac & Sons Ltd", checked: "zoomed"}
+    - {number: "39 & 41", kind: publisher, occupier: "Harrap Geo. G. & Co. Ltd", checked: "zoomed"}
+    - {number: "45 & 47", kind: auctioneer, occupier: "Bullock John F. & Hawkins", checked: "zoomed"}
+    - {number: "51", kind: pub, name: Kingsway tavern, occupier: "Pioneer Catering Co. Ltd", checked: "zoomed"}

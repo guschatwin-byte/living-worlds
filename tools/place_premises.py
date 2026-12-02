@@ -274,8 +274,12 @@ def main() -> int:
             known = exact or same
             agree_dir.append((name, round(osm.metres(known[0], known[1], printed[0], printed[1])), known[2]))
 
-        if printed and ptype in FROM_THE_DIRECTORY:
+        rough = bool(printed) and "so this is rough" in printed[2]
+        if printed and ptype in FROM_THE_DIRECTORY and not (rough and exact):
             la, lo, ev, method = *printed, "1927 directory"       # read from the page: today's house numbers are not consulted
+        elif ptype in FROM_THE_DIRECTORY and exact:
+            # the page can only place this door roughly, and today's map has the same number on a street that kept its numbers
+            la, lo, ev, method = exact[0], exact[1], exact[2] + "; the printed page is rough here", "house number"
         elif same:
             la, lo, ev, method = *same, same_method
         elif exact:

@@ -124,7 +124,10 @@ def test_people_are_complete_and_real_ones_are_marked(built):
                          "Mrs Sara Rothstein": "7 Greek street W1",
                          "Mrs Emilie Rebecca Ramm": "11 Macclesfield street, Soho W1",
                          "Alfred Ewart Hale": "17 Mercer street, Long acre WC2",
-                         "Walter Lewis Carter": "31 Newton Street, High Holborn WC2"}
+                         "Walter Lewis Carter": "31 Newton Street, High Holborn WC2",
+                         "H Frost": "3 Duncannon street, Strand WC2",
+                         "Mrs Madeline Yeomans": "83 Chancery Lane WC2",
+                         "Mrs Sara Elizabeth Pheasant": "12 & 13 Duke Street, Adelphi WC2"}
     assert len({a.name.lower() for a in real}) == len(real)       # one real person, one house
     assert sum(1 for a in real if a.name.endswith("Hislop")) == 1  # named at three houses, kept as one man
     knight = next(a for a in real if a.name == "William Cecil Knight")
@@ -314,9 +317,15 @@ def test_shops_and_eating_places_come_from_the_printed_page(built):
     store, world, eng = built
     made = [p for p in world.premises.values() if p.type in ("small_shop", "dining_rooms")]
     assert len(made) >= 150
+    by_map = 0
     for p in made:                                                # read from the page, placed from the page
         assert (p.grade, p.source) == ("documented", "po-directory-1927-streets")
-        assert p.attrs["position_method"] == "1927 directory" and p.attrs["trade"] and p.attrs["printed_page"]
+        assert p.attrs["trade"] and p.attrs["printed_page"]
+        if p.attrs["position_method"] != "1927 directory":        # unless the page can only place the door roughly
+            assert p.attrs["position_method"] == "house number"   # and today's map has the same number
+            assert "the printed page is rough here" in p.attrs["position_evidence"]
+            by_map += 1
+    assert by_map < len(made) / 10
     by_address = {p.address: p for p in made}
     pie = by_address["14 Little Earl street"]                     # p.427: "14 Nutley Thomas, eel pie house"
     assert pie.type == "dining_rooms" and pie.attrs["trade"] == "eel pie house" and pie.attrs["licensee"] == "Thomas Nutley"
