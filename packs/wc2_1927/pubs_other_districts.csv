@@ -1,63 +1,66 @@
 name|address|licensee|district|result
-Irish House|8 Shaftesbury avenue EC4|Owen Ward|EC4|inside the map: 1927 directory (1927 directory p.592: south side, between the street's end and Great Windmill street)
-Rayners|45 Haymarket SW1|Patrick & McGregor Ltd|SW1|inside the map: house number (OSM node 595301296: no. 45)
-Union Arms|36 Panton street SW1|Patrick & McGregor Ltd|SW1|inside the map: house number (OSM node 670648653: no. 36)
-Carlisle Arms|2 Bateman street, Soho W1|John Carminati|W1|inside the map: house number (OSM way 279570939: no. 2)
-Dog & Duck|18 Bateman street, Soho W1|Thomas Henry Stanton|W1|inside the map: same place today (OSM node 14178896030: The Dog and Duck)
-City of London|104 Berwick street, Soho W1|Mrs Harriet Vesco|W1|inside the map: house number (OSM node 9598106773: no. 104)
-Three Doves|23 & 24 Berwick street, Soho W1|Leopold Cline|W1|inside the map: house number (OSM node 14178877189: no. 23)
-Crown|14 Brewer street, Golden square W1|Thomas William Morris|W1|inside the map: house number (OSM node 2905981401: no. 14)
-Fox & Grapes|49 Brewer street W1|Joseph Woolf|W1|inside the map: house number (OSM node 466926204: no. 49)
-Glasshouse Stores|45 Brewer street W1|Mrs Kate Wilburn|W1|inside the map: same place today (OSM node 12988179261: Glasshouse Stores Pub)
-Britannia|8 D'Arblay street, Soho W1|Reuben Rosenthal|W1|inside the map: house number (OSM way 477053979: no. 8)
-George|1 D'Arblay street, Soho W1|Mrs Bessie Larholt|W1|inside the map: same place today (OSM way 275127241: The George)
-Crown & Two Chairmen|32 Dean street, Soho W1|Frederick John Tully|W1|inside the map: same place today (OSM node 14178896035: The Crown & Two Chairmen)
-Golden Lion|51 Dean street W1|Samuel Moore|W1|inside the map: same place today (OSM way 559103590: Golden Lion)
-Highlander|89 Dean street, Soho W1|Mrs Maude B Galloway|W1|inside the map: house number (OSM node 14178896008: no. 89)
-York Minster|49 Dean Street W1|Victor Berlemont|W1|inside the map: house number (OSM way 280985110: no. 49)
-Devonshire Arms|17 Denman street W1|Levy & Franks Ltd|W1|inside the map: house number (OSM way 153661827: no. 17)
-Queens Head|16 Denman Street W1|Philip John Kemp|W1|inside the map: same place today (OSM way 572506209: The Queen's Head)
-Kings Head|48 Gerrard street, Soho W1|Edwin Bear|W1|inside the map: house number (OSM node 13550924167: no. 48)
-Duke of Argyll|26 Great Windmill street W1 & 19 Little Pulteney street W1|John McGregor Fraser|W1|inside the map: same place today (OSM node 12988179262: Duke of Argyll)
-Lyric tavern|37 Great Windmill street W1|Louis Smurthwaite|W1|inside the map: same place today (OSM way 249343304: The Lyric)
-St James Tavern|45 & 46 Great Windmill Street W1|Carr's (London) Ltd|W1|inside the map: same place today (OSM way 572503114: St James Tavern)
-Coach & Horses|29 Greek street, Soho W1|Alfred Jesse Piper|W1|inside the map: same place today (OSM way 279533213: The Coach and Horses)
-George & Dragon|22 Greek street, Soho W1|Hyman Steinberg|W1|inside the map: house number (OSM way 279322558: no. 22)
-Hercules Pillar|7 Greek street W1|Mrs Sarah Rothstein|W1|inside the map: house number (OSM way 279088481: no. 7)
-Bricklayers Arms|31 Gresse street, Rathbone place W1|Frederick Francis Hoatson|W1|inside the map: same place today (OSM node 12045676386: Bricklayers Arms)
-Lion Tap|16 Ingestre place, Golden square W1|John & Miss Elizabeth Worsterr|W1|inside the map: house number (OSM way 273720743: no. 16)
-Macclesfield|11 Macclesfield street, Soho W1|Mrs Emily Rebecca Ramm|W1|inside the map: house number (OSM node 14278232102: no. 11)
-Blue Posts|81 Newman street W1|Lewis Canter|W1|inside the map: same place today (OSM way 97209483: The Blue Posts)
-Admiral Duncan|54 Old Compton street W1|Morris Moore|W1|inside the map: same place today (OSM node 14178896054: Admiral Duncan)
-Coach & Horses|2 Old Compton street W1|Mrs Clara Bucknell|W1|inside the map: same place today (OSM way 157771389: The Coach & Horses)
-Helvetia Hotel|23 & 25 Old Compton street W1|Mrs F M De Hem|W1|inside the map: house number (OSM node 10968314400: no. 23)
-Canadian|127 Oxford street W1|Henry Finch Ltd|W1|inside the map: house number (OSM node 384759679: no. 127)
-Old Queens Head|61 Oxford street W1|Pioneer Catering Co Ltd|W1|inside the map: house number (OSM node 3516408387: no. 61)
-Shamrock|53 Oxford Street W1|Gerald Mooney|W1|inside the map: house number (OSM node 382400807: no. 53)
-Tottenham|6 Oxford street W1|William James Pettitt|W1|inside the map: house number (OSM way 425013598: no. 6)
-Marquis of Granby|38 Percy street W1|Alfred Abrahams|W1|inside the map: same place today (OSM way 226909129: Marquis of Granby)
-Black Horse|6 Rathbone place W1|Frederick & Mrs Ida Kagi|W1|inside the map: same place today (OSM way 244772119: Black Horse)
-Wheatsheaf|25 Rathbone Place W1|Joseph L Taylor|W1|inside the map: house number (OSM way 135117851: no. 25)
-Blue Post|14 Rupert street W1|Edwin Gordon Chasemore|W1|inside the map: house number (OSM node 11926973569: no. 14)
-Cock Tavern|134 Shaftesbury avenue W1|Sydney James Ingram|W1|inside the map: 1927 directory (1927 directory p.592: south side, between Gerrard place and Charing cross road)
-George & Dragon|64 Shaftesbury avenue W1|Levy & Franks|W1|inside the map: house number (OSM node 3026731033: no. 64)
-Shaftesbury Tavern|93 Shaftesbury Avenue W1|Henry Cole|W1|inside the map: 1927 directory (1927 directory p.592: north side, between Frith street and Greek street)
-Coronet|9 & 10 Soho street, Soho square W1|Patrick & McGregor Ltd|W1|inside the map: house number (OSM way 565414915: no. 9)
-Black Horse|19 Tottenham Court road W1|Abraham Rose|W1|inside the map: house number (OSM node 699779222: no. 19)
-Blue Posts|6 Tottenham court road W1|Clifton Barritt|W1|inside the map: house number (OSM way 425013541: no. 6)
-Duke of Wellington|77 Wardour street W1 & 2 Upper Rupert street W1|John Sidney Murton|W1|inside the map: same place today (OSM way 157779556: Duke of Wellington)
-Ship|116 Wardour street W1|Arthur Joseph Matthews|W1|inside the map: same place today (OSM node 14178896047: The Ship)
-Two Chairmen|111 Wardour street W1|Mrs Emily Sands|W1|inside the map: house number (OSM way 117623606: no. 111)
-Museum Tavern|49 Great Russell street WC1|Harry A Lloyd|WC1|inside the map: same place today (OSM way 553157392: Museum Tavern)
-Old Holborn Bars|333 High Holborn WC1|Henry Finch Ltd|WC1|inside the map: house number (OSM way 421386547: no. 333)
-Old Red Lion|72 High Holborn WC1|Frank Jacobs|WC1|inside the map: same place today (OSM way 191317959: The Old Red Lion)
-Princess Louise|208 & 209 High Holborn WC1|Harry Alec Couchman|WC1|inside the map: same place today (OSM way 97237916: Princess Louise)
-Royal Connaught|262 High Holborn WC1|Patrick & McGregor Ltd|WC1|inside the map: house number (OSM node 10822472804: no. 262)
-White Horse|100 High Holborn WC1|Lyndale Oswald Guillaume|WC1|inside the map: house number (OSM node 338507313: no. 100)
-Windsor Castle|152 High Holborn WC1|Albert George Devonald|WC1|inside the map: house number (OSM way 157748198: no. 152)
-Plough Tavern|27 Museum street WC1|E Dagnall|WC1|inside the map: same place today (OSM way 553157400: The Plough)
-Old Crown|33 New Oxford street WC1|Mrs Rebecca Smith|WC1|inside the map: same place today (OSM way 157757561: The Old Crown Pub)
-Oxford & Cambridge|2 New Oxford street WC1|Ernest Victor Tomalin|WC1|inside the map: house number (OSM node 6652243316: no. 2)
+Irish House|8 Shaftesbury avenue EC4|Owen Ward|EC4|inside the map: in the pack
+Rayners|45 Haymarket SW1|Patrick & McGregor Ltd|SW1|inside the map: in the pack
+Union Arms|36 Panton street SW1|Patrick & McGregor Ltd|SW1|inside the map: in the pack
+Carlisle Arms|2 Bateman street, Soho W1|John Carminati|W1|inside the map: in the pack
+Dog & Duck|18 Bateman street, Soho W1|Thomas Henry Stanton|W1|inside the map: in the pack
+City of London|104 Berwick street, Soho W1|Mrs Harriet Vesco|W1|inside the map: in the pack
+Three Doves|23 & 24 Berwick street, Soho W1|Leopold Cline|W1|inside the map: in the pack
+Crown|14 Brewer street, Golden square W1|Thomas William Morris|W1|inside the map: in the pack
+Fox & Grapes|49 Brewer street W1|Joseph Woolf|W1|inside the map: in the pack
+Glasshouse Stores|45 Brewer street W1|Mrs Kate Wilburn|W1|inside the map: in the pack
+Britannia|8 D'Arblay street, Soho W1|Reuben Rosenthal|W1|inside the map: in the pack
+George|1 D'Arblay street, Soho W1|Mrs Bessie Larholt|W1|inside the map: in the pack
+Bath House|96 Dean street, Soho W1|Mrs Mary Ann Ashby|W1|inside the map: in the pack
+Crown & Two Chairmen|32 Dean street, Soho W1|Frederick John Tully|W1|inside the map: in the pack
+Golden Lion|51 Dean street W1|Samuel Moore|W1|inside the map: in the pack
+Highlander|89 Dean street, Soho W1|Mrs Maude B Galloway|W1|inside the map: in the pack
+Rose & Crown|85 Dean street W1|Mrs Ettie Brown|W1|inside the map: in the pack
+York Minster|49 Dean Street W1|Victor Berlemont|W1|inside the map: in the pack
+Devonshire Arms|17 Denman street W1|Levy & Franks Ltd|W1|inside the map: in the pack
+Queens Head|16 Denman Street W1|Philip John Kemp|W1|inside the map: in the pack
+Kings Head|48 Gerrard street, Soho W1|Edwin Bear|W1|inside the map: in the pack
+Duke of Argyll|26 Great Windmill street W1 & 19 Little Pulteney street W1|John McGregor Fraser|W1|inside the map: in the pack
+Lyric tavern|37 Great Windmill street W1|Louis Smurthwaite|W1|inside the map: in the pack
+Red Lion|20 Great Windmill street W1|Mrs Harriet Rees|W1|inside the map: in the pack
+St James Tavern|45 & 46 Great Windmill Street W1|Carr's (London) Ltd|W1|inside the map: in the pack
+Coach & Horses|29 Greek street, Soho W1|Alfred Jesse Piper|W1|inside the map: in the pack
+George & Dragon|22 Greek street, Soho W1|Hyman Steinberg|W1|inside the map: in the pack
+Hercules Pillar|7 Greek street W1|Mrs Sarah Rothstein|W1|inside the map: in the pack
+Bricklayers Arms|31 Gresse street, Rathbone place W1|Frederick Francis Hoatson|W1|inside the map: in the pack
+Lion Tap|16 Ingestre place, Golden square W1|John & Miss Elizabeth Worsterr|W1|inside the map: in the pack
+Macclesfield|11 Macclesfield street, Soho W1|Mrs Emily Rebecca Ramm|W1|inside the map: in the pack
+Blue Posts|81 Newman street W1|Lewis Canter|W1|inside the map: in the pack
+Admiral Duncan|54 Old Compton street W1|Morris Moore|W1|inside the map: in the pack
+Coach & Horses|2 Old Compton street W1|Mrs Clara Bucknell|W1|inside the map: in the pack
+Helvetia Hotel|23 & 25 Old Compton street W1|Mrs F M De Hem|W1|inside the map: in the pack
+Canadian|127 Oxford street W1|Henry Finch Ltd|W1|inside the map: in the pack
+Old Queens Head|61 Oxford street W1|Pioneer Catering Co Ltd|W1|inside the map: in the pack
+Shamrock|53 Oxford Street W1|Gerald Mooney|W1|inside the map: in the pack
+Tottenham|6 Oxford street W1|William James Pettitt|W1|inside the map: in the pack
+Marquis of Granby|38 Percy street W1|Alfred Abrahams|W1|inside the map: in the pack
+Black Horse|6 Rathbone place W1|Frederick & Mrs Ida Kagi|W1|inside the map: in the pack
+Wheatsheaf|25 Rathbone Place W1|Joseph L Taylor|W1|inside the map: in the pack
+Blue Post|14 Rupert street W1|Edwin Gordon Chasemore|W1|inside the map: in the pack
+Cock Tavern|134 Shaftesbury avenue W1|Sydney James Ingram|W1|inside the map: in the pack
+George & Dragon|64 Shaftesbury avenue W1|Levy & Franks|W1|inside the map: in the pack
+Shaftesbury Tavern|93 Shaftesbury Avenue W1|Henry Cole|W1|inside the map: in the pack
+Coronet|9 & 10 Soho street, Soho square W1|Patrick & McGregor Ltd|W1|inside the map: in the pack
+Black Horse|19 Tottenham Court road W1|Abraham Rose|W1|inside the map: in the pack
+Blue Posts|6 Tottenham court road W1|Clifton Barritt|W1|inside the map: in the pack
+Duke of Wellington|77 Wardour street W1 & 2 Upper Rupert street W1|John Sidney Murton|W1|inside the map: in the pack
+Ship|116 Wardour street W1|Arthur Joseph Matthews|W1|inside the map: in the pack
+Two Chairmen|111 Wardour street W1|Mrs Emily Sands|W1|inside the map: in the pack
+Museum Tavern|49 Great Russell street WC1|Harry A Lloyd|WC1|inside the map: in the pack
+Old Holborn Bars|333 High Holborn WC1|Henry Finch Ltd|WC1|inside the map: in the pack
+Old Red Lion|72 High Holborn WC1|Frank Jacobs|WC1|inside the map: in the pack
+Princess Louise|208 & 209 High Holborn WC1|Harry Alec Couchman|WC1|inside the map: in the pack
+Royal Connaught|262 High Holborn WC1|Patrick & McGregor Ltd|WC1|inside the map: in the pack
+White Horse|100 High Holborn WC1|Lyndale Oswald Guillaume|WC1|inside the map: in the pack
+Windsor Castle|152 High Holborn WC1|Albert George Devonald|WC1|inside the map: in the pack
+Plough Tavern|27 Museum street WC1|E Dagnall|WC1|inside the map: in the pack
+Old Crown|33 New Oxford street WC1|Mrs Rebecca Smith|WC1|inside the map: in the pack
+Oxford & Cambridge|2 New Oxford street WC1|Ernest Victor Tomalin|WC1|inside the map: in the pack
 Appletree & Mitre|30 Cursitor street EC4|Mrs Rosa Ernestine Smith|EC4|on a street the map covers, but neither today's map nor the directory read so far can place it
 Kings & Keys|142 Fleet street EC4|Richard Henry Ead|EC4|on a street the map covers, but neither today's map nor the directory read so far can place it
 Old Bell|95 Fleet street EC4|Mrs Ruth Nellie Bear|EC4|on a street the map covers, but neither today's map nor the directory read so far can place it
@@ -77,14 +80,11 @@ Crown|22 Broad street, Golden square W1|Arthur George Albrow|W1|on a street the 
 Blue Posts|54 Charlotte street W1|George Tyler|W1|on a street the map covers, but neither today's map nor the directory read so far can place it
 Fitzroy|16 Charlotte street W1|Judiah Morris Kleinfeld|W1|placed, but outside the map
 Red Lion|22 D'Arblay street, Soho W1|David Kleinfeld|W1|on a street the map covers, but neither today's map nor the directory read so far can place it
-Bath House|96 Dean street, Soho W1|Mrs Mary Ann Ashby|W1|on a street the map covers, but neither today's map nor the directory read so far can place it
-Rose & Crown|85 Dean street W1|Mrs Ettie Brown|W1|on a street the map covers, but neither today's map nor the directory read so far can place it
 Barley Mow|82 Duke Street, Grosvenor square W1|Henry John Gibbs|W1|elsewhere in London: the entry adds 'grosvenor'
 Bunch of Grapes|31 Duke street, Manchester square W1|Miss Frances Florence Lepine|W1|elsewhere in London: the entry adds 'manchester sq'
 Devonshire Arm|7 Duke street, Manchester square W1|George H Sanders|W1|elsewhere in London: the entry adds 'manchester sq'
 Red Lion|39 Duke street, Manchester Square W1|Mrs Beatrice Wall|W1|elsewhere in London: the entry adds 'manchester sq'
 Sun & 13 Cantons|21 Great Pulteney Street W1|George Thomas Clark|W1|on a street the map covers, but neither today's map nor the directory read so far can place it
-Red Lion|20 Great Windmill street W1|Mrs Harriet Rees|W1|on a street the map covers, but neither today's map nor the directory read so far can place it
 Red Lion Tavern|47 Hanway street W1|Miss Mary Allcorn|W1|on a street the map covers, but neither today's map nor the directory read so far can place it
 Black Horse|109 High street, Marylebone W1|H H Finch Ltd|W1|elsewhere in London: the entry adds 'marylebone'
 Lord Tyrawley|71 High street, Marylebone W1|Patrick & McGregor Ltd|W1|elsewhere in London: the entry adds 'marylebone'

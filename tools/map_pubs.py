@@ -59,18 +59,21 @@ def main() -> int:
                 continue
             number, street = parse_address(address)
             key = renames.get(norm(street), norm(street))
-            if number is None or key not in on_map or (norm(name), (number, norm(street))) in have:
+            if number is None or key not in on_map:
                 continue
+            in_pack = (norm(name), (number, norm(street))) in have
             if (name, address) in seen:
                 continue
             seen.add((name, address))
             locality = address.split(",", 1)[1].lower() if "," in address else ""
             cands.append({"name": name, "address": address, "licensee": licensee if not re.search(r"\d", licensee) else "",
-                          "district": district, "elsewhere": next((w for w in ELSEWHERE if w in locality), "")})
-    tried = [c for c in cands if not c["elsewhere"]]
+                          "district": district, "elsewhere": next((w for w in ELSEWHERE if w in locality), ""),
+                          "in_pack": in_pack})
+    tried = [c for c in cands if not c["elsewhere"] and not c["in_pack"]]
     work = Path("/tmp/map_pub_candidates.csv")
     with open(work, "w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=["name", "address", "licensee", "district", "elsewhere"], delimiter="|", lineterminator="\n")
+        w = csv.DictWriter(f, fieldnames=["name", "address", "licensee", "district", "elsewhere"], delimiter="|", lineterminator="\n",
+                           extrasaction="ignore")
         w.writeheader()
         w.writerows(tried)
     subprocess.run([sys.executable, str(Path(__file__).with_name("place_premises.py")), osm_cache, "--candidates", str(work)],
@@ -79,7 +82,9 @@ def main() -> int:
     rows = []
     for c in cands:
         r = placed.get((c["name"], c["address"]))
-        if c["elsewhere"]:
+        if c["in_pack"]:
+            result = "inside the map: in the pack"
+        elif c["elsewhere"]:
             result = f"elsewhere in London: the entry adds '{c['elsewhere']}'"
         elif r and r["method"].startswith("same") and re.match(r"OSM (?:way|node|relation) \d+", r["evidence"]).group(0) in taken:
             result = "on a street the map covers; today's place of that name is already another house in the pack"
@@ -97,6 +102,31 @@ def main() -> int:
         w.writeheader()
         w.writerows(rows)
     inside = [r for r in rows if r["result"].startswith("inside")]
+    fresh = [r for r in inside if not r["in_pack"]]
+    if "--add" in sys.argv and fresh:               # put the newly placed ones into the pub list, each with its note
+        P = PACK / "pubs_1927.csv"
+        pubs = list(csv.DictReader(open(P, newline=""), delimiter="|"))
+        fields = list(pubs[0])
+        for r in fresh:
+            pubs.append({**{k: "" for k in fields}, "name": r["name"], "address": r["address"], "licensee": r["licensee"],
+                         "note": f"Postal district {r['district']}. In the pack because it stands inside the district's map (Gus's decision "
+                                 "of 1 December 2026: pubs inside the map go in, whatever their postal district). Taken from the transcribed "
+                                 "pub list by one mechanical reading."})
+        pubs.sort(key=lambda r: (r["name"].lower(), r["address"].lower()))
+        with open(P, "w", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=fields, delimiter="|", lineterminator="\n")
+            w.writeheader()
+            w.writerows(pubs)
+        for r in fresh:
+            r["result"] = "inside the map: in the pack"
+        with open(PACK / "pubs_other_districts.csv", "w", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=["name", "address", "licensee", "district", "result"], delimiter="|",
+                               lineterminator="\n", extrasaction="ignore")
+            w.writeheader()
+            w.writerows(rows)
+    print(f"newly placed inside the map: {len(fresh)}" + (" (added to the pub list)" if "--add" in sys.argv and fresh else ""))
+    for r in fresh:
+        print(f"    {r['name']}, {r['address']}, {r['licensee']}")
     print(f"entries in other districts on a street the map covers: {len(cands)}")
     print(f"  set aside as elsewhere in London: {sum(1 for r in rows if r['result'].startswith('elsewhere'))}")
     print(f"  inside the map: {len(inside)}")

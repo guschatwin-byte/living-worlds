@@ -1119,3 +1119,204 @@
     - {number: "70", kind: confectioner, occupier: "Pellegrinelli Giuseppe", checked: "zoomed"}
     - {number: "70", kind: coffee_merchant, occupier: "Sandret Gabriel", checked: "zoomed"}
     - {number: "72", kind: cafe, name: "Au Chat Noir", note: "printed as cafe bar", checked: "zoomed"}
+- street: Dean street
+  printed_page: 248
+  from: Oxford street
+  to: Shaftesbury avenue
+  note: "printed as Dean street, Soho, W.1, from 89 Oxford street to 75 Shaftesbury avenue: inside the map though outside WC2. Numbers run down the east side and back up the west. Only public houses, eating places, shops, street trades and institutions are recorded here; makers, agents and offices on the page were read but not written down. Nos. 4 to 12A were read at low zoom"
+  sides:
+    - side: east
+      starts_at: from
+      runs: ["4-12", ">Carlisle street", "13-20", ">Dean yard", "22-25", ">Royalty mews", "26-32", ">Bateman street", "33-46",
+             ">Old Compton street", "47-50", ">Church street", "51-53", ">Shaftesbury avenue"]
+    - side: west
+      starts_at: to
+      runs: ["@St Anne's Church", "57-60", ">Old Compton street", "62-66", ">Little Dean street", "67-68", ">Meard's street",
+             "69-80", ">Richmond buildings", "81-85", ">St Anne's court", "86-89", ">Carlisle street", "90-91", ">Diadem court",
+             "93-96", ">Titchfield street", "97-103"]
+  premises:
+    - {number: "12", kind: confectioner, occupier: "Cranchi Basil", checked: "zoomed"}
+    - {number: "12B", kind: milliner, name: "Annetta", checked: "zoomed"}
+    - {number: "13B", kind: outfitter, occupier: "Rosenfeld Harry", note: "ladies' outfitter", checked: "zoomed"}
+    - {number: "13", kind: dairy, occupier: "Joseph Mrs. Catherine", checked: "zoomed"}
+    - {number: "15", kind: club, name: Beaufort Club, checked: "zoomed"}
+    - {number: "16", kind: tobacconist, occupier: "Pavin Benjamin", checked: "zoomed"}
+    - {number: "16A", kind: hairdresser, occupier: "Knopp Max", checked: "zoomed"}
+    - {number: "17A", kind: bookseller, occupier: "Block Andrew", note: "secondhand bookseller", checked: "zoomed"}
+    - {number: "17", kind: cafe, occupier: "Prince Mdme. Marcelle", checked: "zoomed"}
+    - {number: "17 & 18", kind: provision_merchant, occupier: "Chandler Len", checked: "zoomed"}
+    - {number: "19 & 20", kind: school, name: St Anne's National School, checked: "zoomed"}
+    - {number: "22 & 23", kind: wine_merchant, occupier: "Tomba Amedeo", checked: "zoomed"}
+    - {number: "26", kind: hairdresser, occupier: "Santinelli Louis", checked: "zoomed"}
+    - {number: "27", kind: restaurant, occupier: "Terroni Mdme. Severena", checked: "zoomed"}
+    - {number: "29", kind: cafe, occupier: "Agostinelli Mario", checked: "zoomed"}
+    - {number: "32", kind: pub, name: Crown & Two Chairmen, occupier: "Fredk. John Tully", checked: "zoomed; agrees with the pub list"}
+    - {number: "33A", kind: hairdresser, occupier: "Pastrone Giovanni", checked: "zoomed"}
+    - {number: "33A", kind: tailor, occupier: "Harris Robert", checked: "zoomed"}
+    - {number: "38", kind: tailor, occupier: "Taper Bernard", checked: "zoomed"}
+    - {number: "42 & 43", kind: hospital, name: Royal Ear Hospital, note: "ear, throat & nose department of University College Hospital", checked: "zoomed"}
+    - {number: "44 & 45", kind: restaurant, name: Rendezvous Restaurant, checked: "zoomed"}
+    - {number: "46", kind: bootmaker, name: "Gamba", note: "theatrical bootmaker", checked: "zoomed"}
+    - {number: "47", kind: hairdresser, occupier: "Muto Domenico", checked: "zoomed"}
+    - {number: "48", kind: restaurant, occupier: "Thibault A.", checked: "zoomed"}
+    - {number: "49", kind: pub, name: York Minster, occupier: "Victor Berlemont", checked: "zoomed; agrees with the pub list"}
+    - {number: "50", kind: restaurant, occupier: "Maffezzoni Arnold", checked: "zoomed"}
+    - {number: "51", kind: pub, name: Golden Lion, occupier: "Samuel Moore", checked: "zoomed; agrees with the pub list"}
+    - {number: "52", kind: restaurant, occupier: "Erbetta Pompeo", checked: "zoomed"}
+    - {number: "53", kind: hairdresser, occupier: "Mario & Vincent", checked: "zoomed"}
+    - {before: "57", kind: church, name: St Anne's Church, side: west, checked: "zoomed"}
+    - {number: "58", kind: provision_merchant, occupier: "Parmigiani Menotti", checked: "zoomed"}
+    - {number: "58", kind: watchmaker, occupier: "Muller Alfred", checked: "zoomed"}
+    - {number: "59 & 60", kind: pastrycook, name: "Pâtisserie Valerie", checked: "zoomed"}
+    - {number: "62", kind: wine_merchant, occupier: "Downman Francis", checked: "zoomed"}
+    - {number: "63", kind: cafe, occupier: "Dodat Marius", checked: "zoomed"}
+    - {number: "63", kind: tailor, occupier: "Harper Ernest", checked: "zoomed"}
+    - {number: "73", kind: theatre, name: Royalty Theatre, checked: "zoomed"}
+    - {number: "84", kind: tailor, occupier: "Goodman Israel", note: "ladies' tailor", checked: "zoomed"}
+    - {number: "85", kind: pub, name: Rose & Crown, occupier: "Mrs. Ettie Brown", checked: "zoomed"}
+    - {number: "86", kind: clothier, occupier: "Cohen Jacob", checked: "zoomed"}
+    - {number: "86A", kind: boot_repairer, occupier: "Hathaway Edwin", checked: "zoomed"}
+    - {number: "87", kind: bootmaker, occupier: "Golding Ernest", checked: "zoomed"}
+    - {number: "87", kind: tailor, occupier: "Cohen Louis", note: "ladies' working tailor", checked: "zoomed"}
+    - {number: "88", kind: newsagent, occupier: "Rippon John", checked: "zoomed"}
+    - {number: "89", kind: pub, name: Highlander, occupier: "Mrs. Maude B. Galloway", checked: "zoomed; agrees with the pub list"}
+    - {number: "91", kind: hospital, name: London Lock Hospital, note: "male & out-patient department", checked: "zoomed"}
+    - {number: "93", kind: confectioner, occupier: "Cicconi Andrea", checked: "zoomed"}
+    - {number: "94", kind: cafe, occupier: "Davis Louis", checked: "zoomed"}
+    - {number: "96", kind: pub, name: Bath House, occupier: "Mrs. Mary Ann Ashby", checked: "zoomed"}
+    - {number: "97", kind: cafe, occupier: "Cobelli Giovanni", checked: "zoomed"}
+    - {number: "98", kind: cafe, occupier: "Bellotti Vincenzo", checked: "zoomed"}
+    - {number: "99", kind: wine_merchant, occupier: "Foglia F. & Co. Ltd", checked: "zoomed"}
+- street: Frith street
+  printed_page: 302
+  from: Soho square
+  to: Shaftesbury avenue
+  note: "printed as Frith street, Soho, W.1, from 30 Soho square to Shaftesbury avenue: inside the map though outside WC2. Numbers run down the east side and back up the west; the west side is on p.303. Only eating places, shops, street trades and institutions are recorded; nos. 1 to 10 were read at low zoom. No public house is printed in the street"
+  sides:
+    - side: east
+      starts_at: from
+      runs: ["1-10", ">Bateman street", "11-23", ">Old Compton street", "24-27", ">Church street", "28-31", ">Shaftesbury avenue"]
+    - side: west
+      starts_at: to
+      runs: ["36-36", ">Church street", "37-42", ">Old Compton street", "43-55", ">Bateman street", "56-67"]
+  premises:
+    - {number: "1 to 4", kind: hospital, name: "Hospital for Women", checked: "low zoom"}
+    - {number: "11", kind: chandlers_shop, occupier: "Minkin Samuel", checked: "zoomed"}
+    - {number: "14", kind: watchmaker, occupier: "Parten Frederick", checked: "zoomed"}
+    - {number: "15", kind: restaurant, occupier: "Miootti Ernesto & Pietro", checked: "zoomed; surname hard to read"}
+    - {number: "16", kind: butcher, occupier: "Fanzeri Pietro", checked: "zoomed; surname hard to read"}
+    - {number: "17", kind: wine_merchant, name: "Italian Wine Supply", checked: "zoomed"}
+    - {number: "17", kind: tailor, occupier: "Raffaele Louis", note: "ladies' tailor", checked: "zoomed"}
+    - {number: "17", kind: tailor, occupier: "Bertola Giuseppe", checked: "zoomed"}
+    - {number: "17", kind: tailor, occupier: "Lazarovitch Abraham", note: "ladies' tailor", checked: "zoomed"}
+    - {number: "19", kind: restaurant, occupier: "Dosi Luigi", checked: "zoomed"}
+    - {number: "21", kind: watchmaker, occupier: "Fournier Ernest Clarence", checked: "zoomed"}
+    - {number: "21A", kind: cafe, occupier: "Sabini & Arecco", checked: "zoomed"}
+    - {number: "23", kind: restaurant, occupier: "Molinari Angelo", checked: "zoomed"}
+    - {number: "24", kind: butcher, occupier: "Bifulco Mrs. S.", checked: "zoomed"}
+    - {number: "24", kind: tobacconist, occupier: "Holmes Mrs. Frances Mary", checked: "zoomed"}
+    - {number: "24", kind: clothier, occupier: "Downs C. A.", checked: "zoomed"}
+    - {number: "25", kind: wine_merchant, occupier: "Brega & Rossi Ltd", checked: "zoomed"}
+    - {number: "26", kind: dairyman, occupier: "Davies William David", checked: "zoomed"}
+    - {number: "27", kind: poulterer, occupier: "Fenn Walter", checked: "zoomed"}
+    - {number: "28", kind: club, name: Compton Club, checked: "zoomed"}
+    - {number: "29", kind: hairdresser, occupier: "Hoyler Charles", checked: "zoomed"}
+    - {number: "30", kind: coffee_merchant, occupier: "Barron J.", checked: "zoomed"}
+    - {number: "31", kind: newsagent, occupier: "Gallia Mrs. Maria", note: "printed as newsvendor", checked: "zoomed"}
+    - {number: "37", kind: oilman, occupier: "Deverill E. Ltd", note: "oil & color men", checked: "zoomed"}
+    - {number: "38", kind: club, name: Orient Club, checked: "zoomed"}
+    - {number: "40", kind: cafe, occupier: "Maisonnade Mdme. Jeanne", checked: "zoomed"}
+    - {number: "41", kind: chemist, name: "Fortune (G.) (Chemists) Ltd", checked: "zoomed"}
+    - {number: "42", kind: tobacconist, occupier: "Cohen Coleman", checked: "zoomed"}
+    - {number: "44", kind: dining_rooms, occupier: "Smith Mrs. Frances", checked: "zoomed"}
+    - {number: "45", kind: cafe, occupier: "Daems Mrs. R.", note: "printed as cafe bar", checked: "zoomed"}
+    - {number: "48", kind: cafe, occupier: "Salussolia Giuseppe", checked: "zoomed"}
+    - {number: "49", kind: watchmaker, occupier: "Guerci Francesco", checked: "zoomed"}
+    - {number: "56 & 57", kind: restaurant, occupier: "Dante & Bruno", checked: "zoomed"}
+    - {number: "63", kind: dining_rooms, occupier: "Prevedini Cæsar", checked: "zoomed"}
+    - {number: "65", kind: wine_merchant, occupier: "Poirier Louis & Co.", checked: "zoomed"}
+- street: Great Windmill street
+  printed_page: 334
+  from: Coventry street
+  to: Brewer street
+  note: "printed as Great Windmill street, W.1, from 20 Coventry street to 53 Brewer street: inside the map though outside WC2. Numbers run up the east side and back down the west, which ends at Denman street and Shaftesbury avenue"
+  sides:
+    - side: east
+      starts_at: from
+      runs: ["3-3", "@St Peter's Church", "@Trocadero", ">Shaftesbury avenue", "17-19", ">Archer street", "20-26"]
+    - side: west
+      starts_at: to
+      runs: ["27-31", ">Smith's court", "32-36", ">Ham yard", "37-45", ">Denman street"]
+  premises:
+    - {number: "3", kind: hairdresser, name: "Rusby's", checked: "zoomed"}
+    - {number: "3", kind: restaurant, occupier: "Featherstonhaugh Mrs. Jessie", checked: "zoomed"}
+    - {after: "3", kind: church, name: St Peter's Church, side: east, checked: "zoomed"}
+    - {after: "3", kind: restaurant, name: "Trocadero", occupier: "Lyons J. & Co. Ltd", pack_name: "Trocadero Restaurant", side: east, note: "unnumbered, after St Peter's Church and before Shaftesbury avenue", checked: "zoomed"}
+    - {number: "17 to 19", kind: cinema, name: Palais de Luxe Cinema, occupier: "Palais de Luxe Cinema Co. Ltd", checked: "zoomed"}
+    - {number: "20", kind: pub, name: Red Lion, occupier: "Mrs. Harriet Rees", checked: "zoomed"}
+    - {number: "21", kind: confectioner, occupier: "Berry Saml. & Co.", checked: "zoomed"}
+    - {number: "22", kind: baker, name: "Drewry", checked: "zoomed"}
+    - {number: "23", kind: school, name: "St Peter's & St James' National School", checked: "zoomed"}
+    - {number: "24", kind: dining_rooms, occupier: "Dones Chas. Alfd.", checked: "zoomed"}
+    - {number: "26", kind: pub, name: Duke of Argyll, occupier: "John McGregor Fraser", checked: "zoomed"}
+    - {number: "29", kind: dairyman, occupier: "Lewis Hugh Ussher", checked: "zoomed"}
+    - {number: "31", kind: fried_fish_shop, occupier: "Henman George", checked: "zoomed"}
+    - {number: "32", kind: newsagent, occupier: "Brommell Joseph", checked: "zoomed"}
+    - {number: "33", kind: dining_rooms, occupier: "Speroni Giuseppe", checked: "zoomed"}
+    - {number: "34", kind: tobacconist, occupier: "Wienstein Harris", checked: "zoomed"}
+    - {number: "35", kind: cafe, occupier: "Wautier Francois", checked: "zoomed"}
+    - {number: "37", kind: pub, name: Lyric Tavern, occupier: "Louis Smurthwaite", checked: "zoomed"}
+    - {number: "38", kind: clothier, occupier: "Denny Alfred", checked: "zoomed"}
+    - {number: "39", kind: cafe, occupier: "Michlig O.", note: "printed as cafe bar", checked: "zoomed"}
+    - {number: "39", kind: hairdresser, name: "Albert", checked: "zoomed"}
+    - {number: "40", kind: oilman, occupier: "Harden Edward & Son", checked: "zoomed"}
+    - {number: "42", kind: hairdresser, occupier: "Léon R.", checked: "zoomed"}
+    - {number: "43 & 44", kind: cinema, name: Piccadilly Circus Cinematograph Theatre, checked: "zoomed"}
+    - {number: "45", kind: pub, name: St James' Tavern, occupier: "Carr's (London) Ltd", checked: "zoomed"}
+- street: Greek street
+  printed_page: 334
+  from: Soho square
+  to: Shaftesbury avenue
+  note: "printed as Greek street, W.1, from 26 Soho square to Little Newport street; the listing itself ends at Church street and Shaftesbury avenue. Inside the map though outside WC2. Numbers run down the east side and back up the west; the west side ends on p.335. Workshops at no. 13 and makers elsewhere were read but not written down"
+  sides:
+    - side: east
+      starts_at: from
+      runs: ["1-6", ">Manette street", "7-24", ">Old Compton street", "25-29", ">Church street"]
+    - side: west
+      starts_at: to
+      runs: ["33-36", ">Church street", "37-40", ">Old Compton street", "41-52", ">Bateman street", "53-61"]
+  premises:
+    - {number: "1", kind: institution, name: House of Charity for Distressed Persons, checked: "zoomed"}
+    - {number: "2", kind: stationer, occupier: "Haggis Percy George", note: "with the post office", checked: "zoomed"}
+    - {number: "3", kind: cafe, occupier: "Poli Augosto", checked: "zoomed"}
+    - {number: "5", kind: restaurant, occupier: "Gandolini Guliano", checked: "zoomed"}
+    - {number: "7", kind: pub, name: Hercules Pillars, occupier: "Mrs. Sara Rothstein", checked: "zoomed"}
+    - {number: "8", kind: restaurant, occupier: "Cheng S. K.", checked: "zoomed"}
+    - {number: "9", kind: provision_dealer, occupier: "Maurer Albert", checked: "zoomed"}
+    - {number: "10", kind: restaurant, occupier: "Castano Pietro", checked: "zoomed"}
+    - {number: "11 to 13A", kind: hotel, name: "Astoria Hotel & Restaurant", checked: "zoomed"}
+    - {number: "14", kind: club, name: "St James' & Soho Working Men's Club", checked: "zoomed"}
+    - {number: "17", kind: tailor, occupier: "Sennoff Hyman", checked: "zoomed"}
+    - {number: "22", kind: pub, name: George & Dragon, occupier: "Hyman Steinberg", checked: "zoomed"}
+    - {number: "23", kind: fishmonger, occupier: "Frost W. & Sons (London) Ltd", checked: "zoomed"}
+    - {number: "23", kind: tailor, occupier: "Morris Moses", checked: "zoomed"}
+    - {number: "24", kind: chemist, occupier: "Cooper Hy. & Co. Ltd", checked: "zoomed"}
+    - {number: "25", kind: pub, name: Three Greyhounds, occupier: "Pioneer Catering Co. Ltd", checked: "zoomed"}
+    - {number: "26", kind: cafe, occupier: "Gaudin George", checked: "zoomed"}
+    - {number: "28", kind: pastrycook, occupier: "Mitelman & Vignaud", note: "french pastrycooks", checked: "zoomed"}
+    - {number: "29", kind: pub, name: Coach & Horses, occupier: "Alfd. Jesse Piper", checked: "zoomed"}
+    - {number: "33", kind: dining_rooms, occupier: "Wall Harry", checked: "zoomed"}
+    - {number: "34", kind: cafe, occupier: "Viola Egisto", checked: "zoomed"}
+    - {number: "35 & 36", kind: restaurant, occupier: "Mercier Alexander", checked: "zoomed"}
+    - {number: "37 to 39", kind: restaurant, name: "Kettner's Ltd", pack_name: "Kettner's", checked: "zoomed"}
+    - {number: "40", kind: wine_merchant, occupier: "Bottacchi Mrs. A.", checked: "zoomed"}
+    - {number: "44", kind: provision_dealer, occupier: "Parmigiani Menotti", checked: "zoomed"}
+    - {number: "45", kind: dairy, occupier: "Timothy Miss Mary", checked: "zoomed"}
+    - {number: "46", kind: hairdresser, occupier: "Joskowicz Joseph", checked: "zoomed"}
+    - {number: "46", kind: wine_merchant, occupier: "Gaudin Alexander", checked: "zoomed"}
+    - {number: "47", kind: baker, occupier: "Crisp & Smith", checked: "zoomed"}
+    - {number: "51", kind: tailor, occupier: "Laketa Louis Wm.", checked: "zoomed"}
+    - {number: "53", kind: provision_dealer, name: "Soho Provision Store Ltd", checked: "zoomed"}
+    - {number: "55", kind: hairdresser, occupier: "Sigondolfi Felice", checked: "zoomed"}
+    - {number: "56", kind: dining_rooms, occupier: "Gadda Enrico", checked: "zoomed"}
+    - {number: "58", kind: tobacconist, occupier: "Goodwin Bernard", checked: "zoomed"}

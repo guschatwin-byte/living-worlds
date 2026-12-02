@@ -9,7 +9,7 @@ restaurant|Simpson's-in-the-Strand|100 Strand|51.510505|-0.120636|same place tod
 restaurant|Rules|35 Maiden Lane|51.510824|-0.123186|house number|OSM way 558928361: no. 35||51.510600|-0.124100
 restaurant|Romano's|399 Strand|51.510287|-0.122041|1927 directory|1927 directory p.614: north side, between Southampton street and Lumley court||51.510300|-0.121900
 restaurant|Gatti's Adelaide Gallery|Strand|51.509105|-0.124589|1927 directory|1927 directory p.614: north side, between Agar street and Adelaide street||51.508300|-0.125600
-restaurant|Kettner's|Romilly Street|51.513103|-0.130577|same place today|OSM node 13968960257: Kettner's|same building as today's Kettner's (general knowledge)|51.513300|-0.131500
+restaurant|Kettner's|37 to 39 Greek street|51.513103|-0.130577|same place today|OSM node 13968960257: Kettner's|same building as today's Kettner's (general knowledge)||
 restaurant|The Ivy|West Street|51.512865|-0.128133|same place today|OSM way 349340733: The Ivy|same building as today's The Ivy (general knowledge)|51.513200|-0.128800
 restaurant|Trocadero Restaurant|Shaftesbury Avenue|51.510873|-0.133098|same place today|OSM way 33719501: London Trocadero|same building as today's London Trocadero (general knowledge)|51.510000|-0.134500
 corner_house|Lyons Corner House, Coventry Street|Coventry Street|51.510283|-0.132808|1927 directory|1927 directory p.236: north side, between Rupert street and the street's end||51.510400|-0.132200
@@ -135,12 +135,126 @@ small_shop|William Barton Hubble, chemist|41 Cranbourn street|51.511210|-0.12851
 small_shop|Henry Phillips, confectioner|42 Cranbourn street|51.511183|-0.128644|1927 directory|1927 directory p.237: south side, between Charing cross road and Cranbourn alley|||
 dining_rooms|Jukishi Ikuine, refreshment rooms|43 Cranbourn street|51.511156|-0.128771|1927 directory|1927 directory p.237: south side, between Charing cross road and Cranbourn alley|||
 dining_rooms|Mrs Stefanina Scheggia, dining rooms|46 Cranbourn street|51.511100|-0.128989|1927 directory|1927 directory p.237: south side, between Cranbourn alley and Bear street|||
+small_shop|Annetta|12B Dean street|51.515067|-0.133286|1927 directory|1927 directory p.248: east side, between the street's end and Carlisle street|||
+small_shop|Basil Cranchi, confectioner|12 Dean street|51.515067|-0.133286|1927 directory|1927 directory p.248: east side, between the street's end and Carlisle street|||
+small_shop|Harry Rosenfeld, outfitter|13B Dean street|51.514923|-0.133250|1927 directory|1927 directory p.248: east side, between Carlisle street and Royalty mews|||
+small_shop|Mrs Catherine Joseph, dairy|13 Dean street|51.514923|-0.133250|1927 directory|1927 directory p.248: east side, between Carlisle street and Royalty mews|||
+small_shop|Benjamin Pavin, tobacconist|16 Dean street|51.514753|-0.133083|1927 directory|1927 directory p.248: east side, between Carlisle street and Royalty mews|||
+small_shop|Max Knopp, hairdresser|16A Dean street|51.514753|-0.133083|1927 directory|1927 directory p.248: east side, between Carlisle street and Royalty mews|||
+small_shop|Andrew Block, bookseller|17A Dean street|51.514677|-0.133032|1927 directory|1927 directory p.248: east side, between Carlisle street and Royalty mews|||
+small_shop|Len Chandler, provision merchant|17 & 18 Dean street|51.514677|-0.133032|1927 directory|1927 directory p.248: east side, between Carlisle street and Royalty mews|||
+dining_rooms|Madame Marcelle Prince, cafe|17 Dean street|51.514677|-0.133032|1927 directory|1927 directory p.248: east side, between Carlisle street and Royalty mews|||
+small_shop|Amedeo Tomba, wine merchant|22 & 23 Dean street|51.514375|-0.132825|1927 directory|1927 directory p.248: east side, between Carlisle street and Royalty mews|||
+small_shop|Louis Santinelli, hairdresser|26 Dean street|51.514087|-0.132628|1927 directory|1927 directory p.248: east side, between Royalty mews and Bateman street|||
+dining_rooms|Madame Severena Terroni, restaurant|27 Dean street|51.514040|-0.132597|1927 directory|1927 directory p.248: east side, between Royalty mews and Bateman street|||
+dining_rooms|Mario Agostinelli, cafe|29 Dean street|51.513948|-0.132533|1927 directory|1927 directory p.248: east side, between Royalty mews and Bateman street|||
+small_shop|Giovanni Pastrone, hairdresser|33A Dean street|51.513756|-0.132402|1927 directory|1927 directory p.248: east side, between Bateman street and Old Compton street|||
+small_shop|Robert Harris, tailor|33A Dean street|51.513756|-0.132402|1927 directory|1927 directory p.248: east side, between Bateman street and Old Compton street|||
+small_shop|Bernard Taper, tailor|38 Dean street|51.513461|-0.132201|1927 directory|1927 directory p.248: east side, between Bateman street and Old Compton street|||
+dining_rooms|Rendezvous Restaurant|44 & 45 Dean street|51.513106|-0.131958|1927 directory|1927 directory p.248: east side, between Bateman street and Old Compton street|||
+small_shop|Gamba|46 Dean street|51.512988|-0.131877|1927 directory|1927 directory p.248: east side, between Bateman street and Old Compton street|||
+small_shop|Domenico Muto, hairdresser|47 Dean street|51.512912|-0.131829|1927 directory|1927 directory p.248: east side, between Old Compton street and Church street|||
+dining_rooms|A. Thibault, restaurant|48 Dean street|51.512826|-0.131778|1927 directory|1927 directory p.248: east side, between Old Compton street and Church street|||
+dining_rooms|Arnold Maffezzoni, restaurant|50 Dean street|51.512653|-0.131677|1927 directory|1927 directory p.248: east side, between Old Compton street and Church street|||
+dining_rooms|Pompeo Erbetta, restaurant|52 Dean street|51.512431|-0.131520|1927 directory|1927 directory p.248: east side, between Church street and Shaftesbury avenue|||
+small_shop|Mario & Vincent, hairdresser|53 Dean street|51.512307|-0.131423|1927 directory|1927 directory p.248: east side, between Church street and Shaftesbury avenue|||
+small_shop|Alfred Muller, watchmaker|58 Dean street|51.512669|-0.131963|1927 directory|1927 directory p.248: west side, between the street's end and Old Compton street|||
+small_shop|Menotti Parmigiani, provision merchant|58 Dean street|51.512669|-0.131963|1927 directory|1927 directory p.248: west side, between the street's end and Old Compton street|||
+small_shop|Pâtisserie Valerie|59 & 60 Dean street|51.512761|-0.132017|1927 directory|1927 directory p.248: west side, between the street's end and Old Compton street|||
+small_shop|Francis Downman, wine merchant|62 Dean street|51.512926|-0.132116|1927 directory|1927 directory p.248: west side, between Old Compton street and Little Dean street|||
+small_shop|Ernest Harper, tailor|63 Dean street|51.512986|-0.132158|1927 directory|1927 directory p.248: west side, between Old Compton street and Little Dean street|||
+dining_rooms|Marius Dodat, cafe|63 Dean street|51.512986|-0.132158|1927 directory|1927 directory p.248: west side, between Old Compton street and Little Dean street|||
+small_shop|Israel Goodman, tailor|84 Dean street|51.514533|-0.133215|1927 directory|1927 directory p.248: west side, between Richmond buildings and Carlisle street|||
+small_shop|Edwin Hathaway, boot repairer|86A Dean street|51.514686|-0.133320|1927 directory|1927 directory p.248: west side, between Richmond buildings and Carlisle street|||
+small_shop|Jacob Cohen, clothier|86 Dean street|51.514686|-0.133320|1927 directory|1927 directory p.248: west side, between Richmond buildings and Carlisle street|||
+small_shop|Ernest Golding, bootmaker|87 Dean street|51.514763|-0.133372|1927 directory|1927 directory p.248: west side, between Richmond buildings and Carlisle street|||
+small_shop|Louis Cohen, tailor|87 Dean street|51.514763|-0.133372|1927 directory|1927 directory p.248: west side, between Richmond buildings and Carlisle street|||
+small_shop|John Rippon, newsagent|88 Dean street|51.514839|-0.133425|1927 directory|1927 directory p.248: west side, between Richmond buildings and Carlisle street|||
+small_shop|Andrea Cicconi, confectioner|93 Dean street|51.515323|-0.133735|1927 directory|1927 directory p.248: west side, between Diadem court and the street's end|||
+dining_rooms|Louis Davis, cafe|94 Dean street|51.515387|-0.133777|1927 directory|1927 directory p.248: west side, between Diadem court and the street's end|||
+dining_rooms|Giovanni Cobelli, cafe|97 Dean street|51.515587|-0.133904|1927 directory|1927 directory p.248: west side, between Diadem court and the street's end|||
+dining_rooms|Vincenzo Bellotti, cafe|98 Dean street|51.515653|-0.133938|1927 directory|1927 directory p.248: west side, between Diadem court and the street's end|||
+small_shop|Foglia F. & Co. Ltd, wine merchant|99 Dean street|51.515719|-0.133972|1927 directory|1927 directory p.248: west side, between Diadem court and the street's end|||
 dining_rooms|Philip William Chapple, eel pie shop|153 Drury lane|51.514628|-0.121890|1927 directory|1927 directory p.257: east side, between Kemble street and Great Queen street|||
 dining_rooms|John Noyce, coffee rooms|163 Drury lane|51.515114|-0.122643|1927 directory|1927 directory p.257: east side, between Parker street and Macklin street|||
 dining_rooms|Joseph Bertorelli, coffee rooms|176 Drury lane|51.515601|-0.123375|1927 directory|1927 directory p.257: east side, between Macklin street and Goldsmith street|||
 small_shop|Angelo Pini, confectioner|178 Drury lane|51.515673|-0.123474|1927 directory|1927 directory p.257: east side, between Macklin street and Goldsmith street|||
+small_shop|Samuel Minkin, chandlers shop|11 Frith street|51.513998|-0.131626|1927 directory|1927 directory p.302: east side, between Bateman street and Old Compton street|||
+small_shop|Frederick Parten, watchmaker|14 Frith street|51.513812|-0.131504|1927 directory|1927 directory p.302: east side, between Bateman street and Old Compton street|||
+dining_rooms|Miootti Ernesto & Pietro, restaurant|15 Frith street|51.513750|-0.131463|1927 directory|1927 directory p.302: east side, between Bateman street and Old Compton street|||
+small_shop|Pietro Fanzeri, butcher|16 Frith street|51.513688|-0.131422|1927 directory|1927 directory p.302: east side, between Bateman street and Old Compton street|||
+small_shop|Abraham Lazarovitch, tailor|17 Frith street|51.513626|-0.131381|1927 directory|1927 directory p.302: east side, between Bateman street and Old Compton street|||
+small_shop|Giuseppe Bertola, tailor|17 Frith street|51.513626|-0.131381|1927 directory|1927 directory p.302: east side, between Bateman street and Old Compton street|||
+small_shop|Italian Wine Supply|17 Frith street|51.513626|-0.131381|1927 directory|1927 directory p.302: east side, between Bateman street and Old Compton street|||
+small_shop|Louis Raffaele, tailor|17 Frith street|51.513626|-0.131381|1927 directory|1927 directory p.302: east side, between Bateman street and Old Compton street|||
+dining_rooms|Luigi Dosi, restaurant|19 Frith street|51.513503|-0.131300|1927 directory|1927 directory p.302: east side, between Bateman street and Old Compton street|||
+small_shop|Ernest Clarence Fournier, watchmaker|21 Frith street|51.513379|-0.131218|1927 directory|1927 directory p.302: east side, between Bateman street and Old Compton street|||
+dining_rooms|Sabini & Arecco, cafe|21A Frith street|51.513379|-0.131218|1927 directory|1927 directory p.302: east side, between Bateman street and Old Compton street|||
+dining_rooms|Angelo Molinari, restaurant|23 Frith street|51.513259|-0.131137|1927 directory|1927 directory p.302: east side, between Bateman street and Old Compton street|||
+small_shop|C. A. Downs, clothier|24 Frith street|51.513190|-0.131079|1927 directory|1927 directory p.302: east side, between Old Compton street and Church street|||
+small_shop|Mrs Frances Mary Holmes, tobacconist|24 Frith street|51.513190|-0.131079|1927 directory|1927 directory p.302: east side, between Old Compton street and Church street|||
+small_shop|Mrs S. Bifulco, butcher|24 Frith street|51.513190|-0.131079|1927 directory|1927 directory p.302: east side, between Old Compton street and Church street|||
+small_shop|Brega & Rossi Ltd, wine merchant|25 Frith street|51.513104|-0.131014|1927 directory|1927 directory p.302: east side, between Old Compton street and Church street|||
+small_shop|William David Davies, dairyman|26 Frith street|51.513020|-0.130951|1927 directory|1927 directory p.302: east side, between Old Compton street and Church street|||
+small_shop|Walter Fenn, poulterer|27 Frith street|51.512936|-0.130889|1927 directory|1927 directory p.302: east side, between Old Compton street and Church street|||
+small_shop|Charles Hoyler, hairdresser|29 Frith street|51.512750|-0.130763|1927 directory|1927 directory p.302: east side, between Church street and Shaftesbury avenue|||
+small_shop|J. Barron, coffee merchant|30 Frith street|51.512656|-0.130702|1927 directory|1927 directory p.302: east side, between Church street and Shaftesbury avenue|||
+small_shop|Mrs Maria Gallia, newsagent|31 Frith street|51.512569|-0.130643|1927 directory|1927 directory p.302: east side, between Church street and Shaftesbury avenue|||
+small_shop|Deverill E. Ltd, oilman|37 Frith street|51.512854|-0.131114|1927 directory|1927 directory p.302: west side, between Church street and Old Compton street|||
+dining_rooms|Madame Jeanne Maisonnade, cafe|40 Frith street|51.513022|-0.131239|1927 directory|1927 directory p.302: west side, between Church street and Old Compton street|||
+small_shop|Fortune (G.) (Chemists) Ltd|41 Frith street|51.513078|-0.131281|1927 directory|1927 directory p.302: west side, between Church street and Old Compton street|||
+small_shop|Coleman Cohen, tobacconist|42 Frith street|51.513132|-0.131322|1927 directory|1927 directory p.302: west side, between Church street and Old Compton street|||
+dining_rooms|Mrs Frances Smith, dining rooms|44 Frith street|51.513255|-0.131418|1927 directory|1927 directory p.302: west side, between Old Compton street and Bateman street|||
+dining_rooms|Mrs R. Daems, cafe|45 Frith street|51.513317|-0.131458|1927 directory|1927 directory p.302: west side, between Old Compton street and Bateman street|||
+dining_rooms|Giuseppe Salussolia, cafe|48 Frith street|51.513503|-0.131581|1927 directory|1927 directory p.302: west side, between Old Compton street and Bateman street|||
+small_shop|Francesco Guerci, watchmaker|49 Frith street|51.513565|-0.131622|1927 directory|1927 directory p.302: west side, between Old Compton street and Bateman street|||
+dining_rooms|Dante & Bruno, restaurant|56 & 57 Frith street|51.514000|-0.131910|1927 directory|1927 directory p.302: west side, between Bateman street and the street's end|||
+dining_rooms|Cæsar Prevedini, dining rooms|63 Frith street|51.514485|-0.132253|1927 directory|1927 directory p.302: west side, between Bateman street and the street's end|||
+small_shop|Poirier Louis & Co., wine merchant|65 Frith street|51.514624|-0.132351|1927 directory|1927 directory p.302: west side, between Bateman street and the street's end|||
 small_shop|Albert France, undertaker|2 Great St Andrew street|51.513739|-0.127004|1927 directory|1927 directory p.330: east side, between the street's end and Neal street|street renamed: Great St Andrew Street is now Monmouth Street||
 dining_rooms|Miss Beatrice Rolfe, restaurant|21 Great St Andrew street|51.514904|-0.126704|1927 directory|1927 directory p.330: east side, between the street's end and Neal street|street renamed: Great St Andrew Street is now Monmouth Street||
+dining_rooms|Mrs Jessie Featherstonhaugh, restaurant|3 Great Windmill street|51.510176|-0.133302|1927 directory|1927 directory p.334: east side, between the street's end and Shaftesbury avenue|||
+small_shop|Rusby's|3 Great Windmill street|51.510176|-0.133302|1927 directory|1927 directory p.334: east side, between the street's end and Shaftesbury avenue|||
+small_shop|Berry Saml. & Co., confectioner|21 Great Windmill street|51.511545|-0.134344|1927 directory|1927 directory p.334: east side, between Archer street and the street's end|||
+small_shop|Drewry|22 Great Windmill street|51.511615|-0.134426|1927 directory|1927 directory p.334: east side, between Archer street and the street's end|||
+dining_rooms|Charles Alfred Dones, dining rooms|24 Great Windmill street|51.511755|-0.134587|1927 directory|1927 directory p.334: east side, between Archer street and the street's end|||
+small_shop|Hugh Ussher Lewis, dairyman|29 Great Windmill street|51.511696|-0.134839|1927 directory|1927 directory p.334: west side, between the street's end and Smith's court|||
+dining_rooms|George Henman, fried fish shop|31 Great Windmill street|51.511585|-0.134711|1927 directory|1927 directory p.334: west side, between the street's end and Smith's court|||
+small_shop|Joseph Brommell, newsagent|32 Great Windmill street|51.511533|-0.134651|1927 directory|1927 directory p.334: west side, between Smith's court and Ham yard|||
+dining_rooms|Giuseppe Speroni, dining rooms|33 Great Windmill street|51.511487|-0.134597|1927 directory|1927 directory p.334: west side, between Smith's court and Ham yard|||
+small_shop|Harris Wienstein, tobacconist|34 Great Windmill street|51.511440|-0.134543|1927 directory|1927 directory p.334: west side, between Smith's court and Ham yard|||
+dining_rooms|Francois Wautier, cafe|35 Great Windmill street|51.511393|-0.134489|1927 directory|1927 directory p.334: west side, between Smith's court and Ham yard|||
+small_shop|Alfred Denny, clothier|38 Great Windmill street|51.511223|-0.134333|1927 directory|1927 directory p.334: west side, between Ham yard and Denman street|||
+small_shop|Albert|39 Great Windmill street|51.511151|-0.134272|1927 directory|1927 directory p.334: west side, between Ham yard and Denman street|||
+dining_rooms|O. Michlig, cafe|39 Great Windmill street|51.511151|-0.134272|1927 directory|1927 directory p.334: west side, between Ham yard and Denman street|||
+small_shop|Harden Edward & Son, oilman|40 Great Windmill street|51.511079|-0.134212|1927 directory|1927 directory p.334: west side, between Ham yard and Denman street|||
+small_shop|R. Léon, hairdresser|42 Great Windmill street|51.510938|-0.134140|1927 directory|1927 directory p.334: west side, between Ham yard and Denman street|||
+small_shop|Percy George Haggis, stationer|2 Greek street|51.514960|-0.131345|1927 directory|1927 directory p.334: east side, between the street's end and Manette street|||
+dining_rooms|Augosto Poli, cafe|3 Greek street|51.514887|-0.131297|1927 directory|1927 directory p.334: east side, between the street's end and Manette street|||
+dining_rooms|Guliano Gandolini, restaurant|5 Greek street|51.514739|-0.131200|1927 directory|1927 directory p.334: east side, between the street's end and Manette street|||
+dining_rooms|S. K. Cheng, restaurant|8 Greek street|51.514539|-0.131065|1927 directory|1927 directory p.334: east side, between Manette street and Old Compton street|||
+small_shop|Albert Maurer, provision dealer|9 Greek street|51.514478|-0.131022|1927 directory|1927 directory p.334: east side, between Manette street and Old Compton street|||
+dining_rooms|Pietro Castano, restaurant|10 Greek street|51.514416|-0.130980|1927 directory|1927 directory p.334: east side, between Manette street and Old Compton street|||
+small_shop|Hyman Sennoff, tailor|17 Greek street|51.513988|-0.130684|1927 directory|1927 directory p.334: east side, between Manette street and Old Compton street|||
+small_shop|Frost W. & Sons (London) Ltd, fishmonger|23 Greek street|51.513620|-0.130433|1927 directory|1927 directory p.334: east side, between Manette street and Old Compton street|||
+small_shop|Moses Morris, tailor|23 Greek street|51.513620|-0.130433|1927 directory|1927 directory p.334: east side, between Manette street and Old Compton street|||
+small_shop|Cooper Hy. & Co. Ltd, chemist|24 Greek street|51.513559|-0.130391|1927 directory|1927 directory p.334: east side, between Manette street and Old Compton street|||
+dining_rooms|George Gaudin, cafe|26 Greek street|51.513420|-0.130294|1927 directory|1927 directory p.334: east side, between Old Compton street and Church street|more than one candidate on the map; nearest to the old estimate taken||
+small_shop|Mitelman & Vignaud, pastrycook|28 Greek street|51.513273|-0.130190|1927 directory|1927 directory p.334: east side, between Old Compton street and Church street|||
+dining_rooms|Harry Wall, dining rooms|33 Greek street|51.512774|-0.130120|1927 directory|1927 directory p.334: west side, between the street's end and Church street|||
+dining_rooms|Egisto Viola, cafe|34 Greek street|51.512866|-0.130185|1927 directory|1927 directory p.334: west side, between the street's end and Church street|||
+dining_rooms|Alexander Mercier, restaurant|35 & 36 Greek street|51.512959|-0.130251|1927 directory|1927 directory p.334: west side, between the street's end and Church street|||
+small_shop|Mrs A. Bottacchi, wine merchant|40 Greek street|51.513418|-0.130577|1927 directory|1927 directory p.334: west side, between Church street and Old Compton street|||
+small_shop|Menotti Parmigiani, provision dealer|44 Greek street|51.513683|-0.130758|1927 directory|1927 directory p.334: west side, between Old Compton street and Bateman street|||
+small_shop|Miss Mary Timothy, dairy|45 Greek street|51.513745|-0.130801|1927 directory|1927 directory p.334: west side, between Old Compton street and Bateman street|||
+small_shop|Alexander Gaudin, wine merchant|46 Greek street|51.513808|-0.130844|1927 directory|1927 directory p.334: west side, between Old Compton street and Bateman street|||
+small_shop|Joseph Joskowicz, hairdresser|46 Greek street|51.513808|-0.130844|1927 directory|1927 directory p.334: west side, between Old Compton street and Bateman street|||
+small_shop|Crisp & Smith, baker|47 Greek street|51.513870|-0.130886|1927 directory|1927 directory p.334: west side, between Old Compton street and Bateman street|||
+small_shop|Louis William Laketa, tailor|51 Greek street|51.514119|-0.131057|1927 directory|1927 directory p.334: west side, between Old Compton street and Bateman street|||
+small_shop|Soho Provision Store Ltd|53 Greek street|51.514256|-0.131151|1927 directory|1927 directory p.334: west side, between Bateman street and the street's end|||
+small_shop|Felice Sigondolfi, hairdresser|55 Greek street|51.514432|-0.131274|1927 directory|1927 directory p.334: west side, between Bateman street and the street's end|||
+dining_rooms|Enrico Gadda, dining rooms|56 Greek street|51.514520|-0.131335|1927 directory|1927 directory p.334: west side, between Bateman street and the street's end|||
+small_shop|Bernard Goodwin, tobacconist|58 Greek street|51.514699|-0.131454|1927 directory|1927 directory p.334: west side, between Bateman street and the street's end|||
 small_shop|Edward Isaacs, banana merchant|7 James street|51.512660|-0.123546|1927 directory|1927 directory p.386: between the street's end and Floral street|||
 small_shop|Joseph Kattenburg, fruit importer|8 James street|51.512721|-0.123615|1927 directory|1927 directory p.386: between the street's end and Floral street|more than one candidate on the map; nearest to the old estimate taken||
 small_shop|Leonard B. Clarke, fruit salesman|8 James street|51.512721|-0.123615|1927 directory|1927 directory p.386: between the street's end and Floral street|more than one candidate on the map; nearest to the old estimate taken||
@@ -313,6 +427,7 @@ small_shop|Frederick William Curry, florist|32 Wellington street|51.512303|-0.12
 pub|Admiral Duncan|54 Old Compton street W1|51.512881|-0.132250|same place today|OSM node 14178896054: Admiral Duncan|||
 pub|Angel|61 High street, Bloomsbury WC2|51.515481|-0.127855|same place today|OSM way 153690421: The Angel|street renamed: High Street is now St Giles High Street|51.516200|-0.130600
 pub|Angel & Crown|58 St Martin's lane WC2|51.510987|-0.126859|house number|OSM way 160683906: no. 58||51.510900|-0.126900
+pub|Bath House|96 Dean street, Soho W1|51.515517|-0.133862|1927 directory|1927 directory p.248: west side, between Diadem court and the street's end|||
 pub|Bear & Staff|11 Bear street, Leicester square WC2|51.510844|-0.128662|same place today|OSM way 249340692: The Bear & Staff||51.510100|-0.128700
 pub|Bedford|4 Southampton buildings WC2|51.517744|-0.112648|hand estimate, on its street|moved 59 m onto the street||51.518000|-0.111900
 pub|Bedford Head Hotel|41 Maiden lane, Covent garden WC2|51.511052|-0.122753|house number|OSM way 100013433: no. 41||51.510600|-0.124100
@@ -385,8 +500,8 @@ pub|Griffin Tavern|31 Villiers street, Strand WC2|51.508516|-0.124410|1927 direc
 pub|Hand & Racquet|48 Whitcomb street WC2|51.509430|-0.130570|1927 directory|1927 directory p.683: east side, between Orange street and Panton street||51.510400|-0.132200
 pub|Helvetia Hotel|23 & 25 Old Compton street W1|51.513230|-0.130899|house number|OSM node 10968314400: no. 23|||
 pub|Henekeys|354 Strand WC2|51.511298|-0.119734|house number|OSM way 99952332: no. 354||51.511300|-0.119300
-pub|Hercules Pillar|7 Greek street W1|51.514620|-0.131034|house number|OSM way 279088481: no. 7|||
 pub|Hercules Pillars|18 Great Queen street WC2|51.515853|-0.121013|same place today|OSM way 277929202: Hercules Pillars||51.515300|-0.119400
+pub|Hercules Pillars|7 Greek street W1|51.514620|-0.131034|house number|OSM way 279088481: no. 7|||
 pub|Highlander|89 Dean street, Soho W1|51.514851|-0.133433|house number|OSM node 14178896008: no. 89|||
 pub|Horse & Dolphin|25 St Martins street WC2|51.508841|-0.130160|1927 directory|1927 directory p.582: no. 25 of 48, taking the numbers to run up one side and back down the other||51.510400|-0.130100
 pub|Horse & Groom|22 Whitcomb street WC2|51.508906|-0.130163|1927 directory|1927 directory p.683: east side, between St Martin's street and Orange street|||
@@ -440,8 +555,10 @@ pub|Princess Louise|208 & 209 High Holborn WC1|51.517304|-0.121550|same place to
 pub|Princess of Wales|24 Villiers street, Strand WC2|51.508171|-0.123747|same place today|OSM way 71408542: Princess of Wales|street renumbered since 1927: Villiers street|51.507200|-0.122600
 pub|Queens Head|16 Denman Street W1|51.510797|-0.135356|same place today|OSM way 572506209: The Queen's Head|||
 pub|Rayners|45 Haymarket SW1|51.509704|-0.133266|house number|OSM node 595301296: no. 45|||
+pub|Red Lion|20 Great Windmill street W1|51.511475|-0.134263|1927 directory|1927 directory p.334: east side, between Archer street and the street's end|||
 pub|Red Lion|29 Floral street WC2|51.512067|-0.125260|numbered neighbour|OSM node 968589636: no. 28, standing in for no. 29||51.513000|-0.124300
 pub|Rose & Crown|119A Charing Cross road WC2|51.514848|-0.130001|1927 directory|1927 directory p.200: west side, between Old Compton street and Manette street||51.513700|-0.129600
+pub|Rose & Crown|85 Dean street W1|51.514609|-0.133268|1927 directory|1927 directory p.248: west side, between Richmond buildings and Carlisle street|||
 pub|Round Table Tavern|26 St Martins court, Leicester square WC2|51.510913|-0.128062|same place today|OSM node 691636621: Round Table||51.510900|-0.126900
 pub|Royal Connaught|262 High Holborn WC1|51.517751|-0.116971|house number|OSM node 10822472804: no. 262|||
 pub|Royal George|133 Charing Cross Road WC2|51.515139|-0.130809|same place today|OSM node 565470149: Royal George||51.513700|-0.129600
@@ -461,6 +578,7 @@ pub|Sun|66 Long Acre WC2|51.513988|-0.122621|same place today|OSM way 80208385: 
 pub|Sun Tavern|21 Drury Lane WC2|51.515227|-0.123251|same place today|OSM way 560417509: The Sun||51.516500|-0.123200
 pub|Sussex|20 Upper St Martins lane WC2|51.511822|-0.126982|1927 directory|1927 directory p.648: east side, between the street's end and the street's end; no cross street is printed on this side, so this is rough||51.511900|-0.127000
 pub|Three Doves|23 & 24 Berwick street, Soho W1|51.513959|-0.135095|house number|OSM node 14178877189: no. 23|||
+pub|Three Greyhounds|25 Greek street W1|51.513444|-0.130305|same place today|OSM node 4467119633: The Three Greyhounds|||
 pub|Three Tuns|13 & 14 Houghton Street, Aldwych WC2|51.513303|-0.116658|hand estimate, on its street|moved 38 m onto the street||51.513100|-0.117100
 pub|Three Tuns|83 Chancery Lane WC2|51.515907|-0.112048|numbered neighbour|OSM node 1844622465: no. 81, standing in for no. 83||51.518000|-0.111900
 pub|Tottenham|6 Oxford street W1|51.516571|-0.130782|house number|OSM way 425013598: no. 6|||

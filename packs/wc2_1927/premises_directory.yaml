@@ -174,6 +174,246 @@
   - documented
   - po-directory-1927-streets
   - {licensee: Mrs Stefanina Scheggia, occupier_printed: Scheggia Mrs. Stefanina, printed_page: 237, trade: dining rooms}
+- - Annetta
+  - small_shop
+  - 12B Dean street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 248, trade: milliner}
+- - Basil Cranchi, confectioner
+  - small_shop
+  - 12 Dean street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Basil Cranchi, occupier_printed: Cranchi Basil, printed_page: 248, trade: confectioner}
+- - Harry Rosenfeld, outfitter
+  - small_shop
+  - 13B Dean street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Harry Rosenfeld, occupier_printed: Rosenfeld Harry, printed_page: 248, trade: outfitter}
+- - Mrs Catherine Joseph, dairy
+  - small_shop
+  - 13 Dean street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Mrs Catherine Joseph, occupier_printed: Joseph Mrs. Catherine, printed_page: 248, trade: dairy}
+- - Benjamin Pavin, tobacconist
+  - small_shop
+  - 16 Dean street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Benjamin Pavin, occupier_printed: Pavin Benjamin, printed_page: 248, trade: tobacconist}
+- - Max Knopp, hairdresser
+  - small_shop
+  - 16A Dean street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Max Knopp, occupier_printed: Knopp Max, printed_page: 248, trade: hairdresser}
+- - Andrew Block, bookseller
+  - small_shop
+  - 17A Dean street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Andrew Block, occupier_printed: Block Andrew, printed_page: 248, trade: bookseller}
+- - Len Chandler, provision merchant
+  - small_shop
+  - 17 & 18 Dean street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Len Chandler, occupier_printed: Chandler Len, printed_page: 248, trade: provision merchant}
+- - Madame Marcelle Prince, cafe
+  - dining_rooms
+  - 17 Dean street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Madame Marcelle Prince, occupier_printed: Prince Mdme. Marcelle, printed_page: 248, trade: cafe}
+- - Amedeo Tomba, wine merchant
+  - small_shop
+  - 22 & 23 Dean street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Amedeo Tomba, occupier_printed: Tomba Amedeo, printed_page: 248, trade: wine merchant}
+- - Louis Santinelli, hairdresser
+  - small_shop
+  - 26 Dean street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Louis Santinelli, occupier_printed: Santinelli Louis, printed_page: 248, trade: hairdresser}
+- - Madame Severena Terroni, restaurant
+  - dining_rooms
+  - 27 Dean street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Madame Severena Terroni, occupier_printed: Terroni Mdme. Severena, printed_page: 248, trade: restaurant}
+- - Mario Agostinelli, cafe
+  - dining_rooms
+  - 29 Dean street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Mario Agostinelli, occupier_printed: Agostinelli Mario, printed_page: 248, trade: cafe}
+- - Giovanni Pastrone, hairdresser
+  - small_shop
+  - 33A Dean street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Giovanni Pastrone, occupier_printed: Pastrone Giovanni, printed_page: 248, trade: hairdresser}
+- - Robert Harris, tailor
+  - small_shop
+  - 33A Dean street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Robert Harris, occupier_printed: Harris Robert, printed_page: 248, trade: tailor}
+- - Bernard Taper, tailor
+  - small_shop
+  - 38 Dean street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Bernard Taper, occupier_printed: Taper Bernard, printed_page: 248, trade: tailor}
+- - Rendezvous Restaurant
+  - dining_rooms
+  - 44 & 45 Dean street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 248, trade: restaurant}
+- - Gamba
+  - small_shop
+  - 46 Dean street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 248, trade: bootmaker}
+- - Domenico Muto, hairdresser
+  - small_shop
+  - 47 Dean street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Domenico Muto, occupier_printed: Muto Domenico, printed_page: 248, trade: hairdresser}
+- - A. Thibault, restaurant
+  - dining_rooms
+  - 48 Dean street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: A. Thibault, occupier_printed: Thibault A., printed_page: 248, trade: restaurant}
+- - Arnold Maffezzoni, restaurant
+  - dining_rooms
+  - 50 Dean street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Arnold Maffezzoni, occupier_printed: Maffezzoni Arnold, printed_page: 248, trade: restaurant}
+- - Pompeo Erbetta, restaurant
+  - dining_rooms
+  - 52 Dean street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Pompeo Erbetta, occupier_printed: Erbetta Pompeo, printed_page: 248, trade: restaurant}
+- - Mario & Vincent, hairdresser
+  - small_shop
+  - 53 Dean street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Mario & Vincent, printed_page: 248, trade: hairdresser}
+- - Alfred Muller, watchmaker
+  - small_shop
+  - 58 Dean street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Alfred Muller, occupier_printed: Muller Alfred, printed_page: 248, trade: watchmaker}
+- - Menotti Parmigiani, provision merchant
+  - small_shop
+  - 58 Dean street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Menotti Parmigiani, occupier_printed: Parmigiani Menotti, printed_page: 248, trade: provision merchant}
+- - Pâtisserie Valerie
+  - small_shop
+  - 59 & 60 Dean street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 248, trade: pastrycook}
+- - Francis Downman, wine merchant
+  - small_shop
+  - 62 Dean street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Francis Downman, occupier_printed: Downman Francis, printed_page: 248, trade: wine merchant}
+- - Ernest Harper, tailor
+  - small_shop
+  - 63 Dean street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Ernest Harper, occupier_printed: Harper Ernest, printed_page: 248, trade: tailor}
+- - Marius Dodat, cafe
+  - dining_rooms
+  - 63 Dean street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Marius Dodat, occupier_printed: Dodat Marius, printed_page: 248, trade: cafe}
+- - Israel Goodman, tailor
+  - small_shop
+  - 84 Dean street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Israel Goodman, occupier_printed: Goodman Israel, printed_page: 248, trade: tailor}
+- - Edwin Hathaway, boot repairer
+  - small_shop
+  - 86A Dean street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Edwin Hathaway, occupier_printed: Hathaway Edwin, printed_page: 248, trade: boot repairer}
+- - Jacob Cohen, clothier
+  - small_shop
+  - 86 Dean street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Jacob Cohen, occupier_printed: Cohen Jacob, printed_page: 248, trade: clothier}
+- - Ernest Golding, bootmaker
+  - small_shop
+  - 87 Dean street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Ernest Golding, occupier_printed: Golding Ernest, printed_page: 248, trade: bootmaker}
+- - Louis Cohen, tailor
+  - small_shop
+  - 87 Dean street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Louis Cohen, occupier_printed: Cohen Louis, printed_page: 248, trade: tailor}
+- - John Rippon, newsagent
+  - small_shop
+  - 88 Dean street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: John Rippon, occupier_printed: Rippon John, printed_page: 248, trade: newsagent}
+- - Andrea Cicconi, confectioner
+  - small_shop
+  - 93 Dean street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Andrea Cicconi, occupier_printed: Cicconi Andrea, printed_page: 248, trade: confectioner}
+- - Louis Davis, cafe
+  - dining_rooms
+  - 94 Dean street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Louis Davis, occupier_printed: Davis Louis, printed_page: 248, trade: cafe}
+- - Giovanni Cobelli, cafe
+  - dining_rooms
+  - 97 Dean street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Giovanni Cobelli, occupier_printed: Cobelli Giovanni, printed_page: 248, trade: cafe}
+- - Vincenzo Bellotti, cafe
+  - dining_rooms
+  - 98 Dean street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Vincenzo Bellotti, occupier_printed: Bellotti Vincenzo, printed_page: 248, trade: cafe}
+- - Foglia F. & Co. Ltd, wine merchant
+  - small_shop
+  - 99 Dean street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Foglia F. & Co. Ltd, printed_page: 248, trade: wine merchant}
 - - Philip William Chapple, eel pie shop
   - dining_rooms
   - 153 Drury lane
@@ -198,6 +438,198 @@
   - documented
   - po-directory-1927-streets
   - {licensee: Angelo Pini, occupier_printed: Pini Angelo, printed_page: 257, trade: confectioner}
+- - Samuel Minkin, chandlers shop
+  - small_shop
+  - 11 Frith street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Samuel Minkin, occupier_printed: Minkin Samuel, printed_page: 302, trade: chandlers shop}
+- - Frederick Parten, watchmaker
+  - small_shop
+  - 14 Frith street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Frederick Parten, occupier_printed: Parten Frederick, printed_page: 302, trade: watchmaker}
+- - Miootti Ernesto & Pietro, restaurant
+  - dining_rooms
+  - 15 Frith street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Miootti Ernesto & Pietro, printed_page: 302, trade: restaurant}
+- - Pietro Fanzeri, butcher
+  - small_shop
+  - 16 Frith street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Pietro Fanzeri, occupier_printed: Fanzeri Pietro, printed_page: 302, trade: butcher}
+- - Abraham Lazarovitch, tailor
+  - small_shop
+  - 17 Frith street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Abraham Lazarovitch, occupier_printed: Lazarovitch Abraham, printed_page: 302, trade: tailor}
+- - Giuseppe Bertola, tailor
+  - small_shop
+  - 17 Frith street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Giuseppe Bertola, occupier_printed: Bertola Giuseppe, printed_page: 302, trade: tailor}
+- - Italian Wine Supply
+  - small_shop
+  - 17 Frith street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 302, trade: wine merchant}
+- - Louis Raffaele, tailor
+  - small_shop
+  - 17 Frith street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Louis Raffaele, occupier_printed: Raffaele Louis, printed_page: 302, trade: tailor}
+- - Luigi Dosi, restaurant
+  - dining_rooms
+  - 19 Frith street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Luigi Dosi, occupier_printed: Dosi Luigi, printed_page: 302, trade: restaurant}
+- - Ernest Clarence Fournier, watchmaker
+  - small_shop
+  - 21 Frith street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Ernest Clarence Fournier, occupier_printed: Fournier Ernest Clarence, printed_page: 302, trade: watchmaker}
+- - Sabini & Arecco, cafe
+  - dining_rooms
+  - 21A Frith street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Sabini & Arecco, printed_page: 302, trade: cafe}
+- - Angelo Molinari, restaurant
+  - dining_rooms
+  - 23 Frith street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Angelo Molinari, occupier_printed: Molinari Angelo, printed_page: 302, trade: restaurant}
+- - C. A. Downs, clothier
+  - small_shop
+  - 24 Frith street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: C. A. Downs, occupier_printed: Downs C. A., printed_page: 302, trade: clothier}
+- - Mrs Frances Mary Holmes, tobacconist
+  - small_shop
+  - 24 Frith street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Mrs Frances Mary Holmes, occupier_printed: Holmes Mrs. Frances Mary, printed_page: 302, trade: tobacconist}
+- - Mrs S. Bifulco, butcher
+  - small_shop
+  - 24 Frith street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Mrs S. Bifulco, occupier_printed: Bifulco Mrs. S., printed_page: 302, trade: butcher}
+- - Brega & Rossi Ltd, wine merchant
+  - small_shop
+  - 25 Frith street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Brega & Rossi Ltd, printed_page: 302, trade: wine merchant}
+- - William David Davies, dairyman
+  - small_shop
+  - 26 Frith street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: William David Davies, occupier_printed: Davies William David, printed_page: 302, trade: dairyman}
+- - Walter Fenn, poulterer
+  - small_shop
+  - 27 Frith street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Walter Fenn, occupier_printed: Fenn Walter, printed_page: 302, trade: poulterer}
+- - Charles Hoyler, hairdresser
+  - small_shop
+  - 29 Frith street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Charles Hoyler, occupier_printed: Hoyler Charles, printed_page: 302, trade: hairdresser}
+- - J. Barron, coffee merchant
+  - small_shop
+  - 30 Frith street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: J. Barron, occupier_printed: Barron J., printed_page: 302, trade: coffee merchant}
+- - Mrs Maria Gallia, newsagent
+  - small_shop
+  - 31 Frith street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Mrs Maria Gallia, occupier_printed: Gallia Mrs. Maria, printed_page: 302, trade: newsagent}
+- - Deverill E. Ltd, oilman
+  - small_shop
+  - 37 Frith street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Deverill E. Ltd, printed_page: 302, trade: oilman}
+- - Madame Jeanne Maisonnade, cafe
+  - dining_rooms
+  - 40 Frith street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Madame Jeanne Maisonnade, occupier_printed: Maisonnade Mdme. Jeanne, printed_page: 302, trade: cafe}
+- - Fortune (G.) (Chemists) Ltd
+  - small_shop
+  - 41 Frith street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 302, trade: chemist}
+- - Coleman Cohen, tobacconist
+  - small_shop
+  - 42 Frith street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Coleman Cohen, occupier_printed: Cohen Coleman, printed_page: 302, trade: tobacconist}
+- - Mrs Frances Smith, dining rooms
+  - dining_rooms
+  - 44 Frith street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Mrs Frances Smith, occupier_printed: Smith Mrs. Frances, printed_page: 302, trade: dining rooms}
+- - Mrs R. Daems, cafe
+  - dining_rooms
+  - 45 Frith street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Mrs R. Daems, occupier_printed: Daems Mrs. R., printed_page: 302, trade: cafe}
+- - Giuseppe Salussolia, cafe
+  - dining_rooms
+  - 48 Frith street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Giuseppe Salussolia, occupier_printed: Salussolia Giuseppe, printed_page: 302, trade: cafe}
+- - Francesco Guerci, watchmaker
+  - small_shop
+  - 49 Frith street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Francesco Guerci, occupier_printed: Guerci Francesco, printed_page: 302, trade: watchmaker}
+- - Dante & Bruno, restaurant
+  - dining_rooms
+  - 56 & 57 Frith street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Dante & Bruno, printed_page: 302, trade: restaurant}
+- - Cæsar Prevedini, dining rooms
+  - dining_rooms
+  - 63 Frith street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Cæsar Prevedini, occupier_printed: Prevedini Cæsar, printed_page: 302, trade: dining rooms}
+- - Poirier Louis & Co., wine merchant
+  - small_shop
+  - 65 Frith street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Poirier Louis & Co., printed_page: 302, trade: wine merchant}
 - - Albert France, undertaker
   - small_shop
   - 2 Great St Andrew street
@@ -210,6 +642,258 @@
   - documented
   - po-directory-1927-streets
   - {licensee: Miss Beatrice Rolfe, occupier_printed: Rolfe Miss Beatrice, printed_page: 330, trade: restaurant}
+- - Mrs Jessie Featherstonhaugh, restaurant
+  - dining_rooms
+  - 3 Great Windmill street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Mrs Jessie Featherstonhaugh, occupier_printed: Featherstonhaugh Mrs. Jessie, printed_page: 334, trade: restaurant}
+- - Rusby's
+  - small_shop
+  - 3 Great Windmill street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 334, trade: hairdresser}
+- - Berry Saml. & Co., confectioner
+  - small_shop
+  - 21 Great Windmill street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Berry Saml. & Co., printed_page: 334, trade: confectioner}
+- - Drewry
+  - small_shop
+  - 22 Great Windmill street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 334, trade: baker}
+- - Charles Alfred Dones, dining rooms
+  - dining_rooms
+  - 24 Great Windmill street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Charles Alfred Dones, occupier_printed: Dones Chas. Alfd., printed_page: 334, trade: dining rooms}
+- - Hugh Ussher Lewis, dairyman
+  - small_shop
+  - 29 Great Windmill street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Hugh Ussher Lewis, occupier_printed: Lewis Hugh Ussher, printed_page: 334, trade: dairyman}
+- - George Henman, fried fish shop
+  - dining_rooms
+  - 31 Great Windmill street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: George Henman, occupier_printed: Henman George, printed_page: 334, trade: fried fish shop}
+- - Joseph Brommell, newsagent
+  - small_shop
+  - 32 Great Windmill street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Joseph Brommell, occupier_printed: Brommell Joseph, printed_page: 334, trade: newsagent}
+- - Giuseppe Speroni, dining rooms
+  - dining_rooms
+  - 33 Great Windmill street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Giuseppe Speroni, occupier_printed: Speroni Giuseppe, printed_page: 334, trade: dining rooms}
+- - Harris Wienstein, tobacconist
+  - small_shop
+  - 34 Great Windmill street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Harris Wienstein, occupier_printed: Wienstein Harris, printed_page: 334, trade: tobacconist}
+- - Francois Wautier, cafe
+  - dining_rooms
+  - 35 Great Windmill street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Francois Wautier, occupier_printed: Wautier Francois, printed_page: 334, trade: cafe}
+- - Alfred Denny, clothier
+  - small_shop
+  - 38 Great Windmill street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Alfred Denny, occupier_printed: Denny Alfred, printed_page: 334, trade: clothier}
+- - Albert
+  - small_shop
+  - 39 Great Windmill street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 334, trade: hairdresser}
+- - O. Michlig, cafe
+  - dining_rooms
+  - 39 Great Windmill street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: O. Michlig, occupier_printed: Michlig O., printed_page: 334, trade: cafe}
+- - Harden Edward & Son, oilman
+  - small_shop
+  - 40 Great Windmill street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Harden Edward & Son, printed_page: 334, trade: oilman}
+- - R. Léon, hairdresser
+  - small_shop
+  - 42 Great Windmill street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: R. Léon, occupier_printed: Léon R., printed_page: 334, trade: hairdresser}
+- - Percy George Haggis, stationer
+  - small_shop
+  - 2 Greek street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Percy George Haggis, occupier_printed: Haggis Percy George, printed_page: 334, trade: stationer}
+- - Augosto Poli, cafe
+  - dining_rooms
+  - 3 Greek street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Augosto Poli, occupier_printed: Poli Augosto, printed_page: 334, trade: cafe}
+- - Guliano Gandolini, restaurant
+  - dining_rooms
+  - 5 Greek street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Guliano Gandolini, occupier_printed: Gandolini Guliano, printed_page: 334, trade: restaurant}
+- - S. K. Cheng, restaurant
+  - dining_rooms
+  - 8 Greek street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: S. K. Cheng, occupier_printed: Cheng S. K., printed_page: 334, trade: restaurant}
+- - Albert Maurer, provision dealer
+  - small_shop
+  - 9 Greek street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Albert Maurer, occupier_printed: Maurer Albert, printed_page: 334, trade: provision dealer}
+- - Pietro Castano, restaurant
+  - dining_rooms
+  - 10 Greek street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Pietro Castano, occupier_printed: Castano Pietro, printed_page: 334, trade: restaurant}
+- - Hyman Sennoff, tailor
+  - small_shop
+  - 17 Greek street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Hyman Sennoff, occupier_printed: Sennoff Hyman, printed_page: 334, trade: tailor}
+- - Frost W. & Sons (London) Ltd, fishmonger
+  - small_shop
+  - 23 Greek street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Frost W. & Sons (London) Ltd, printed_page: 334, trade: fishmonger}
+- - Moses Morris, tailor
+  - small_shop
+  - 23 Greek street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Moses Morris, occupier_printed: Morris Moses, printed_page: 334, trade: tailor}
+- - Cooper Hy. & Co. Ltd, chemist
+  - small_shop
+  - 24 Greek street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Cooper Hy. & Co. Ltd, printed_page: 334, trade: chemist}
+- - George Gaudin, cafe
+  - dining_rooms
+  - 26 Greek street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: George Gaudin, occupier_printed: Gaudin George, printed_page: 334, trade: cafe}
+- - Mitelman & Vignaud, pastrycook
+  - small_shop
+  - 28 Greek street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Mitelman & Vignaud, printed_page: 334, trade: pastrycook}
+- - Harry Wall, dining rooms
+  - dining_rooms
+  - 33 Greek street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Harry Wall, occupier_printed: Wall Harry, printed_page: 334, trade: dining rooms}
+- - Egisto Viola, cafe
+  - dining_rooms
+  - 34 Greek street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Egisto Viola, occupier_printed: Viola Egisto, printed_page: 334, trade: cafe}
+- - Alexander Mercier, restaurant
+  - dining_rooms
+  - 35 & 36 Greek street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Alexander Mercier, occupier_printed: Mercier Alexander, printed_page: 334, trade: restaurant}
+- - Mrs A. Bottacchi, wine merchant
+  - small_shop
+  - 40 Greek street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Mrs A. Bottacchi, occupier_printed: Bottacchi Mrs. A., printed_page: 334, trade: wine merchant}
+- - Menotti Parmigiani, provision dealer
+  - small_shop
+  - 44 Greek street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Menotti Parmigiani, occupier_printed: Parmigiani Menotti, printed_page: 334, trade: provision dealer}
+- - Miss Mary Timothy, dairy
+  - small_shop
+  - 45 Greek street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Miss Mary Timothy, occupier_printed: Timothy Miss Mary, printed_page: 334, trade: dairy}
+- - Alexander Gaudin, wine merchant
+  - small_shop
+  - 46 Greek street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Alexander Gaudin, occupier_printed: Gaudin Alexander, printed_page: 334, trade: wine merchant}
+- - Joseph Joskowicz, hairdresser
+  - small_shop
+  - 46 Greek street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Joseph Joskowicz, occupier_printed: Joskowicz Joseph, printed_page: 334, trade: hairdresser}
+- - Crisp & Smith, baker
+  - small_shop
+  - 47 Greek street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Crisp & Smith, printed_page: 334, trade: baker}
+- - Louis William Laketa, tailor
+  - small_shop
+  - 51 Greek street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Louis William Laketa, occupier_printed: Laketa Louis Wm., printed_page: 334, trade: tailor}
+- - Soho Provision Store Ltd
+  - small_shop
+  - 53 Greek street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 334, trade: provision dealer}
+- - Felice Sigondolfi, hairdresser
+  - small_shop
+  - 55 Greek street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Felice Sigondolfi, occupier_printed: Sigondolfi Felice, printed_page: 334, trade: hairdresser}
+- - Enrico Gadda, dining rooms
+  - dining_rooms
+  - 56 Greek street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Enrico Gadda, occupier_printed: Gadda Enrico, printed_page: 334, trade: dining rooms}
+- - Bernard Goodwin, tobacconist
+  - small_shop
+  - 58 Greek street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Bernard Goodwin, occupier_printed: Goodwin Bernard, printed_page: 334, trade: tobacconist}
 - - Edward Isaacs, banana merchant
   - small_shop
   - 7 James street

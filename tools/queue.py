@@ -182,6 +182,9 @@ out += ["", "### Streets renamed since 1927 (from general knowledge)", ""]
 for r in csv.DictReader(open(PACK / "street_renames.csv"), delimiter="|"):
     out.append(f"- [ ] {r['old']} is taken to be today's {r['new']}"
                + ("" if r["numbers_kept"] == "yes" else "; house numbers assumed changed, so not used"))
+out += ["", "### Corner streets the 1927 page names, matched to a street on today's map", ""]
+for r in csv.DictReader(open(PACK / "cross_street_names.csv"), delimiter="|"):
+    out.append(f"- [ ] {r['old']} is taken to be today's {r['today'].replace(';', ' and ')} ({r['basis']})")
 out += ["", "### Places matched to a different name today (from general knowledge)", ""]
 for r in csv.DictReader(open(PACK / "place_aliases.csv"), delimiter="|"):
     if r["today"] == "-":

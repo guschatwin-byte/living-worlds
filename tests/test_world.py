@@ -46,17 +46,17 @@ def test_pubs_come_from_the_1927_directory(built):
     store, world, eng = built
     pubs = [world.premises[p] for p in world.of_type("pub")]
     # 113 in the transcription under WC2, + 2 from the printed page, - 1 listed twice (White Bear),
-    # + 59 of other postal districts that stand inside the map (Gus, 1 December 2026), + 1 more of those from the printed page
-    assert len(pubs) == 174
+    # + 59 of other postal districts that stand inside the map (Gus, 1 December 2026), + 2 more of those from the printed page, + 3 placed once their streets were read
+    assert len(pubs) == 178
     outside_wc2 = [p for p in pubs if "WC2" not in p.address]
-    assert len(outside_wc2) == 60 and all(not p.attrs["position_method"].startswith("hand") for p in outside_wc2)
+    assert len(outside_wc2) == 64 and all(not p.attrs["position_method"].startswith("hand") for p in outside_wc2)
     assert any(p.name == "Irish House" and p.address == "8 Shaftesbury avenue W1" for p in outside_wc2)
     bear = [p for p in pubs if p.name == "White Bear"]
     assert len(bear) == 1 and "Little Newport" in bear[0].attrs["also_at"]      # one corner house, two addresses
     assert all(p.grade == "documented" for p in pubs)
     from_print = sorted((p.name, p.address) for p in pubs if p.source != "po-directory-1927-pubs")
     assert from_print == [("Horse & Groom", "22 Whitcomb street WC2"), ("Prince Albert", "5 Upper St Martin's lane WC2"),
-                          ("White Horse", "37 Rupert street W1")]
+                          ("Three Greyhounds", "25 Greek street W1"), ("White Horse", "37 Rupert street W1")]
     assert all(p.source in ("po-directory-1927-pubs", "po-directory-1927-streets") for p in pubs)
     assert all(p.address.strip() for p in pubs)
     assert any(p.name == "Lamb & Flag" and "Rose st" in p.address for p in pubs)
@@ -113,7 +113,8 @@ def test_people_are_complete_and_real_ones_are_marked(built):
                  if a.named_in == "po-directory-1927-streets" and a.job == "publican"}
     assert from_page == {"Hugh Algernon Dowding": "25 Whetstone park WC2", "Benjamin Foley": "37 Bow street WC2",
                          "Mrs E. Mary Garrod": "22 Whitcomb street WC2", "Henry Levy": "5 Upper St Martin's lane WC2",
-                         "John Battista Pecorini": "119A Charing Cross road WC2", "John H. Woolf": "37 Rupert street W1"}
+                         "John Battista Pecorini": "119A Charing Cross road WC2", "John H. Woolf": "37 Rupert street W1",
+                         "Mrs Sara Rothstein": "7 Greek street W1"}
     assert len({a.name.lower() for a in real}) == len(real)       # one real person, one house
     assert sum(1 for a in real if a.name.endswith("Hislop")) == 1  # named at three houses, kept as one man
     knight = next(a for a in real if a.name == "William Cecil Knight")
