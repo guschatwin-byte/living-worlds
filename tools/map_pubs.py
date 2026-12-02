@@ -43,6 +43,11 @@ def main() -> int:
         number, street = parse_address(address)
         return number, norm(street)
     have = {(norm(r["name"]), house(r["address"])) for r in csv.DictReader(open(PACK / "pubs_1927.csv"), delimiter="|")}
+    # A pub whose sign was corrected from the printed page is still the transcription's entry: "Sign, address" as transcribed.
+    for r in csv.DictReader(open(PACK / "pubs_1927.csv"), delimiter="|"):
+        sign, _, address = r["transcribed_as"].partition(", ")
+        if address:
+            have.add((norm(sign), house(address)))
     # A place on today's map that already stands for a premises in the pack cannot also be a candidate of the same name.
     taken = {m.group(0) for r in csv.DictReader(open(PACK / "positions.csv"), delimiter="|")
              for m in [re.match(r"OSM (?:way|node|relation) \d+", r["evidence"])] if m}

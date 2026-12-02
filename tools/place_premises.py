@@ -91,7 +91,10 @@ def house_numbers(text: str) -> set[int]:
             continue
         a = int(m.group(1))
         b = int(m.group(2)) if m.group(2) else a
-        out |= set(range(a, b + 1)) if 0 <= b - a <= 20 else {a}
+        # "76-78" on a street numbered odd on one side and even on the other is 76 and 78: no. 77 is across the road and
+        # may be a hundred metres away. So a range whose ends are both odd or both even gives only numbers of that kind;
+        # a range from an odd to an even number (or the reverse) is a run of consecutive houses.
+        out |= set(range(a, b + 1, 2 if (b - a) % 2 == 0 else 1)) if 0 <= b - a <= 20 else {a}
     return out
 
 
@@ -269,7 +272,7 @@ def main() -> int:
         printed = directory.locate(ptype, name, number, street)
         if printed and (same_method == "same place today" and same or exact):
             known = exact or same
-            agree_dir.append((name, round(osm.metres(known[0], known[1], printed[0], printed[1]))))
+            agree_dir.append((name, round(osm.metres(known[0], known[1], printed[0], printed[1])), known[2]))
 
         if printed and ptype in FROM_THE_DIRECTORY:
             la, lo, ev, method = *printed, "1927 directory"       # read from the page: today's house numbers are not consulted
@@ -317,7 +320,7 @@ def main() -> int:
         print(f"where both a same-named place and its house number were found ({len(agree)}): "
               f"{within} agree within 25 m; worst: {sorted(agree, key=lambda x: -x[1])[:5]}")
     if agree_dir:
-        ds = sorted(d for _n, d in agree_dir)
+        ds = sorted(d for _n, d, _e in agree_dir)
         print(f"directory placement against a door already known from the map ({len(ds)}): "
               f"{sum(1 for d in ds if d <= 25)} within 25 m; median {ds[len(ds) // 2]} m; "
               f"worst: {sorted(agree_dir, key=lambda x: -x[1])[:6]}")

@@ -38,7 +38,8 @@ SHOPS = {"confectioner", "tobacconist", "grocer", "butcher", "baker", "dairy", "
          "potato_salesman", "banana_merchant", "laundress", "undertaker", "theatrical_costumier", "violin_dealer",
          "musical_instrument_maker", "wireless_supplies", "bridle_cutter", "embroiderer", "photographer", "perfumer",
          "newsagent", "greengrocer", "coffee_merchant", "chandlers_shop", "pastrycook", "ironmonger", "hatter", "optician",
-         "costumier", "oilman", "stationer", "outfitter", "clothier", "poulterer"}
+         "costumier", "oilman", "stationer", "outfitter", "clothier", "poulterer", "antique_dealer", "silk_mercer",
+         "musical_instrument_dealer"}
 # The directory's abbreviations for forenames, as it printed them.
 SHORT = {"thos": "Thomas", "wm": "William", "geo": "George", "hy": "Henry", "jsph": "Joseph", "jn": "John", "jno": "John",
          "fredk": "Frederick", "fdk": "Frederick", "saml": "Samuel", "alfd": "Alfred", "albt": "Albert", "edwd": "Edward",
@@ -87,6 +88,9 @@ def main() -> int:
                 continue
             if e.get("pack_name"):
                 skip("already in the pack under another name")
+                continue
+            if e.get("same_as"):
+                skip("the same house, printed again under its other street")
                 continue
             checked = str(e.get("checked", ""))
             if "zoomed" not in checked or "number at low zoom" in checked:
