@@ -116,3 +116,46 @@ Gate street, Duke street (Adelphi), Houghton street, Twining street, New street.
 still placed from memory and no pub: John street (Adelphi), Agar street, Aldwych, Wild street,
 Kemble street, Kingsway, Old Compton street, Seven Dials. Then the second, zoomed reading of the
 first nine streets and of Shaftesbury avenue, Coventry street and Covent garden.
+
+## 2 December: Soho, and what the map's west edge does
+
+Read at high zoom on the morning of 2 December (PDF page = printed page less 83): Dean street
+(PDF 165), Frith street (219-220), Greek street and Great Windmill street (251), Gerrard street
+(224-225), Wardour street (582-583), Macclesfield street (360), Bateman street (46), Denman street,
+Denman place and Denmark place (166), Denmark street (167), D'Arblay street (163), Berwick street
+(58), Brewer street (76). Fifteen streets in about forty minutes of working time, so the earlier
+guess of seven or eight hours for the rest of the map was far too long.
+
+Running heads found, for finding the next streets (PDF page: head): 46 BAS-BAT; 55 BEM-BER; 57 BER;
+58 BER-BET; 75 BRA-BRE; 76 BRE; 77 BRE-BRI; 160 CRO-CUL; 162 CUR-DAL; 163 DAM-DAR; 164 DAR-DEA;
+165 DEA-DEB; 166 DEB-DEN; 167 DEN-DEV; 217 FOR-FRA; 219 FRE-FRI; 220 FRO-FUL; 224 GEO-GER;
+225 GER-GLA; 249-254 GRE; 279-284 HIG; 285 HIG-HIL; 360 LYN-MAD; 582 WAN-WAR; 583 WAR; 584 WAR;
+586 WAR-WAT.
+
+Things learnt that change how a street is recorded:
+
+- **The map stops at longitude -0.1360.** That cuts D'Arblay street just west of Berwick street,
+  Berwick street at D'Arblay street, and Brewer street at Bridle lane. A side that runs on past
+  the edge is marked `complete: false`, so nothing is placed beyond its last corner that the map
+  knows; and where the page lists a side back towards the map, the side is written from the end
+  inside the map, with the note saying so. A pub the page shows to be past the edge goes in
+  `pubs_beyond_the_map.csv`, not in the pack.
+- **`away_from`** tells the placer which way a street runs when neither printed end is on the
+  map (Brewer street began at Lexington street in 1927 and ran west, away from Wardour street).
+- **A corner the page names can be matched to the wrong place on today's map.** Denmark place
+  opened off Denmark street near its High street end in 1927; today's map only has it meeting
+  Charing Cross Road. Writing the corner as `>Denmark place (passage)` keeps it out of the layout.
+  `lay.py` (outside the repo) shows where each corner lands; a corner at the wrong end is the sign.
+- **Two streets of one name.** Broad street, Bloomsbury (now High Holborn) and Broad street,
+  Golden square (now Broadwick Street). The second is written `Broad street, Golden square`.
+- **Today's house numbers are a check, not a source.** On Wardour street they agree with 1927
+  from end to end. On Brewer street they do not: the Crown, 1927's no. 14, was put 250 metres
+  from its place on 1 December by today's no. 14.
+
+Still to read inside the map, Soho and the west: Little Pulteney street, Peter street, Edward
+street, Broad street (Golden square) and Great Pulteney street as far as the edge, Archer street,
+Rupert court, Church street (Soho), Moor street, Manette street, Soho square, Soho street, Carlisle
+street, Sutton street, Ingestre place, Lexington street, Haymarket, Panton street, Oxendon street.
+North: Oxford street (east end), Tottenham Court road (south end), New Oxford street, High street
+(Bloomsbury), High Holborn, Museum street, Great Russell street, Bloomsbury street, Dyott street,
+Newman street, Rathbone place, Percy street, Gresse street. The WC2 list above still stands.

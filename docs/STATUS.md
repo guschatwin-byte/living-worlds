@@ -1,6 +1,6 @@
 # Living Worlds: where the build stands
 
-Updated 2 December 2026 (afternoon), after 58 streets were read from the printed directory (fifteen of them on 2 December, in and around Soho, Wardour street the longest), the pack was checked against them, the pubs inside the map but outside WC2 were added, and the shops and eating places read from the directory were put on the map with the people who kept them. This file is the
+Updated 2 December 2026 (morning), after 58 streets were read from the printed directory (fifteen of them on 2 December, in and around Soho, Wardour street the longest), the pack was checked against them, the pubs inside the map but outside WC2 were added, and the shops and eating places read from the directory were put on the map with the people who kept them. This file is the
 current state in plain English. The numbers below come from
 `reports/soak_30_days.json` and `python -m lw.cli info`.
 
