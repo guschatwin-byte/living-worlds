@@ -32,7 +32,7 @@ EATING = {"dining_rooms", "coffee_rooms", "refreshment_rooms", "cafe", "tea_room
           "eel_pie_shop", "fried_fish_shop", "oyster_rooms"}
 SHOPS = {"confectioner", "tobacconist", "grocer", "butcher", "baker", "dairy", "dairyman", "fruiterer", "fishmonger", "chemist",
          "bootmaker", "boot_repairer", "hairdresser", "tailor", "hosier", "milliner", "florist", "bookseller", "watchmaker",
-         "jeweller", "furrier", "saddler", "cycle_maker", "bird_dealer", "china_dealer", "leather_seller", "linendraper",
+         "jeweller", "haberdasher", "umbrella_maker", "furrier", "saddler", "cycle_maker", "bird_dealer", "china_dealer", "leather_seller", "linendraper",
          "draper", "gramophone_dealer", "wine_merchant", "wine_retailer", "provision_dealer", "provision_merchant",
          "corn_chandler", "furniture_dealer", "trunk_maker", "pawnbroker", "fruit_salesman", "fruit_broker", "fruit_importer",
          "potato_salesman", "banana_merchant", "laundress", "undertaker", "theatrical_costumier", "violin_dealer",
@@ -45,7 +45,7 @@ SHORT = {"thos": "Thomas", "wm": "William", "geo": "George", "hy": "Henry", "jsp
          "fredk": "Frederick", "fdk": "Frederick", "saml": "Samuel", "alfd": "Alfred", "albt": "Albert", "edwd": "Edward",
          "arth": "Arthur", "chas": "Charles", "jas": "James", "rt": "Robert", "robt": "Robert", "rd": "Richard",
          "benj": "Benjamin", "danl": "Daniel", "herbt": "Herbert", "walt": "Walter", "dvd": "David", "richd": "Richard",
-         "elizh": "Elizabeth", "mry": "Mary", "alex": "Alexander"}
+         "elizh": "Elizabeth", "mry": "Mary", "alex": "Alexander", "percvl": "Percival"}
 SURNAME_PREFIX = {"van", "de", "da", "di", "du", "le", "la", "st.", "o'"}
 FIRM = re.compile(r"&|\b(Ltd|Limited|Co|Company|Bros|Brothers|Sons?|Stores|Agency|Depot|Association)\b|\(|,", re.I)
 

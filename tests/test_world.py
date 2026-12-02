@@ -49,8 +49,9 @@ def test_pubs_come_from_the_1927_directory(built):
     # + 59 of other postal districts that stand inside the map (Gus, 1 December 2026), + 2 more of those from the printed page, + 6 placed once their streets were read,
     # - 1 (Crown, Brewer street) that the printed page showed to stand past the map's edge,
     # + 8 on High Holborn once its pages were read: 4 the page could now place, and 4 it confirmed (Henekeys, the two
-    #   Irish Houses, and a White Hart that had been taken for the one on Drury lane)
-    assert len(pubs) == 188
+    #   Irish Houses, and a White Hart that had been taken for the one on Drury lane),
+    # + 1 on New Oxford street once it was read (Hand & Crown)
+    assert len(pubs) == 189
     import csv
     from pathlib import Path
     pack = Path(__file__).resolve().parent.parent / "packs" / "wc2_1927"
@@ -58,7 +59,7 @@ def test_pubs_come_from_the_1927_directory(built):
     assert len(past) == 3 and not any((p.name, p.address) == (r["name"], r["address"]) for p in pubs for r in past)
     assert any(p.name == "Blue Posts" and p.address == "22 Berwick street, Soho W1" for p in pubs)
     outside_wc2 = [p for p in pubs if "WC2" not in p.address]
-    assert len(outside_wc2) == 74 and all(not p.attrs["position_method"].startswith("hand") for p in outside_wc2)
+    assert len(outside_wc2) == 75 and all(not p.attrs["position_method"].startswith("hand") for p in outside_wc2)
     assert any(p.name == "Irish House" and p.address == "8 Shaftesbury avenue W1" for p in outside_wc2)
     # a namesake is not the same house: today's White Hart on Drury lane is 750 m from no. 39 High Holborn
     hart = next(p for p in pubs if p.address == "39 High Holborn WC1")

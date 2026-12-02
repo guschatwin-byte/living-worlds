@@ -1836,6 +1836,150 @@
   - documented
   - po-directory-1927-streets
   - {licensee: Miss Nora Horner, occupier_printed: Horner Miss Nora, printed_page: 307, trade: restaurant}
+- - Farquhar & Smith, tailor
+  - small_shop
+  - 3 Great Russell street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Farquhar & Smith, printed_page: 329, trade: tailor}
+- - James Dorn, stationer
+  - small_shop
+  - 4 Great Russell street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: James Dorn, occupier_printed: Dorn James, printed_page: 329, trade: stationer}
+- - Gould Philip L. & Co., tobacconist
+  - small_shop
+  - 5 Great Russell street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Gould Philip L. & Co., printed_page: 329, trade: tobacconist}
+- - Russell Toilet Saloon
+  - small_shop
+  - 5 Great Russell street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 329, trade: hairdresser}
+- - Miss Hripsime Gulbenkian, confectioner
+  - small_shop
+  - 7 Great Russell street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Miss Hripsime Gulbenkian, occupier_printed: Gulbenkian Miss Hripsime, printed_page: 329, trade: confectioner}
+- - Lawrence & Co., tailor
+  - small_shop
+  - 11 Great Russell street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Lawrence & Co., printed_page: 329, trade: tailor}
+- - Parussolo Calzitta, fruiterer
+  - small_shop
+  - 12 Great Russell street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Parussolo Calzitta, occupier_printed: Calzitta Parussolo, printed_page: 329, trade: fruiterer}
+- - James Edwin French, grocer
+  - small_shop
+  - 13 & 14 Great Russell street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: James Edwin French, occupier_printed: French James Edwin, printed_page: 329, trade: grocer}
+- - Hubert Haas, jeweller
+  - small_shop
+  - 17 Great Russell street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Hubert Haas, occupier_printed: Haas Hubert, printed_page: 329, trade: jeweller}
+- - Miss Elizabeth Beaveley, tea rooms
+  - dining_rooms
+  - 20 Great Russell street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Miss Elizabeth Beaveley, occupier_printed: Beaveley Miss Elizh., printed_page: 329, trade: tea rooms}
+- - Papillon
+  - small_shop
+  - 22 Great Russell street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 329, trade: outfitter}
+- - Mrs Dora Leeson, hairdresser
+  - small_shop
+  - 23 Great Russell street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Mrs Dora Leeson, occupier_printed: Leeson Mrs. Dora, printed_page: 329, trade: hairdresser}
+- - Mrs Eva Webster, antique dealer
+  - small_shop
+  - 36 Great Russell street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Mrs Eva Webster, occupier_printed: Webster Mrs. Eva, printed_page: 329, trade: antique dealer}
+- - Poetry Bookshop
+  - small_shop
+  - 38 Great Russell street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 329, trade: bookseller}
+- - Stevens Hy., Son & Stiles, bookseller
+  - small_shop
+  - 39 Great Russell street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: 'Stevens Hy., Son & Stiles', printed_page: 329, trade: bookseller}
+- - Tritschler John & Co., watchmaker
+  - small_shop
+  - 40 Great Russell street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Tritschler John & Co., printed_page: 329, trade: watchmaker}
+- - Probsthain & Co., bookseller
+  - small_shop
+  - 41 Great Russell street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Probsthain & Co., printed_page: 329, trade: bookseller}
+- - Shattock & Wolsey, photographer
+  - small_shop
+  - 42 Great Russell street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Shattock & Wolsey, printed_page: 329, trade: photographer}
+- - Carl Johan Ekberg, tailor
+  - small_shop
+  - 45 Great Russell street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Carl Johan Ekberg, occupier_printed: Ekberg Carl Johan, printed_page: 329, trade: tailor}
+- - Luzac & Co., bookseller
+  - small_shop
+  - 46 Great Russell street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Luzac & Co., printed_page: 329, trade: bookseller}
+- - Christopher Stanley, tailor
+  - small_shop
+  - 48 Great Russell street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Christopher Stanley, occupier_printed: Stanley Christopher, printed_page: 329, trade: tailor}
+- - Sun Dial Tea Rooms
+  - dining_rooms
+  - 102 Great Russell street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 329, trade: tea rooms}
+- - Plane Tree Restaurant Ltd
+  - dining_rooms
+  - 106 Great Russell street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 329, trade: restaurant}
+- - Phillips' Pharmacies Ltd
+  - small_shop
+  - 118 Great Russell street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 329, trade: chemist}
 - - Albert France, undertaker
   - small_shop
   - 2 Great St Andrew street
@@ -3408,6 +3552,126 @@
   - documented
   - po-directory-1927-streets
   - {occupier_printed: Sturley R. V. Ltd, printed_page: 460, trade: fruit importer}
+- - Harry Brill, hairdresser
+  - small_shop
+  - 2 Museum street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Harry Brill, occupier_printed: Brill Harry, printed_page: 475, trade: hairdresser}
+- - Lazzaro Vallandene, confectioner
+  - small_shop
+  - 3 Museum street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Lazzaro Vallandene, occupier_printed: Vallandene Lazzaro, printed_page: 475, trade: confectioner}
+- - Joseph Parlons, tobacconist
+  - small_shop
+  - 4 Museum street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Joseph Parlons, occupier_printed: Parlons Joseph, printed_page: 475, trade: tobacconist}
+- - Lutz Bros., baker
+  - small_shop
+  - 8 Museum street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Lutz Bros., printed_page: 475, trade: baker}
+- - Jane's
+  - dining_rooms
+  - 9 Museum street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 475, trade: restaurant}
+- - Frederick Bunnell, ironmonger
+  - small_shop
+  - 10 Museum street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Frederick Bunnell, occupier_printed: Bunnell Frederick, printed_page: 475, trade: ironmonger}
+- - Robert Alfred Jefferson, tobacconist
+  - small_shop
+  - 10 Museum street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Robert Alfred Jefferson, occupier_printed: Jefferson Rt. Alfd., printed_page: 475, trade: tobacconist}
+- - John L. Felix, refreshment rooms
+  - dining_rooms
+  - 11 Museum street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: John L. Felix, occupier_printed: Felix John L., printed_page: 475, trade: refreshment rooms}
+- - Miss Ethel Willins, refreshment rooms
+  - dining_rooms
+  - 23 Museum street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Miss Ethel Willins, occupier_printed: Willins Miss Ethel, printed_page: 475, trade: refreshment rooms}
+- - Dan Rider, bookseller
+  - small_shop
+  - 24 Museum street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Dan Rider, occupier_printed: Rider Dan, printed_page: 475, trade: bookseller}
+- - Edward Goldston, bookseller
+  - small_shop
+  - 25 Museum street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Edward Goldston, occupier_printed: Goldston Edwd., printed_page: 475, trade: bookseller}
+- - Rita
+  - small_shop
+  - 26 Museum street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 475, trade: milliner}
+- - Davis & Orioli, bookseller
+  - small_shop
+  - 30 Museum street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Davis & Orioli, printed_page: 475, trade: bookseller}
+- - Frederick Ernest Rogers, newsagent
+  - small_shop
+  - 34 Museum street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Frederick Ernest Rogers, occupier_printed: Rogers Fredk. Ernest, printed_page: 475, trade: newsagent}
+- - Ettore Rocco, restaurant
+  - dining_rooms
+  - 37 Museum street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Ettore Rocco, occupier_printed: Rocco Ettore, printed_page: 475, trade: restaurant}
+- - Brodie James & Co., hairdresser
+  - small_shop
+  - 41 Museum street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Brodie James & Co., printed_page: 475, trade: hairdresser}
+- - Leon Kashnor, bookseller
+  - small_shop
+  - 45 Museum street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Leon Kashnor, occupier_printed: Kashnor Leon, printed_page: 475, trade: bookseller}
+- - Charles Edward Cabot, tailor
+  - small_shop
+  - 47 Museum street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Charles Edward Cabot, occupier_printed: Cabot Charles Edward, printed_page: 475, trade: tailor}
+- - Edwin Arthur Johnson, antique dealer
+  - small_shop
+  - 49A Museum street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Edwin Arthur Johnson, occupier_printed: Johnson Edwin Arthur, printed_page: 475, trade: antique dealer}
+- - H. Bressloff, hairdresser
+  - small_shop
+  - 49B Museum street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: H. Bressloff, occupier_printed: Bressloff H., printed_page: 475, trade: hairdresser}
 - - Stones Bros. & Jackson, potato salesman
   - small_shop
   - 2 Neal street
@@ -3564,6 +3828,414 @@
   - documented
   - po-directory-1927-streets
   - {licensee: Nathan House, occupier_printed: House Nathan, printed_page: 476, trade: hairdresser}
+- - Edward Good, jeweller
+  - small_shop
+  - 1 New Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Edward Good, occupier_printed: Good Edward, printed_page: 484, trade: jeweller}
+- - Giovanni Florio, confectioner
+  - small_shop
+  - 1 New Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Giovanni Florio, occupier_printed: Florio Giovanni, printed_page: 484, trade: confectioner}
+- - James Albert Johnson, tobacconist
+  - small_shop
+  - 1 New Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: James Albert Johnson, occupier_printed: Johnson Jas. Albt., printed_page: 484, trade: tobacconist}
+- - Mrs Annie G. Conway, florist
+  - small_shop
+  - 3 New Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Mrs Annie G. Conway, occupier_printed: Conway Mrs. Annie G., printed_page: 484, trade: florist}
+- - Percival Charles Silby, bookseller
+  - small_shop
+  - 3 New Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Percival Charles Silby, occupier_printed: Silby Percvl. Chas., printed_page: 484, trade: bookseller}
+- - Armin Gross, tobacconist
+  - small_shop
+  - 4 New Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Armin Gross, occupier_printed: Gross Armin, printed_page: 484, trade: tobacconist}
+- - Mrs Evelyn Carey, cafe
+  - dining_rooms
+  - 4 New Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Mrs Evelyn Carey, occupier_printed: Carey Mrs. Evelyn, printed_page: 484, trade: cafe}
+- - Carl Hansen, cafe
+  - dining_rooms
+  - 5 New Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Carl Hansen, occupier_printed: Hansen Carl, printed_page: 484, trade: cafe}
+- - Walford Brothers, bookseller
+  - small_shop
+  - 6 New Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Walford Brothers, printed_page: 484, trade: bookseller}
+- - Stanley Albert & Co., stationer
+  - small_shop
+  - 8 New Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Stanley Albert & Co., printed_page: 484, trade: stationer}
+- - Harry Hildebrand, tailor
+  - small_shop
+  - 12 New Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Harry Hildebrand, occupier_printed: Hildebrand Harry, printed_page: 484, trade: tailor}
+- - Morris Gordon, tailor
+  - small_shop
+  - 13 New Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Morris Gordon, occupier_printed: Gordon Morris, printed_page: 484, trade: tailor}
+- - William Peters, tobacconist
+  - small_shop
+  - 14 New Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: William Peters, occupier_printed: Peters William, printed_page: 484, trade: tobacconist}
+- - Lang & Sons, musical instrument maker
+  - small_shop
+  - 16 New Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Lang & Sons, printed_page: 484, trade: musical instrument maker}
+- - Edward Newling, tailor
+  - small_shop
+  - 17 New Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Edward Newling, occupier_printed: Newling Edward, printed_page: 484, trade: tailor}
+- - Eugène Floutier, hairdresser
+  - small_shop
+  - 18 New Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Eugène Floutier, occupier_printed: Floutier Eugène, printed_page: 484, trade: hairdresser}
+- - Lawrence & Mayo Ltd
+  - small_shop
+  - 19 New Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 484, trade: optician}
+- - Barnett & Miller, photographer
+  - small_shop
+  - 20 New Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Barnett & Miller, printed_page: 484, trade: photographer}
+- - Bateman Frdk. & Co. Ltd
+  - small_shop
+  - 20 New Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 484, trade: optician}
+- - Harvey & Thompson Ltd
+  - small_shop
+  - 21 New Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 484, trade: pawnbroker}
+- - London Trunk Co
+  - small_shop
+  - 22 New Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 484, trade: trunk maker}
+- - Fletcher R. Ltd, bookseller
+  - small_shop
+  - 23 New Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Fletcher R. Ltd, printed_page: 484, trade: bookseller}
+- - Griffiths David R. & Co., tailor
+  - small_shop
+  - 25 New Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Griffiths David R. & Co., printed_page: 484, trade: tailor}
+- - Walter Thomas Spencer, bookseller
+  - small_shop
+  - 27 New Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Walter Thomas Spencer, occupier_printed: Spencer Walter Thos., printed_page: 484, trade: bookseller}
+- - Gramophone Exchange
+  - small_shop
+  - 29 & 31 New Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 484, trade: gramophone dealer}
+- - Salmon & Gluckstein Ltd
+  - small_shop
+  - 34 New Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 484, trade: tobacconist}
+- - Lyons J. & Co. Ltd
+  - dining_rooms
+  - 36 & 38 New Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 484, trade: cafe}
+- - Express Dairy Co. Limited
+  - small_shop
+  - 40 New Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 484, trade: dairy}
+- - Straker W. Ltd
+  - small_shop
+  - 42 New Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 484, trade: stationer}
+- - Miss Beatrice Davies, cafe
+  - dining_rooms
+  - 43 New Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Miss Beatrice Davies, occupier_printed: Davies Miss Beatrice, printed_page: 484, trade: cafe}
+- - Harris M. & Sons, antique dealer
+  - small_shop
+  - 44 to 52 New Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Harris M. & Sons, printed_page: 484, trade: antique dealer}
+- - Frizell & Co., chemist
+  - small_shop
+  - 49 New Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Frizell & Co., printed_page: 484, trade: chemist}
+- - Smith James & Sons (Umbrellas) Ltd
+  - small_shop
+  - 53 New Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 484, trade: umbrella maker}
+- - Camerer, Cuss & Co., jeweller
+  - small_shop
+  - 54 & 56 New Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: 'Camerer, Cuss & Co.', printed_page: 484, trade: jeweller}
+- - Hockley Brothers, hosier
+  - small_shop
+  - 54 New Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Hockley Brothers, printed_page: 484, trade: hosier}
+- - Moore & Moore Pianos Ltd
+  - small_shop
+  - 57 New Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 484, trade: musical instrument maker}
+- - Simmons Bros., clothier
+  - small_shop
+  - 58 New Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Simmons Bros., printed_page: 484, trade: clothier}
+- - Connock & Lockie, tailor
+  - small_shop
+  - 60 New Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Connock & Lockie, printed_page: 484, trade: tailor}
+- - Partner's
+  - small_shop
+  - 61 New Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 484, trade: confectioner}
+- - H. Bresdoff, hairdresser
+  - small_shop
+  - 62 New Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: H. Bresdoff, occupier_printed: Bresdoff H., printed_page: 484, trade: hairdresser}
+- - De Bry (de Paris)
+  - small_shop
+  - 64 New Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 484, trade: confectioner}
+- - De Bry (de Paris)
+  - dining_rooms
+  - 66 New Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 484, trade: tea rooms}
+- - Langton Bros. (Military & Naval Tailors) Ltd
+  - small_shop
+  - 67 New Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 484, trade: tailor}
+- - John Alvey Turner, musical instrument dealer
+  - small_shop
+  - 68 New Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: John Alvey Turner, occupier_printed: Turner Jn. Alvey, printed_page: 484, trade: musical instrument dealer}
+- - Bayley F. C. Ltd
+  - small_shop
+  - 70 New Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 484, trade: outfitter}
+- - Elkan M. & Co., optician
+  - small_shop
+  - 72 New Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Elkan M. & Co., printed_page: 484, trade: optician}
+- - Harris Bros., tobacconist
+  - small_shop
+  - 72 New Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Harris Bros., printed_page: 484, trade: tobacconist}
+- - Israel Weinberg, tailor
+  - small_shop
+  - 72 New Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Israel Weinberg, occupier_printed: Weinberg Israel, printed_page: 484, trade: tailor}
+- - Mentone Ltd
+  - small_shop
+  - 76 & 78 New Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 484, trade: costumier}
+- - J. P. Restaurants Ltd
+  - dining_rooms
+  - 79 New Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 484, trade: restaurant}
+- - Glave Henry Ltd
+  - small_shop
+  - 80 to 100 New Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 484, trade: draper}
+- - François Massina, restaurant
+  - dining_rooms
+  - 81 New Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: François Massina, occupier_printed: Massina François, printed_page: 484, trade: restaurant}
+- - Brandon Charles & Co., tobacconist
+  - small_shop
+  - 83 New Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Brandon Charles & Co., printed_page: 484, trade: tobacconist}
+- - Harry Black, tailor
+  - small_shop
+  - 87 New Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Harry Black, occupier_printed: Black Harry, printed_page: 484, trade: tailor}
+- - Kaye Louis & Co., tailor
+  - small_shop
+  - 89 New Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Kaye Louis & Co., printed_page: 484, trade: tailor}
+- - Anthony J. Bailey, confectioner
+  - small_shop
+  - 97 New Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Anthony J. Bailey, occupier_printed: Bailey Anthony J., printed_page: 484, trade: confectioner}
+- - Cox & Co., haberdasher
+  - small_shop
+  - 99 & 101 New Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Cox & Co., printed_page: 484, trade: haberdasher}
+- - Style & Mantle
+  - small_shop
+  - 102 & 104 New Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 484, trade: costumier}
+- - Albert Henry Burt, confectioner
+  - small_shop
+  - 103 New Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Albert Henry Burt, occupier_printed: Burt Albert Hy., printed_page: 484, trade: confectioner}
+- - Gidden W. & H. Ltd
+  - small_shop
+  - 105 New Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 484, trade: outfitter}
+- - Lyons J. & Co. Ltd
+  - dining_rooms
+  - 106 New Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 484, trade: cafe}
+- - Maison Eduard Ltd
+  - small_shop
+  - 106 New Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 484, trade: hairdresser}
+- - Lewis & Burrows Ltd
+  - small_shop
+  - 108 New Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 484, trade: chemist}
+- - Imhof Alfd. Ltd
+  - small_shop
+  - 110 New Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 484, trade: gramophone dealer}
+- - Bros. Ltd, tailors (the first word is not legible)
+  - small_shop
+  - 112 & 114 New Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 484, trade: tailor}
+- - Saqui & Co. Ltd
+  - small_shop
+  - 116 New Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 484, trade: jeweller}
+- - Style & Mantle
+  - small_shop
+  - 118 to 128 New Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 484, trade: costumier}
+- - Horne Bros. Ltd
+  - small_shop
+  - 130 & 132 New Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 484, trade: hosier}
 - - Miss Doris Browne, hairdresser
   - small_shop
   - 1 New street

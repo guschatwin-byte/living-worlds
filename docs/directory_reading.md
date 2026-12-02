@@ -169,10 +169,23 @@ Things learnt that change how a street is recorded:
   fifty metres from a door the page has placed correctly. Measure such a street along its length
   (`along.py`, outside the repo) before deciding the page is wrong.
 
+- **250 dpi can still mislead on a single letter or digit.** The Plough's licensee read as
+  "H. Dagnall" at 250 dpi and is "E. Dagnall" at 420; a tobacconist in Great Russell street read as
+  no. 4 on the low sheet and is no. 5. Where a reading disagrees with the pub list, zoom to 420
+  (`ZDPI=420`) before believing either. `zoom.py PAGE col,y0,y1,2` takes two columns when a
+  column's left edge (the house numbers) is cut off.
+- **A break in a street's line.** Where today's map leaves a few metres of a street out of the
+  network, `lay.py` shows the street far too long and a corner listed twice. `tools/directory.py`
+  now joins a break of under 60 metres; a longer one needs the street network looked at.
+- Pages found on the night of 2 December (PDF): New Oxford street 401 col 3 to 402 col 2; Museum
+  street 392 cols 1-2; Great Russell street 246 col 5 to 247 col 3; Oxford street 426-429;
+  running heads 389 MOR, 390 MOR-MOU, 391 MOU-MUR, 392 MUR-NAS, 393 NAV-NET, 394 NET-NEW,
+  396-404 NEW, 424 ORC-ORS, 426 OVI-OXF, 428 OXFORD STREET, 430 PAD-PAL.
+
 Still to read inside the map, Soho and the west: Little Pulteney street, Peter street, Edward
 street, Broad street (Golden square) and Great Pulteney street as far as the edge, Archer street,
 Rupert court, Church street (Soho), Moor street, Manette street, Soho square, Soho street, Carlisle
 street, Sutton street, Ingestre place, Lexington street, Haymarket, Panton street, Oxendon street.
-North: Oxford street (east end), Tottenham Court road (south end), New Oxford street, Kingsway,
-Museum street, Great Russell street, Bloomsbury street, Dyott street,
-Newman street, Rathbone place, Percy street, Gresse street. The WC2 list above still stands.
+North: Oxford street (east end), Tottenham Court road (south end), Kingsway, Coptic street,
+Bury street, Bloomsbury street, Little Russell street, Dyott street, Newman street, Rathbone
+place, Percy street, Gresse street. The WC2 list above still stands.

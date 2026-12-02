@@ -17,6 +17,7 @@ from collections import defaultdict
 
 SIDE_OFFSET_M = 9          # from the centre-line to the building line
 ANCHOR_SLOTS = 4           # an unnumbered building counts as this many house numbers of frontage
+BRIDGE_M = 60              # a break this short between two pieces of one street is joined by a straight line
 CORNER_REACH_M = 35        # a cross street must come this close to the street to count as meeting it
 COMPASS = {"north": (0.0, 1.0), "south": (0.0, -1.0), "east": (1.0, 0.0), "west": (-1.0, 0.0)}
 KIND_OF = {"pub": {"pub"}, "hotel": {"hotel"}, "theatre": {"theatre", "cinema"}, "tube_station": {"tube_station"},
@@ -106,6 +107,33 @@ class Directory:
             path.append(prev[path[-1]])
         return path[::-1]
 
+    def _bridged(self, k):
+        """The street's own segments, with any short break between two pieces of it joined by a straight line.
+        Today's map sometimes leaves a few metres of a street out of the network (a paved-over stretch of Museum
+        Street); without this the line went round the block to get past it."""
+        adj = defaultdict(set)
+        for u, vs in self.street_adj[k].items():
+            adj[u] |= vs
+        seen, pieces = set(), []
+        for start in sorted(adj):
+            if start in seen:
+                continue
+            piece, stack = set(), [start]
+            while stack:
+                u = stack.pop()
+                if u not in piece:
+                    piece.add(u)
+                    stack.extend(adj[u] - piece)
+            seen |= piece
+            pieces.append(piece)
+        for i, p in enumerate(pieces):
+            for q in pieces[i + 1:]:
+                d, u, v = min((self._m(u, v), u, v) for u in p for v in q)
+                if d <= BRIDGE_M:
+                    adj[u].add(v)
+                    adj[v].add(u)
+        return adj
+
     def path(self, rec):
         """The street as one line of points, running from its printed 'from' end to its 'to' end."""
         key = rec["street"]
@@ -117,7 +145,8 @@ class Directory:
             k = names[0]
             nodes = sorted(self.street_nodes[k])
             a, b = max(((p, q) for p in nodes for q in nodes), key=lambda pq: self._m(*pq))
-            line = self._shortest(self.street_adj[k], a, b) or self._shortest(self.adj, a, b, prefer=k)
+            line = (self._shortest(self.street_adj[k], a, b) or self._shortest(self._bridged(k), a, b)
+                    or self._shortest(self.adj, a, b, prefer=k))
             if line:
                 def gap(node, other):
                     ks = self.modern(other) if other else []
