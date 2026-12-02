@@ -1749,3 +1749,126 @@
     - {number: "49", kind: pub, name: Fox & Grapes, occupier: "Joseph Woolf", checked: "zoomed"}
     - {number: "50", kind: provision_dealer, occupier: "Hodgson Robert Frank", note: "ham & beef dealer", checked: "zoomed"}
     - {number: "51 to 53", kind: printer, occupier: "Clowes William & Sons Limited", note: "printed as 51, 52 & 53; type, music &c. printers; also at 27 & 28 Great Windmill street", checked: "zoomed"}
+- street: Floral street
+  printed_page: 297
+  from: Garrick street
+  to: Bow street
+  note: "printed as Floral st. Covent garden, W.C.2, from 14 Garrick street to 7 Bow street. No sides are printed. The listing opens with 'here is James street', runs to Rose street and no. 29, then comes back past Banbury court, Langley court, James street and Hanover court to no. 52. South and north are taken from where those courts lie today (inference): Rose street on the south, the three courts on the north"
+  sides:
+    - side: south
+      starts_at: to
+      runs: [">James street", "7-27", ">Rose street", "28-29"]
+    - side: north
+      starts_at: from
+      runs: [">Banbury court", "34-37", ">Langley court", "39-44", ">James street", "45-47", ">Hanover court", "48-52"]
+  premises:
+    - {number: "7 & 8", kind: fruit_salesman, occupier: "Lewis Edward Henry & Son Ltd", checked: "zoomed"}
+    - {number: "9 & 10", kind: fruit_salesman, occupier: "Parsons & Co.", note: "printed at 9 & 10 & 48 & 49", checked: "zoomed"}
+    - {number: "11 & 12", kind: fruit_salesman, occupier: "Monro Geo. Ltd", checked: "zoomed"}
+    - {number: "13 & 14", kind: publisher, occupier: "Newnes George Ltd", checked: "zoomed"}
+    - {number: "15 & 16", kind: fruit_salesman, name: "Excel Co. Ltd", checked: "zoomed"}
+    - {number: "17 & 18", kind: fruit_salesman, occupier: "Monro George Ltd", note: "printed at 17 & 18 & 40", checked: "zoomed"}
+    - {number: "24A", kind: trunk_maker, occupier: "Cole Brothers", note: "portmanteau makers", checked: "zoomed"}
+    - {number: "25", kind: publisher, occupier: "Dean & Son Ltd", checked: "zoomed"}
+    - {number: "26 & 26A", kind: provision_merchant, occupier: "Liles Charles & Son", checked: "zoomed"}
+    - {number: "26", kind: provision_merchant, occupier: "Hastings T. G. & Nephew Ltd", checked: "zoomed"}
+    - {number: "28", kind: club, name: "Gate Theatre Salon", note: "literary club", checked: "zoomed"}
+    - {number: "29", kind: pub, name: Red Lion, occupier: "Ray Koss", checked: "zoomed"}
+    - {number: "34", kind: dining_rooms, occupier: "Wills Arthur", checked: "zoomed"}
+    - {number: "35 & 36", kind: fruit_salesman, occupier: "Pankhurst D. D. Ltd", checked: "zoomed"}
+    - {number: "37", kind: fruit_merchant, occupier: "Bradnum James", checked: "zoomed"}
+    - {number: "39", kind: refreshment_rooms, occupier: "Curà Francisco", note: "surname read as Curà; the letters are small", checked: "zoomed"}
+    - {number: "41 & 42", kind: fruit_broker, occupier: "Goodwin J. & H. Ltd", checked: "zoomed"}
+    - {number: "43", kind: fruit_salesman, occupier: "Hewett Saml. Ltd", checked: "zoomed"}
+    - {number: "44", kind: baker, occupier: "Middlemass & Co.", checked: "zoomed"}
+    - {number: "44A & 44B", kind: fruit_salesman, occupier: "Kauffman Charles", checked: "zoomed"}
+    - {number: "46 & 47", kind: fruit_merchant, occupier: "Read B. Ltd", checked: "zoomed"}
+    - {number: "48 & 49", kind: fruit_salesman, occupier: "Parsons & Co.", checked: "zoomed"}
+    - {number: "52", kind: fruit_salesman, occupier: "Barratt Charles L.", checked: "zoomed"}
+- street: Garrick street
+  printed_page: 305
+  from: King street
+  to: St Martin's lane
+  note: "printed as Garrick street, Covent garden, W.C.2, from 32 King street to 70 St. Martin's lane. Odd numbers on the side the page calls south-west, even on the north-east, both running from King street; they are recorded here as west and east. The listing runs on to p.306. Offices, agents and printers were read but mostly not written down"
+  sides:
+    - side: west
+      parity: odd
+      starts_at: from
+      runs: ["1-27"]
+    - side: east
+      parity: even
+      starts_at: from
+      runs: ["2-12", ">Floral street", "14-22"]
+  premises:
+    - {number: "1", kind: pub, name: Petter's hotel, occupier: "Levy & Franks Ltd", checked: "zoomed"}
+    - {number: "3", kind: hosier, occupier: "Goff Miss Hettie", checked: "zoomed"}
+    - {number: "7", kind: fruiterer, occupier: "Mash & Austin Ltd", note: "printed at 7 & 2, 4, 10 & 12", checked: "zoomed"}
+    - {number: "9 & 11", kind: theatrical_costumier, occupier: "May Charles & William", checked: "zoomed"}
+    - {number: "13", kind: bookseller, occupier: "Buckling George & Co.", note: "second-hand booksellers", checked: "zoomed"}
+    - {number: "13 & 15", kind: club, name: Garrick Club, checked: "zoomed"}
+    - {number: "17", kind: stationer, occupier: "Warrington & Co.", checked: "zoomed"}
+    - {number: "25", kind: theatrical_costumier, occupier: "Dubens Abraham Adolph", checked: "zoomed"}
+    - {number: "2", kind: fruiterer, occupier: "Mash & Austin Ltd", note: "printed at 2, 4, 10 & 12 & 7", checked: "zoomed"}
+    - {number: "6", kind: cheesemonger, occupier: "Driscoll John & Son", checked: "zoomed"}
+    - {number: "8", kind: tailor, occupier: "Peppeno P.", note: "ladies' tailor", checked: "zoomed"}
+    - {number: "10 & 12", kind: club, name: Junior Garrick Club, checked: "zoomed"}
+- street: Gate street
+  printed_page: 306
+  from: Lincoln's inn fields
+  to: Kingsway
+  note: "printed as Gate st., W.C.2, from 1 Lincoln's inn fields, leading to Kingsway. No sides are printed and only even numbers are listed, in one run past Whetstone park, Little Turnstile and New Turnstile. All three open off the north side today, so the run is taken to be the north side (inference)"
+  sides:
+    - side: north
+      starts_at: from
+      runs: [">Whetstone park", "2-10", ">Little Turnstile", "12-16", ">New Turnstile", "18-18", ">Kingsway"]
+  premises:
+    - {number: "2A", kind: institution, name: Holy Trinity Church House, checked: "zoomed"}
+    - {number: "2", kind: bookseller, occupier: "Buchanan Jn.", note: "secondhand bookseller", checked: "zoomed"}
+    - {number: "4", kind: dining_rooms, occupier: "Miller John", checked: "zoomed"}
+    - {number: "12", kind: pub, name: Ship, occupier: "Patrick Jn. Flanagan", checked: "zoomed"}
+    - {number: "16", kind: refreshment_rooms, occupier: "Chapman Jas.", checked: "zoomed"}
+- street: Endell street
+  printed_page: 276
+  from: Long acre
+  to: Broad street
+  note: "printed as Endell st., W.C.2, from 96 Long acre to 44 Broad st. Odd numbers up the west side, even up the east, both from Long acre. On the east side the page prints Odhams Press, then 'here is Wilson street', nos. 2 to 12, 'here is Castle street', nos. 14 to 20 and Betterton street. Castle street is taken to be today's Shelton Street, which crosses there. Wilson street is taken to be today's Dryden Street, which no longer reaches Endell Street, so Odhams Press and nos. 2 to 12 are spread between Long acre and Shelton Street (rough)"
+  sides:
+    - side: west
+      parity: odd
+      starts_at: from
+      runs: ["1-5", ">Mercer avenue", "9-19", ">Castle street", "23-43", ">Short's gardens", "45-81"]
+    - side: east
+      parity: even
+      starts_at: from
+      runs: ["@Odhams Press", ">Wilson street", "2-12", ">Castle street", "14-20", ">Betterton street", "22-24", ">Short's gardens", "@Christ Church", "26-26"]
+  premises:
+    - {number: "1", kind: fruit_salesman, occupier: "Pask, Cornish & Smart", checked: "zoomed"}
+    - {number: "3", kind: dining_rooms, occupier: "Fazal & Marioni", checked: "zoomed"}
+    - {number: "5", kind: dairyman, occupier: "Jones John", checked: "zoomed"}
+    - {number: "9", kind: dining_rooms, occupier: "Gallo Gaetano", checked: "zoomed"}
+    - {number: "11", kind: hairdresser, occupier: "Forteath George", checked: "zoomed"}
+    - {number: "13", kind: newsagent, occupier: "Rushworth Mrs. G. F.", checked: "zoomed"}
+    - {number: "19", kind: confectioner, occupier: "Pacello Trifonio", checked: "zoomed"}
+    - {number: "19A & 23", kind: press, name: Odhams Press Ltd, pack_name: Odhams Press, checked: "zoomed"}
+    - {number: "31", kind: pub, name: Cross Keys, occupier: "Alex. Prudhomme", checked: "zoomed"}
+    - {number: "43", kind: chandlers_shop, occupier: "Wilson Jn.", checked: "zoomed"}
+    - {number: "45 & 47", kind: fried_fish_shop, occupier: "Wilkinson William Outram", checked: "zoomed"}
+    - {number: "49", kind: confectioner, occupier: "Smith Horace", checked: "zoomed"}
+    - {number: "51", kind: potato_salesman, occupier: "Judd & Malin Ltd", checked: "zoomed"}
+    - {number: "55", kind: restaurant, occupier: "van Halmé Joseph", note: "surname read as van Halmé; not certain", checked: "zoomed"}
+    - {number: "57", kind: cutler, occupier: "Owen Frederick", checked: "zoomed"}
+    - {number: "63", kind: dining_rooms, occupier: "Carratu Mario", checked: "zoomed"}
+    - {number: "65", kind: tobacconist, occupier: "Gould Harry", checked: "zoomed"}
+    - {number: "67", kind: hairdresser, occupier: "Lazarus William", checked: "zoomed"}
+    - {number: "69", kind: dining_rooms, occupier: "Previdi Emilio", checked: "zoomed"}
+    - {number: "71", kind: provision_merchant, occupier: "Hutley & Co.", checked: "zoomed"}
+    - {number: "73", kind: church, name: Protestant Swiss Chapel, checked: "zoomed"}
+    - {after: "81", kind: school, name: "St Giles' National Schools", side: west, checked: "zoomed"}
+    - {number: "2", kind: fruit_merchant, occupier: "Cohen Philip", checked: "zoomed"}
+    - {number: "4", kind: tobacconist, occupier: "Mendelsohn Abraham", checked: "zoomed"}
+    - {number: "14", kind: ironmonger, occupier: "Dovey, Ripley & Co.", checked: "zoomed"}
+    - {number: "16", kind: dining_rooms, occupier: "Persico Giuseppe", checked: "zoomed"}
+    - {number: "18", kind: undertaker, occupier: "Edgell Walter John", checked: "zoomed"}
+    - {number: "24", kind: institution, name: "St Paul's Hospital for Skin & Genito-Urinary Diseases", checked: "zoomed"}
+    - {after: ">Short's gardens", kind: church, name: Christ Church, side: east, checked: "zoomed"}
+    - {number: "26", kind: office, name: Dudley House, note: "Government offices and others", checked: "zoomed"}

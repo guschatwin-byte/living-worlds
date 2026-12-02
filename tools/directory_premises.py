@@ -39,13 +39,13 @@ SHOPS = {"confectioner", "tobacconist", "grocer", "butcher", "baker", "dairy", "
          "musical_instrument_maker", "wireless_supplies", "bridle_cutter", "embroiderer", "photographer", "perfumer",
          "newsagent", "greengrocer", "coffee_merchant", "chandlers_shop", "pastrycook", "ironmonger", "hatter", "optician",
          "costumier", "oilman", "stationer", "outfitter", "clothier", "poulterer", "antique_dealer", "silk_mercer",
-         "musical_instrument_dealer", "cheesemonger", "lace_dealer", "silk_merchant", "optician"}
+         "musical_instrument_dealer", "cheesemonger", "lace_dealer", "silk_merchant", "optician", "fruit_merchant"}
 # The directory's abbreviations for forenames, as it printed them.
 SHORT = {"thos": "Thomas", "wm": "William", "geo": "George", "hy": "Henry", "jsph": "Joseph", "jn": "John", "jno": "John",
          "fredk": "Frederick", "fdk": "Frederick", "saml": "Samuel", "alfd": "Alfred", "albt": "Albert", "edwd": "Edward",
          "arth": "Arthur", "chas": "Charles", "jas": "James", "rt": "Robert", "robt": "Robert", "rd": "Richard",
          "benj": "Benjamin", "danl": "Daniel", "herbt": "Herbert", "walt": "Walter", "dvd": "David", "richd": "Richard",
-         "elizh": "Elizabeth", "mry": "Mary"}
+         "elizh": "Elizabeth", "mry": "Mary", "alex": "Alexander"}
 SURNAME_PREFIX = {"van", "de", "da", "di", "du", "le", "la", "st.", "o'"}
 FIRM = re.compile(r"&|\b(Ltd|Limited|Co|Company|Bros|Brothers|Sons?|Stores|Agency|Depot|Association)\b|\(|,", re.I)
 

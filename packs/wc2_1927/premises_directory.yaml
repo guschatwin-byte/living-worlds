@@ -1014,6 +1014,252 @@
   - documented
   - po-directory-1927-streets
   - {licensee: Angelo Pini, occupier_printed: Pini Angelo, printed_page: 257, trade: confectioner}
+- - Pask, Cornish & Smart, fruit salesman
+  - small_shop
+  - 1 Endell street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: 'Pask, Cornish & Smart', printed_page: 276, trade: fruit salesman}
+- - Philip Cohen, fruit merchant
+  - small_shop
+  - 2 Endell street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Philip Cohen, occupier_printed: Cohen Philip, printed_page: 276, trade: fruit merchant}
+- - Fazal & Marioni, dining rooms
+  - dining_rooms
+  - 3 Endell street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Fazal & Marioni, printed_page: 276, trade: dining rooms}
+- - Abraham Mendelsohn, tobacconist
+  - small_shop
+  - 4 Endell street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Abraham Mendelsohn, occupier_printed: Mendelsohn Abraham, printed_page: 276, trade: tobacconist}
+- - John Jones, dairyman
+  - small_shop
+  - 5 Endell street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: John Jones, occupier_printed: Jones John, printed_page: 276, trade: dairyman}
+- - Gaetano Gallo, dining rooms
+  - dining_rooms
+  - 9 Endell street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Gaetano Gallo, occupier_printed: Gallo Gaetano, printed_page: 276, trade: dining rooms}
+- - George Forteath, hairdresser
+  - small_shop
+  - 11 Endell street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: George Forteath, occupier_printed: Forteath George, printed_page: 276, trade: hairdresser}
+- - Mrs G. F. Rushworth, newsagent
+  - small_shop
+  - 13 Endell street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Mrs G. F. Rushworth, occupier_printed: Rushworth Mrs. G. F., printed_page: 276, trade: newsagent}
+- - Dovey, Ripley & Co., ironmonger
+  - small_shop
+  - 14 Endell street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: 'Dovey, Ripley & Co.', printed_page: 276, trade: ironmonger}
+- - Giuseppe Persico, dining rooms
+  - dining_rooms
+  - 16 Endell street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Giuseppe Persico, occupier_printed: Persico Giuseppe, printed_page: 276, trade: dining rooms}
+- - Walter John Edgell, undertaker
+  - small_shop
+  - 18 Endell street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Walter John Edgell, occupier_printed: Edgell Walter John, printed_page: 276, trade: undertaker}
+- - Trifonio Pacello, confectioner
+  - small_shop
+  - 19 Endell street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Trifonio Pacello, occupier_printed: Pacello Trifonio, printed_page: 276, trade: confectioner}
+- - John Wilson, chandlers shop
+  - small_shop
+  - 43 Endell street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: John Wilson, occupier_printed: Wilson Jn., printed_page: 276, trade: chandlers shop}
+- - William Outram Wilkinson, fried fish shop
+  - dining_rooms
+  - 45 & 47 Endell street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: William Outram Wilkinson, occupier_printed: Wilkinson William Outram, printed_page: 276, trade: fried fish shop}
+- - Horace Smith, confectioner
+  - small_shop
+  - 49 Endell street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Horace Smith, occupier_printed: Smith Horace, printed_page: 276, trade: confectioner}
+- - Judd & Malin Ltd, potato salesman
+  - small_shop
+  - 51 Endell street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Judd & Malin Ltd, printed_page: 276, trade: potato salesman}
+- - Joseph van Halmé, restaurant
+  - dining_rooms
+  - 55 Endell street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Joseph van Halmé, occupier_printed: van Halmé Joseph, printed_page: 276, trade: restaurant}
+- - Mario Carratu, dining rooms
+  - dining_rooms
+  - 63 Endell street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Mario Carratu, occupier_printed: Carratu Mario, printed_page: 276, trade: dining rooms}
+- - Harry Gould, tobacconist
+  - small_shop
+  - 65 Endell street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Harry Gould, occupier_printed: Gould Harry, printed_page: 276, trade: tobacconist}
+- - William Lazarus, hairdresser
+  - small_shop
+  - 67 Endell street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: William Lazarus, occupier_printed: Lazarus William, printed_page: 276, trade: hairdresser}
+- - Emilio Previdi, dining rooms
+  - dining_rooms
+  - 69 Endell street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Emilio Previdi, occupier_printed: Previdi Emilio, printed_page: 276, trade: dining rooms}
+- - Hutley & Co., provision merchant
+  - small_shop
+  - 71 Endell street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Hutley & Co., printed_page: 276, trade: provision merchant}
+- - Lewis Edward Henry & Son Ltd, fruit salesman
+  - small_shop
+  - 7 & 8 Floral street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Lewis Edward Henry & Son Ltd, printed_page: 297, trade: fruit salesman}
+- - Parsons & Co., fruit salesman
+  - small_shop
+  - 9 & 10 Floral street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Parsons & Co., printed_page: 297, trade: fruit salesman}
+- - Monro Geo. Ltd, fruit salesman
+  - small_shop
+  - 11 & 12 Floral street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Monro Geo. Ltd, printed_page: 297, trade: fruit salesman}
+- - Excel Co. Ltd
+  - small_shop
+  - 15 & 16 Floral street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 297, trade: fruit salesman}
+- - Monro George Ltd, fruit salesman
+  - small_shop
+  - 17 & 18 Floral street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Monro George Ltd, printed_page: 297, trade: fruit salesman}
+- - Cole Brothers, trunk maker
+  - small_shop
+  - 24A Floral street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Cole Brothers, printed_page: 297, trade: trunk maker}
+- - Hastings T. G. & Nephew Ltd, provision merchant
+  - small_shop
+  - 26 Floral street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Hastings T. G. & Nephew Ltd, printed_page: 297, trade: provision merchant}
+- - Liles Charles & Son, provision merchant
+  - small_shop
+  - 26 & 26A Floral street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Liles Charles & Son, printed_page: 297, trade: provision merchant}
+- - Arthur Wills, dining rooms
+  - dining_rooms
+  - 34 Floral street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Arthur Wills, occupier_printed: Wills Arthur, printed_page: 297, trade: dining rooms}
+- - Pankhurst D. D. Ltd, fruit salesman
+  - small_shop
+  - 35 & 36 Floral street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Pankhurst D. D. Ltd, printed_page: 297, trade: fruit salesman}
+- - James Bradnum, fruit merchant
+  - small_shop
+  - 37 Floral street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: James Bradnum, occupier_printed: Bradnum James, printed_page: 297, trade: fruit merchant}
+- - Francisco Curà, refreshment rooms
+  - dining_rooms
+  - 39 Floral street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Francisco Curà, occupier_printed: Curà Francisco, printed_page: 297, trade: refreshment rooms}
+- - Goodwin J. & H. Ltd, fruit broker
+  - small_shop
+  - 41 & 42 Floral street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Goodwin J. & H. Ltd, printed_page: 297, trade: fruit broker}
+- - Hewett Saml. Ltd, fruit salesman
+  - small_shop
+  - 43 Floral street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Hewett Saml. Ltd, printed_page: 297, trade: fruit salesman}
+- - Charles Kauffman, fruit salesman
+  - small_shop
+  - 44A & 44B Floral street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Charles Kauffman, occupier_printed: Kauffman Charles, printed_page: 297, trade: fruit salesman}
+- - Middlemass & Co., baker
+  - small_shop
+  - 44 Floral street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Middlemass & Co., printed_page: 297, trade: baker}
+- - Read B. Ltd, fruit merchant
+  - small_shop
+  - 46 & 47 Floral street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Read B. Ltd, printed_page: 297, trade: fruit merchant}
+- - Parsons & Co., fruit salesman
+  - small_shop
+  - 48 & 49 Floral street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Parsons & Co., printed_page: 297, trade: fruit salesman}
+- - Charles L. Barratt, fruit salesman
+  - small_shop
+  - 52 Floral street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Charles L. Barratt, occupier_printed: Barratt Charles L., printed_page: 297, trade: fruit salesman}
 - - Samuel Minkin, chandlers shop
   - small_shop
   - 11 Frith street
@@ -1206,6 +1452,78 @@
   - documented
   - po-directory-1927-streets
   - {occupier_printed: Poirier Louis & Co., printed_page: 302, trade: wine merchant}
+- - Mash & Austin Ltd, fruiterer
+  - small_shop
+  - 2 Garrick street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Mash & Austin Ltd, printed_page: 305, trade: fruiterer}
+- - Miss Hettie Goff, hosier
+  - small_shop
+  - 3 Garrick street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Miss Hettie Goff, occupier_printed: Goff Miss Hettie, printed_page: 305, trade: hosier}
+- - Driscoll John & Son, cheesemonger
+  - small_shop
+  - 6 Garrick street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Driscoll John & Son, printed_page: 305, trade: cheesemonger}
+- - Mash & Austin Ltd, fruiterer
+  - small_shop
+  - 7 Garrick street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Mash & Austin Ltd, printed_page: 305, trade: fruiterer}
+- - P. Peppeno, tailor
+  - small_shop
+  - 8 Garrick street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: P. Peppeno, occupier_printed: Peppeno P., printed_page: 305, trade: tailor}
+- - May Charles & William, theatrical costumier
+  - small_shop
+  - 9 & 11 Garrick street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: May Charles & William, printed_page: 305, trade: theatrical costumier}
+- - Buckling George & Co., bookseller
+  - small_shop
+  - 13 Garrick street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Buckling George & Co., printed_page: 305, trade: bookseller}
+- - Warrington & Co., stationer
+  - small_shop
+  - 17 Garrick street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Warrington & Co., printed_page: 305, trade: stationer}
+- - Abraham Adolph Dubens, theatrical costumier
+  - small_shop
+  - 25 Garrick street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Abraham Adolph Dubens, occupier_printed: Dubens Abraham Adolph, printed_page: 305, trade: theatrical costumier}
+- - John Buchanan, bookseller
+  - small_shop
+  - 2 Gate street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: John Buchanan, occupier_printed: Buchanan Jn., printed_page: 306, trade: bookseller}
+- - John Miller, dining rooms
+  - dining_rooms
+  - 4 Gate street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: John Miller, occupier_printed: Miller John, printed_page: 306, trade: dining rooms}
+- - James Chapman, refreshment rooms
+  - dining_rooms
+  - 16 Gate street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: James Chapman, occupier_printed: Chapman Jas., printed_page: 306, trade: refreshment rooms}
 - - Dugdale & Adams Ltd, baker
   - small_shop
   - 3 Gerrard street

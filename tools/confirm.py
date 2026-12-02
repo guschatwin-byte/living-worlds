@@ -27,7 +27,7 @@ PACK = Path(__file__).resolve().parent.parent / "packs" / "wc2_1927"
 SHORT = {"fdk": "frederick", "mry": "mary", "elizh": "elizabeth", "jn": "john", "jno": "john", "hy": "henry", "wm": "william", "jas": "james", "thos": "thomas",
          "chas": "charles", "geo": "george", "fredk": "frederick", "alfd": "alfred", "rd": "richard",
          "robt": "robert", "edwd": "edward", "saml": "samuel", "benj": "benjamin", "danl": "daniel",
-         "bros": "brothers", "arth": "arthur", "herbt": "herbert", "walt": "walter"}
+         "bros": "brothers", "arth": "arthur", "herbt": "herbert", "walt": "walter", "alex": "alexander"}
 NOISE = {"mrs", "miss", "mr", "ltd", "limited", "co", "and", "the"}
 
 
