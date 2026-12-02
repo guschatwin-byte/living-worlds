@@ -5,10 +5,12 @@ hotel|Strand Palace Hotel|372 Strand|51.510788|-0.120782|1927 directory|1927 dir
 hotel|Charing Cross Hotel|Strand|51.508399|-0.124718|same place today|OSM node 346430283: The Clermont|same building as today's The Clermont (general knowledge: the station hotel, since renamed)|51.508600|-0.124200
 hotel|Waldorf Hotel|Aldwych|51.512756|-0.119090|same place today|OSM way 484870412: The Waldorf Hilton, London|same building as today's The Waldorf Hilton, London (general knowledge)|51.512200|-0.119500
 hotel|Grand Hotel|Northumberland Avenue|51.507471|-0.126174|same site today|OSM way 179717015: Grand Buildings|same site as today's Grand Buildings (general knowledge: the Grand Hotel was rebuilt as Grand Buildings)|51.507300|-0.127700
+hotel|Hotel Victoria|Northumberland Avenue|51.507154|-0.126385|1927 directory|1927 directory p.494: west side, between the street's end and Great Scotland yard|||
+hotel|Hotel Metropole|Northumberland Avenue|51.506745|-0.124165|1927 directory|1927 directory p.494: west side, between Great Scotland yard and Whitehall place|||
 restaurant|Simpson's-in-the-Strand|100 Strand|51.510505|-0.120636|same place today|OSM node 554138077: Simpson's-in-the-Strand||51.510700|-0.120700
 restaurant|Rules|35 Maiden Lane|51.510824|-0.123186|house number|OSM way 558928361: no. 35||51.510600|-0.124100
 restaurant|Romano's|399 Strand|51.510287|-0.122041|1927 directory|1927 directory p.614: north side, between Southampton street and Lumley court||51.510300|-0.121900
-restaurant|Gatti's Adelaide Gallery|Strand|51.509105|-0.124589|1927 directory|1927 directory p.614: north side, between Agar street and Adelaide street||51.508300|-0.125600
+restaurant|Gatti's Adelaide Gallery|9 to 13 King William street|51.509421|-0.124929|1927 directory|1927 directory p.400: south side, between the street's end and Adelaide street|street renamed: King William street is now William IV Street||
 restaurant|Kettner's|37 to 39 Greek street|51.513103|-0.130577|same place today|OSM node 13968960257: Kettner's|same building as today's Kettner's (general knowledge)||
 restaurant|The Ivy|West Street|51.512865|-0.128133|same place today|OSM way 349340733: The Ivy|same building as today's The Ivy (general knowledge)|51.513200|-0.128800
 restaurant|Trocadero Restaurant|Shaftesbury Avenue|51.510873|-0.133098|same place today|OSM way 33719501: London Trocadero|same building as today's London Trocadero (general knowledge)|51.510000|-0.134500
@@ -81,7 +83,7 @@ office|Coutts and Co|440 Strand|51.509149|-0.125166|house number|OSM node 206686
 press|Odhams Press|Long Acre|51.514010|-0.123085|1927 directory|1927 directory p.435: north side, between Arne street and Endell street||51.513900|-0.123200
 shop|Foyles|Charing Cross Road|51.514949|-0.130048|1927 directory|1927 directory p.200: west side, between Manette street and George yard||51.513200|-0.128800
 shop|Stanfords|Long Acre|51.512114|-0.126072|1927 directory|1927 directory p.435: south side, between Rose street and Conduit court||51.513000|-0.124300
-shop|Moss Bros|King Street|51.511476|-0.124856|hand estimate, on its street|moved 17 m onto the street||51.511600|-0.125000
+shop|Moss Bros|20 & 21 King street|51.511266|-0.125093|1927 directory|1927 directory p.398: south side, between Bedford street and New street|||
 museum|National Gallery|Trafalgar Square|51.508817|-0.128900|same place today|OSM way 4372002: National Gallery||51.507300|-0.127700
 museum|National Portrait Gallery|St Martin's Place|51.509328|-0.128118|same place today|OSM way 59161723: National Portrait Gallery||51.509000|-0.126700
 dwelling|Peabody Buildings, Wild Street|Wild Street|51.514645|-0.120552|hand estimate, on its street|moved 86 m onto the street||51.513900|-0.120900
@@ -297,6 +299,11 @@ small_shop|Harry Gould, tobacconist|65 Endell street|51.515239|-0.125904|1927 di
 small_shop|William Lazarus, hairdresser|67 Endell street|51.515295|-0.125961|1927 directory|1927 directory p.276: west side, between Short's gardens and the street's end|||
 dining_rooms|Emilio Previdi, dining rooms|69 Endell street|51.515352|-0.126017|1927 directory|1927 directory p.276: west side, between Short's gardens and the street's end|||
 small_shop|Hutley & Co., provision merchant|71 Endell street|51.515408|-0.126073|1927 directory|1927 directory p.276: west side, between Short's gardens and the street's end|||
+dining_rooms|Marshall Misses Emily Lucy & May, restaurant|6 Essex street|51.512778|-0.113139|1927 directory|1927 directory p.278: west side, between the street's end and Little Essex street|||
+dining_rooms|Julian Morelli, refreshment rooms|7 Essex street|51.512723|-0.113080|1927 directory|1927 directory p.278: west side, between the street's end and Little Essex street|||
+small_shop|Howard Coster, photographer|8 Essex street|51.512668|-0.113021|1927 directory|1927 directory p.278: west side, between the street's end and Little Essex street|||
+dining_rooms|Essex Stairs Tea Rooms|24 Essex street|51.511902|-0.112330|1927 directory|1927 directory p.278: west side, between Little Essex street and the street's end|||
+small_shop|Curtis & Brooks, tailor|42 Essex street|51.513002|-0.113068|1927 directory|1927 directory p.278: east side, between Devereux court and the street's end|||
 small_shop|Lewis Edward Henry & Son Ltd, fruit salesman|7 & 8 Floral street|51.512725|-0.123684|1927 directory|1927 directory p.297: south side, between James street and Rose street|||
 small_shop|Parsons & Co., fruit salesman|9 & 10 Floral street|51.512612|-0.123887|1927 directory|1927 directory p.297: south side, between James street and Rose street|||
 small_shop|Monro Geo. Ltd, fruit salesman|11 & 12 Floral street|51.512499|-0.124091|1927 directory|1927 directory p.297: south side, between James street and Rose street|||
@@ -428,6 +435,11 @@ small_shop|Soho Provision Store Ltd|53 Greek street|51.514256|-0.131151|1927 dir
 small_shop|Felice Sigondolfi, hairdresser|55 Greek street|51.514432|-0.131274|1927 directory|1927 directory p.334: west side, between Bateman street and the street's end|||
 dining_rooms|Enrico Gadda, dining rooms|56 Greek street|51.514520|-0.131335|1927 directory|1927 directory p.334: west side, between Bateman street and the street's end|||
 small_shop|Bernard Goodwin, tobacconist|58 Greek street|51.514699|-0.131454|1927 directory|1927 directory p.334: west side, between Bateman street and the street's end|||
+small_shop|Frank J. Meakins, chandlers shop|7 Houghton street|51.513799|-0.116531|1927 directory|1927 directory p.379: east side, between the street's end and Clare market|||
+small_shop|Croot & Terroni, confectioner|15 Houghton street|51.514066|-0.116613|1927 directory|1927 directory p.379: west side, between the street's end and New Inn passage|||
+small_shop|Jansen Andries & Son, hairdresser|15 Houghton street|51.514066|-0.116613|1927 directory|1927 directory p.379: west side, between the street's end and New Inn passage|||
+small_shop|McLeish C. & C., bookseller|17 Houghton street|51.513920|-0.116725|1927 directory|1927 directory p.379: west side, between the street's end and New Inn passage|||
+dining_rooms|Alfred Charlwood, coffee rooms|18 Houghton street|51.513847|-0.116782|1927 directory|1927 directory p.379: west side, between the street's end and New Inn passage|||
 small_shop|Edward Isaacs, banana merchant|7 James street|51.512660|-0.123546|1927 directory|1927 directory p.386: between the street's end and Floral street|||
 small_shop|Joseph Kattenburg, fruit importer|8 James street|51.512721|-0.123615|1927 directory|1927 directory p.386: between the street's end and Floral street|more than one candidate on the map; nearest to the old estimate taken||
 small_shop|Leonard B. Clarke, fruit salesman|8 James street|51.512721|-0.123615|1927 directory|1927 directory p.386: between the street's end and Floral street|more than one candidate on the map; nearest to the old estimate taken||
@@ -436,6 +448,24 @@ small_shop|Levy Henry, jun., fruit salesman|15 James street|51.513123|-0.124069|
 small_shop|William Gold, tailor|16 James street|51.513179|-0.124132|1927 directory|1927 directory p.386: between Floral street and Long acre|||
 small_shop|Arthur J. Sole, potato salesman|19 James street|51.513174|-0.124127|1927 directory|1927 directory p.386: between the street's end and Floral street|||
 small_shop|William Grove, potato salesman|22 & 23 James street|51.512978|-0.123904|1927 directory|1927 directory p.386: between the street's end and Floral street|||
+small_shop|H. Cherry, fruit salesman|1 & 2 King street|51.511917|-0.123657|1927 directory|1927 directory p.398: south side, between the street's end and Bedford street|||
+small_shop|Miss Minnie Champion, costumier|1 & 2 King street|51.511917|-0.123657|1927 directory|1927 directory p.398: south side, between the street's end and Bedford street|||
+small_shop|Monro George Limited, fruit salesman|1 & 2 King street|51.511917|-0.123657|1927 directory|1927 directory p.398: south side, between the street's end and Bedford street|||
+small_shop|William Muxworthy, fruit salesman|1 & 2 King street|51.511917|-0.123657|1927 directory|1927 directory p.398: south side, between the street's end and Bedford street|||
+small_shop|Blackford & Co., outfitter|3 to 5 King street|51.511842|-0.123823|1927 directory|1927 directory p.398: south side, between the street's end and Bedford street|||
+small_shop|Simmons Barnett J. & Co. Ltd, costumier|7 & 8 King street|51.511694|-0.124152|1927 directory|1927 directory p.398: south side, between the street's end and Bedford street|||
+small_shop|Lewis Simmonds, fruit salesman|10 King street|51.511582|-0.124399|1927 directory|1927 directory p.398: south side, between the street's end and Bedford street|||
+small_shop|Barr & Sons, seedsman|11 to 13 King street|51.511545|-0.124482|1927 directory|1927 directory p.398: south side, between the street's end and Bedford street|||
+dining_rooms|Paolo Mondini, refreshment rooms|14 King street|51.511434|-0.124729|1927 directory|1927 directory p.398: south side, between the street's end and Bedford street|||
+small_shop|Goff S. & Co., trunk maker|17 & 18 King street|51.511323|-0.124976|1927 directory|1927 directory p.398: south side, between the street's end and Bedford street|||
+small_shop|Goff S. & Co., outfitter|22 King street|51.511258|-0.125110|1927 directory|1927 directory p.398: south side, between Bedford street and New street|||
+small_shop|Reid & Walter Ford (Covent Garden) Ltd, fruit broker|35 King street|51.511745|-0.124482|1927 directory|1927 directory p.398: north side, between the street's end and the street's end; no cross street is printed on this side, so this is rough|||
+small_shop|Dominius Morelli, confectioner|2 King William street|51.509511|-0.124140|1927 directory|1927 directory p.400: south side, between the street's end and Adelaide street|street renamed: King William street is now William IV Street||
+small_shop|Bland Thomas & Sons, gun maker|4 & 5 King William street|51.509427|-0.124422|1927 directory|1927 directory p.400: south side, between the street's end and Adelaide street|street renamed: King William street is now William IV Street||
+small_shop|Wilson & Smith Ltd, ironmonger|7 & 8 King William street|51.509424|-0.124726|1927 directory|1927 directory p.400: south side, between the street's end and Adelaide street|street renamed: King William street is now William IV Street||
+small_shop|James Bain, bookseller|14 King William street|51.509415|-0.125437|1927 directory|1927 directory p.400: south side, between the street's end and Adelaide street|street renamed: King William street is now William IV Street||
+small_shop|Hachette (Messageries) & Cie.|16 & 17 King William street|51.509412|-0.125640|1927 directory|1927 directory p.400: south side, between the street's end and Adelaide street|street renamed: King William street is now William IV Street||
+small_shop|Hachette & Co., bookseller|18 King William street|51.509410|-0.125843|1927 directory|1927 directory p.400: south side, between the street's end and Adelaide street|street renamed: King William street is now William IV Street||
 small_shop|Martin (H. Hinks) Ltd, musical instrument maker|4 Leicester street|51.511077|-0.131127|1927 directory|1927 directory p.419: east side, between the street's end and the street's end|||
 small_shop|Fernand Delafresnaye, provision merchant|6 Lisle street|51.511264|-0.131474|1927 directory|1927 directory p.426: north side, between the street's end and the street's end; no cross street is printed on this side, so this is rough|||
 dining_rooms|Ricardo Affaticati, refreshment rooms|14 Lisle street|51.511491|-0.130848|1927 directory|1927 directory p.426: north side, between the street's end and the street's end; no cross street is printed on this side, so this is rough|||
@@ -500,6 +530,66 @@ dining_rooms|James Sharp, coffee rooms|15 Maiden lane|51.510575|-0.123217|1927 d
 small_shop|John Edwards, dairyman|16 Maiden lane|51.510549|-0.123285|1927 directory|1927 directory p.445: south side, between Bull Inn court and Exchange court|||
 small_shop|Thomas Clement, confectioner|23 Maiden lane|51.510365|-0.123757|1927 directory|1927 directory p.445: south side, between Exchange court and the street's end|||
 small_shop|Alfred Glennie, watchmaker|24 Maiden lane|51.510327|-0.123854|1927 directory|1927 directory p.445: south side, between Exchange court and the street's end|||
+small_shop|Sturley R. V. Ltd, fruit importer|12 Mercer street|51.513229|-0.126272|1927 directory|1927 directory p.460: between the street's end and the street's end; no cross street is printed on this side, so this is rough|||
+small_shop|Stones Bros. & Jackson, potato salesman|2 Neal street|51.513334|-0.124006|1927 directory|1927 directory p.476: east side, between the street's end and Castle street|||
+small_shop|Fox John & Co., fruit salesman|3 Neal street|51.513223|-0.124196|1927 directory|1927 directory p.476: west side, between the street's end and Castle street|||
+small_shop|Read B. Ltd, fruit merchant|4 Neal street|51.513406|-0.124113|1927 directory|1927 directory p.476: east side, between the street's end and Castle street|||
+small_shop|Edward Blitz, fruit salesman|5 Neal street|51.513288|-0.124292|1927 directory|1927 directory p.476: west side, between the street's end and Castle street|||
+small_shop|Elders & Fyffes Ltd, fruit importer|6 & 8 Neal street|51.513478|-0.124219|1927 directory|1927 directory p.476: east side, between the street's end and Castle street|||
+small_shop|Margetson & Co. Ltd, fruit merchant|9 & 11 Neal street|51.513419|-0.124484|1927 directory|1927 directory p.476: west side, between the street's end and Castle street|||
+small_shop|William Gray, fruit merchant|12 Neal street|51.513696|-0.124537|1927 directory|1927 directory p.476: east side, between the street's end and Castle street|||
+small_shop|Ridley & Houlding, fruit salesman|13 Neal street|51.513550|-0.124676|1927 directory|1927 directory p.476: west side, between the street's end and Castle street|||
+small_shop|Lewis Emanuel, fruit salesman|15 & 17 Neal street|51.513616|-0.124772|1927 directory|1927 directory p.476: west side, between the street's end and Castle street|||
+small_shop|Osborne Bros., fruit merchant|19 & 21 Neal street|51.513747|-0.124963|1927 directory|1927 directory p.476: west side, between the street's end and Castle street|||
+small_shop|Henry Crocker Williams, fruit merchant|23 Neal street|51.513987|-0.125006|1927 directory|1927 directory p.476: west side, between the street's end and Castle street|||
+small_shop|Taylor W. W. & Son Ltd, potato salesman|24 Neal street|51.514149|-0.124704|1927 directory|1927 directory p.476: east side, between Castle street and Short's gardens|||
+small_shop|Wilkinson Charles Ltd, fruit merchant|26 Neal street|51.514298|-0.124885|1927 directory|1927 directory p.476: east side, between Castle street and Short's gardens|||
+small_shop|George Blitz, fruit salesman|27 Neal street|51.514036|-0.124907|1927 directory|1927 directory p.476: west side, between Castle street and Short's gardens|||
+small_shop|Coleman Edward James & Sons, potato salesman|28 Neal street|51.514447|-0.125065|1927 directory|1927 directory p.476: east side, between Castle street and Short's gardens|||
+dining_rooms|Arthur E. Slade, dining rooms|29 Neal street|51.514093|-0.124962|1927 directory|1927 directory p.476: west side, between Castle street and Short's gardens|||
+small_shop|George T. Wooderson, fruit salesman|30 Neal street|51.514597|-0.125245|1927 directory|1927 directory p.476: east side, between Castle street and Short's gardens|||
+small_shop|Rowland Adams, fruit broker|31 Neal street|51.514275|-0.125182|1927 directory|1927 directory p.476: west side, between Castle street and Short's gardens|||
+small_shop|Baker Alfred Ltd, fruit salesman|32 Neal street|51.514445|-0.125482|1927 directory|1927 directory p.476: east side, between Castle street and Short's gardens|||
+small_shop|Ernest E. Traxton, fruit salesman|35 Neal street|51.514577|-0.125635|1927 directory|1927 directory p.476: west side, between Castle street and Short's gardens|||
+small_shop|John Newman, hairdresser|50 Neal street|51.514366|-0.125643|1927 directory|1927 directory p.476: east side, between Short's gardens and the street's end|||
+small_shop|George A. Holmes, fruit merchant|56 Neal street|51.514587|-0.125819|1927 directory|1927 directory p.476: east side, between Short's gardens and the street's end|||
+small_shop|Adams & Son, ironmonger|66 Neal street|51.514817|-0.126138|1927 directory|1927 directory p.476: east side, between Short's gardens and the street's end|||
+small_shop|Timothy Bussey, fruiterer|66 Neal street|51.514817|-0.126138|1927 directory|1927 directory p.476: east side, between Short's gardens and the street's end|||
+small_shop|Mrs Leah Patt, chandlers shop|80 Neal street|51.514991|-0.126672|1927 directory|1927 directory p.476: east side, between Short's gardens and the street's end|||
+small_shop|Nathan House, hairdresser|82 Neal street|51.514981|-0.126768|1927 directory|1927 directory p.476: east side, between Short's gardens and the street's end|||
+small_shop|Miss Doris Browne, hairdresser|1 New street|51.510957|-0.126955|1927 directory|1927 directory p.478: south side, between the street's end and Bedfordbury|street renamed: New street is now New Row||
+small_shop|Wettman & Co., confectioner|2 New street|51.510968|-0.126839|1927 directory|1927 directory p.478: south side, between the street's end and Bedfordbury|street renamed: New street is now New Row||
+small_shop|William Wileman, bootmaker|2A New street|51.510968|-0.126839|1927 directory|1927 directory p.478: south side, between the street's end and Bedfordbury|street renamed: New street is now New Row||
+small_shop|Westmarland S. & Co., provision merchant|3 New street|51.510978|-0.126723|1927 directory|1927 directory p.478: south side, between the street's end and Bedfordbury|street renamed: New street is now New Row||
+small_shop|William George Myatt, fruiterer|4 New street|51.510989|-0.126607|1927 directory|1927 directory p.478: south side, between the street's end and Bedfordbury|street renamed: New street is now New Row||
+small_shop|Thomas Reading, newsagent|5 New street|51.510999|-0.126491|1927 directory|1927 directory p.478: south side, between the street's end and Bedfordbury|street renamed: New street is now New Row||
+dining_rooms|George Edward King, coffee rooms|6 New street|51.511010|-0.126375|1927 directory|1927 directory p.478: south side, between the street's end and Bedfordbury|street renamed: New street is now New Row||
+small_shop|Lewis Mason Jenkins, dairyman|7 New street|51.511020|-0.126259|1927 directory|1927 directory p.478: south side, between the street's end and Bedfordbury|street renamed: New street is now New Row||
+dining_rooms|John Basini, fried fish shop|8 New street|51.511031|-0.126143|1927 directory|1927 directory p.478: south side, between the street's end and Bedfordbury|street renamed: New street is now New Row||
+small_shop|Alphonso Mariani, confectioner|9A New street|51.511041|-0.126027|1927 directory|1927 directory p.478: south side, between the street's end and Bedfordbury|street renamed: New street is now New Row||
+small_shop|Marks Chancer, hairdresser|9 New street|51.511041|-0.126027|1927 directory|1927 directory p.478: south side, between the street's end and Bedfordbury|street renamed: New street is now New Row||
+small_shop|Mrs Minnie Granat, chandlers shop|10 New street|51.511052|-0.125911|1927 directory|1927 directory p.478: south side, between the street's end and Bedfordbury|street renamed: New street is now New Row||
+small_shop|Arthur Jackson, boot repairer|12 New street|51.511075|-0.125721|1927 directory|1927 directory p.478: south side, between Bedfordbury and King street|street renamed: New street is now New Row||
+small_shop|Megrditch Nestelan, hairdresser|12 New street|51.511075|-0.125721|1927 directory|1927 directory p.478: south side, between Bedfordbury and King street|street renamed: New street is now New Row||
+small_shop|Sudbury Dairy Co|12A New street|51.511075|-0.125721|1927 directory|1927 directory p.478: south side, between Bedfordbury and King street|street renamed: New street is now New Row||
+small_shop|James Marshall, baker|13 New street|51.511109|-0.125475|1927 directory|1927 directory p.478: south side, between Bedfordbury and King street|street renamed: New street is now New Row||
+small_shop|Henry Mickleson, tailor|15 New street|51.511350|-0.125335|1927 directory|1927 directory p.478: north side, between the street's end and the street's end; no cross street is printed on this side, so this is rough|street renamed: New street is now New Row||
+small_shop|Henry Woolf, fruit salesman|15 New street|51.511350|-0.125335|1927 directory|1927 directory p.478: north side, between the street's end and the street's end; no cross street is printed on this side, so this is rough|street renamed: New street is now New Row||
+small_shop|Joseph Mark Turnell, fruit salesman|17 & 18 New street|51.511271|-0.125499|1927 directory|1927 directory p.478: north side, between the street's end and the street's end; no cross street is printed on this side, so this is rough|street renamed: New street is now New Row||
+small_shop|Samuel Levy, tobacconist|19 New street|51.511234|-0.125768|1927 directory|1927 directory p.478: north side, between the street's end and the street's end; no cross street is printed on this side, so this is rough|street renamed: New street is now New Row||
+small_shop|Littlewood Bros. Ltd, oilman|21 & 22 New street|51.511204|-0.126029|1927 directory|1927 directory p.478: north side, between the street's end and the street's end; no cross street is printed on this side, so this is rough|street renamed: New street is now New Row||
+small_shop|Geoffrey Rawlings, confectioner|23A New street|51.511180|-0.126301|1927 directory|1927 directory p.478: north side, between the street's end and the street's end; no cross street is printed on this side, so this is rough|street renamed: New street is now New Row||
+small_shop|Samuel Glatt, draper|24 & 25 New street|51.511167|-0.126438|1927 directory|1927 directory p.478: north side, between the street's end and the street's end; no cross street is printed on this side, so this is rough|street renamed: New street is now New Row||
+small_shop|Arthur Stiles, baker|26 New street|51.511143|-0.126710|1927 directory|1927 directory p.478: north side, between the street's end and the street's end; no cross street is printed on this side, so this is rough|street renamed: New street is now New Row||
+small_shop|Hall Nicholas & Sons, grocer|27 New street|51.511131|-0.126846|1927 directory|1927 directory p.478: north side, between the street's end and the street's end; no cross street is printed on this side, so this is rough|street renamed: New street is now New Row||
+small_shop|Abraham Lazarus, milliner|28 New street|51.511118|-0.126983|1927 directory|1927 directory p.478: north side, between the street's end and the street's end; no cross street is printed on this side, so this is rough|street renamed: New street is now New Row||
+small_shop|David Mead, grocer|21 Newton street|51.516584|-0.121214|1927 directory|1927 directory p.488: east side, between the street's end and the street's end; no cross street is printed on this side, so this is rough|||
+small_shop|Hugh Reilly, florist|23 & 27 Newton street|51.516519|-0.121157|1927 directory|1927 directory p.488: east side, between the street's end and the street's end; no cross street is printed on this side, so this is rough|||
+small_shop|Mrs Julia Panter, chandlers shop|29 Newton street|51.516309|-0.120897|1927 directory|1927 directory p.488: east side, between the street's end and the street's end; no cross street is printed on this side, so this is rough|||
+small_shop|Dollond & Co. Ltd, optician|2 Northumberland avenue|51.507332|-0.127078|1927 directory|1927 directory p.494: west side, between the street's end and Great Scotland yard|||
+small_shop|Rees Arthur Ltd, chemist|4 Northumberland avenue|51.507241|-0.126805|1927 directory|1927 directory p.494: west side, between the street's end and Great Scotland yard|||
+small_shop|Simon Brothers & Co. Ltd, wine merchant|15 Northumberland avenue|51.506847|-0.123806|1927 directory|1927 directory p.494: east side, between Northumberland street and Craven street|more than one candidate on the map; nearest to the old estimate taken||
+small_shop|Knight E. T. Ltd, chemist|23 Northumberland avenue|51.507075|-0.125046|1927 directory|1927 directory p.494: east side, between Northumberland street and Craven street|||
 small_shop|Benjamin Sampson, chandlers shop|4 Old Compton street|51.513881|-0.129738|1927 directory|1927 directory p.501: north side, between the street's end and Greek street|||
 small_shop|Oscar Weidell, hairdresser|6 Old Compton street|51.513834|-0.129857|1927 directory|1927 directory p.501: north side, between the street's end and Greek street|||
 small_shop|H. Kahn, tailor|8 Old Compton street|51.513786|-0.129977|1927 directory|1927 directory p.501: north side, between the street's end and Greek street|||
@@ -547,6 +637,7 @@ small_shop|Filippo Moruni, newsagent|68 Old Compton street|51.512680|-0.132839|1
 small_shop|Gabriel Sandret, coffee merchant|70 Old Compton street|51.512646|-0.132925|1927 directory|1927 directory p.501: north side, between Dean street and the street's end|||
 small_shop|Giuseppe Pellegrinelli, confectioner|70 Old Compton street|51.512646|-0.132925|1927 directory|1927 directory p.501: north side, between Dean street and the street's end|||
 dining_rooms|Au Chat Noir|72 Old Compton street|51.512612|-0.133011|1927 directory|1927 directory p.501: north side, between Dean street and the street's end|||
+small_shop|Joe Fresco, fruit salesman|25 Rose street|51.511987|-0.126144|1927 directory|1927 directory p.566: between the street's end and the street's end; no cross street is printed on this side, so this is rough|||
 small_shop|Rayne H. & M., theatrical costumier|15 Rupert street|51.511196|-0.132693|1927 directory|1927 directory p.570: east side, between Rupert court and Shaftesbury avenue|street renumbered since 1927: Rupert street||
 small_shop|Frank Arthur Bailey, photographer|17 & 18 Rupert street|51.511344|-0.132799|1927 directory|1927 directory p.570: east side, between Rupert court and Shaftesbury avenue|street renumbered since 1927: Rupert street||
 small_shop|Serjeant C. F. Ltd, grocer|17 & 18 Rupert street|51.511344|-0.132799|1927 directory|1927 directory p.570: east side, between Rupert court and Shaftesbury avenue|street renumbered since 1927: Rupert street||
@@ -756,7 +847,7 @@ pub|Essex Serpent|6 King street, Covent garden WC2|51.511678|-0.124089|house num
 pub|Excelsior|153 Charing Cross road WC2|51.516360|-0.130491|1927 directory|1927 directory p.200: west side, between George yard and the street's end||51.516200|-0.130600
 pub|Exeter Arms|1 & 3 Burleigh street, Strand WC2|51.511126|-0.120448|numbered neighbour|OSM node 4778412049: no. 2, standing in for no. 1||51.510700|-0.120700
 pub|Falcon|1 Lisle street WC2 & 20 Wardour street W1|51.511129|-0.131875|1927 directory|1927 directory p.426: north side, between the street's end and the street's end; no cross street is printed on this side, so this is rough||51.510400|-0.132200
-pub|Final|6 King William street WC2|51.509361|-0.125131|numbered neighbour|OSM node 2542069882: no. 5, standing in for no. 6|street renamed: King William street is now William IV Street|51.509000|-0.126700
+pub|Final|6 King William street WC2|51.509425|-0.124625|1927 directory|1927 directory p.400: south side, between the street's end and Adelaide street|street renamed: King William street is now William IV Street|51.509000|-0.126700
 pub|Fox & Grapes|49 Brewer street W1|51.511676|-0.135074|1927 directory|1927 directory p.159: south side, between the street's end and the street's end|street renumbered since 1927: Brewer street||
 pub|Freemasons Arms|81 & 82 Long acre WC2|51.514446|-0.122580|house number|OSM way 98535869: no. 81||51.514800|-0.121700
 pub|George|1 D'Arblay street, Soho W1|51.514923|-0.135260|same place today|OSM way 275127241: The George|||
@@ -805,12 +896,12 @@ pub|Marquis of Granby|10 & 11 Drury Lane WC2|51.515658|-0.124159|house number|OS
 pub|Marquis of Granby|142 Shaftesbury Avenue WC2|51.513393|-0.128659|house number|OSM way 347393523: no. 142||51.513200|-0.128800
 pub|Marquis of Granby|38 Percy street W1|51.518021|-0.134639|same place today|OSM way 226909129: Marquis of Granby|||
 pub|Marquis of Granby|51 & 52 Chandos street WC2|51.509849|-0.125616|1927 directory|1927 directory p.198: north side, between the street's end and Bedfordbury|street renamed: Chandos street is now Chandos Place|51.509700|-0.125300
-pub|Mercers Arms|17 Mercer street, Long acre WC2|51.514080|-0.127088|numbered neighbour|OSM node 5454295810: no. 20, standing in for no. 17||51.513700|-0.127000
+pub|Mercers Arms|17 Mercer street, Long acre WC2|51.512606|-0.125460|1927 directory|1927 directory p.460: between the street's end and the street's end; no cross street is printed on this side, so this is rough||51.513700|-0.127000
 pub|Mitre|68 St Martins Lane WC2|51.511530|-0.126949|house number|OSM node 600928930: no. 68||51.510900|-0.126900
 pub|Museum Tavern|49 Great Russell street WC1|51.518178|-0.125871|same place today|OSM way 553157392: Museum Tavern|||
 pub|Nags Head Hotel|10 James Street, Covent Garden WC2|51.512934|-0.123666|same place today|OSM way 123318572: The Nags Head||51.513000|-0.124300
 pub|Nell Gwynne Tavern|1 & 2 Bull Inn Court, Strand WC2|51.510247|-0.122865|same place today|OSM way 487479499: Nell Gwynne Tavern||51.510300|-0.121900
-pub|Newton Arms|31 Newton Street, High Holborn WC2|51.516900|-0.121558|hand estimate, on its street|moved 122 m onto the street||51.516500|-0.123200
+pub|Newton Arms|31 Newton Street, High Holborn WC2|51.516274|-0.120854|1927 directory|1927 directory p.488: east side, between the street's end and the street's end; no cross street is printed on this side, so this is rough||51.516500|-0.123200
 pub|Northumberland|10 & 11 Northumberland Street, Strand WC2|51.507372|-0.125194|house number|OSM way 140517896: no. 10||51.507100|-0.125400
 pub|Old Bell|23 Wellington street WC2|51.511800|-0.120159|house number|OSM way 99952327: no. 23||51.511900|-0.120700
 pub|Old Crown|33 New Oxford street WC1|51.517016|-0.125066|same place today|OSM way 157757561: The Old Crown Pub|||
@@ -858,7 +949,7 @@ pub|Sun Tavern|21 Drury Lane WC2|51.515227|-0.123251|same place today|OSM way 56
 pub|Sussex|20 Upper St Martins lane WC2|51.511822|-0.126982|1927 directory|1927 directory p.648: east side, between the street's end and the street's end; no cross street is printed on this side, so this is rough||51.511900|-0.127000
 pub|Three Doves|23 & 24 Berwick street, Soho W1|51.513959|-0.135095|house number|OSM node 14178877189: no. 23|||
 pub|Three Greyhounds|25 Greek street W1|51.513444|-0.130305|same place today|OSM node 4467119633: The Three Greyhounds|||
-pub|Three Tuns|13 & 14 Houghton Street, Aldwych WC2|51.513303|-0.116658|hand estimate, on its street|moved 38 m onto the street||51.513100|-0.117100
+pub|Three Tuns|13 & 14 Houghton Street, Aldwych WC2|51.514212|-0.116501|1927 directory|1927 directory p.379: west side, between the street's end and New Inn passage||51.513100|-0.117100
 pub|Three Tuns|83 Chancery Lane WC2|51.515907|-0.112048|numbered neighbour|OSM node 1844622465: no. 81, standing in for no. 83||51.518000|-0.111900
 pub|Tottenham|6 Oxford street W1|51.516571|-0.130782|house number|OSM way 425013598: no. 6|||
 pub|Trafalgar|39 St Martins Lane WC2|51.510142|-0.126644|house number|OSM way 151297115: no. 39||51.509000|-0.126700

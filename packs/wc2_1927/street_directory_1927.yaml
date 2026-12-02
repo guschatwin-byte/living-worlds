@@ -1872,3 +1872,292 @@
     - {number: "24", kind: institution, name: "St Paul's Hospital for Skin & Genito-Urinary Diseases", checked: "zoomed"}
     - {after: ">Short's gardens", kind: church, name: Christ Church, side: east, checked: "zoomed"}
     - {number: "26", kind: office, name: Dudley House, note: "Government offices and others", checked: "zoomed"}
+- street: Essex street
+  printed_page: 278
+  from: Strand
+  to: Victoria embankment
+  note: "printed as Essex street, W.C.2, between 208 & 210 Strand. No sides are printed. The numbers run down from the Strand past Little Essex street to 'the Victoria embankment & Temple pier' and back up past Devereux court. Little Essex street lies on the west and Devereux court on the east, so the first run is taken as the west side and the second as the east (inference). Nearly every number is solicitors' offices, which were read but not written down"
+  sides:
+    - side: west
+      starts_at: from
+      runs: ["1-9", ">Little Essex street", "10-24"]
+    - side: east
+      starts_at: to
+      runs: ["26-39", ">Devereux court", "40-44"]
+  premises:
+    - {number: "5", kind: publisher, name: Lindsey Press, checked: "zoomed"}
+    - {number: "6", kind: restaurant, occupier: "Marshall Misses Emily Lucy & May", checked: "zoomed"}
+    - {number: "7", kind: refreshment_rooms, occupier: "Morelli Julian", checked: "zoomed"}
+    - {number: "8", kind: photographer, occupier: "Coster Howard", checked: "zoomed"}
+    - {number: "24", kind: tea_rooms, name: Essex Stairs Tea Rooms, checked: "zoomed"}
+    - {number: "36", kind: publisher, occupier: "Methuen & Co. Ltd", checked: "zoomed"}
+    - {number: "40 & 41", kind: pub, name: Essex Head, occupier: "George Wake", checked: "zoomed"}
+    - {number: "42", kind: tailor, occupier: "Curtis & Brooks", checked: "zoomed"}
+- street: Houghton street
+  printed_page: 379
+  from: Aldwych
+  to: Clare market
+  note: "printed as Houghton st. Aldwych, W.C.2. No sides are printed. The listing gives the London School of Economics and nos. 7 to 10, then 'here are Clare market & Clement's inn passage', then nos. 13 to 19 and New Inn passage. It is taken to run up the east side from Aldwych and back down the west (inference, and unsure which side is which: the street is narrow, so the error is its width)"
+  sides:
+    - side: east
+      starts_at: from
+      runs: ["@London School of Economics", "7-10", ">Clare market"]
+    - side: west
+      starts_at: to
+      runs: ["13-19", ">New Inn passage"]
+  premises:
+    - {before: "7", kind: college, name: "London School of Economics & Political Science", side: east, checked: "zoomed"}
+    - {number: "7", kind: chandlers_shop, occupier: "Meakins Frank J.", checked: "zoomed"}
+    - {number: "13 & 14", kind: pub, name: Three Tuns, occupier: "Chas. Stocker", checked: "zoomed"}
+    - {number: "15", kind: confectioner, occupier: "Croot & Terroni", checked: "zoomed"}
+    - {number: "15", kind: hairdresser, occupier: "Jansen Andries & Son", checked: "zoomed"}
+    - {number: "16 & 19", kind: school, name: "St Clement Danes Holborn Estate Grammar School", checked: "zoomed"}
+    - {number: "17", kind: bookseller, occupier: "McLeish C. & C.", checked: "zoomed"}
+    - {number: "18", kind: coffee_rooms, occupier: "Charlwood Alfred", checked: "zoomed"}
+- street: King street
+  printed_page: 398
+  from: Covent garden
+  to: Garrick street
+  note: "printed as King street, Covent garden, W.C.2, from The Market to 2 Garrick st. Numbers run west along the south side and back along the north, ending at the market"
+  sides:
+    - side: south
+      starts_at: from
+      runs: ["1-18", ">Bedford street", "20-22", ">New street"]
+    - side: north
+      starts_at: to
+      runs: ["26-43"]
+  premises:
+    - {number: "1 & 2", kind: fruit_salesman, occupier: "Monro George Limited", note: "printed at 1 & 2 & 41 & 42", checked: "zoomed"}
+    - {number: "1 & 2", kind: fruit_salesman, occupier: "Muxworthy William", checked: "zoomed"}
+    - {number: "1 & 2", kind: fruit_salesman, occupier: "Cherry H.", checked: "zoomed"}
+    - {number: "1 & 2", kind: costumier, occupier: "Champion Miss Minnie", checked: "zoomed"}
+    - {number: "3 to 5", kind: outfitter, occupier: "Blackford & Co.", note: "printed as 3, 4 & 5", checked: "zoomed"}
+    - {number: "6", kind: pub, name: Essex Serpent, occupier: "Charles Gainsford", checked: "zoomed"}
+    - {number: "7 & 8", kind: costumier, occupier: "Simmons Barnett J. & Co. Ltd", checked: "zoomed"}
+    - {number: "9", kind: office, name: Saturday Review Office, checked: "zoomed"}
+    - {number: "10", kind: fruit_salesman, occupier: "Simmonds Lewis", checked: "zoomed"}
+    - {number: "11 to 13", kind: seedsman, occupier: "Barr & Sons", note: "printed as 11, 12 & 13", checked: "zoomed"}
+    - {number: "14", kind: refreshment_rooms, occupier: "Mondini Paolo", checked: "zoomed"}
+    - {number: "15", kind: publisher, occupier: "Sands & Co.", checked: "zoomed"}
+    - {number: "16", kind: office, name: Communist Party of Gt. Britain, checked: "zoomed"}
+    - {number: "17 & 18", kind: trunk_maker, occupier: "Goff S. & Co.", note: "portmanteau makers", checked: "zoomed"}
+    - {number: "20 & 21", kind: shop, name: "Moss Bros. & Co. Ltd", pack_name: Moss Bros, trade: outfitters, checked: "zoomed"}
+    - {number: "22", kind: outfitter, occupier: "Goff S. & Co.", checked: "zoomed"}
+    - {number: "26", kind: auctioneer, occupier: "Debenham, Storr & Sons Ltd", checked: "zoomed"}
+    - {number: "34", kind: publisher, name: Rivingtons, checked: "zoomed"}
+    - {number: "35", kind: fruit_broker, occupier: "Reid & Walter Ford (Covent Garden) Ltd", checked: "zoomed"}
+    - {number: "36", kind: hotel, occupier: "Pobbio Rizzi", note: "private hotel", checked: "zoomed"}
+    - {number: "38", kind: auctioneer, name: "Stevens's Auction Rooms Ltd", checked: "zoomed"}
+    - {number: "38", kind: club, name: Yorick Club, checked: "zoomed"}
+    - {number: "39", kind: publisher, occupier: "Newnes Geo. Ltd", checked: "zoomed"}
+    - {number: "43", kind: club, name: National Sporting Club, checked: "zoomed"}
+- street: King William street
+  printed_page: 400
+  from: Strand
+  to: Chandos street
+  ends_at: Adelaide street
+  note: "printed as King William st., W.C.2, from 429 Strand. Today it is the east part of William IV Street. No sides are printed: one run, nos. 2 to 18, to 'here are Adelaide street & Chandos street', then the Royal Westminster Ophthalmic Hospital. The run is taken as the south side, where Gatti's Adelaide Gallery lay between this street and Adelaide street, and the hospital as the north (inference from general knowledge)"
+  sides:
+    - side: south
+      starts_at: from
+      runs: ["2-18", ">Adelaide street"]
+    - side: north
+      starts_at: to
+      runs: ["@Royal Westminster Ophthalmic Hospital"]
+  premises:
+    - {number: "2", kind: confectioner, occupier: "Morelli Dominius", checked: "zoomed"}
+    - {number: "3", kind: auctioneer, occupier: "Jones, Son & Day", checked: "zoomed"}
+    - {number: "4 & 5", kind: gun_maker, occupier: "Bland Thomas & Sons", checked: "zoomed"}
+    - {number: "6", kind: pub, name: Final, occupier: "Philip Lee", checked: "zoomed"}
+    - {number: "7 & 8", kind: ironmonger, occupier: "Wilson & Smith Ltd", checked: "zoomed"}
+    - {number: "9 to 13", kind: restaurant, name: "Gatti's Restaurant Ltd", pack_name: "Gatti's Adelaide Gallery", note: "printed as 9 to 13 & 15, café restaurant (Royal Adelaide Gallery)", checked: "zoomed"}
+    - {number: "14", kind: bookseller, occupier: "Bain James", checked: "zoomed"}
+    - {number: "16 & 17", kind: newsagent, name: "Hachette (Messageries) & Cie.", note: "wholesale foreign newsagents", checked: "zoomed"}
+    - {number: "18", kind: bookseller, occupier: "Hachette & Co.", note: "foreign booksellers", checked: "zoomed"}
+    - {after: "18", kind: hospital, name: Royal Westminster Ophthalmic Hospital, side: north, checked: "zoomed"}
+- street: New street
+  printed_page: 478
+  from: St Martin's lane
+  to: King street
+  note: "printed as New street, Covent garden, W.C.2, from 58 St. Martin's lane to 22 King street; today's New Row. Numbers run east along the south side and back along the north"
+  sides:
+    - side: south
+      starts_at: from
+      runs: ["1-10", ">Bedfordbury", "12-14", ">King street"]
+    - side: north
+      starts_at: to
+      runs: ["15-28"]
+  premises:
+    - {number: "1", kind: hairdresser, occupier: "Browne Miss Doris", note: "ladies' hairdresser", checked: "zoomed"}
+    - {number: "2A", kind: bootmaker, occupier: "Wileman William", checked: "zoomed"}
+    - {number: "2", kind: confectioner, occupier: "Wettman & Co.", checked: "zoomed"}
+    - {number: "3", kind: provision_merchant, occupier: "Westmarland S. & Co.", checked: "zoomed"}
+    - {number: "4", kind: fruiterer, occupier: "Myatt William George", checked: "zoomed"}
+    - {number: "5", kind: newsagent, occupier: "Reading Thos.", checked: "zoomed"}
+    - {number: "6", kind: coffee_rooms, occupier: "King Geo. Edwd.", note: "printed as coffee house", checked: "zoomed"}
+    - {number: "7", kind: dairyman, occupier: "Jenkins Lewis Mason", checked: "zoomed"}
+    - {number: "8", kind: fried_fish_shop, occupier: "Basini Jn.", checked: "zoomed"}
+    - {number: "9", kind: hairdresser, occupier: "Chancer Marks", checked: "zoomed"}
+    - {number: "9A", kind: confectioner, occupier: "Mariani Alphonso", checked: "zoomed"}
+    - {number: "10", kind: chandlers_shop, occupier: "Granat Mrs. Minnie", checked: "zoomed"}
+    - {number: "12", kind: laundry, name: "Manor Laundry (Camberwell) Ltd", checked: "zoomed"}
+    - {number: "12", kind: boot_repairer, occupier: "Jackson Arthur", checked: "zoomed"}
+    - {number: "12", kind: hairdresser, occupier: "Nestelan Megrditch", checked: "zoomed"}
+    - {number: "12A", kind: dairy, name: Sudbury Dairy Co, checked: "zoomed"}
+    - {number: "13", kind: baker, occupier: "Marshall James", checked: "zoomed"}
+    - {number: "14", kind: pub, name: White Swan, occupier: "Mrs. Priscilla Maud Waters", checked: "zoomed"}
+    - {number: "15", kind: fruit_salesman, occupier: "Woolf Henry", checked: "zoomed"}
+    - {number: "15", kind: tailor, occupier: "Mickleson Henry", checked: "zoomed"}
+    - {number: "17 & 18", kind: fruit_salesman, occupier: "Turnell Joseph Mark", checked: "zoomed"}
+    - {number: "19", kind: tobacconist, occupier: "Levy Samuel", checked: "zoomed"}
+    - {number: "20", kind: laundry, name: "Western's Laundries Ltd", checked: "zoomed"}
+    - {number: "21 & 22", kind: oilman, occupier: "Littlewood Bros. Ltd", note: "oil & colour men", checked: "zoomed"}
+    - {number: "23", kind: fancy_goods_dealer, occupier: "Braham John", checked: "zoomed"}
+    - {number: "23A", kind: confectioner, occupier: "Rawlings Geoffrey", checked: "zoomed"}
+    - {number: "24 & 25", kind: draper, occupier: "Glatt Saml.", note: "fancy draper", checked: "zoomed"}
+    - {number: "26", kind: baker, occupier: "Stiles Arthur", checked: "zoomed"}
+    - {number: "27", kind: grocer, occupier: "Hall Nicholas & Sons", checked: "zoomed"}
+    - {number: "28", kind: milliner, occupier: "Lazarus Abraham", checked: "zoomed"}
+- street: Mercer street
+  printed_page: 460
+  from: Long acre
+  to: Castle street
+  ends_at: Castle street
+  note: "printed as Mercer street, W.C.2, from 122 Long acre to 17 Castle street: in 1927 only the short street between those two, the south end of today's Mercer Street. No sides are printed; the listing gives no. 17 first and no. 12 last, with a motor garage and four blocks of dwellings (Chertsey Chambers, Estill, Tonbridge and Maidstone Houses) unnumbered between"
+  sides:
+    - side: unstated
+      starts_at: from
+      runs: ["17-12"]
+  premises:
+    - {number: "17", kind: pub, name: Mercer's Arms, occupier: "Alfd. Ewart Hale", checked: "zoomed"}
+    - {after: "17", kind: garage, occupier: "Salmons & Sons", note: "motor garage", checked: "zoomed"}
+    - {number: "12", kind: fruit_importer, occupier: "Sturley R. V. Ltd", checked: "zoomed"}
+- street: Milford lane
+  printed_page: 463
+  from: Strand
+  to: Victoria embankment
+  note: "printed as Milford lane, W.C.2, from 199 Strand. Both sides are listed from the Strand end: the east side past Little Essex street, the west past Greyhound court and Tweezers alley"
+  sides:
+    - side: east
+      starts_at: from
+      runs: ["1-2", ">Little Essex street", "18-18"]
+    - side: west
+      starts_at: from
+      runs: ["7-7", ">Greyhound court", "12-12", ">Tweezers alley", "14-14"]
+  premises:
+    - {number: "1", kind: pub, name: Edinburgh Stores, occupier: "William Hy. Bond & Patrick Corcoran", checked: "zoomed"}
+    - {number: "2", kind: engraver, name: "Sun Engraving Co. Ltd", note: "photo-process engravers", checked: "zoomed"}
+    - {number: "12", kind: bookbinder, occupier: "Smith W. H. & Son", checked: "zoomed"}
+- street: Rose street
+  printed_page: 566
+  from: Garrick street
+  to: Floral street
+  note: "printed as Rose street, Covent garden, W.C.2, from 2 Garrick street. Three entries only, no sides and no cross streets: no. 33, then 24 and 25"
+  sides:
+    - side: unstated
+      starts_at: from
+      runs: ["33-33", "24-25"]
+  premises:
+    - {number: "33", kind: pub, name: Lamb & Flag, occupier: "Frederick Green", checked: "zoomed"}
+    - {number: "25", kind: fruit_salesman, occupier: "Fresco Joe", checked: "zoomed"}
+- street: Neal street
+  printed_page: 476
+  from: Long acre
+  to: Shaftesbury avenue
+  note: "printed as Neal street, W.C.2, from 108 Long acre to 190 Shaftesbury avenue. Even numbers up the east side, odd up the west, both from Long acre. Mercer avenue is printed on the east side after Mercer Chambers (no. 10) as a named building or court with four firms in it, not as a cross street"
+  sides:
+    - side: east
+      parity: even
+      starts_at: from
+      runs: ["2-20", ">Castle street", "22-32", ">Short's gardens", "48-82"]
+    - side: west
+      parity: odd
+      starts_at: from
+      runs: ["3-23", ">Castle street", "27-35", ">Short's gardens", "39-69"]
+  premises:
+    - {number: "2", kind: potato_salesman, occupier: "Stones Bros. & Jackson", checked: "zoomed"}
+    - {number: "4", kind: fruit_merchant, occupier: "Read B. Ltd", note: "printed at 4 & 16, 18 & 20", checked: "zoomed"}
+    - {number: "6 & 8", kind: fruit_importer, occupier: "Elders & Fyffes Ltd", note: "printed at 6 & 8 & 7", checked: "zoomed"}
+    - {number: "12", kind: fruit_merchant, occupier: "Gray William", note: "banana merchant", checked: "zoomed"}
+    - {number: "22", kind: pub, name: Crown & Anchor, occupier: "Mrs. Mary Ann Lovett", checked: "zoomed"}
+    - {number: "24", kind: potato_salesman, occupier: "Taylor W. W. & Son Ltd", checked: "zoomed"}
+    - {number: "26", kind: fruit_merchant, occupier: "Wilkinson Charles Ltd", checked: "zoomed"}
+    - {number: "28", kind: potato_salesman, occupier: "Coleman Edward James & Sons", checked: "zoomed"}
+    - {number: "30", kind: fruit_salesman, occupier: "Wooderson Geo. T.", checked: "zoomed"}
+    - {number: "32", kind: fruit_salesman, occupier: "Baker Alfred Ltd", checked: "zoomed"}
+    - {number: "48", kind: sausage_maker, occupier: "Willscheid-de-Roost Guillaume", checked: "zoomed"}
+    - {number: "50", kind: hairdresser, occupier: "Newman John", checked: "zoomed"}
+    - {number: "56", kind: fruit_merchant, occupier: "Holmes George A.", checked: "zoomed"}
+    - {number: "66", kind: fruiterer, occupier: "Bussey Timothy", checked: "zoomed"}
+    - {number: "66", kind: ironmonger, occupier: "Adams & Son", checked: "zoomed"}
+    - {number: "80", kind: chandlers_shop, occupier: "Patt Mrs. Leah", checked: "zoomed"}
+    - {number: "82", kind: hairdresser, occupier: "House Nathan", checked: "zoomed"}
+    - {number: "3", kind: fruit_salesman, occupier: "Fox John & Co.", checked: "zoomed"}
+    - {number: "5", kind: fruit_salesman, occupier: "Blitz Edward", checked: "zoomed"}
+    - {number: "9 & 11", kind: fruit_merchant, occupier: "Margetson & Co. Ltd", checked: "zoomed"}
+    - {number: "13", kind: fruit_salesman, occupier: "Ridley & Houlding", checked: "zoomed"}
+    - {number: "15 & 17", kind: fruit_salesman, occupier: "Emanuel Lewis", checked: "zoomed"}
+    - {number: "19 & 21", kind: fruit_merchant, occupier: "Osborne Bros.", checked: "zoomed"}
+    - {number: "23", kind: fruit_merchant, occupier: "Williams Hy. Crocker", checked: "zoomed"}
+    - {number: "27", kind: fruit_salesman, occupier: "Blitz George", checked: "zoomed"}
+    - {number: "29", kind: dining_rooms, occupier: "Slade Arthur E.", checked: "zoomed"}
+    - {number: "31", kind: fruit_broker, occupier: "Adams Rowland", checked: "zoomed"}
+    - {number: "35", kind: fruit_salesman, occupier: "Traxton Ernest E.", checked: "zoomed"}
+- street: Newton street
+  printed_page: 488
+  from: High Holborn
+  to: Parker street
+  ends_at: Parker street
+  note: "printed as Newton street, W.C.2, from 206 High Holborn. Both sides are listed from High Holborn: the east side past Kennedy court to the Newton Arms, the west past Macklin street and Wimbledon Buildings to Parker street. Holland Dwellings and Thurstan Dwellings stand unnumbered on the east side"
+  sides:
+    - side: east
+      starts_at: from
+      runs: ["1-29", ">Kennedy court", "31-31"]
+    - side: west
+      starts_at: from
+      runs: ["2-8", ">Macklin street", "@Wimbledon Buildings", ">Parker street"]
+  premises:
+    - {number: "7", kind: restaurant, name: Holborn Restaurant, note: "its Newton street door; the restaurant fronts High Holborn", same_as: "High Holborn", checked: "zoomed"}
+    - {number: "21", kind: grocer, occupier: "Mead David", checked: "zoomed"}
+    - {number: "23 & 27", kind: florist, occupier: "Reilly Hugh", note: "wholesale florist", checked: "zoomed"}
+    - {number: "29", kind: chandlers_shop, occupier: "Panter Mrs. Julia", checked: "zoomed"}
+    - {number: "31", kind: pub, name: Newton Arms, occupier: "Walt. Lewis Carter", checked: "zoomed"}
+- street: Northumberland street
+  printed_page: 494
+  from: Strand
+  to: Northumberland avenue
+  note: "printed as Northumberland street, W.C.2, from 5 Strand. One entry only, with no sides or cross streets"
+  sides:
+    - side: unstated
+      starts_at: from
+      runs: ["10-11"]
+  premises:
+    - {number: "10 & 11", kind: pub, name: Northumberland, occupier: "Alfred Sandland", checked: "zoomed"}
+- street: Northumberland avenue
+  printed_page: 494
+  from: Trafalgar square
+  to: Victoria embankment
+  note: "printed as Northumberland aven. Charing cross, W.C.2, from Trafalgar square to Victoria embankment. Both sides are listed from Trafalgar square. On the east side the numbers fall from 28 to 15; the Grand Hotel stands unnumbered before them and the Playhouse Theatre after Craven street. On the west side nos. 1 to 9 rise past the Hôtel Victoria to S.P.C.K. House, Great Scotland yard and the Métropole Hôtel. Offices were read but mostly not written down"
+  sides:
+    - side: east
+      starts_at: from
+      runs: ["@Grand Hotel", "28-28", ">Northumberland street", "25-15", ">Craven street", "@Playhouse Theatre"]
+    - side: west
+      starts_at: from
+      runs: ["1-6", "@Hôtel Victoria", "9-9", "@S.P.C.K. House", ">Great Scotland yard", "@Métropole Hôtel", ">Whitehall place"]
+  premises:
+    - {before: "28", kind: hotel, name: Grand Hotel, side: east, checked: "zoomed"}
+    - {number: "28", kind: club, name: Constitutional Club, checked: "zoomed"}
+    - {number: "28", kind: club, name: United Club, checked: "zoomed"}
+    - {number: "24 & 25", kind: baths, name: "Nevill's Turkish Baths Ltd", checked: "zoomed"}
+    - {number: "23", kind: chemist, occupier: "Knight E. T. Ltd", checked: "zoomed"}
+    - {number: "18", kind: institution, name: Royal Colonial Institute, checked: "zoomed"}
+    - {number: "17", kind: bank, name: Bank of Australasia, checked: "zoomed"}
+    - {number: "15", kind: wine_merchant, occupier: "Simon Brothers & Co. Ltd", note: "champagne merchants", checked: "zoomed"}
+    - {after: ">Craven street", kind: theatre, name: "The Playhouse Theatre", pack_name: Playhouse Theatre, side: east, checked: "zoomed"}
+    - {number: "2", kind: optician, occupier: "Dollond & Co. Ltd", checked: "zoomed"}
+    - {number: "4", kind: chemist, occupier: "Rees Arthur Ltd", checked: "zoomed"}
+    - {after: "6", kind: hotel, name: "Hôtel Victoria", pack_name: Hotel Victoria, side: west, checked: "zoomed"}
+    - {number: "9", kind: bank, name: Standard Bank of South Africa Ltd, checked: "zoomed"}
+    - {after: "9", kind: institution, name: "S.P.C.K. House", note: "Society for Promoting Christian Knowledge", side: west, checked: "zoomed"}
+    - {after: ">Great Scotland yard", kind: hotel, name: "Métropole Hôtel", pack_name: Hotel Metropole, side: west, checked: "zoomed"}

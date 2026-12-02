@@ -152,12 +152,19 @@ def main() -> int:
         kinds = KIND_OF.get(ptype) or {ptype}
         _n, street = parse_address(address)
         want = tokens(name)
+        hits = []
         for rec in records:
             if ptype not in ANYWHERE and norm(rec["street"]) not in (norm(street), renames.get(norm(street))):
                 continue
             e = next((e for e in rec.get("premises", []) if e.get("kind") in kinds and e.get("name") and (
                 (have := tokens(e.get("pack_name") or e["name"])) == want
                 or (len(have & want) >= 2 and (have <= want or want <= have)))), None)
+            if e:
+                hits.append((rec, e))
+        # A name can be printed under two streets (the Grand Hotel under Strand and under Northumberland avenue):
+        # the reading made at high zoom is the one that counts.
+        hits.sort(key=lambda h: reading(h[1]) != "high zoom")
+        for rec, e in hits[:1]:
             if e:
                 rows.append({"type": ptype, "name": name, "address": address, "printed_page": rec["printed_page"],
                              "printed_under": rec["street"], "printed_as": e["name"], "found": "name on the page",

@@ -1146,6 +1146,36 @@
   - documented
   - po-directory-1927-streets
   - {occupier_printed: Hutley & Co., printed_page: 276, trade: provision merchant}
+- - Marshall Misses Emily Lucy & May, restaurant
+  - dining_rooms
+  - 6 Essex street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Marshall Misses Emily Lucy & May, printed_page: 278, trade: restaurant}
+- - Julian Morelli, refreshment rooms
+  - dining_rooms
+  - 7 Essex street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Julian Morelli, occupier_printed: Morelli Julian, printed_page: 278, trade: refreshment rooms}
+- - Howard Coster, photographer
+  - small_shop
+  - 8 Essex street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Howard Coster, occupier_printed: Coster Howard, printed_page: 278, trade: photographer}
+- - Essex Stairs Tea Rooms
+  - dining_rooms
+  - 24 Essex street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 278, trade: tea rooms}
+- - Curtis & Brooks, tailor
+  - small_shop
+  - 42 Essex street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Curtis & Brooks, printed_page: 278, trade: tailor}
 - - Lewis Edward Henry & Son Ltd, fruit salesman
   - small_shop
   - 7 & 8 Floral street
@@ -1932,6 +1962,36 @@
   - documented
   - po-directory-1927-streets
   - {licensee: Bernard Goodwin, occupier_printed: Goodwin Bernard, printed_page: 334, trade: tobacconist}
+- - Frank J. Meakins, chandlers shop
+  - small_shop
+  - 7 Houghton street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Frank J. Meakins, occupier_printed: Meakins Frank J., printed_page: 379, trade: chandlers shop}
+- - Croot & Terroni, confectioner
+  - small_shop
+  - 15 Houghton street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Croot & Terroni, printed_page: 379, trade: confectioner}
+- - Jansen Andries & Son, hairdresser
+  - small_shop
+  - 15 Houghton street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Jansen Andries & Son, printed_page: 379, trade: hairdresser}
+- - McLeish C. & C., bookseller
+  - small_shop
+  - 17 Houghton street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: McLeish C. & C., printed_page: 379, trade: bookseller}
+- - Alfred Charlwood, coffee rooms
+  - dining_rooms
+  - 18 Houghton street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Alfred Charlwood, occupier_printed: Charlwood Alfred, printed_page: 379, trade: coffee rooms}
 - - Edward Isaacs, banana merchant
   - small_shop
   - 7 James street
@@ -1980,6 +2040,114 @@
   - documented
   - po-directory-1927-streets
   - {licensee: William Grove, occupier_printed: Grove Wm., printed_page: 386, trade: potato salesman}
+- - H. Cherry, fruit salesman
+  - small_shop
+  - 1 & 2 King street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: H. Cherry, occupier_printed: Cherry H., printed_page: 398, trade: fruit salesman}
+- - Miss Minnie Champion, costumier
+  - small_shop
+  - 1 & 2 King street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Miss Minnie Champion, occupier_printed: Champion Miss Minnie, printed_page: 398, trade: costumier}
+- - Monro George Limited, fruit salesman
+  - small_shop
+  - 1 & 2 King street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Monro George Limited, printed_page: 398, trade: fruit salesman}
+- - William Muxworthy, fruit salesman
+  - small_shop
+  - 1 & 2 King street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: William Muxworthy, occupier_printed: Muxworthy William, printed_page: 398, trade: fruit salesman}
+- - Blackford & Co., outfitter
+  - small_shop
+  - 3 to 5 King street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Blackford & Co., printed_page: 398, trade: outfitter}
+- - Simmons Barnett J. & Co. Ltd, costumier
+  - small_shop
+  - 7 & 8 King street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Simmons Barnett J. & Co. Ltd, printed_page: 398, trade: costumier}
+- - Lewis Simmonds, fruit salesman
+  - small_shop
+  - 10 King street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Lewis Simmonds, occupier_printed: Simmonds Lewis, printed_page: 398, trade: fruit salesman}
+- - Barr & Sons, seedsman
+  - small_shop
+  - 11 to 13 King street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Barr & Sons, printed_page: 398, trade: seedsman}
+- - Paolo Mondini, refreshment rooms
+  - dining_rooms
+  - 14 King street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Paolo Mondini, occupier_printed: Mondini Paolo, printed_page: 398, trade: refreshment rooms}
+- - Goff S. & Co., trunk maker
+  - small_shop
+  - 17 & 18 King street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Goff S. & Co., printed_page: 398, trade: trunk maker}
+- - Goff S. & Co., outfitter
+  - small_shop
+  - 22 King street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Goff S. & Co., printed_page: 398, trade: outfitter}
+- - Reid & Walter Ford (Covent Garden) Ltd, fruit broker
+  - small_shop
+  - 35 King street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Reid & Walter Ford (Covent Garden) Ltd, printed_page: 398, trade: fruit broker}
+- - Dominius Morelli, confectioner
+  - small_shop
+  - 2 King William street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Dominius Morelli, occupier_printed: Morelli Dominius, printed_page: 400, trade: confectioner}
+- - Bland Thomas & Sons, gun maker
+  - small_shop
+  - 4 & 5 King William street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Bland Thomas & Sons, printed_page: 400, trade: gun maker}
+- - Wilson & Smith Ltd, ironmonger
+  - small_shop
+  - 7 & 8 King William street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Wilson & Smith Ltd, printed_page: 400, trade: ironmonger}
+- - James Bain, bookseller
+  - small_shop
+  - 14 King William street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: James Bain, occupier_printed: Bain James, printed_page: 400, trade: bookseller}
+- - Hachette (Messageries) & Cie.
+  - small_shop
+  - 16 & 17 King William street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 400, trade: newsagent}
+- - Hachette & Co., bookseller
+  - small_shop
+  - 18 King William street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Hachette & Co., printed_page: 400, trade: bookseller}
 - - Martin (H. Hinks) Ltd, musical instrument maker
   - small_shop
   - 4 Leicester street
@@ -2364,6 +2532,366 @@
   - documented
   - po-directory-1927-streets
   - {licensee: Alfred Glennie, occupier_printed: Glennie Alfred, printed_page: 445, trade: watchmaker}
+- - Sturley R. V. Ltd, fruit importer
+  - small_shop
+  - 12 Mercer street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Sturley R. V. Ltd, printed_page: 460, trade: fruit importer}
+- - Stones Bros. & Jackson, potato salesman
+  - small_shop
+  - 2 Neal street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Stones Bros. & Jackson, printed_page: 476, trade: potato salesman}
+- - Fox John & Co., fruit salesman
+  - small_shop
+  - 3 Neal street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Fox John & Co., printed_page: 476, trade: fruit salesman}
+- - Read B. Ltd, fruit merchant
+  - small_shop
+  - 4 Neal street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Read B. Ltd, printed_page: 476, trade: fruit merchant}
+- - Edward Blitz, fruit salesman
+  - small_shop
+  - 5 Neal street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Edward Blitz, occupier_printed: Blitz Edward, printed_page: 476, trade: fruit salesman}
+- - Elders & Fyffes Ltd, fruit importer
+  - small_shop
+  - 6 & 8 Neal street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Elders & Fyffes Ltd, printed_page: 476, trade: fruit importer}
+- - Margetson & Co. Ltd, fruit merchant
+  - small_shop
+  - 9 & 11 Neal street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Margetson & Co. Ltd, printed_page: 476, trade: fruit merchant}
+- - William Gray, fruit merchant
+  - small_shop
+  - 12 Neal street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: William Gray, occupier_printed: Gray William, printed_page: 476, trade: fruit merchant}
+- - Ridley & Houlding, fruit salesman
+  - small_shop
+  - 13 Neal street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Ridley & Houlding, printed_page: 476, trade: fruit salesman}
+- - Lewis Emanuel, fruit salesman
+  - small_shop
+  - 15 & 17 Neal street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Lewis Emanuel, occupier_printed: Emanuel Lewis, printed_page: 476, trade: fruit salesman}
+- - Osborne Bros., fruit merchant
+  - small_shop
+  - 19 & 21 Neal street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Osborne Bros., printed_page: 476, trade: fruit merchant}
+- - Henry Crocker Williams, fruit merchant
+  - small_shop
+  - 23 Neal street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Henry Crocker Williams, occupier_printed: Williams Hy. Crocker, printed_page: 476, trade: fruit merchant}
+- - Taylor W. W. & Son Ltd, potato salesman
+  - small_shop
+  - 24 Neal street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Taylor W. W. & Son Ltd, printed_page: 476, trade: potato salesman}
+- - Wilkinson Charles Ltd, fruit merchant
+  - small_shop
+  - 26 Neal street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Wilkinson Charles Ltd, printed_page: 476, trade: fruit merchant}
+- - George Blitz, fruit salesman
+  - small_shop
+  - 27 Neal street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: George Blitz, occupier_printed: Blitz George, printed_page: 476, trade: fruit salesman}
+- - Coleman Edward James & Sons, potato salesman
+  - small_shop
+  - 28 Neal street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Coleman Edward James & Sons, printed_page: 476, trade: potato salesman}
+- - Arthur E. Slade, dining rooms
+  - dining_rooms
+  - 29 Neal street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Arthur E. Slade, occupier_printed: Slade Arthur E., printed_page: 476, trade: dining rooms}
+- - George T. Wooderson, fruit salesman
+  - small_shop
+  - 30 Neal street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: George T. Wooderson, occupier_printed: Wooderson Geo. T., printed_page: 476, trade: fruit salesman}
+- - Rowland Adams, fruit broker
+  - small_shop
+  - 31 Neal street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Rowland Adams, occupier_printed: Adams Rowland, printed_page: 476, trade: fruit broker}
+- - Baker Alfred Ltd, fruit salesman
+  - small_shop
+  - 32 Neal street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Baker Alfred Ltd, printed_page: 476, trade: fruit salesman}
+- - Ernest E. Traxton, fruit salesman
+  - small_shop
+  - 35 Neal street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Ernest E. Traxton, occupier_printed: Traxton Ernest E., printed_page: 476, trade: fruit salesman}
+- - John Newman, hairdresser
+  - small_shop
+  - 50 Neal street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: John Newman, occupier_printed: Newman John, printed_page: 476, trade: hairdresser}
+- - George A. Holmes, fruit merchant
+  - small_shop
+  - 56 Neal street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: George A. Holmes, occupier_printed: Holmes George A., printed_page: 476, trade: fruit merchant}
+- - Adams & Son, ironmonger
+  - small_shop
+  - 66 Neal street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Adams & Son, printed_page: 476, trade: ironmonger}
+- - Timothy Bussey, fruiterer
+  - small_shop
+  - 66 Neal street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Timothy Bussey, occupier_printed: Bussey Timothy, printed_page: 476, trade: fruiterer}
+- - Mrs Leah Patt, chandlers shop
+  - small_shop
+  - 80 Neal street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Mrs Leah Patt, occupier_printed: Patt Mrs. Leah, printed_page: 476, trade: chandlers shop}
+- - Nathan House, hairdresser
+  - small_shop
+  - 82 Neal street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Nathan House, occupier_printed: House Nathan, printed_page: 476, trade: hairdresser}
+- - Miss Doris Browne, hairdresser
+  - small_shop
+  - 1 New street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Miss Doris Browne, occupier_printed: Browne Miss Doris, printed_page: 478, trade: hairdresser}
+- - Wettman & Co., confectioner
+  - small_shop
+  - 2 New street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Wettman & Co., printed_page: 478, trade: confectioner}
+- - William Wileman, bootmaker
+  - small_shop
+  - 2A New street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: William Wileman, occupier_printed: Wileman William, printed_page: 478, trade: bootmaker}
+- - Westmarland S. & Co., provision merchant
+  - small_shop
+  - 3 New street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Westmarland S. & Co., printed_page: 478, trade: provision merchant}
+- - William George Myatt, fruiterer
+  - small_shop
+  - 4 New street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: William George Myatt, occupier_printed: Myatt William George, printed_page: 478, trade: fruiterer}
+- - Thomas Reading, newsagent
+  - small_shop
+  - 5 New street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Thomas Reading, occupier_printed: Reading Thos., printed_page: 478, trade: newsagent}
+- - George Edward King, coffee rooms
+  - dining_rooms
+  - 6 New street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: George Edward King, occupier_printed: King Geo. Edwd., printed_page: 478, trade: coffee rooms}
+- - Lewis Mason Jenkins, dairyman
+  - small_shop
+  - 7 New street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Lewis Mason Jenkins, occupier_printed: Jenkins Lewis Mason, printed_page: 478, trade: dairyman}
+- - John Basini, fried fish shop
+  - dining_rooms
+  - 8 New street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: John Basini, occupier_printed: Basini Jn., printed_page: 478, trade: fried fish shop}
+- - Alphonso Mariani, confectioner
+  - small_shop
+  - 9A New street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Alphonso Mariani, occupier_printed: Mariani Alphonso, printed_page: 478, trade: confectioner}
+- - Marks Chancer, hairdresser
+  - small_shop
+  - 9 New street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Marks Chancer, occupier_printed: Chancer Marks, printed_page: 478, trade: hairdresser}
+- - Mrs Minnie Granat, chandlers shop
+  - small_shop
+  - 10 New street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Mrs Minnie Granat, occupier_printed: Granat Mrs. Minnie, printed_page: 478, trade: chandlers shop}
+- - Arthur Jackson, boot repairer
+  - small_shop
+  - 12 New street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Arthur Jackson, occupier_printed: Jackson Arthur, printed_page: 478, trade: boot repairer}
+- - Megrditch Nestelan, hairdresser
+  - small_shop
+  - 12 New street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Megrditch Nestelan, occupier_printed: Nestelan Megrditch, printed_page: 478, trade: hairdresser}
+- - Sudbury Dairy Co
+  - small_shop
+  - 12A New street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 478, trade: dairy}
+- - James Marshall, baker
+  - small_shop
+  - 13 New street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: James Marshall, occupier_printed: Marshall James, printed_page: 478, trade: baker}
+- - Henry Mickleson, tailor
+  - small_shop
+  - 15 New street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Henry Mickleson, occupier_printed: Mickleson Henry, printed_page: 478, trade: tailor}
+- - Henry Woolf, fruit salesman
+  - small_shop
+  - 15 New street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Henry Woolf, occupier_printed: Woolf Henry, printed_page: 478, trade: fruit salesman}
+- - Joseph Mark Turnell, fruit salesman
+  - small_shop
+  - 17 & 18 New street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Joseph Mark Turnell, occupier_printed: Turnell Joseph Mark, printed_page: 478, trade: fruit salesman}
+- - Samuel Levy, tobacconist
+  - small_shop
+  - 19 New street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Samuel Levy, occupier_printed: Levy Samuel, printed_page: 478, trade: tobacconist}
+- - Littlewood Bros. Ltd, oilman
+  - small_shop
+  - 21 & 22 New street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Littlewood Bros. Ltd, printed_page: 478, trade: oilman}
+- - Geoffrey Rawlings, confectioner
+  - small_shop
+  - 23A New street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Geoffrey Rawlings, occupier_printed: Rawlings Geoffrey, printed_page: 478, trade: confectioner}
+- - Samuel Glatt, draper
+  - small_shop
+  - 24 & 25 New street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Samuel Glatt, occupier_printed: Glatt Saml., printed_page: 478, trade: draper}
+- - Arthur Stiles, baker
+  - small_shop
+  - 26 New street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Arthur Stiles, occupier_printed: Stiles Arthur, printed_page: 478, trade: baker}
+- - Hall Nicholas & Sons, grocer
+  - small_shop
+  - 27 New street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Hall Nicholas & Sons, printed_page: 478, trade: grocer}
+- - Abraham Lazarus, milliner
+  - small_shop
+  - 28 New street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Abraham Lazarus, occupier_printed: Lazarus Abraham, printed_page: 478, trade: milliner}
+- - David Mead, grocer
+  - small_shop
+  - 21 Newton street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: David Mead, occupier_printed: Mead David, printed_page: 488, trade: grocer}
+- - Hugh Reilly, florist
+  - small_shop
+  - 23 & 27 Newton street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Hugh Reilly, occupier_printed: Reilly Hugh, printed_page: 488, trade: florist}
+- - Mrs Julia Panter, chandlers shop
+  - small_shop
+  - 29 Newton street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Mrs Julia Panter, occupier_printed: Panter Mrs. Julia, printed_page: 488, trade: chandlers shop}
+- - Dollond & Co. Ltd, optician
+  - small_shop
+  - 2 Northumberland avenue
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Dollond & Co. Ltd, printed_page: 494, trade: optician}
+- - Rees Arthur Ltd, chemist
+  - small_shop
+  - 4 Northumberland avenue
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Rees Arthur Ltd, printed_page: 494, trade: chemist}
+- - Simon Brothers & Co. Ltd, wine merchant
+  - small_shop
+  - 15 Northumberland avenue
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Simon Brothers & Co. Ltd, printed_page: 494, trade: wine merchant}
+- - Knight E. T. Ltd, chemist
+  - small_shop
+  - 23 Northumberland avenue
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Knight E. T. Ltd, printed_page: 494, trade: chemist}
 - - Benjamin Sampson, chandlers shop
   - small_shop
   - 4 Old Compton street
@@ -2646,6 +3174,12 @@
   - documented
   - po-directory-1927-streets
   - {printed_page: 501, trade: cafe}
+- - Joe Fresco, fruit salesman
+  - small_shop
+  - 25 Rose street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Joe Fresco, occupier_printed: Fresco Joe, printed_page: 566, trade: fruit salesman}
 - - Rayne H. & M., theatrical costumier
   - small_shop
   - 15 Rupert street

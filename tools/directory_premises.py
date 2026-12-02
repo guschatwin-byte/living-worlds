@@ -39,7 +39,7 @@ SHOPS = {"confectioner", "tobacconist", "grocer", "butcher", "baker", "dairy", "
          "musical_instrument_maker", "wireless_supplies", "bridle_cutter", "embroiderer", "photographer", "perfumer",
          "newsagent", "greengrocer", "coffee_merchant", "chandlers_shop", "pastrycook", "ironmonger", "hatter", "optician",
          "costumier", "oilman", "stationer", "outfitter", "clothier", "poulterer", "antique_dealer", "silk_mercer",
-         "musical_instrument_dealer", "cheesemonger", "lace_dealer", "silk_merchant", "optician", "fruit_merchant"}
+         "musical_instrument_dealer", "cheesemonger", "lace_dealer", "silk_merchant", "optician", "fruit_merchant", "seedsman", "gun_maker"}
 # The directory's abbreviations for forenames, as it printed them.
 SHORT = {"thos": "Thomas", "wm": "William", "geo": "George", "hy": "Henry", "jsph": "Joseph", "jn": "John", "jno": "John",
          "fredk": "Frederick", "fdk": "Frederick", "saml": "Samuel", "alfd": "Alfred", "albt": "Albert", "edwd": "Edward",

@@ -164,9 +164,10 @@ made_lines = [
     "- [ ] Every costumier, tailor, furrier and the like that the page lists is made a shop with a door on the street. Where "
     "several are printed at one number (Wardour street, Gerrard street) many will have been workrooms upstairs. The page "
     "does not say which.",
-    "- [ ] Two readings of the page that are inference: the sides of Macclesfield street (not printed; taken from where "
-    "Dansey yard and Horse & Dolphin yard lie today), and Chinese Restaurants Ltd, printed at 30 Wardour street and at "
-    "26 Gerrard street, taken to be one corner house.",
+    "- [ ] Sides the page does not print, taken from where the courts or a known building lie today (inference): "
+    "Macclesfield street, Floral street, Gate street, Essex street, Houghton street (unsure which side is which) and "
+    "King William street. Each street's own note says what the inference rests on.",
+    "- [ ] Chinese Restaurants Ltd, printed at 30 Wardour street and at 26 Gerrard street, is taken to be one corner house.",
     f"- [ ] {low} entries read only at low zoom, and {len(entries) - len(made) - low} of other kinds (offices, agents, clubs, "
     "dentists, makers without a shop front) or without a usable number, are recorded but are not yet places or people.",
     "- [ ] Three invented dining rooms (Drury Lane, Seven Dials, Covent Garden) were retired because real eating places now "

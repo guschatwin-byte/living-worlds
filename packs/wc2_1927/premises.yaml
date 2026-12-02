@@ -12,13 +12,15 @@
 - [Strand Palace Hotel, hotel, "372 Strand", unverified, general-knowledge]
 - [Charing Cross Hotel, hotel, "Strand", unverified, general-knowledge]
 - [Waldorf Hotel, hotel, "Aldwych", unverified, general-knowledge]
-- [Grand Hotel, hotel, "Northumberland Avenue", unverified, general-knowledge]
+- [Grand Hotel, hotel, "Northumberland Avenue", documented, po-directory-1927-streets]
+- [Hotel Victoria, hotel, "Northumberland Avenue", documented, po-directory-1927-streets, {note: "Read on the west side of Northumberland avenue in the 1927 directory (p.494) at high zoom, printed 'Hôtel Victoria', between no. 6 and no. 9. Not in the pack before 2 December."}]
+- [Hotel Metropole, hotel, "Northumberland Avenue", documented, po-directory-1927-streets, {note: "Read on the west side of Northumberland avenue in the 1927 directory (p.494) at high zoom, printed 'Métropole Hôtel', between Great Scotland yard and Whitehall place. Not in the pack before 2 December."}]
 
 # ---- restaurants and the Corner Houses
 - [Simpson's-in-the-Strand, restaurant, "100 Strand", unverified, general-knowledge]
 - [Rules, restaurant, "35 Maiden Lane", documented, po-directory-1927-streets]
 - [Romano's, restaurant, "399 Strand", unverified, general-knowledge]
-- [Gatti's Adelaide Gallery, restaurant, "Strand", unverified, general-knowledge]
+- [Gatti's Adelaide Gallery, restaurant, "9 to 13 King William street", documented, po-directory-1927-streets]
 - [Kettner's, restaurant, "37 to 39 Greek street", documented, po-directory-1927-streets]
 - [The Ivy, restaurant, "West Street", unverified, general-knowledge]
 - [Trocadero Restaurant, restaurant, "Shaftesbury Avenue", unverified, world-1926-doc]
@@ -37,7 +39,7 @@
 - [Aldwych Theatre, theatre, "Aldwych", unverified, general-knowledge]
 - [Strand Theatre, theatre, "Aldwych", unverified, general-knowledge]
 - [Garrick Theatre, theatre, "Charing Cross Road", unverified, general-knowledge]
-- [Wyndham's Theatre, theatre, "Charing Cross Road", unverified, general-knowledge]
+- [Wyndham's Theatre, theatre, "Charing Cross Road", documented, po-directory-1927-streets]
 - [New Theatre, theatre, "St Martin's Lane", documented, po-directory-1927-streets]
 - [Duke of York's Theatre, theatre, "St Martin's Lane", documented, po-directory-1927-streets]
 - [London Coliseum, theatre, "St Martin's Lane", documented, po-directory-1927-streets]
@@ -59,7 +61,7 @@
 - [Criterion Theatre, theatre, "Piccadilly Circus", unverified, general-knowledge]
 - [Prince of Wales Theatre, theatre, "Coventry Street", unverified, general-knowledge]
 - [Comedy Theatre, theatre, "Panton Street", unverified, general-knowledge]
-- [Playhouse Theatre, theatre, "Northumberland Avenue", unverified, general-knowledge]
+- [Playhouse Theatre, theatre, "Northumberland Avenue", documented, po-directory-1927-streets]
 - [Little Theatre, theatre, "John Street, Adelphi", unverified, general-knowledge]
 
 # ---- the market, the law, the hospital, the churches
@@ -78,7 +80,7 @@
 
 # ---- stations
 - [Charing Cross Station, station, "Strand", unverified, general-knowledge]
-- [Strand Underground Station, tube_station, "Strand", unverified, general-knowledge]
+- [Strand Underground Station, tube_station, "Strand", documented, po-directory-1927-streets]
 - [Charing Cross Underground Station, tube_station, "Victoria Embankment", unverified, general-knowledge]
 - [Trafalgar Square Underground Station, tube_station, "Trafalgar Square", unverified, general-knowledge]
 - [Covent Garden Underground Station, tube_station, "Long Acre", unverified, general-knowledge]
@@ -99,7 +101,7 @@
 - [Odhams Press, press, "Long Acre", documented, po-directory-1927-streets]
 - [Foyles, shop, "Charing Cross Road", documented, po-directory-1927-streets]
 - [Stanfords, shop, "Long Acre", documented, po-directory-1927-streets]
-- [Moss Bros, shop, "King Street", unverified, general-knowledge]
+- [Moss Bros, shop, "20 & 21 King street", documented, po-directory-1927-streets]
 - [National Gallery, museum, "Trafalgar Square", documented, po-directory-1927-streets]
 - [National Portrait Gallery, museum, "St Martin's Place", documented, po-directory-1927-streets]
 
