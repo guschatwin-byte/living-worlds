@@ -46,8 +46,15 @@ def test_pubs_come_from_the_1927_directory(built):
     store, world, eng = built
     pubs = [world.premises[p] for p in world.of_type("pub")]
     # 113 in the transcription under WC2, + 2 from the printed page, - 1 listed twice (White Bear),
-    # + 59 of other postal districts that stand inside the map (Gus, 1 December 2026), + 2 more of those from the printed page, + 5 placed once their streets were read
+    # + 59 of other postal districts that stand inside the map (Gus, 1 December 2026), + 2 more of those from the printed page, + 6 placed once their streets were read,
+    # - 1 (Crown, Brewer street) that the printed page showed to stand past the map's edge
     assert len(pubs) == 180
+    import csv
+    from pathlib import Path
+    pack = Path(__file__).resolve().parent.parent / "packs" / "wc2_1927"
+    past = list(csv.DictReader(open(pack / "pubs_beyond_the_map.csv"), delimiter="|"))
+    assert len(past) == 3 and not any((p.name, p.address) == (r["name"], r["address"]) for p in pubs for r in past)
+    assert any(p.name == "Blue Posts" and p.address == "22 Berwick street, Soho W1" for p in pubs)
     outside_wc2 = [p for p in pubs if "WC2" not in p.address]
     assert len(outside_wc2) == 66 and all(not p.attrs["position_method"].startswith("hand") for p in outside_wc2)
     assert any(p.name == "Irish House" and p.address == "8 Shaftesbury avenue W1" for p in outside_wc2)

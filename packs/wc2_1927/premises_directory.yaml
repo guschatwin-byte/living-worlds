@@ -66,12 +66,390 @@
   - documented
   - po-directory-1927-streets
   - {licensee: Joseph Appell, occupier_printed: Appell Joseph, printed_page: 131, trade: dining rooms}
+- - Gilbert & Simons, milliner
+  - small_shop
+  - 1 Berwick street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Gilbert & Simons, printed_page: 141, trade: milliner}
+- - London Blouse Co.
+  - small_shop
+  - 1A Berwick street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 141, trade: draper}
+- - Ravenshear Francis Hugh & Son, cheesemonger
+  - small_shop
+  - 2 Berwick street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Ravenshear Francis Hugh & Son, printed_page: 141, trade: cheesemonger}
+- - James Chetham, china dealer
+  - small_shop
+  - 3 Berwick street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: James Chetham, occupier_printed: Chetham James, printed_page: 141, trade: china dealer}
+- - John James Keen, butcher
+  - small_shop
+  - 4 & 4A Berwick street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: John James Keen, occupier_printed: Keen John James, printed_page: 141, trade: butcher}
+- - Max Madame, outfitter
+  - small_shop
+  - 5 Berwick street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Max Madame, printed_page: 141, trade: outfitter}
+- - Necchi Pietro & Co., confectioner
+  - small_shop
+  - 6 Berwick street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Necchi Pietro & Co., printed_page: 141, trade: confectioner}
+- - Henry William Geale, fishmonger
+  - small_shop
+  - 7 Berwick street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Henry William Geale, occupier_printed: Geale Henry Wm., printed_page: 141, trade: fishmonger}
+- - Coleman & Cherns, linendraper
+  - small_shop
+  - 8 Berwick street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Coleman & Cherns, printed_page: 141, trade: linendraper}
+- - Daniel Landau, lace dealer
+  - small_shop
+  - 9 Berwick street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Daniel Landau, occupier_printed: Landau Danl., printed_page: 141, trade: lace dealer}
+- - Charles F. Freeman, butcher
+  - small_shop
+  - 10 Berwick street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Charles F. Freeman, occupier_printed: Freeman Charles F., printed_page: 141, trade: butcher}
+- - Israel Franks, draper
+  - small_shop
+  - 11 Berwick street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Israel Franks, occupier_printed: Franks Israel, printed_page: 141, trade: draper}
+- - Falber V. & Sons, silk merchant
+  - small_shop
+  - 12 Berwick street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Falber V. & Sons, printed_page: 141, trade: silk merchant}
+- - Squire & Co. (Birmingham) Ltd
+  - small_shop
+  - 13 Berwick street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 141, trade: chemist}
+- - Joseph Krichefsky, silk merchant
+  - small_shop
+  - 14 Berwick street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Joseph Krichefsky, occupier_printed: Krichefsky Joseph, printed_page: 141, trade: silk merchant}
+- - Ephraim Mitchell, draper
+  - small_shop
+  - 15 Berwick street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Ephraim Mitchell, occupier_printed: Mitchell Ephraim, printed_page: 141, trade: draper}
+- - William David Davies, dairy
+  - small_shop
+  - 16 Berwick street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: William David Davies, occupier_printed: Davies William David, printed_page: 141, trade: dairy}
+- - Madame Annie Franks, milliner
+  - small_shop
+  - 17 Berwick street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Madame Annie Franks, occupier_printed: Franks Madame Annie, printed_page: 141, trade: milliner}
+- - Julius Stalbow, draper
+  - small_shop
+  - 18 Berwick street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Julius Stalbow, occupier_printed: Stalbow Julius, printed_page: 141, trade: draper}
+- - Rayner W. & Sons, butcher
+  - small_shop
+  - 19 Berwick street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Rayner W. & Sons, printed_page: 141, trade: butcher}
+- - Davis Rosengard, bootmaker
+  - small_shop
+  - 20 Berwick street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Davis Rosengard, occupier_printed: Rosengard Davis, printed_page: 141, trade: bootmaker}
+- - Samuel Weinblatt, draper
+  - small_shop
+  - 21 Berwick street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Samuel Weinblatt, occupier_printed: Weinblatt Samuel, printed_page: 141, trade: draper}
+- - Morris Klar, outfitter
+  - small_shop
+  - 23 Berwick street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Morris Klar, occupier_printed: Klar Morris, printed_page: 141, trade: outfitter}
+- - Jacob Sugar, costumier
+  - small_shop
+  - 25 Berwick street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Jacob Sugar, occupier_printed: Sugar Jacob, printed_page: 141, trade: costumier}
+- - Samuel Katz, hairdresser
+  - small_shop
+  - 25 Berwick street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Samuel Katz, occupier_printed: Katz Samuel, printed_page: 141, trade: hairdresser}
+- - Hyman Parnes, costumier
+  - small_shop
+  - 26 Berwick street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Hyman Parnes, occupier_printed: Parnes Hyman, printed_page: 141, trade: costumier}
+- - Daniel Harris, costumier
+  - small_shop
+  - 30 Berwick street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Daniel Harris, occupier_printed: Harris Daniel, printed_page: 141, trade: costumier}
+- - Isaac Weingarten, costumier
+  - small_shop
+  - 31 Berwick street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Isaac Weingarten, occupier_printed: Weingarten Isaac, printed_page: 141, trade: costumier}
+- - Barnet Goodman, costumier
+  - small_shop
+  - 32 Berwick street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Barnet Goodman, occupier_printed: Goodman Barnet, printed_page: 141, trade: costumier}
+- - Mrs Lilian Share, costumier
+  - small_shop
+  - 33 Berwick street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Mrs Lilian Share, occupier_printed: Share Mrs. Lilian, printed_page: 141, trade: costumier}
+- - Joseph Handel, milliner
+  - small_shop
+  - 34 Berwick street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Joseph Handel, occupier_printed: Handel Joseph, printed_page: 141, trade: milliner}
+- - Joseph Handel, dairyman
+  - small_shop
+  - 35 Berwick street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Joseph Handel, occupier_printed: Handel Joseph, printed_page: 141, trade: dairyman}
+- - Mrs Celia Warshawski, confectioner
+  - small_shop
+  - 74 Berwick street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Mrs Celia Warshawski, occupier_printed: Warshawski Mrs. Celia, printed_page: 141, trade: confectioner}
+- - Daniel Harris, costumier
+  - small_shop
+  - 75 Berwick street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Daniel Harris, occupier_printed: Harris Daniel, printed_page: 141, trade: costumier}
+- - Abraham Lewis, chandlers shop
+  - small_shop
+  - 76 Berwick street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Abraham Lewis, occupier_printed: Lewis Abraham, printed_page: 141, trade: chandlers shop}
+- - T. Kats, greengrocer
+  - small_shop
+  - 78 Berwick street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: T. Kats, occupier_printed: Kats T., printed_page: 141, trade: greengrocer}
+- - Joanna
+  - small_shop
+  - 79 Berwick street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 141, trade: costumier}
+- - Samuel Blank, tobacconist
+  - small_shop
+  - 81 Berwick street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Samuel Blank, occupier_printed: Blank Samuel, printed_page: 141, trade: tobacconist}
+- - Morris Taffel, chandlers shop
+  - small_shop
+  - 83 Berwick street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Morris Taffel, occupier_printed: Taffel Morris, printed_page: 141, trade: chandlers shop}
+- - Meyer Cohen, costumier
+  - small_shop
+  - 84 Berwick street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Meyer Cohen, occupier_printed: Cohen Meyer, printed_page: 141, trade: costumier}
+- - Jacob Brill, tobacconist
+  - small_shop
+  - 86A Berwick street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Jacob Brill, occupier_printed: Brill Jacob, printed_page: 141, trade: tobacconist}
+- - Jacob Bick, chandlers shop
+  - small_shop
+  - 87 Berwick street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Jacob Bick, occupier_printed: Bick Jacob, printed_page: 141, trade: chandlers shop}
+- - Luck Bros., silk mercer
+  - small_shop
+  - 88 & 89 Berwick street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Luck Bros., printed_page: 141, trade: silk mercer}
+- - Nathan Hyman, bootmaker
+  - small_shop
+  - 90 Berwick street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Nathan Hyman, occupier_printed: Hyman Nathan, printed_page: 141, trade: bootmaker}
+- - William John East, ironmonger
+  - small_shop
+  - 91 Berwick street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: William John East, occupier_printed: East William John, printed_page: 141, trade: ironmonger}
+- - Z. Kopelovitch, draper
+  - small_shop
+  - 93 Berwick street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Z. Kopelovitch, occupier_printed: Kopelovitch Z., printed_page: 141, trade: draper}
+- - Jacob Jacobson, butcher
+  - small_shop
+  - 94 Berwick street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Jacob Jacobson, occupier_printed: Jacobson Jacob, printed_page: 141, trade: butcher}
+- - Herman Yankowich, silk mercer
+  - small_shop
+  - 95 Berwick street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Herman Yankowich, occupier_printed: Yankowich Herman, printed_page: 141, trade: silk mercer}
+- - Elias Pishnoff, hosier
+  - small_shop
+  - 100 Berwick street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Elias Pishnoff, occupier_printed: Pishnoff Elias, printed_page: 141, trade: hosier}
+- - Frederick Kearey, greengrocer
+  - small_shop
+  - 101 & 102 Berwick street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Frederick Kearey, occupier_printed: Kearey Fredk., printed_page: 141, trade: greengrocer}
+- - R. Bentley, butcher
+  - small_shop
+  - 103 Berwick street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: R. Bentley, occupier_printed: Bentley R., printed_page: 141, trade: butcher}
 - - J. Lyons & Co. Ltd
   - dining_rooms
   - 33 & 34 Bow street
   - documented
   - po-directory-1927-streets
   - {printed_page: 156, trade: cafe}
+- - John Reeves, dining rooms
+  - dining_rooms
+  - 3 Brewer street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: John Reeves, occupier_printed: Reeves John, printed_page: 159, trade: dining rooms}
+- - William Gasser, hairdresser
+  - small_shop
+  - 5 Brewer street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: William Gasser, occupier_printed: Gasser William, printed_page: 159, trade: hairdresser}
+- - Mrs Nellie Pierce, dining rooms
+  - dining_rooms
+  - 9 Brewer street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Mrs Nellie Pierce, occupier_printed: Pierce Mrs. Nellie, printed_page: 159, trade: dining rooms}
+- - John Rintoul, baker
+  - small_shop
+  - 36 Brewer street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: John Rintoul, occupier_printed: Rintoul John, printed_page: 159, trade: baker}
+- - Lucas Stern, tailor
+  - small_shop
+  - 39 Brewer street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Lucas Stern, occupier_printed: Stern Lucas, printed_page: 159, trade: tailor}
+- - D. P. Christopher, tailor
+  - small_shop
+  - 43 Brewer street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: D. P. Christopher, occupier_printed: Christopher D. P., printed_page: 159, trade: tailor}
+- - Smith Fredk. & Co., tobacconist
+  - small_shop
+  - 43 Brewer street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Smith Fredk. & Co., printed_page: 159, trade: tobacconist}
+- - John Bonner, dairyman
+  - small_shop
+  - 44 Brewer street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: John Bonner, occupier_printed: Bonner John, printed_page: 159, trade: dairyman}
+- - Burgess & Galer, ironmonger
+  - small_shop
+  - 47 Brewer street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Burgess & Galer, printed_page: 159, trade: ironmonger}
+- - Harry Lee, watchmaker
+  - small_shop
+  - 48 Brewer street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Harry Lee, occupier_printed: Lee Harry, printed_page: 159, trade: watchmaker}
+- - Israel M. & I., milliner
+  - small_shop
+  - 48A Brewer street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Israel M. & I., printed_page: 159, trade: milliner}
+- - Robert Frank Hodgson, provision dealer
+  - small_shop
+  - 50 Brewer street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Robert Frank Hodgson, occupier_printed: Hodgson Robert Frank, printed_page: 159, trade: provision dealer}
 - - Fabrizio Ruocco, confectioner
   - small_shop
   - 45 & 46 Broad street
@@ -222,6 +600,54 @@
   - documented
   - po-directory-1927-streets
   - {licensee: Mrs Stefanina Scheggia, occupier_printed: Scheggia Mrs. Stefanina, printed_page: 237, trade: dining rooms}
+- - Pearce Stanley Ltd, optician
+  - small_shop
+  - 3 D'Arblay street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Pearce Stanley Ltd, printed_page: 246, trade: optician}
+- - Samuel Lewis, restaurant
+  - dining_rooms
+  - 4 D'Arblay street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Samuel Lewis, occupier_printed: Lewis Samuel, printed_page: 246, trade: restaurant}
+- - Victor Woolf & Sons
+  - small_shop
+  - 5 D'Arblay street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 246, trade: costumier}
+- - Leopold Greenfield, grocer
+  - small_shop
+  - 7 D'Arblay street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Leopold Greenfield, occupier_printed: Greenfield Leopold, printed_page: 246, trade: grocer}
+- - Joseph Fulberg, fishmonger
+  - small_shop
+  - 30 D'Arblay street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Joseph Fulberg, occupier_printed: Fulberg Joseph, printed_page: 246, trade: fishmonger}
+- - Kutock Marks & Son, butcher
+  - small_shop
+  - 31 D'Arblay street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Kutock Marks & Son, printed_page: 246, trade: butcher}
+- - Alec Spero, newsagent
+  - small_shop
+  - 32 D'Arblay street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Alec Spero, occupier_printed: Spero Alec, printed_page: 246, trade: newsagent}
+- - Haidee Madame, costumier
+  - small_shop
+  - 34 & 35 D'Arblay street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Haidee Madame, printed_page: 246, trade: costumier}
 - - Annetta
   - small_shop
   - 12B Dean street

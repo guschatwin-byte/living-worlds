@@ -2,7 +2,7 @@
 
 Generated from the world database by `tools/queue.py`. Do not edit by hand.
 
-Premises: 758. Documented 677, not yet checked 63, placeholder 18.
+Premises: 829. Documented 748, not yet checked 63, placeholder 18.
 
 Rule constants: 171. Documented 8, not yet checked 150, stand-in 13.
 
@@ -270,8 +270,8 @@ Rule constants: 171. Documented 8, not yet checked 150, stand-in 13.
 
 ## The pack against the printed 1927 street directory (`python tools/confirm.py`)
 
-- [x] 118 of 180 pubs found on the pages read so far, 85 of them at high zoom. Sign and number agree for 116.
-- [ ] 62 pubs are on streets not yet read, or not yet found on their street.
+- [x] 125 of 180 pubs found on the pages read so far, 92 of them at high zoom. Sign and number agree for 123.
+- [ ] 55 pubs are on streets not yet read, or not yet found on their street.
 - [ ] 33 pubs and 37 other premises were read at low zoom only. Re-read each at high zoom; nothing is raised to 'documented' on a low-zoom reading.
 - [x] 24 other premises found by name at high zoom and raised from 'not yet checked' to 'documented'.
 - [x] Globe Tavern, 37 Bow street WC2: licensee corrected from the printed page to Benjamin Foley (the transcription has Benjamin Roley).
@@ -296,9 +296,9 @@ Rule constants: 171. Documented 8, not yet checked 150, stand-in 13.
 Gus's decision of 1 December 2026: a pub located within the current map goes in, whatever its postal district.
 
 - [x] 64 pubs filed under W1, WC1, SW1 or EC4 are placed inside the map by today's map or the printed directory, and are now in the pack.
-- [ ] Those 64 were taken from the transcription by one mechanical reading; all but four have still to be seen on the printed page.
+- [ ] Those 64 were taken from the transcription by one mechanical reading; each has still to be seen on the printed page unless the section above counts it as found.
 - [ ] A house found by its name on today's map is taken to stand where it stood in 1927; one found by its house number is taken to keep that number. Either can be wrong.
-- [ ] 58 more are on streets the map covers, but nothing yet shows whether they stand inside it. Long streets (Oxford street, Tottenham Court road, Gray's inn road, Fleet street) run far beyond the map, so many of these will prove to be outside. Each waits for its street to be read:
+- [ ] 56 more are on streets the map covers, but nothing yet shows whether they stand inside it. Long streets (Oxford street, Tottenham Court road, Gray's inn road, Fleet street) run far beyond the map, so many of these will prove to be outside. Each waits for its street to be read:
   - [ ] Appletree & Mitre, 30 Cursitor street EC4
   - [ ] Kings & Keys, 142 Fleet street EC4
   - [ ] Old Bell, 95 Fleet street EC4
@@ -310,11 +310,9 @@ Gus's decision of 1 December 2026: a pub located within the current map goes in,
   - [ ] Bunch of Grapes, 80 Jermyn street SW1
   - [ ] Unicorn, 79 Jermyn street SW1
   - [ ] Two Chairmen, 1 Warwick House street, Charing Cross SW1
-  - [ ] Green Man, 57 Berwick street W1
   - [ ] Crown, 22 Broad street, Golden square W1
   - [ ] Blue Posts, 54 Charlotte street W1
   - [ ] Fitzroy, 16 Charlotte street W1
-  - [ ] Red Lion, 22 D'Arblay street, Soho W1
   - [ ] Sun & 13 Cantons, 21 Great Pulteney Street W1
   - [ ] Red Lion Tavern, 47 Hanway street W1
   - [ ] Newcastle on Tyne, 55 Lexington Street, Golden Square W1
@@ -357,6 +355,10 @@ Gus's decision of 1 December 2026: a pub located within the current map goes in,
   - [ ] Hand & Crown, 93 New Oxford street WC1
   - [ ] Enterprise, 38 Red Lion street WC1
   - [ ] Red Lion & Ball, 62 & 63 Red Lion street WC1
+- [x] 3 are left out because the printed page shows them standing past the map's edge (`pubs_beyond_the_map.csv`). Where the edge falls between two houses is judged from the order of the houses on the page, which is inference:
+  - [x] Green Man, 57 Berwick street W1: p.141 prints it first on the west side from Oxford street; the map's west edge cuts Berwick street at D'Arblay street
+  - [x] Crown, 14 Brewer street, Golden square W1: p.159 prints it just west of Lower James street, which is beyond the map's west edge; it had been put in the pack on 1 December from today's no. 14, which is in what was Little Pulteney street
+  - [x] Red Lion, 22 D'Arblay street, Soho W1: p.246 prints it on the south side next to Portland mews, with nos. 24 to 29 between it and Berwick street; the map's west edge is about ten metres past Berwick street (inference from the order of the houses)
 - [ ] A transcription entry can also carry the wrong postal district: the Prince Albert, 5 Upper St Martin's lane, is under EC2 there. A scan of the whole transcription for this district's street names found no other such case on a street with a distinctive name; streets with common names (High street, King street) cannot be checked that way.
 - [ ] The Horse & Groom finding shows the transcription can run two houses of one sign together. Every sign that occurs more than once in London is at risk; the only cure is the printed page.
 - [ ] Morley's Hotel was in the pack from memory. The 1927 page prints 'Union of South Africa' at the head of the east side of Trafalgar square and no hotel, so the pack now follows the page. When the hotel closed is not known here.
@@ -395,17 +397,17 @@ Gus's decision of 1 December 2026: a pub located within the current map goes in,
 
 ## The 1927 street directory
 
-- [ ] Second reading at high zoom of the 55 streets read so far (Bateman street, Bear street, Bedford street, Bedfordbury, Bow street, Broad street, Catherine street, Chandos street, Charing Cross road, Covent garden, Coventry street, Cranbourn street, Craven passage, Dean street, Denman place, Denman street, Denmark place, Denmark street, Drury lane, Frith street, Gerrard street, Great Queen street, Great St Andrew street, Great Windmill street, Greek street, James street, Leicester street, Lisle street, Little Earl street, Little Essex street, Little Newport street, Little St Andrew street, Long acre, Macclesfield street, Maiden lane, Old Compton street, Rupert street, Russell street, Savoy court, Savoy hill, Savoy street, Shaftesbury avenue, St Martin's court, St Martin's lane, St Martin's place, St Martin's street, Strand, Tower street, Trafalgar square, Upper St Martin's lane, Villiers street, Wardour street, Wellington street, Whetstone park, Whitcomb street). They were read once at low zoom, and a zoomed check of one line found two slips in it.
-- [ ] Streets with premises in the pack still to read: 76.
+- [ ] Second reading at high zoom of the 58 streets read so far (Bateman street, Bear street, Bedford street, Bedfordbury, Berwick street, Bow street, Brewer street, Broad street, Catherine street, Chandos street, Charing Cross road, Covent garden, Coventry street, Cranbourn street, Craven passage, D'Arblay street, Dean street, Denman place, Denman street, Denmark place, Denmark street, Drury lane, Frith street, Gerrard street, Great Queen street, Great St Andrew street, Great Windmill street, Greek street, James street, Leicester street, Lisle street, Little Earl street, Little Essex street, Little Newport street, Little St Andrew street, Long acre, Macclesfield street, Maiden lane, Old Compton street, Rupert street, Russell street, Savoy court, Savoy hill, Savoy street, Shaftesbury avenue, St Martin's court, St Martin's lane, St Martin's place, St Martin's street, Strand, Tower street, Trafalgar square, Upper St Martin's lane, Villiers street, Wardour street, Wellington street, Whetstone park, Whitcomb street). They were read once at low zoom, and a zoomed check of one line found two slips in it.
+- [ ] Streets with premises in the pack still to read: 73.
 - [ ] The publicans are now the licensees the transcribed pub list names, where it names a person. Their names are as transcribed, slips included (one reads 'Mary Eklizh'); check each against the printed page.
 - [ ] A person named at more than one house is taken to be one person if first name and surname match (William H. and William Henry Hislop). That is an assumption.
-- [x] 471 shops, trades and eating places read at high zoom are now premises on the map (`python tools/directory_premises.py`); 337 are kept by the person the page names.
+- [x] 542 shops, trades and eating places read at high zoom are now premises on the map (`python tools/directory_premises.py`); 390 are kept by the person the page names.
 - [ ] Each was read once. A second reading of every name and number is still owed.
 - [ ] A keeper's forenames are written out from the directory's abbreviations (Thos. as Thomas, Hy. as Henry). That is a reading of the page's shorthand, not something it prints in full.
 - [ ] That a named occupier kept the place in person, with one assistant (or a cook and a waitress), is a guess, as are their hours and wages. A person named at two addresses keeps only one of them here.
 - [ ] Every costumier, tailor, furrier and the like that the page lists is made a shop with a door on the street. Where several are printed at one number (Wardour street, Gerrard street) many will have been workrooms upstairs. The page does not say which.
 - [ ] Two readings of the page that are inference: the sides of Macclesfield street (not printed; taken from where Dansey yard and Horse & Dolphin yard lie today), and Chinese Restaurants Ltd, printed at 30 Wardour street and at 26 Gerrard street, taken to be one corner house.
-- [ ] 190 entries read only at low zoom, and 133 of other kinds (offices, agents, clubs, dentists, makers without a shop front) or without a usable number, are recorded but are not yet places or people.
+- [ ] 190 entries read only at low zoom, and 154 of other kinds (offices, agents, clubs, dentists, makers without a shop front) or without a usable number, are recorded but are not yet places or people.
 - [ ] Three invented dining rooms (Drury Lane, Seven Dials, Covent Garden) were retired because real eating places now stand on those streets. Five invented ones remain (Strand, Bedfordbury, Kingsway, Old Compton Street, St Giles).
 - [ ] Very large buildings without a number (Somerset House, the churches, Charing Cross Station) are placed only roughly by the directory; the method was 13 to 160 metres out for them.
 - [ ] Whetstone Park: the courts it marks are gone, so the direction of its listing is unknown.
@@ -431,6 +433,7 @@ Gus's decision of 1 December 2026: a pub located within the current map goes in,
 - [ ] New street is taken to be today's New Row
 - [ ] Villiers street is taken to be today's Villiers Street; house numbers assumed changed, so not used
 - [ ] Rupert street is taken to be today's Rupert Street; house numbers assumed changed, so not used
+- [ ] Brewer street is taken to be today's Brewer Street; house numbers assumed changed, so not used
 
 ### Corner streets the 1927 page names, matched to a street on today's map
 
@@ -459,6 +462,7 @@ Gus's decision of 1 December 2026: a pub located within the current map goes in,
 - [ ] Crown court is taken to be today's Crown Court and Tisbury Court (general knowledge, less sure, for Soho: the court between Wardour Street and Rupert Street now called Tisbury Court; the Crown Court off Russell Street, Covent Garden, keeps its name)
 - [ ] Edward street is taken to be today's Broadwick Street (general knowledge: Edward Street, Soho, became the east end of Broadwick Street in the 1930s)
 - [ ] Horse & Dolphin yard is taken to be today's Horse and Dolphin Yard (the same yard off Macclesfield Street, as today's map spells it)
+- [ ] Broad street, Golden square is taken to be today's Broadwick Street (general knowledge: Broad Street, Soho (the page's 'Broad street' where it crosses Berwick street) became the west part of Broadwick Street in the 1930s; written with 'Golden square' here to keep it apart from Broad street, Bloomsbury)
 
 ### Places matched to a different name today (from general knowledge)
 

@@ -69,7 +69,7 @@ all_pub_rows = list(csv.DictReader(open(PACK / "pubs_1927.csv"), delimiter="|"))
 pub_rows = [r for r in all_pub_rows if not r.get("same_house_as")]
 in_print = [r for r in csv.DictReader(open(PACK / "seen_in_print.csv"), delimiter="|")] if (PACK / "seen_in_print.csv").exists() else []
 pubs_print = [r for r in in_print if r["type"] == "pub" and r["printed_page"]]
-others_print = [r for r in in_print if r["type"] not in ("pub", "pub not in the pack")]
+others_print = [r for r in in_print if r["type"] not in ("pub", "pub not in the pack", "pub beyond the map")]
 strangers = [r for r in in_print if r["type"] == "pub not in the pack"]
 out += ["", "## The pack against the printed 1927 street directory (`python tools/confirm.py`)", "",
         f"- [x] {len(pubs_print)} of {len(pub_rows)} pubs found on the pages read so far, "
@@ -112,8 +112,8 @@ if other:
             "",
             f"- [x] {len(inside)} pubs filed under W1, WC1, SW1 or EC4 are placed inside the map by today's map or the printed "
             "directory, and are now in the pack.",
-            f"- [ ] Those {len(inside)} were taken from the transcription by one mechanical reading; all but four have still to be "
-            "seen on the printed page.",
+            f"- [ ] Those {len(inside)} were taken from the transcription by one mechanical reading; each has still to be seen "
+            "on the printed page unless the section above counts it as found.",
             "- [ ] A house found by its name on today's map is taken to stand where it stood in 1927; one found by its house "
             "number is taken to keep that number. Either can be wrong.",
             f"- [ ] {len(waiting)} more are on streets the map covers, but nothing yet shows whether they stand inside it. "
@@ -121,6 +121,13 @@ if other:
             "many of these will prove to be outside. Each waits for its street to be read:"]
     for r in waiting:
         out.append(f"  - [ ] {r['name']}, {r['address']}")
+    past = [r for r in other if r["result"].startswith("beyond")]
+    if past:
+        out.append(f"- [x] {len(past)} are left out because the printed page shows them standing past the map's edge "
+                   "(`pubs_beyond_the_map.csv`). Where the edge falls between two houses is judged from the order of the "
+                   "houses on the page, which is inference:")
+        for r in past:
+            out.append(f"  - [x] {r['name']}, {r['address']}: {r['result'].split(': ', 1)[1]}")
 out += ["- [ ] A transcription entry can also carry the wrong postal district: the Prince Albert, 5 Upper St Martin's lane, is "
         "under EC2 there. A scan of the whole transcription for this district's street names found no other such case on a "
         "street with a distinctive name; streets with common names (High street, King street) cannot be checked that way.",

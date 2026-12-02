@@ -133,6 +133,16 @@ def main() -> int:
                     matched.add((rec["street"], e.get("name", "")))
     strangers = [(rec, e) for rec in records for e in rec.get("premises", [])
                  if e.get("kind") == "pub" and (rec["street"], e.get("name", "")) not in matched]
+    # A house the page shows to stand past the map's edge is left out of the pack on purpose.
+    beyond = set()
+    if (PACK / "pubs_beyond_the_map.csv").exists():
+        for r in csv.DictReader(open(PACK / "pubs_beyond_the_map.csv"), delimiter="|"):
+            n, street = parse_address(r["address"])
+            beyond.add((norm(r["name"]), n, norm(street)))
+    def is_beyond(rec, e):
+        return any((norm(e.get("name", "")), n, norm(rec["street"])) in beyond for n in numbers(e.get("number", "")))
+    outside = [(rec, e) for rec, e in strangers if is_beyond(rec, e)]
+    strangers = [(rec, e) for rec, e in strangers if not is_beyond(rec, e)]
 
     # ---- other premises: is the name on the page?
     premises = [r for r in yaml.safe_load((PACK / "premises.yaml").read_text()) if r[4] not in ("placeholder",) and r[1] != "gateway"]
@@ -175,11 +185,18 @@ def main() -> int:
                      "printed_page": rec["printed_page"], "printed_under": rec["street"], "printed_as": e.get("name", ""),
                      "found": "on the page; not in the pack", "reading": reading(e), "licensee_listed": "",
                      "occupier_printed": e.get("occupier", ""), "licensee_agrees": ""})
+    for rec, e in outside:
+        rows.append({"type": "pub beyond the map", "name": e.get("name", ""), "address": f"{e.get('number', '')} {rec['street']}".strip(),
+                     "printed_page": rec["printed_page"], "printed_under": rec["street"], "printed_as": e.get("name", ""),
+                     "found": "on the page; stands past the map's edge", "reading": reading(e), "licensee_listed": "",
+                     "occupier_printed": e.get("occupier", ""), "licensee_agrees": ""})
+    print(f"public houses on the pages read that stand past the map's edge, so are left out: {len(outside)}"
+          + "".join(f"\n  BEYOND THE MAP: {e.get('name')}, {e.get('number')} {rec['street']} (p.{rec['printed_page']})" for rec, e in outside))
     print(f"public houses on the pages read that the pack does not have: {len(strangers)}")
     for rec, e in strangers:
         print(f"  NOT IN THE PACK: {e.get('name')}, {e.get('number', 'no number')} {rec['street']} (p.{rec['printed_page']}), "
               f"{e.get('occupier', 'no occupier printed')}; read at {reading(e)}")
-    others = [r for r in rows if r["type"] not in ("pub", "pub not in the pack")]
+    others = [r for r in rows if r["type"] not in ("pub", "pub not in the pack", "pub beyond the map")]
     print(f"other premises: {len(premises)} real ones in the pack; {len(others)} found by name on the pages read; "
           f"{sum(1 for r in others if r['reading'] == 'high zoom')} of those at high zoom")
     if "--report" in sys.argv:

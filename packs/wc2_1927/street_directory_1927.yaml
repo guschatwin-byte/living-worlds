@@ -1602,3 +1602,150 @@
   premises:
     - {number: "1", kind: boot_repairer, occupier: "Gotta Joseph", checked: "zoomed"}
     - {number: "23", kind: bookseller, occupier: "Brodie Jas. Ltd", checked: "zoomed"}
+- street: D'Arblay street
+  printed_page: 246
+  from: Wardour street
+  to: Poland street
+  note: "printed as D'Arblay st. Soho, W.1, from 175 Wardour st. to 10 Poland st.: inside the map though outside WC2. Numbers run west along the north side and back along the south, which passes Wardour mews just before it ends. The map stops at its west edge just beyond Berwick street, so only nos. 1 to 7 and 30 to 35 can be placed; nos. 8 to 29 lie at or beyond the edge. For that reason the south side is written here from the Wardour street end, the reverse of the printed order, and both sides are marked incomplete. A costumier at no. 2 and a tailor at no. 33 were not written down because letters of their names are broken in the print; film companies and makers were read but mostly not written down"
+  sides:
+    - side: north
+      starts_at: from
+      complete: false
+      runs: ["1-7", ">Berwick street", "8-16", ">Poland street"]
+    - side: south
+      starts_at: from
+      complete: false
+      runs: ["35-30", ">Berwick street", "29-22", ">Portland mews", "21-20", ">Poland street"]
+  premises:
+    - {number: "1", kind: pub, name: George, occupier: "Mrs. Bessie Larholt", checked: "zoomed"}
+    - {number: "3", kind: optician, occupier: "Pearce Stanley Ltd", checked: "zoomed"}
+    - {number: "4", kind: restaurant, occupier: "Lewis Samuel", checked: "zoomed"}
+    - {number: "5", kind: costumier, name: "Victor Woolf & Sons", checked: "zoomed"}
+    - {number: "7", kind: grocer, occupier: "Greenfield Leopold", checked: "zoomed"}
+    - {number: "8", kind: pub, name: Britannia, occupier: "Reuben Rosenthal", checked: "zoomed"}
+    - {number: "9", kind: butcher, occupier: "Sugarman Sam", note: "kosher butcher", checked: "zoomed"}
+    - {number: "10", kind: restaurant, occupier: "Godfrey Sydney Chas.", checked: "zoomed"}
+    - {number: "10", kind: embroiderer, occupier: "Harris Benjamin", checked: "zoomed"}
+    - {number: "13", kind: watchmaker, occupier: "Woodthorpe Alfred", checked: "zoomed"}
+    - {number: "21", kind: confectioner, occupier: "Beale William John", checked: "zoomed"}
+    - {number: "22", kind: pub, name: Red Lion, occupier: "David Kleinfeld", checked: "zoomed"}
+    - {number: "25", kind: dairyman, occupier: "Richards Rd. Thos.", checked: "zoomed"}
+    - {number: "26", kind: watchmaker, occupier: "Cook Brothers", checked: "zoomed"}
+    - {number: "29", kind: confectioner, occupier: "Moretti Giovanni", checked: "zoomed"}
+    - {number: "30", kind: fishmonger, occupier: "Fulberg Joseph", checked: "zoomed"}
+    - {number: "31", kind: butcher, occupier: "Kutock Marks & Son", checked: "zoomed"}
+    - {number: "32", kind: newsagent, occupier: "Spero Alec", note: "printed as newsvendor", checked: "zoomed"}
+    - {number: "34 & 35", kind: costumier, occupier: "Haidee Madame", note: "also printed at 5, 7 & 187 Wardour street", checked: "zoomed"}
+- street: Berwick street
+  printed_page: 141
+  from: Peter street
+  to: Oxford street
+  note: "printed as Berwick street, Soho, W.1, from 5 Peter st. to 148 Oxford street: inside the map though outside WC2 as far north as D'Arblay street, where the map's west edge cuts it. Numbers run north up the east side to Oxford street (1 to 55) and back down the west side (57 to 104). The west side is written here from the Peter street end, the reverse of the printed order, and both sides are marked incomplete, so that only the part inside the map is placed. The page prints 'here is Broad street' on the west side; it is written 'Broad street, Golden square' to keep it apart from Broad street, Bloomsbury. North of D'Arblay street only the public house was written down"
+  sides:
+    - side: east
+      starts_at: from
+      complete: false
+      runs: ["1-3", ">Black Lion court", "4-6", ">Tyler's court", "7-22", ">Edward street", "23-37", ">D'Arblay street", "38-44", ">Noel street", "45-55", ">Oxford street"]
+    - side: west
+      starts_at: from
+      complete: false
+      runs: ["104-100", ">Maidenhead passage", "@St Luke's Church", "96-90", ">Kemp's court", "89-87", ">Broad street, Golden square", "86-82", ">Livonia street", "81-74", ">D'Arblay street", "71-68", ">Noel street", "66-57", ">Oxford street"]
+  premises:
+    - {number: "1", kind: milliner, occupier: "Gilbert & Simons", checked: "zoomed"}
+    - {number: "1A", kind: draper, name: "London Blouse Co.", checked: "zoomed"}
+    - {number: "2", kind: cheesemonger, occupier: "Ravenshear Francis Hugh & Son", checked: "zoomed"}
+    - {number: "3", kind: china_dealer, occupier: "Chetham James", checked: "zoomed"}
+    - {number: "4 & 4A", kind: butcher, occupier: "Keen John James", checked: "zoomed"}
+    - {number: "5", kind: outfitter, occupier: "Max Madame", note: "ladies' outfitter", checked: "zoomed"}
+    - {number: "6", kind: confectioner, occupier: "Necchi Pietro & Co.", checked: "zoomed"}
+    - {number: "7", kind: fishmonger, occupier: "Geale Henry Wm.", checked: "zoomed"}
+    - {number: "8", kind: linendraper, occupier: "Coleman & Cherns", checked: "zoomed"}
+    - {number: "9", kind: lace_dealer, occupier: "Landau Danl.", checked: "zoomed"}
+    - {number: "10", kind: butcher, occupier: "Freeman Charles F.", checked: "zoomed"}
+    - {number: "11", kind: draper, occupier: "Franks Israel", checked: "zoomed"}
+    - {number: "12", kind: silk_merchant, occupier: "Falber V. & Sons", checked: "zoomed"}
+    - {number: "13", kind: chemist, name: "Squire & Co. (Birmingham) Ltd", checked: "zoomed"}
+    - {number: "14", kind: silk_merchant, occupier: "Krichefsky Joseph", note: "printed 'silk mer'", checked: "zoomed"}
+    - {number: "15", kind: draper, occupier: "Mitchell Ephraim", checked: "zoomed"}
+    - {number: "16", kind: dairy, occupier: "Davies William David", note: "also printed as dairyman at 5 Bateman street", checked: "zoomed"}
+    - {number: "17", kind: milliner, occupier: "Franks Madame Annie", checked: "zoomed"}
+    - {number: "18", kind: draper, occupier: "Stalbow Julius", checked: "zoomed"}
+    - {number: "19", kind: butcher, occupier: "Rayner W. & Sons", note: "pork butchers", checked: "zoomed"}
+    - {number: "20", kind: bootmaker, occupier: "Rosengard Davis", checked: "zoomed"}
+    - {number: "20", kind: locksmith, occupier: "Olley Henry William", checked: "zoomed"}
+    - {number: "21", kind: draper, occupier: "Weinblatt Samuel", checked: "zoomed"}
+    - {number: "22", kind: pub, name: Blue Posts, occupier: "Richard Mayston", checked: "zoomed"}
+    - {number: "23", kind: outfitter, occupier: "Klar Morris", note: "ladies' outfitter", checked: "zoomed"}
+    - {number: "23 & 24", kind: pub, name: Three Doves, occupier: "Leopold Cline", checked: "zoomed"}
+    - {number: "25", kind: costumier, occupier: "Sugar Jacob", checked: "zoomed"}
+    - {number: "25", kind: hairdresser, occupier: "Katz Samuel", checked: "zoomed"}
+    - {number: "26", kind: costumier, occupier: "Parnes Hyman", note: "printed at 26, 38 & 42", checked: "zoomed"}
+    - {number: "30", kind: costumier, occupier: "Harris Daniel", note: "printed at 30, 37 & 75", checked: "zoomed"}
+    - {number: "31", kind: costumier, occupier: "Weingarten Isaac", note: "printed at 31 & 47", checked: "zoomed"}
+    - {number: "32", kind: costumier, occupier: "Goodman Barnet", checked: "zoomed"}
+    - {number: "33", kind: costumier, occupier: "Share Mrs. Lilian", note: "printed at 33, 36 & 43", checked: "zoomed"}
+    - {number: "34", kind: milliner, occupier: "Handel Joseph", checked: "zoomed"}
+    - {number: "35", kind: dairyman, occupier: "Handel Joseph", checked: "zoomed"}
+    - {number: "57", kind: pub, name: Green Man, occupier: "Alfd. Lavender", note: "first on the west side from Oxford street: beyond the map's west edge", checked: "zoomed"}
+    - {number: "74", kind: confectioner, occupier: "Warshawski Mrs. Celia", checked: "zoomed"}
+    - {number: "75", kind: costumier, occupier: "Harris Daniel", checked: "zoomed"}
+    - {number: "76", kind: chandlers_shop, occupier: "Lewis Abraham", checked: "zoomed"}
+    - {number: "78", kind: greengrocer, occupier: "Kats T.", checked: "zoomed"}
+    - {number: "79", kind: costumier, name: "Joanna", checked: "zoomed"}
+    - {number: "81", kind: tobacconist, occupier: "Blank Samuel", checked: "zoomed"}
+    - {number: "83", kind: chandlers_shop, occupier: "Taffel Morris", checked: "zoomed"}
+    - {number: "84", kind: costumier, occupier: "Cohen Meyer", checked: "zoomed"}
+    - {number: "86A", kind: tobacconist, occupier: "Brill Jacob", checked: "zoomed"}
+    - {number: "87", kind: chandlers_shop, occupier: "Bick Jacob", checked: "zoomed"}
+    - {number: "88 & 89", kind: silk_mercer, occupier: "Luck Bros.", checked: "zoomed"}
+    - {number: "90", kind: bootmaker, occupier: "Hyman Nathan", note: "also printed as boot maker at 19 & 25 Wardour street", checked: "zoomed"}
+    - {number: "91", kind: ironmonger, occupier: "East William John", checked: "zoomed"}
+    - {number: "93", kind: draper, occupier: "Kopelovitch Z.", checked: "zoomed"}
+    - {number: "94", kind: butcher, occupier: "Jacobson Jacob", checked: "zoomed"}
+    - {number: "95", kind: silk_mercer, occupier: "Yankowich Herman", checked: "zoomed"}
+    - {after: "96", kind: church, name: St Luke's Church, side: west, checked: "zoomed"}
+    - {number: "100", kind: hosier, occupier: "Pishnoff Elias", checked: "zoomed"}
+    - {number: "101 & 102", kind: greengrocer, occupier: "Kearey Fredk.", checked: "zoomed"}
+    - {number: "103", kind: butcher, occupier: "Bentley R.", note: "pork butcher", checked: "zoomed"}
+    - {number: "104", kind: pub, name: City of London, occupier: "Mrs. Harriet Vesco", checked: "zoomed"}
+- street: Brewer street
+  printed_page: 159
+  to: Warwick street
+  begins_at: Lexington street
+  away_from: Wardour street
+  note: "printed as Brewer street, Golden sq., W.1, from 18 Little Pulteney street to 1 & 2 Warwick street. In 1927 it began at Lexington street and Great Windmill street; the part of today's Brewer Street east of there was Little Pulteney street. The map's west edge cuts it between Bridle lane and Lower James street, so only nos. 2 to 9 on the north side and 36 to 53 on the south can be placed. Numbers run west along the north side and back along the south; the south side is written here from its east end, the reverse of the printed order, and the north side is marked incomplete. On the south side the page goes on west past Sherwood street and Air street (no. 28) to Warwick street; Sherwood street meets Brewer street within a few metres of the map's edge, so nos. 36 to 53 are spread between Great Windmill street and the edge, which is rough at the west end. 'away_from' only tells the placer which way the street runs. Today's house numbers on Brewer Street are not the 1927 ones"
+  sides:
+    - side: north
+      starts_at: from
+      complete: false
+      runs: [">Lexington street", "2-5", ">Great Pulteney street", "6-9", ">Bridle lane", "10-14", ">Lower James street", "14-20", ">Lower John street", "21-23", ">Warwick street"]
+    - side: south
+      starts_at: from
+      runs: ["53-36", ">Sherwood street"]
+  premises:
+    - {number: "3", kind: dining_rooms, occupier: "Reeves John", checked: "zoomed"}
+    - {number: "4", kind: trimmings_dealer, occupier: "Taylor Abraham", checked: "zoomed"}
+    - {number: "5", kind: hairdresser, occupier: "Gasser William", checked: "zoomed"}
+    - {number: "9", kind: dining_rooms, occupier: "Pierce Mrs. Nellie", checked: "zoomed"}
+    - {number: "12", kind: dining_rooms, occupier: "Walter Fredk. Chas.", checked: "zoomed"}
+    - {number: "14", kind: oilman, occupier: "Austin Charles John", checked: "zoomed"}
+    - {number: "14", kind: pub, name: Crown, occupier: "Thomas William Morris", note: "printed just west of Lower James street: beyond the map's west edge", checked: "zoomed"}
+    - {number: "15 to 17", kind: publisher, name: "Lane (John) The Bodley Head Ltd", note: "printed as 15, 16 & 17", checked: "zoomed"}
+    - {number: "21A", kind: butcher, occupier: "Walker Brothers", checked: "zoomed"}
+    - {number: "22", kind: grocer, occupier: "Hall Nicholas & Sons", checked: "zoomed"}
+    - {number: "23", kind: hairdresser, occupier: "Pearce Thomas", checked: "zoomed"}
+    - {number: "28", kind: poulterer, occupier: "Wells & Co.", checked: "zoomed"}
+    - {number: "28", kind: tailor, occupier: "Bullock Edward", checked: "zoomed"}
+    - {number: "28", kind: jeweller, occupier: "Shaw Bros.", checked: "zoomed"}
+    - {number: "36", kind: baker, occupier: "Rintoul John", checked: "zoomed"}
+    - {number: "39", kind: tailor, occupier: "Stern Lucas", checked: "zoomed"}
+    - {number: "43", kind: tobacconist, occupier: "Smith Fredk. & Co.", checked: "zoomed"}
+    - {number: "43", kind: tailor, occupier: "Christopher D. P.", checked: "zoomed"}
+    - {number: "44", kind: dairyman, occupier: "Bonner John", checked: "zoomed"}
+    - {number: "45", kind: pub, name: Glasshouse Stores, occupier: "Mrs. Kate Wilburn", checked: "zoomed"}
+    - {number: "47", kind: ironmonger, occupier: "Burgess & Galer", checked: "zoomed"}
+    - {number: "48", kind: watchmaker, occupier: "Lee Harry", checked: "zoomed"}
+    - {number: "48A", kind: milliner, occupier: "Israel M. & I.", checked: "zoomed"}
+    - {number: "49", kind: pub, name: Fox & Grapes, occupier: "Joseph Woolf", checked: "zoomed"}
+    - {number: "50", kind: provision_dealer, occupier: "Hodgson Robert Frank", note: "ham & beef dealer", checked: "zoomed"}
+    - {number: "51 to 53", kind: printer, occupier: "Clowes William & Sons Limited", note: "printed as 51, 52 & 53; type, music &c. printers; also at 27 & 28 Great Windmill street", checked: "zoomed"}

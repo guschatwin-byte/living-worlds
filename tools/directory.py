@@ -111,7 +111,9 @@ class Directory:
                     ks = self.modern(other) if other else []
                     pts = [n for kk in ks for n in self.street_nodes[kk]]
                     return min((self._m(node, n) for n in pts), default=None)
-                for end_name, want_first in ((rec.get("from"), True), (rec.get("to"), False)):
+                # 'away_from' only says which way the line runs, for a street whose printed ends are both off the
+                # map or inside a longer modern street (1927's Brewer street ran west, away from Wardour street).
+                for end_name, want_first in ((rec.get("from"), True), (rec.get("to"), False), (rec.get("away_from"), True)):
                     ga, gb = gap(line[0], end_name), gap(line[-1], end_name)
                     if ga is not None and gb is not None and abs(ga - gb) > 20:
                         if (ga < gb) != want_first:

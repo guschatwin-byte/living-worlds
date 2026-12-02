@@ -64,6 +64,18 @@ def main() -> int:
                 continue
             number, street = parse_address(address)
             key = renames.get(norm(street), norm(street))
+            as_transcribed = ""
+            if number is not None and key not in on_map:
+                # "22 Berwick street Soho W1": a locality run on without its comma. Try the street name without its last words.
+                words = street.split()
+                for cut in range(len(words) - 1, 1, -1):
+                    shorter = " ".join(words[:cut])
+                    if renames.get(norm(shorter), norm(shorter)) in on_map and f"{shorter} " in address:
+                        as_transcribed = f"{name}, {address}"
+                        address = address.replace(f"{shorter} ", f"{shorter}, ", 1)
+                        number, street = parse_address(address)
+                        key = renames.get(norm(street), norm(street))
+                        break
             if number is None or key not in on_map:
                 continue
             in_pack = (norm(name), (number, norm(street))) in have
@@ -73,7 +85,7 @@ def main() -> int:
             locality = address.split(",", 1)[1].lower() if "," in address else ""
             cands.append({"name": name, "address": address, "licensee": licensee if not re.search(r"\d", licensee) else "",
                           "district": district, "elsewhere": next((w for w in ELSEWHERE if w in locality), ""),
-                          "in_pack": in_pack})
+                          "in_pack": in_pack, "as_transcribed": as_transcribed})
     tried = [c for c in cands if not c["elsewhere"] and not c["in_pack"]]
     work = Path("/tmp/map_pub_candidates.csv")
     with open(work, "w", newline="") as f:
@@ -84,11 +96,17 @@ def main() -> int:
     subprocess.run([sys.executable, str(Path(__file__).with_name("place_premises.py")), osm_cache, "--candidates", str(work)],
                    check=True, stdout=subprocess.DEVNULL)
     placed = {(r["name"], r["address"]): r for r in csv.DictReader(open(str(work) + ".placed"), delimiter="|")}
+    beyond = {}
+    if (PACK / "pubs_beyond_the_map.csv").exists():     # read on the printed page and found to lie past the map's edge
+        beyond = {(norm(r["name"]), house(r["address"])): r["basis"]
+                  for r in csv.DictReader(open(PACK / "pubs_beyond_the_map.csv"), delimiter="|")}
     rows = []
     for c in cands:
         r = placed.get((c["name"], c["address"]))
         if c["in_pack"]:
             result = "inside the map: in the pack"
+        elif (norm(c["name"]), house(c["address"])) in beyond:
+            result = "beyond the map's edge, by the printed page: " + beyond[(norm(c["name"]), house(c["address"]))]
         elif c["elsewhere"]:
             result = f"elsewhere in London: the entry adds '{c['elsewhere']}'"
         elif r and r["method"].startswith("same") and re.match(r"OSM (?:way|node|relation) \d+", r["evidence"]).group(0) in taken:
@@ -114,6 +132,7 @@ def main() -> int:
         fields = list(pubs[0])
         for r in fresh:
             pubs.append({**{k: "" for k in fields}, "name": r["name"], "address": r["address"], "licensee": r["licensee"],
+                         "transcribed_as": r.get("as_transcribed", ""),
                          "note": f"Postal district {r['district']}. In the pack because it stands inside the district's map (Gus's decision "
                                  "of 1 December 2026: pubs inside the map go in, whatever their postal district). Taken from the transcribed "
                                  "pub list by one mechanical reading."})
@@ -135,6 +154,7 @@ def main() -> int:
     print(f"entries in other districts on a street the map covers: {len(cands)}")
     print(f"  set aside as elsewhere in London: {sum(1 for r in rows if r['result'].startswith('elsewhere'))}")
     print(f"  inside the map: {len(inside)}")
+    print(f"  beyond the map's edge, by the printed page: {sum(1 for r in rows if r['result'].startswith('beyond'))}")
     print(f"  not placed yet: {sum(1 for r in rows if r['result'].startswith('on a street'))}")
     if "--list" in sys.argv:
         for r in rows:
