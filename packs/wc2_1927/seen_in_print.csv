@@ -1,5 +1,6 @@
 type|name|address|printed_page|printed_under|printed_as|found|reading|licensee_listed|occupier_printed|licensee_agrees
 pub|Admiral Duncan|54 Old Compton street W1|501|Old Compton street|Admiral Duncan|sign and number agree|high zoom|Morris Moore|Morris Moore|yes
+pub|Angel|61 High street, Bloomsbury WC2|362|High street|Angel|sign and number agree|high zoom|Edwin Bear|Edwin Bear|yes
 pub|Angel & Crown|58 St Martin's lane WC2|581|St Martin's lane|Angel & Crown|sign and number agree|high zoom|Solomon Jesky|Solomon Jesky|yes
 pub|Bath House|96 Dean street, Soho W1|248|Dean street|Bath House|sign and number agree|high zoom|Mrs Mary Ann Ashby|Mrs. Mary Ann Ashby|yes
 pub|Bear & Staff|11 Bear street, Leicester square WC2|131|Bear street|Bear & Staff|sign and number agree|high zoom|Pioneer Catering Co Ltd|Pioneer Catering Co. Ltd|yes
@@ -14,6 +15,7 @@ pub|Blue Post|14 Rupert street W1|570|Rupert street|Blue Post|sign and number ag
 pub|Blue Posts|22 Berwick street, Soho W1|141|Berwick street|Blue Posts|sign and number agree|high zoom|Richard Mayston|Richard Mayston|yes
 pub|Britannia|8 D'Arblay street, Soho W1|246|D'Arblay street|Britannia|sign and number agree|high zoom|Reuben Rosenthal|Reuben Rosenthal|yes
 pub|Brown Bear|65 Broad street, Bloomsbury WC2|162|Broad street|Brown Bear|sign and number agree|high zoom|Trust Houses Ltd|Trust Houses Ltd|yes
+pub|Bull & Anchor|92 High Holborn WC1|370|High Holborn|Bull & Anchor|sign and number agree|high zoom|William H J Geard|Wm. H. J. Geard|yes
 pub|Bun Shop|417 Strand WC2|614|Strand|Bun Shop|sign and number agree|low zoom|Frederick Crookes Smith|Fdk. Crookes Smith|yes
 pub|Bunch of Grapes|29 Little Earl street WC2|427|Little Earl street|Bunch of Grapes|sign and number agree|high zoom|Robert William Fryett|Robt. Wm. Fryett|yes
 pub|Bunch of Grapes|45 Strand WC2|614|Strand|Bunch of Grapes|sign and number agree|low zoom|Anstiss & Co|Anstiss & Co|yes
@@ -66,16 +68,20 @@ pub|Green Man & French Horn|54 St Martin's lane WC2|581|St Martin's lane|Green M
 pub|Griffin Tavern|31 Villiers street, Strand WC2|660|Villiers street|Griffin tavern|sign and number agree|high zoom|Knowland Brothers|Knowland Bros|yes
 pub|Hand & Racquet|48 Whitcomb street WC2|683|Whitcomb street|Hand & Racquet|sign and number agree|low zoom|Pierce Egan|Pierce Egan|yes
 pub|Helvetia Hotel|23 & 25 Old Compton street W1|501|Old Compton street|Helvetia hotel|sign and number agree|high zoom|Mrs F M De Hem|Mrs. F. M. De Hem|yes
+pub|Henekeys|22 & 23 High Holborn WC1|370|High Holborn|Henekeys|sign and number agree|high zoom|Henekeys Ltd|Henekeys Ltd|yes
 pub|Henekeys|354 Strand WC2|614|Strand|Henekeys|sign and number agree|low zoom||Henekeys Ltd|
 pub|Hercules Pillars|18 Great Queen street WC2|329|Great Queen street|Hercules Pillars|sign and number agree|high zoom|Mrs Amy Holland|Mrs. Amy Holland|yes
 pub|Hercules Pillars|7 Greek street W1|334|Greek street|Hercules Pillars|sign and number agree|high zoom|Mrs Sara Rothstein|Mrs. Sara Rothstein|yes
 pub|Highlander|89 Dean street, Soho W1|248|Dean street|Highlander|sign and number agree|high zoom|Mrs Maude B Galloway|Mrs. Maude B. Galloway|yes
+pub|Holborn Tavern|4 High Holborn WC1|370|High Holborn|Holborn tavern|sign and number agree|high zoom|Owen Ward|Owen Ward|yes
 pub|Horse & Dolphin|25 St Martins street WC2|582|St Martin's street|Horse & Dolphin|sign and number agree|high zoom|Knowland Brothers|Knowland Bros|yes
 pub|Horse & Groom|22 Whitcomb street WC2|683|Whitcomb street|Horse & Groom|sign and number agree|high zoom|Mrs E. Mary Garrod|Mrs. E. Mry. Garrod|yes
 pub|Horse & Groom|25 Whetstone park WC2|683|Whetstone park|Horse & Groom|sign and number agree|high zoom|Hugh Algernon Dowding|Hugh Algernon Dowding|yes
 pub|Imperial|5 Leicester street WC2|419|Leicester street|Imperial|sign and number agree|high zoom|Frederick Arthur Rhodes|Fredk. Arth. Rhodes|yes
 pub|Intrepid Fox|99 Wardour street W1|665|Wardour street|Intrepid Fox|sign and number agree|high zoom|Wilfred James Ward|Wilfred Jas. Ward|yes
+pub|Irish House|19 High Holborn WC1|370|High Holborn|Irish House|sign and number agree|high zoom|J G Mooney & Co Ltd|J. G. Mooney & Co. Ltd|yes
 pub|Irish House|395 Strand WC2|614|Strand|Irish House|sign and number agree|low zoom|J G Mooney & Co Ltd|J. G. Mooney & Co. Ltd|yes
+pub|Irish House|57 High Holborn WC1|370|High Holborn|Irish House|sign and number agree|high zoom|J G Mooney & Co Ltd|J. G. Mooney & Co. Ltd|yes
 pub|Irish House|8 Shaftesbury avenue W1|592|Shaftesbury avenue|Irish House|sign and number agree|high zoom|Owen Ward|Owen Ward|yes
 pub|Kembles Head Tavern|61 & 62 Long Acre WC2|435|Long acre|Kemble's Head tavern|sign and number agree|low zoom|J T Davies & Sons|J. T. Davies & Sons Ltd|yes
 pub|Kings Arms|34 Long Acre WC2|435|Long acre|King's Arms|sign and number agree|low zoom|Mrs Rose Ross|Mrs. Rose Ross|yes
@@ -100,7 +106,9 @@ pub|Nell Gwynne Tavern|1 & 2 Bull Inn Court, Strand WC2|172|Bull inn court|Nell 
 pub|Newton Arms|31 Newton Street, High Holborn WC2|488|Newton street|Newton Arms|sign and number agree|high zoom|Walter Lewis Carter|Walt. Lewis Carter|yes
 pub|Northumberland|10 & 11 Northumberland Street, Strand WC2|494|Northumberland street|Northumberland|sign and number agree|high zoom|Alfred Sandland|Alfred Sandland|yes
 pub|Old Bell|23 Wellington street WC2|674|Wellington street|Old Bell|sign and number agree|high zoom|Isaac Levy|Isaac Levy|yes
+pub|Old Holborn Bars|333 High Holborn WC1|370|High Holborn|Old Holborn Bars|sign and number agree|high zoom|Henry Finch Ltd|Henry Finch Ltd|yes
 pub|Old Kings Head|18 Bear street WC2|131|Bear street|Old King's Head|sign and number agree|high zoom|Mrs Beatrice Ethel Hare|Mrs. Beatrice Ethel Hare|yes
+pub|Old Red Lion|72 High Holborn WC1|370|High Holborn|Old Red Lion|sign and number agree|high zoom|Frank Jacobs|Frank Jacobs|yes
 pub|Opera Tavern|23 Catherine street, Strand WC2|193|Catherine street|Opera tavern|sign and number agree|high zoom|Mrs Mary Smallcorn & William S Hawley|Mrs. M. Smallcorn & William S. Hawley|yes, one gives more of the name
 pub|Oporto Stores|44 Broad street, Bloomsbury WC2|162|Broad street|Oporto Stores|sign and number agree|high zoom|Rd S Allen|Rd. S. Allen|yes
 pub|Palace Tavern|103 Charing Cross road WC2|200|Charing Cross road|Palace Tavern|sign and number agree|high zoom|Mrs Ada Lilian Kingston|Mrs. Ada Lilian Kingston|yes
@@ -110,14 +118,17 @@ pub|Porcupine|48 Charing Cross road WC2|200|Charing Cross road|Porcupine|sign an
 pub|Prince Albert|5 Upper St Martin's lane WC2|648|Upper St Martin's lane|Prince Albert|sign and number agree|high zoom|Henry & Reginald Levy|Henry & Reginald Levy|yes
 pub|Prince of Wales|154 Drury Lane WC2|257|Drury lane|Prince of Wales|sign and number agree|high zoom|Levy Bros|Levy Bros|yes
 pub|Princes Head|2 Buckingham street, Strand WC2|171|Buckingham street|Prince's Head|sign and number agree|high zoom|Whithair bros|Whithair Bros. Ltd|yes
+pub|Princess Louise|208 & 209 High Holborn WC1|370|High Holborn|Princess Louise|sign and number agree|high zoom|Harry Alec Couchman|Harry Alec Couchman|yes
 pub|Princess of Wales|24 Villiers street, Strand WC2|660|Villiers street|Princess of Wales|sign and number agree|high zoom|Baker & Co|Baker & Co.|yes
 pub|Queens Head|16 Denman Street W1|249|Denman street|Queen's Head|sign and number agree|high zoom|Philip John Kemp|Philip John Kemp|yes
 pub|Red Lion|20 Great Windmill street W1|334|Great Windmill street|Red Lion|sign and number agree|high zoom|Mrs Harriet Rees|Mrs. Harriet Rees|yes
 pub|Red Lion|29 Floral street WC2|297|Floral street|Red Lion|sign and number agree|high zoom|Ray Koss|Ray Koss|yes
+pub|Robin Hood|281 High Holborn WC1|370|High Holborn|Robin Hood|sign and number agree|high zoom|Miss Ada Pauline Hulbert|Miss Ada Pauline Hulbert|yes
 pub|Rose & Crown|119A Charing Cross road WC2|200|Charing Cross road|Rose & Crown|sign and number agree|high zoom|John Battista Pecorini|John Battista Pecorini|yes
 pub|Rose & Crown|85 Dean street W1|248|Dean street|Rose & Crown|sign and number agree|high zoom|Mrs Ettie Brown|Mrs. Ettie Brown|yes
 pub|Round House|83 & 85 Wardour street W1|665|Wardour street|Round House|sign and number agree|high zoom|Patrick & McGregor|Patrick & McGregor Ltd|yes
 pub|Round Table Tavern|26 St Martins court, Leicester square WC2|581|St Martin's court|Round Table tavern|sign and number agree|high zoom|Henry James Davey & Arthur Edward Camp|Henry James Davey & Arthur Edward Camp|yes
+pub|Royal Connaught|262 High Holborn WC1|370|High Holborn|Royal Connaught|sign and number agree|high zoom|Patrick & McGregor Ltd|Patrick & McGregor Ltd|yes
 pub|Royal George|133 Charing Cross Road WC2|200|Charing Cross road|Royal George|sign and number agree|high zoom|Mrs Hannah Isaacs|Mrs. Hannah Isaacs|yes
 pub|Salisbury|90 St Martins Lane WC2|581|St Martin's lane|Salisbury|sign and number agree|high zoom|William P Holmes|William P. Holmes|yes
 pub|Scotch Stores|37 Cranbourn Street WC2|237|Cranbourn street|Scotch Stores|sign and number agree|high zoom|Sutton & Tyler|Sutton & Tyler|yes
@@ -133,6 +144,7 @@ pub|Sugar Loaf|40 Great Queen Street WC2|329|Great Queen street|Sugar Loaf|sign 
 pub|Sun|66 Long Acre WC2|435|Long acre|Sun|sign and number agree|low zoom|Mrs Jessie Franks|Mrs. Jessie Franks|yes
 pub|Sun Tavern|21 Drury Lane WC2|257|Drury lane|Sun Tavern|sign and number agree|low zoom|Improved Public House Co Ltd|Improved Public House Co. Ltd|yes
 pub|Sussex|20 Upper St Martins lane WC2|648|Upper St Martin's lane|Sussex|sign and number agree|low zoom|Arthur Green|Arthur Green|yes
+pub|Three Compasses|146 High Holborn WC1|370|High Holborn|Three Compasses|sign and number agree|high zoom|George Davies|George Davies|yes
 pub|Three Doves|23 & 24 Berwick street, Soho W1|141|Berwick street|Three Doves|sign and number agree|high zoom|Leopold Cline|Leopold Cline|yes
 pub|Three Greyhounds|25 Greek street W1|334|Greek street|Three Greyhounds|sign and number agree|high zoom|Pioneer Catering Co. Ltd|Pioneer Catering Co. Ltd|yes
 pub|Three Tuns|13 & 14 Houghton Street, Aldwych WC2|379|Houghton street|Three Tuns|sign and number agree|high zoom|Charles Stocker|Chas. Stocker|yes
@@ -143,18 +155,23 @@ pub|Two Chairmen|111 Wardour street W1|665|Wardour street|Two Chairmen|sign and 
 pub|Wellington|351 Strand WC2|614|Strand|Wellington|sign and number agree|low zoom|George Whitehead & Sons (London) Ltd|George Whitehead & Sons (London) Ltd|yes
 pub|Welsh Harp|47 Chandos Place WC2|198|Chandos street|Welsh Harp|sign and number agree|low zoom|William Henry Hislop|Wm. Henry Hislop|yes
 pub|White Bear|30 Lisle street, Leicester square WC2|426|Lisle street|White Bear|sign and number agree|high zoom|H & F Frost|H. & F. Frost|yes
+pub|White Hart|39 High Holborn WC1|370|High Holborn|White Hart|sign and number agree|high zoom|Harry Myers|Harry Myers|yes
+pub|White Horse|100 High Holborn WC1|370|High Holborn|White Horse|sign and number agree|high zoom|Lyndale Oswald Guillaume|Lyndale Oswald Guillaume|yes
 pub|White Horse|105 Long acre WC2|435|Long acre|White Horse|sign and number agree|low zoom|Patrick & McGregor Ltd|Patrick & McGregor Ltd|yes
 pub|White Horse|2 Twining street, Portugal street WC2|642|Twining street|White Horse|sign and number agree|high zoom|Walter Edward Malt|Walter Edwd. Malt|yes
 pub|White Horse|37 Rupert street W1|570|Rupert street|White Horse|sign and number agree|high zoom|John H. Woolf|John H. Woolf|yes
+pub|White Lion|15 High street, Bloomsbury WC2 & 15 Arthur street, New Oxford street WC2|362|High street|White Lion|sign and number agree|high zoom|Isaac Levy|Isaac Levy|yes
 pub|White Lion|24 James street, Covent Garden WC2|386|James street|White Lion|sign and number agree|high zoom|Samuel Woolf|Samuel Woolf|yes
 pub|White Swan|14 New street, Covent Garden WC2|478|New street|White Swan|sign and number agree|high zoom|Mrs Priscilla Maud Waters|Mrs. Priscilla Maud Waters|yes
 pub|Windsor|427 Strand WC2|614|Strand|Windsor|sign and number agree|low zoom|William H Hislop & Mrs Edith Cater|William H. Hislop & Mrs. Edith Cater|yes
+pub|Windsor Castle|152 High Holborn WC1|370|High Holborn|Windsor Castle|sign and number agree|high zoom|Albert George Devonald|Albert George Devonald|yes
 pub|Ye Olde Cheshire Cheese|5 Little Essex Street, Strand WC2|427|Little Essex street|Ye Olde Cheshire Cheese|sign and number agree|high zoom|Alfred Edwin Murrell & William Henry Queen|Alfred Edwin Murrell & Mrs. Martha Mary Nicholson|partly
 pub|Ye Olde Whyte Harte|191 Drury Lane WC2|257|Drury lane|Ye Olde Whyte Harte|sign and number agree|high zoom|Mrs Caroline Conquest|Mrs. Caroline Conquest|yes
 pub|York Minster|49 Dean Street W1|248|Dean street|York Minster|sign and number agree|high zoom|Victor Berlemont|Victor Berlemont|yes
 broadcaster|British Broadcasting Corporation, Savoy Hill|2 Savoy Hill|588|Savoy hill|British Broadcasting Corporation|name on the page|low zoom|||
 church|Corpus Christi Church|Maiden Lane|445|Maiden lane|Corpus Christi Chapel|name on the page|high zoom|||
 church|St Clement Danes|Strand|614|Strand|St Clement Danes Church|name on the page|low zoom|||
+church|St Giles-in-the-Fields|High Street, St Giles|362|High street|St. Giles' Church|name on the page|high zoom|||
 church|St Martin-in-the-Fields|Trafalgar Square|638|Trafalgar square|St Martin-in-the-Fields|name on the page|high zoom|||
 church|St Mary le Strand|Strand|614|Strand|St Mary le Strand Church|name on the page|low zoom|||
 church|St Paul's Church, Covent Garden|Covent Garden|236|Covent garden|St Paul's Church|name on the page|low zoom|||
@@ -165,6 +182,7 @@ court|Royal Courts of Justice|Strand|188|Carey street|Royal Courts of Justice|na
 dwelling|Peabody Buildings, Bedfordbury|Bedfordbury|134|Bedfordbury|Peabody Buildings, Bedfordbury|name on the page|low zoom||Peabody Donation Fund|
 dwelling|Sandringham Buildings|Charing Cross Road|200|Charing Cross road|Sandringham Buildings|name on the page|low zoom|||
 hotel|Charing Cross Hotel|Strand|614|Strand|Charing Cross Hotel & Restaurant|name on the page|low zoom|||
+hotel|First Avenue Hotel|High Holborn|370|High Holborn|First Avenue Hotel|name on the page|high zoom|||
 hotel|Grand Hotel|Northumberland Avenue|494|Northumberland avenue|Grand Hotel|name on the page|high zoom|||
 hotel|Hotel Cecil|Strand|614|Strand|Hotel Cecil|name on the page|low zoom||Hotel Cecil Limited|
 hotel|Hotel Metropole|Northumberland Avenue|494|Northumberland avenue|Métropole Hôtel|name on the page|high zoom|||
@@ -200,6 +218,7 @@ theatre|Fortune Theatre|Russell Street|571|Russell street|Fortune Theatre|name o
 theatre|Gaiety Theatre|Aldwych|614|Strand|Gaiety Theatre|name on the page|low zoom|||
 theatre|Garrick Theatre|Charing Cross Road|200|Charing Cross road|Garrick Theatre|name on the page|low zoom|||
 theatre|Globe Theatre|Shaftesbury Avenue|592|Shaftesbury avenue|Globe Theatre|name on the page|low zoom|||
+theatre|Holborn Empire Music Hall|High Holborn|370|High Holborn|Holborn Empire Music Hall|name on the page|high zoom|||
 theatre|Kingsway Theatre|Great Queen Street|329|Great Queen street|Kingsway Theatre|name on the page|high zoom|||
 theatre|London Coliseum|St Martin's Lane|581|St Martin's lane|London Coliseum|name on the page|high zoom|||
 theatre|London Hippodrome|Cranbourn Street|237|Cranbourn street|London Hippodrome|name on the page|high zoom|||
@@ -219,5 +238,6 @@ theatre|Winter Garden Theatre|Drury Lane|257|Drury lane|Winter Garden Theatre|na
 theatre|Wyndham's Theatre|Charing Cross Road|581|St Martin's court|Wyndham's Theatre|name on the page|high zoom|||
 tube_station|Aldwych Underground Station|Strand|614|Strand|Aldwych station|name on the page|low zoom||Great Northern, Piccadilly & Brompton Railway|
 tube_station|Covent Garden Underground Station|Long Acre|435|Long acre|Covent Garden station|name on the page|low zoom||Great Northern, Piccadilly & Brompton Railway|
+tube_station|Holborn Underground Station|Kingsway|370|High Holborn|London Electric Rly (Holborn station)|name on the page|high zoom|||
 tube_station|Leicester Square Underground Station|Cranbourn Street|237|Cranbourn street|Leicester Square station|name on the page|high zoom||Great Northern, Piccadilly & Brompton Railway|
 tube_station|Strand Underground Station|Strand|660|Villiers street|Strand station|name on the page|high zoom||Charing Cross, Euston & Hampstead Railway|

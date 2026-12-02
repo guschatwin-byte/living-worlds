@@ -47,8 +47,10 @@ def test_pubs_come_from_the_1927_directory(built):
     pubs = [world.premises[p] for p in world.of_type("pub")]
     # 113 in the transcription under WC2, + 2 from the printed page, - 1 listed twice (White Bear),
     # + 59 of other postal districts that stand inside the map (Gus, 1 December 2026), + 2 more of those from the printed page, + 6 placed once their streets were read,
-    # - 1 (Crown, Brewer street) that the printed page showed to stand past the map's edge
-    assert len(pubs) == 180
+    # - 1 (Crown, Brewer street) that the printed page showed to stand past the map's edge,
+    # + 8 on High Holborn once its pages were read: 4 the page could now place, and 4 it confirmed (Henekeys, the two
+    #   Irish Houses, and a White Hart that had been taken for the one on Drury lane)
+    assert len(pubs) == 188
     import csv
     from pathlib import Path
     pack = Path(__file__).resolve().parent.parent / "packs" / "wc2_1927"
@@ -56,8 +58,12 @@ def test_pubs_come_from_the_1927_directory(built):
     assert len(past) == 3 and not any((p.name, p.address) == (r["name"], r["address"]) for p in pubs for r in past)
     assert any(p.name == "Blue Posts" and p.address == "22 Berwick street, Soho W1" for p in pubs)
     outside_wc2 = [p for p in pubs if "WC2" not in p.address]
-    assert len(outside_wc2) == 66 and all(not p.attrs["position_method"].startswith("hand") for p in outside_wc2)
+    assert len(outside_wc2) == 74 and all(not p.attrs["position_method"].startswith("hand") for p in outside_wc2)
     assert any(p.name == "Irish House" and p.address == "8 Shaftesbury avenue W1" for p in outside_wc2)
+    # a namesake is not the same house: today's White Hart on Drury lane is 750 m from no. 39 High Holborn
+    hart = next(p for p in pubs if p.address == "39 High Holborn WC1")
+    olde = next(p for p in pubs if p.address == "191 Drury Lane WC2")
+    assert hart.attrs["position_method"] != "same place today" and (hart.attrs["lat"], hart.attrs["lon"]) != (olde.attrs["lat"], olde.attrs["lon"])
     bear = [p for p in pubs if p.name == "White Bear"]
     assert len(bear) == 1 and "Little Newport" in bear[0].attrs["also_at"]      # one corner house, two addresses
     assert all(p.grade == "documented" for p in pubs)
@@ -336,7 +342,50 @@ def test_shops_and_eating_places_come_from_the_printed_page(built):
     assert not any(a.named_in for a in eng.agents.values() if a.employer == firm.id)
     names = {p.name for p in world.premises.values()}
     assert "Dining rooms, Seven Dials (placeholder)" not in names  # an invented one gives way where real ones stand
+    assert "Dining rooms, St Giles (placeholder)" not in names
     import tools.directory_premises as dp
     assert dp.person("Scheggia Mrs. Stefanina") == "Mrs Stefanina Scheggia"
     assert dp.person("Da Costa Gerald") == "Gerald Da Costa" and dp.person("Girling George Hy.") == "George Henry Girling"
     assert dp.person("Hillard Saml. John & Sons") == "" and dp.person("Maiza") == ""
+
+
+def test_a_printed_side_lies_clearly_to_one_side_of_its_street():
+    """'East side' of a street that runs east and west tells the code nothing: it once put both sides of High street,
+    St Giles, across the road. Every side that is placed must be labelled with a direction that points away from the
+    street's line, not along it."""
+    import csv
+    import math
+    import sys
+    from pathlib import Path
+
+    import yaml
+    root = Path(__file__).resolve().parent.parent
+    sys.path.insert(0, str(root / "tools"))
+    from directory import COMPASS, Directory, court_mouths, norm
+    pack = root / "packs" / "wc2_1927"
+    junction = {r["id"]: (float(r["lat"]), float(r["lon"])) for r in csv.DictReader(open(pack / "junctions.csv"))}
+    segs = [(r["a"], r["b"], r["street"]) for r in csv.DictReader(open(pack / "segments.csv"))]
+    cross = {norm(r["old"]): [norm(r["new"])] for r in csv.DictReader(open(pack / "street_renames.csv"), delimiter="|")}
+    for r in csv.DictReader(open(pack / "cross_street_names.csv"), delimiter="|"):
+        cross[norm(r["old"])] = [norm(x) for x in r["today"].split(";")]
+    records = yaml.safe_load((pack / "street_directory_1927.yaml").read_text())
+    d = Directory(records, junction, segs, cross, lambda name: frozenset(), court_mouths(pack))
+    checked = 0
+    for rec in records:
+        got = None if rec.get("placing") is False else d.path(rec)
+        if not got:
+            continue
+        pts, _cum = got
+        for side in rec.get("sides", []):
+            c = COMPASS.get(side.get("side"))
+            if not c:
+                continue
+            total = across = 0.0
+            for (x1, y1), (x2, y2) in zip(pts, pts[1:]):
+                length = math.hypot(x2 - x1, y2 - y1)
+                if length:
+                    total += length
+                    across += abs(-(y2 - y1) * c[0] + (x2 - x1) * c[1])     # |normal . side| x length
+            checked += 1
+            assert across / total > 0.25, f"{rec['street']}: '{side['side']} side' runs along the street"
+    assert checked > 100

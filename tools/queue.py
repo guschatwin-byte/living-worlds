@@ -170,8 +170,17 @@ made_lines = [
     "- [ ] Chinese Restaurants Ltd, printed at 30 Wardour street and at 26 Gerrard street, is taken to be one corner house.",
     f"- [ ] {low} entries read only at low zoom, and {len(entries) - len(made) - low} of other kinds (offices, agents, clubs, "
     "dentists, makers without a shop front) or without a usable number, are recorded but are not yet places or people.",
-    "- [ ] Three invented dining rooms (Drury Lane, Seven Dials, Covent Garden) were retired because real eating places now "
-    "stand on those streets. Five invented ones remain (Strand, Bedfordbury, Kingsway, Old Compton Street, St Giles).",
+    "- [ ] Four invented dining rooms (Drury Lane, Seven Dials, Covent Garden, St Giles) were retired because real eating "
+    "places now stand on those streets. Four invented ones remain (Strand, Bedfordbury, Kingsway, Old Compton Street).",
+    "- [ ] The Irish House is printed on High Holborn as '19 & 57' and again as '57 & 19' (J. G. Mooney & Co. Ltd). The two "
+    "numbers are thirty-eight apart on the same side, so the pack has two houses. An inference: the page does not say so.",
+    "- [ ] High Holborn is cut at Museum street, where the 1927 page ends its north side; today's street of that name runs "
+    "on west over what was Broad street. Chambers and upstairs offices were read there but not written down.",
+    "- [ ] Two placing rules rest on a chosen figure: a block on today's map five numbers wide or more gives way to the "
+    "printed page, and a same-named pub more than 150 metres from where the number puts ours is another house.",
+    "- [ ] Courts the street network leaves out are used as corners from today's map (packs/wc2_1927/court_mouths.csv): "
+    "Hand court, Warwick court, Fulwood place, Great Turnstile, Bloomsbury court, St Anne's court, Hunt's court, Neal's "
+    "yard, Bream's buildings. That each stands where it did in 1927 is assumed.",
 ]
 out += ["", "## The 1927 street directory", "",
         f"- [ ] Second reading at high zoom of the {len(read)} streets read so far ({', '.join(read)}). They were "

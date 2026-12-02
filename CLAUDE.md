@@ -41,7 +41,7 @@ plainly what is verified, what is your inference, and what you are unsure of.
 - `viewer/` the page that plays a day back. `viewer/data.json` is generated; do not commit it.
 - `docs/STATUS.md` the current state, written for Gus. `docs/verification_queue.md` the work list.
 - `tools/` the builders. `build_streets.py` and `place_premises.py` write the street network and
-  `positions.csv` from saved OpenStreetMap tiles; `audit_pubs.py` re-reads the pub directory; `confirm.py` checks the
+  `positions.csv` from saved OpenStreetMap tiles; `court_mouths.py` lists the courts the network leaves out, so the directory can still use them as corners; `audit_pubs.py` re-reads the pub directory; `confirm.py` checks the
   pack against the street pages read so far (`docs/directory_reading.md` says how those are read). Downloaded
   material (map tiles, directory pages) stays outside the repo. Never commit it.
 - A door placed from memory must say so: do not grade a hand estimate as survey.

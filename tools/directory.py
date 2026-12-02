@@ -40,8 +40,19 @@ def _xy(lat, lon, lat0):
     return (lon * 111_320 * math.cos(math.radians(lat0)), lat * 111_320)
 
 
+def court_mouths(pack) -> dict:
+    """Courts today's map names but the street network leaves out (tools/court_mouths.py): name -> points."""
+    import csv
+    out = defaultdict(list)
+    path = pack / "court_mouths.csv"
+    if path.exists():
+        for r in csv.DictReader(open(path), delimiter="|"):
+            out[norm(r["name"])].append((float(r["lat"]), float(r["lon"])))
+    return out
+
+
 class Directory:
-    def __init__(self, records, junction, segments, renames, tokens):
+    def __init__(self, records, junction, segments, renames, tokens, mouths=None):
         self.records = records
         self.j = junction
         self.tokens = tokens
@@ -61,6 +72,7 @@ class Directory:
                 self.street_nodes[k] |= {a, b}
                 self.street_adj[k][a].add(b)
                 self.street_adj[k][b].add(a)
+        self.mouths = mouths or {}                  # normalised name -> points of a court the network leaves out
         self._paths = {}
 
     # ---- geometry -------------------------------------------------------------
@@ -169,6 +181,12 @@ class Directory:
         for k in self.modern(marker):
             for n in self.street_nodes[k]:
                 d, s = self._project(pts, cum, *_xy(*self.j[n], self.lat0))
+                if d <= CORNER_REACH_M:
+                    found.append(s)
+        key = norm(marker)
+        for k in self.renames.get(key, [key]):          # a court the network leaves out, known only as points
+            for la, lo in self.mouths.get(k, ()):
+                d, s = self._project(pts, cum, *_xy(la, lo, self.lat0))
                 if d <= CORNER_REACH_M:
                     found.append(s)
         found.sort()

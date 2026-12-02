@@ -24,7 +24,7 @@ from pathlib import Path
 import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from directory import Directory, norm  # noqa: E402
+from directory import Directory, court_mouths, norm  # noqa: E402
 from place_premises import tokens  # noqa: E402
 
 PACK = Path(__file__).resolve().parent.parent / "packs" / "wc2_1927"
@@ -73,7 +73,7 @@ def main() -> int:
     cross = {norm(r["old"]): [norm(r["new"])] for r in csv.DictReader(open(PACK / "street_renames.csv"), delimiter="|")}
     for r in csv.DictReader(open(PACK / "cross_street_names.csv"), delimiter="|"):
         cross[norm(r["old"])] = [norm(x) for x in r["today"].split(";")]
-    D = Directory(records, junction, segs, cross, tokens)
+    D = Directory(records, junction, segs, cross, tokens, court_mouths(PACK))
 
     rows, why = [], {}
     def skip(reason):

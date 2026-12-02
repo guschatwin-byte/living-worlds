@@ -152,10 +152,27 @@ Things learnt that change how a street is recorded:
   from end to end. On Brewer street they do not: the Crown, 1927's no. 14, was put 250 metres
   from its place on 1 December by today's no. 14.
 
+- **Label a side with a direction that points away from the street.** High street, St Giles, was
+  written with an east and a west side, as the page prints them for most of its length. The part
+  that survives runs east and west, so the code could not tell the sides apart and put each across
+  the road. Use the label the page prints for the part being placed (it prints north and south
+  there). A test now fails if a side is labelled along its street.
+- **High Holborn is printed under Holborn** ("High Holborn. See under Holborn"): printed pp.370 to
+  372, PDF 287 to 289. Its numbers run west along the north side from Gray's inn road (4 to 161)
+  and come back east along the south side (171 to 338). The 1927 street ended at Museum street
+  and Drury lane; today's runs on over Broad street, so the record is cut with `ends_at`.
+- **Courts the street network leaves out** (they reach their street across a pavement, so they do
+  not join it) are kept as points in `court_mouths.csv` by `tools/court_mouths.py`. The page's
+  "here is Hand court" then finds its corner. Run the tool again if the street network is rebuilt.
+- **A modern block is one point on today's map.** "100-110 High Holborn" is one point, set back
+  at the block's centre. It does not say where no. 100 stood, and in a straight line it can be
+  fifty metres from a door the page has placed correctly. Measure such a street along its length
+  (`along.py`, outside the repo) before deciding the page is wrong.
+
 Still to read inside the map, Soho and the west: Little Pulteney street, Peter street, Edward
 street, Broad street (Golden square) and Great Pulteney street as far as the edge, Archer street,
 Rupert court, Church street (Soho), Moor street, Manette street, Soho square, Soho street, Carlisle
 street, Sutton street, Ingestre place, Lexington street, Haymarket, Panton street, Oxendon street.
-North: Oxford street (east end), Tottenham Court road (south end), New Oxford street, High street
-(Bloomsbury), High Holborn, Museum street, Great Russell street, Bloomsbury street, Dyott street,
+North: Oxford street (east end), Tottenham Court road (south end), New Oxford street, Kingsway,
+Museum street, Great Russell street, Bloomsbury street, Dyott street,
 Newman street, Rathbone place, Percy street, Gresse street. The WC2 list above still stands.

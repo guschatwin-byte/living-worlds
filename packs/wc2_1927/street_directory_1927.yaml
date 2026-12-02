@@ -2371,3 +2371,206 @@
     - {number: "39 & 41", kind: publisher, occupier: "Harrap Geo. G. & Co. Ltd", checked: "zoomed"}
     - {number: "45 & 47", kind: auctioneer, occupier: "Bullock John F. & Hawkins", checked: "zoomed"}
     - {number: "51", kind: pub, name: Kingsway tavern, occupier: "Pioneer Catering Co. Ltd", checked: "zoomed"}
+- street: High street
+  printed_page: 362
+  from: Shaftesbury avenue
+  to: New Oxford street
+  note: "printed as High st. Bloomsbury, W.C.2, from 201 Shaftesbury avenue to Oxford street (opposite Tottenham court rd.); today's St Giles High Street. The page prints four sides, because the street bends: a north side (1 to 15) and then an east side (16 to 29) run from Shaftesbury avenue to New Oxford street and Tottenham court road; a west side (41 to 59) and then a south side (St. Giles' Church and 61 to 66) come back. They are recorded here as two sides, east for the outer side of the bend and west for the inner. Clark's buildings and Clark's mews stand on the outer side before no. 10. The listing runs on to p.363. Today's map has St Giles High Street only from Shaftesbury Avenue to Denmark Street: the arm that ran on north to St Giles Circus (nos. 16 to 29 and 41 to 59) is gone. So both sides are marked incomplete and the inner side is written from the Shaftesbury avenue end, the reverse of the printed order; nothing on the lost arm can be placed yet. The bend, opposite Denmark street, is written into the outer side as a corner so that nos. 14 and 15 fall before it; the page itself only changes there from 'north side' to 'east side'. The two sides are labelled north and south here, as the page prints them for the part that survives: labelled east and west, the code put each on the wrong side of a street that runs east and west (found on 2 December from nos. 62 to 64, which fell 19 to 22 m from today's doors, twice the offset from the centre line)"
+  sides:
+    - side: north
+      starts_at: from
+      complete: false
+      runs: ["1-13", ">Arthur street", "14-15", ">Denmark street", "16-24", ">Lawrence street", "25-29", ">New Oxford street"]
+    - side: south
+      starts_at: from
+      complete: false
+      runs: [">Shaftesbury avenue", "66-65", ">New Compton street", "64-61", "@St. Giles' Church", ">Denmark street", "59-56", ">Denmark place", "54-41", ">New Oxford street"]
+  premises:
+    - {number: "1 & 2", kind: dining_rooms, occupier: "Noon Wm. Henry", checked: "zoomed"}
+    - {number: "3", kind: laundry, name: "Times Laundry Company (The)", checked: "zoomed"}
+    - {number: "4", kind: clothier, occupier: "Esten Joseph", checked: "zoomed"}
+    - {number: "8", kind: watchmaker, occupier: "Wilks Alfred Goodwin", checked: "zoomed"}
+    - {number: "8", kind: wine_merchant, occupier: "Dreano Louis", checked: "zoomed"}
+    - {number: "10", kind: provision_merchant, occupier: "Spear Bros. & Clark Ltd", checked: "zoomed"}
+    - {number: "11", kind: confectioner, occupier: "Pether Mrs. Winifred C.", checked: "zoomed"}
+    - {number: "14", kind: refreshment_rooms, occupier: "Zaccarini Camillo", checked: "zoomed"}
+    - {number: "15", kind: pub, name: White Lion, occupier: "Isaac Levy", checked: "zoomed"}
+    - {number: "16", kind: clothier, name: American Clothiers Ltd, checked: "zoomed"}
+    - {number: "16", kind: tailor, occupier: "Harris & Bradfield", checked: "zoomed"}
+    - {number: "17", kind: confectioner, occupier: "Terroni & Damiani", checked: "zoomed"}
+    - {number: "18", kind: fried_fish_shop, occupier: "Harris Morris", checked: "zoomed"}
+    - {number: "19", kind: butcher, occupier: "Mason William Henry", checked: "zoomed"}
+    - {number: "20", kind: dining_rooms, occupier: "Wickings Fredk.", checked: "zoomed"}
+    - {number: "21", kind: dairy, occupier: "Jones Walter", checked: "zoomed"}
+    - {number: "21", kind: furrier, occupier: "Bome Albt.", checked: "zoomed"}
+    - {number: "23", kind: newsagent, occupier: "Varley Mrs. Annie", checked: "zoomed"}
+    - {number: "23", kind: tailor, occupier: "Morris Morris", checked: "zoomed"}
+    - {number: "23", kind: tailor, occupier: "Herink Ambrose", checked: "zoomed"}
+    - {number: "24", kind: dining_rooms, occupier: "Veglio Brothers", checked: "zoomed"}
+    - {number: "26", kind: bookseller, occupier: "Jaschke Richard", checked: "zoomed"}
+    - {number: "28", kind: hairdresser, occupier: "Feldman Louis", checked: "zoomed"}
+    - {number: "41 & 42", kind: dairy, name: "Express Dairy Co. Limited", checked: "zoomed"}
+    - {number: "43", kind: dining_rooms, occupier: "Mariani & Pelotto", checked: "zoomed"}
+    - {number: "45", kind: dining_rooms, occupier: "Milli John", checked: "zoomed"}
+    - {number: "50", kind: dining_rooms, occupier: "Knott Henry Joseph", checked: "zoomed"}
+    - {number: "51", kind: musical_instrument_dealer, name: "Francis", checked: "zoomed"}
+    - {number: "53", kind: oilman, occupier: "Dyas Robert Ltd", note: "oil & colour men", checked: "zoomed"}
+    - {number: "58", kind: tea_rooms, occupier: "Ryan Cyril", checked: "zoomed"}
+    - {number: "59", kind: dining_rooms, occupier: "Mansi A.", checked: "zoomed"}
+    - {after: ">Denmark street", kind: church, name: "St. Giles' Church", pack_name: St Giles-in-the-Fields, side: south, checked: "zoomed"}
+    - {number: "61A", kind: garage, occupier: "Meaker E. & B.", note: "motor car garage", checked: "zoomed"}
+    - {number: "61", kind: pub, name: Angel, occupier: "Edwin Bear", checked: "zoomed"}
+    - {number: "62", kind: restaurant, occupier: "Ghidetti Giuseppe", checked: "zoomed"}
+    - {number: "63", kind: baker, occupier: "Scholles Joseph Martin", checked: "zoomed"}
+    - {number: "64", kind: restaurant, occupier: "Bozzini Anselmo", checked: "zoomed"}
+    - {number: "65", kind: restaurant, occupier: "Bondi Oreste", checked: "zoomed"}
+    - {number: "66", kind: tobacconist, occupier: "Scamell Mrs. Alice", checked: "zoomed"}
+- street: High Holborn
+  printed_page: 370
+  from: Gray's inn road
+  to: Drury lane
+  ends_at: Museum street
+  note: "printed as High Holborn, W.C.1, from Holborn to Drury la., over pp.370 to 372: inside the map though mostly outside WC2. The numbers run west along the north side from Gray's inn road (4 to 161), where the side ends at 'Museum street, Broad st. & Drury lane', and come back east along the south side (171 to 338) to Staple inn. Today's High Holborn runs on west over what was Broad street in 1927, so the line is cut at Museum street. Every column was read at high zoom, but the chambers and upstairs offices that fill many numbers were not written down. The Irish House is printed at both 19 and 57"
+  sides:
+    - side: north
+      starts_at: from
+      runs: [">Gray's inn road", "4-20", ">Gray's inn gateway", "22-33", ">Fulwood's place", "34-39", ">Warwick court", "40-49", ">Brownlow street", "50-57", ">Hand court", "58-63", ">Featherstone buildings", "64-71", ">Red Lion street", "72-72", ">Blue Boar yard", "73-92", ">Dane street", "93-120", ">Southampton row", "121-126", ">Southampton street", "127-136", ">Bloomsbury court", "139-144", ">New Oxford street", "145-161", ">Museum street"]
+    - side: south
+      starts_at: to
+      runs: ["171-184", ">Smart's buildings", "185-206", ">Newton street", "207-218", ">Kingsway", "226-231", ">New Turnstile", "233-241", ">Little Turnstile", "242-260", ">Holborn place", "262-279", ">Tichborne court", "280-282", ">Great Turnstile", "283-310", ">Chancery lane", "311-318", ">Southampton buildings", "319-326", ">Middle row place", "327-332", ">Tennis court", "333-333", ">Staple inn buildings", "335-338"]
+  premises:
+    - {number: "4", kind: pub, name: Holborn tavern, occupier: "Owen Ward", checked: "zoomed"}
+    - {number: "5", kind: tailor, occupier: "Lockwood & Bradley", checked: "zoomed"}
+    - {number: "6", kind: fishmonger, occupier: "Prosser J. S. & Co.", note: "shell fishmongers", checked: "zoomed"}
+    - {number: "8", kind: chemist, name: "Wray's Drug Co. Ltd", checked: "zoomed"}
+    - {number: "8", kind: optician, occupier: "Birch & Butcher", checked: "zoomed"}
+    - {number: "9", kind: grocer, occupier: "Barham & Marriage Ltd", checked: "zoomed"}
+    - {number: "10", kind: tobacconist, occupier: "Everard Arth. & Co.", checked: "zoomed"}
+    - {number: "11", kind: restaurant, name: "Capella's Restaurant", checked: "zoomed"}
+    - {number: "12", kind: restaurant, name: Manzoni Restaurant, checked: "zoomed"}
+    - {number: "14", kind: tobacconist, occupier: "James Wm. Hy. & Son", checked: "zoomed"}
+    - {number: "19", kind: pub, name: Irish House, occupier: "J. G. Mooney & Co. Ltd", note: "printed as 19 & 57", checked: "zoomed"}
+    - {number: "20", kind: confectioner, name: Maynards Ltd, checked: "zoomed"}
+    - {number: "20", kind: hairdresser, occupier: "Kartowski Joseph", checked: "zoomed"}
+    - {number: "22 & 23", kind: pub, name: Henekeys, occupier: "Henekeys Ltd", checked: "zoomed"}
+    - {number: "24", kind: tailor, name: Ardons Ltd, checked: "zoomed"}
+    - {number: "28", kind: cafe, name: "Lyons J. & Co. Ltd", note: "printed at 28, 123, 230, 287 & 316", checked: "zoomed"}
+    - {after: "30", kind: tube_station, name: "Central London Railway (Chancery lane station)", side: north, checked: "zoomed"}
+    - {number: "34 & 35", kind: restaurant, name: Slaters Limited, checked: "zoomed"}
+    - {number: "36", kind: stores, name: "Aërated Bread Co. Limited", note: "no trade printed", checked: "zoomed"}
+    - {number: "39", kind: pub, name: White Hart, occupier: "Harry Myers", checked: "zoomed"}
+    - {number: "40", kind: hosier, occupier: "Hale Brothers", checked: "zoomed"}
+    - {number: "42", kind: tobacconist, name: "Bewlay & Co. Ltd", checked: "zoomed"}
+    - {after: "42", kind: hotel, name: First Avenue Hotel, side: north, checked: "zoomed"}
+    - {number: "47", kind: confectioner, name: "Meeson's Ltd", checked: "zoomed"}
+    - {number: "49", kind: bank, name: Midland Bank Ltd, checked: "zoomed"}
+    - {number: "54", kind: ironmonger, occupier: "Nettlefold & Sons Ltd", checked: "zoomed"}
+    - {number: "55 & 56", kind: restaurant, name: Slaters Ltd, checked: "zoomed"}
+    - {number: "57", kind: pub, name: Irish House, occupier: "J. G. Mooney & Co. Ltd", note: "printed as 57 & 19", checked: "zoomed"}
+    - {number: "58", kind: tobacconist, name: "Baker Albert & Co. (1898) Ltd", checked: "zoomed"}
+    - {number: "58", kind: hairdresser, occupier: "Stevens William", checked: "zoomed"}
+    - {number: "61", kind: tailor, occupier: "King William Thomas", checked: "zoomed"}
+    - {number: "63", kind: stationer, occupier: "Shelbourne F. W. & Co.", checked: "zoomed"}
+    - {number: "64 & 65", kind: hosier, name: Meakers Ltd, checked: "zoomed"}
+    - {number: "66", kind: hatter, occupier: "Cuthbertson C. J. Ltd", checked: "zoomed"}
+    - {number: "69", kind: restaurant, name: "Noon's Restaurants Ltd", checked: "zoomed"}
+    - {number: "69", kind: bookseller, occupier: "Bryce Wm. Jackson", checked: "zoomed"}
+    - {number: "70", kind: ironmonger, occupier: "Chalwin-Edwards & Co.", checked: "zoomed"}
+    - {number: "71", kind: tailor, occupier: "Freedman Joseph", checked: "zoomed"}
+    - {number: "72", kind: pub, name: Old Red Lion, occupier: "Frank Jacobs", checked: "zoomed"}
+    - {number: "73", kind: fruiterer, occupier: "Stogdon William", checked: "zoomed"}
+    - {number: "81", kind: tailor, occupier: "Clinch & Cooper", note: "military tailors", checked: "zoomed"}
+    - {number: "82 & 83", kind: chemist, name: "Boots Cash Chemists (Southern) Ltd", checked: "zoomed"}
+    - {number: "84", kind: tobacconist, occupier: "Herrmann Carl", checked: "zoomed"}
+    - {number: "86 & 87", kind: toy_warehouse, name: "Hamley Bros. Ltd", note: "Noah's Ark toy warehouse", checked: "zoomed"}
+    - {number: "92", kind: pub, name: Bull & Anchor, occupier: "Wm. H. J. Geard", checked: "zoomed"}
+    - {number: "94", kind: bookseller, occupier: "Batsford B. T. Ltd", checked: "zoomed"}
+    - {number: "100", kind: pub, name: White Horse, occupier: "Lyndale Oswald Guillaume", checked: "zoomed"}
+    - {number: "106 & 107", kind: tailor, occupier: "Hoare & Sons Ltd", checked: "zoomed"}
+    - {number: "111", kind: cafe, name: Williamsons Ltd, checked: "zoomed"}
+    - {number: "114", kind: bank, name: National Provincial Bank Ltd, checked: "zoomed"}
+    - {number: "116", kind: bootmaker, name: "Lilley & Skinner Ltd", note: "boot warehouse", checked: "zoomed"}
+    - {number: "116", kind: restaurant, occupier: "Aylott Chas. Fredk.", checked: "zoomed"}
+    - {number: "116", kind: hairdresser, occupier: "Waters Edward", checked: "zoomed"}
+    - {number: "121", kind: bootmaker, occupier: "Abbott W. & Sons Ltd", checked: "zoomed"}
+    - {number: "123", kind: cafe, name: "Lyons J. & Co. Ltd", checked: "zoomed"}
+    - {number: "124", kind: hosier, occupier: "Wright & Long", checked: "zoomed"}
+    - {number: "131 & 132", kind: antique_dealer, occupier: "Jewell S. & H.", note: "antique furniture dealers", checked: "zoomed"}
+    - {after: "132", kind: tube_station, name: "Central London Railway (British Museum Station)", side: north, checked: "zoomed"}
+    - {number: "139", kind: clothier, name: Waverley Stores, checked: "zoomed"}
+    - {number: "144", kind: refreshment_rooms, occupier: "Bell Mrs. Mary", checked: "zoomed"}
+    - {number: "145", kind: hairdresser, occupier: "Borsten Morris", checked: "zoomed"}
+    - {number: "146", kind: pub, name: Three Compasses, occupier: "George Davies", checked: "zoomed"}
+    - {number: "149", kind: newsagent, occupier: "Mackenzie Jas. & Co.", checked: "zoomed"}
+    - {number: "150", kind: tobacconist, occupier: "Lange Paul", checked: "zoomed"}
+    - {number: "151", kind: boot_repairer, occupier: "Harris Robert", checked: "zoomed"}
+    - {number: "152", kind: pub, name: Windsor Castle, occupier: "Albert George Devonald", checked: "zoomed"}
+    - {number: "155", kind: tailor, occupier: "Keegan Thomas James", checked: "zoomed"}
+    - {number: "156", kind: coffee_rooms, occupier: "Santer Chas. Robt.", checked: "zoomed"}
+    - {number: "160", kind: dairy, occupier: "Davies William David", checked: "zoomed"}
+    - {number: "185", kind: confectioner, occupier: "Ruocco Francesco", checked: "zoomed"}
+    - {number: "186", kind: hairdresser, occupier: "Ruocco Francesco", checked: "zoomed"}
+    - {number: "186", kind: fruiterer, occupier: "McCarthy Patrick", checked: "zoomed"}
+    - {number: "188", kind: tobacconist, occupier: "Nimerovsky Mrs. Deborah & Co.", checked: "zoomed"}
+    - {number: "189", kind: tailor, occupier: "Straten Herman V.", checked: "zoomed"}
+    - {number: "190", kind: bootmaker, occupier: "Carrol James", checked: "zoomed"}
+    - {number: "193 to 197", kind: office, name: "Holborn, Borough of (Offices)", note: "with the coroner's court at 197 and the public library at 198", checked: "zoomed"}
+    - {number: "203", kind: bootmaker, occupier: "Treadwell Brothers", checked: "zoomed"}
+    - {number: "203", kind: tailor, occupier: "Davis & Woolford", checked: "zoomed"}
+    - {number: "204", kind: dining_rooms, occupier: "Gagliardi Giovanni", checked: "zoomed"}
+    - {number: "205", kind: office, name: Pickfords Ltd, note: "carriers, chief offices", checked: "zoomed"}
+    - {number: "208 & 209", kind: pub, name: Princess Louise, occupier: "Harry Alec Couchman", checked: "zoomed"}
+    - {number: "214", kind: bank, name: Westminster Bank Ltd, checked: "zoomed"}
+    - {number: "218", kind: restaurant, name: Holborn Restaurant, checked: "zoomed"}
+    - {number: "226", kind: restaurant, name: Lipton Ltd, checked: "zoomed"}
+    - {after: "226", kind: tube_station, name: "London Electric Rly (Holborn station)", pack_name: Holborn Underground Station, side: south, checked: "zoomed"}
+    - {number: "229", kind: tobacconist, name: "Bewlay & Co. Ltd", checked: "zoomed"}
+    - {number: "230", kind: cafe, name: "Lyons J. & Co. Ltd", checked: "zoomed"}
+    - {number: "234", kind: confectioner, name: Maynards Ltd, checked: "zoomed"}
+    - {number: "234", kind: hairdresser, occupier: "Pryor William Ernest", checked: "zoomed"}
+    - {number: "234", kind: tailor, occupier: "Day Albert Cecil", checked: "zoomed"}
+    - {number: "239A", kind: confectioner, occupier: "Infandi Vincent", checked: "zoomed"}
+    - {number: "239B", kind: tobacconist, name: "Drapkin A. I. Ltd", checked: "zoomed"}
+    - {number: "242 & 243", kind: theatre, name: Holborn Empire Music Hall, checked: "zoomed"}
+    - {number: "247", kind: hosier, occupier: "Dain Horace James", checked: "zoomed"}
+    - {after: "247", kind: office, name: Pearl Assurance Buildings, side: south, checked: "zoomed"}
+    - {number: "259", kind: tailor, occupier: "Urquhart & Knight", checked: "zoomed"}
+    - {number: "259", kind: antique_dealer, occupier: "Norton Herbert Richard Norton", checked: "zoomed"}
+    - {number: "262", kind: pub, name: Royal Connaught, occupier: "Patrick & McGregor Ltd", checked: "zoomed"}
+    - {number: "265", kind: bookseller, occupier: "Glaisher Wm. Ltd", checked: "zoomed"}
+    - {number: "266", kind: restaurant, name: "J. P. Restaurants Ltd", checked: "zoomed"}
+    - {number: "267", kind: hosier, occupier: "Bourn & Tant Ltd", checked: "zoomed"}
+    - {number: "268 to 270", kind: tailor, name: Burton Montague Ltd, checked: "zoomed"}
+    - {number: "278", kind: tobacconist, name: "Finlay & Co. Ltd", checked: "zoomed"}
+    - {number: "280", kind: hairdresser, name: Maison Rose, note: "ladies' hairdresser", checked: "zoomed"}
+    - {number: "281", kind: pub, name: Robin Hood, occupier: "Miss Ada Pauline Hulbert", checked: "zoomed"}
+    - {number: "281 & 282", kind: outfitter, name: Hope Bros. Ltd, checked: "zoomed"}
+    - {number: "283", kind: tailor, name: Doland Geo. Ltd, checked: "zoomed"}
+    - {number: "285", kind: bootmaker, name: "Barratt W. & Co. Ltd", checked: "zoomed"}
+    - {number: "287", kind: cafe, name: "Lyons J. & Co. Ltd", checked: "zoomed"}
+    - {number: "291", kind: tailor, occupier: "Priddle John & David", checked: "zoomed"}
+    - {number: "294", kind: tailor, occupier: "Lacey Bros. & Marchant", checked: "zoomed"}
+    - {number: "295", kind: dairy, name: "Express Dairy Co. Ltd", checked: "zoomed"}
+    - {number: "301", kind: hatter, name: "Dunn G. A. & Co. Ltd", checked: "zoomed"}
+    - {number: "303", kind: outfitter, occupier: "Andrews Charles & Bros. Ltd", checked: "zoomed"}
+    - {number: "303", kind: hairdresser, occupier: "Müller Max", checked: "zoomed"}
+    - {number: "306", kind: restaurant, name: Isaacs Sam Ltd, note: "fish restaurant", checked: "zoomed"}
+    - {number: "306", kind: hairdresser, occupier: "Kemp Mrs. Elise", checked: "zoomed"}
+    - {number: "306", kind: restaurant, name: "Mack's Restaurant", checked: "zoomed"}
+    - {number: "307", kind: bootmaker, name: "Manfield & Sons Ltd", checked: "zoomed"}
+    - {number: "308", kind: bookseller, occupier: "Stoneham F. & E. Ltd", checked: "zoomed"}
+    - {number: "309 & 310", kind: wine_merchant, name: "Short's Lim.", checked: "zoomed"}
+    - {number: "315", kind: chemist, occupier: "Curtis & Co.", checked: "zoomed"}
+    - {number: "315A", kind: confectioner, name: Greenfield Ltd, checked: "zoomed"}
+    - {number: "316", kind: cafe, name: "Lyons J. & Co. Ltd", checked: "zoomed"}
+    - {number: "317 & 318", kind: outfitter, name: "Spalding A. G. & Bros. Ltd", note: "athletic outfitters", checked: "zoomed"}
+    - {number: "319", kind: pawnbroker, name: "Barnett B. Lim.", checked: "zoomed"}
+    - {number: "321 & 322", kind: tailor, occupier: "Kino & Co.", checked: "zoomed"}
+    - {number: "323A", kind: coffee_rooms, occupier: "Pockett Jn. Mansell", note: "also printed at 2 & 3 Portugal street, dining rooms", checked: "zoomed"}
+    - {number: "324 & 325", kind: costumier, occupier: "Frankland Chas. Gad", checked: "zoomed"}
+    - {number: "326A", kind: hosier, occupier: "Alderton Jas. Horace", checked: "zoomed"}
+    - {number: "328", kind: bookseller, occupier: "Cornish Jas. & Sons", checked: "zoomed"}
+    - {number: "330", kind: tailor, name: "McCombie Bros. Ltd", checked: "zoomed"}
+    - {number: "331", kind: restaurant, name: "J. P. Restaurants Ltd", checked: "zoomed"}
+    - {number: "333", kind: pub, name: Old Holborn Bars, occupier: "Henry Finch Ltd", note: "printed as The Old Holborn Bars", checked: "zoomed"}
+    - {number: "338", kind: optician, name: "Clarkson A. & Co. Ltd", checked: "zoomed"}

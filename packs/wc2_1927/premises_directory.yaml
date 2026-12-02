@@ -2100,6 +2100,738 @@
   - documented
   - po-directory-1927-streets
   - {licensee: Bernard Goodwin, occupier_printed: Goodwin Bernard, printed_page: 334, trade: tobacconist}
+- - Lockwood & Bradley, tailor
+  - small_shop
+  - 5 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Lockwood & Bradley, printed_page: 370, trade: tailor}
+- - Prosser J. S. & Co., fishmonger
+  - small_shop
+  - 6 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Prosser J. S. & Co., printed_page: 370, trade: fishmonger}
+- - Birch & Butcher, optician
+  - small_shop
+  - 8 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Birch & Butcher, printed_page: 370, trade: optician}
+- - Wray's Drug Co. Ltd
+  - small_shop
+  - 8 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 370, trade: chemist}
+- - Barham & Marriage Ltd, grocer
+  - small_shop
+  - 9 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Barham & Marriage Ltd, printed_page: 370, trade: grocer}
+- - Everard Arth. & Co., tobacconist
+  - small_shop
+  - 10 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Everard Arth. & Co., printed_page: 370, trade: tobacconist}
+- - Capella's Restaurant
+  - dining_rooms
+  - 11 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 370, trade: restaurant}
+- - Manzoni Restaurant
+  - dining_rooms
+  - 12 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 370, trade: restaurant}
+- - James Wm. Hy. & Son, tobacconist
+  - small_shop
+  - 14 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: James Wm. Hy. & Son, printed_page: 370, trade: tobacconist}
+- - Joseph Kartowski, hairdresser
+  - small_shop
+  - 20 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Joseph Kartowski, occupier_printed: Kartowski Joseph, printed_page: 370, trade: hairdresser}
+- - Maynards Ltd
+  - small_shop
+  - 20 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 370, trade: confectioner}
+- - Ardons Ltd
+  - small_shop
+  - 24 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 370, trade: tailor}
+- - Lyons J. & Co. Ltd
+  - dining_rooms
+  - 28 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 370, trade: cafe}
+- - Slaters Limited
+  - dining_rooms
+  - 34 & 35 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 370, trade: restaurant}
+- - Hale Brothers, hosier
+  - small_shop
+  - 40 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Hale Brothers, printed_page: 370, trade: hosier}
+- - Bewlay & Co. Ltd
+  - small_shop
+  - 42 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 370, trade: tobacconist}
+- - Meeson's Ltd
+  - small_shop
+  - 47 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 370, trade: confectioner}
+- - Nettlefold & Sons Ltd, ironmonger
+  - small_shop
+  - 54 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Nettlefold & Sons Ltd, printed_page: 370, trade: ironmonger}
+- - Slaters Ltd
+  - dining_rooms
+  - 55 & 56 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 370, trade: restaurant}
+- - Baker Albert & Co. (1898) Ltd
+  - small_shop
+  - 58 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 370, trade: tobacconist}
+- - William Stevens, hairdresser
+  - small_shop
+  - 58 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {licensee: William Stevens, occupier_printed: Stevens William, printed_page: 370, trade: hairdresser}
+- - William Thomas King, tailor
+  - small_shop
+  - 61 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {licensee: William Thomas King, occupier_printed: King William Thomas, printed_page: 370, trade: tailor}
+- - Shelbourne F. W. & Co., stationer
+  - small_shop
+  - 63 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Shelbourne F. W. & Co., printed_page: 370, trade: stationer}
+- - Meakers Ltd
+  - small_shop
+  - 64 & 65 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 370, trade: hosier}
+- - Cuthbertson C. J. Ltd, hatter
+  - small_shop
+  - 66 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Cuthbertson C. J. Ltd, printed_page: 370, trade: hatter}
+- - Noon's Restaurants Ltd
+  - dining_rooms
+  - 69 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 370, trade: restaurant}
+- - William Jackson Bryce, bookseller
+  - small_shop
+  - 69 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {licensee: William Jackson Bryce, occupier_printed: Bryce Wm. Jackson, printed_page: 370, trade: bookseller}
+- - Chalwin-Edwards & Co., ironmonger
+  - small_shop
+  - 70 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Chalwin-Edwards & Co., printed_page: 370, trade: ironmonger}
+- - Joseph Freedman, tailor
+  - small_shop
+  - 71 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Joseph Freedman, occupier_printed: Freedman Joseph, printed_page: 370, trade: tailor}
+- - William Stogdon, fruiterer
+  - small_shop
+  - 73 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {licensee: William Stogdon, occupier_printed: Stogdon William, printed_page: 370, trade: fruiterer}
+- - Clinch & Cooper, tailor
+  - small_shop
+  - 81 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Clinch & Cooper, printed_page: 370, trade: tailor}
+- - Boots Cash Chemists (Southern) Ltd
+  - small_shop
+  - 82 & 83 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 370, trade: chemist}
+- - Carl Herrmann, tobacconist
+  - small_shop
+  - 84 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Carl Herrmann, occupier_printed: Herrmann Carl, printed_page: 370, trade: tobacconist}
+- - Batsford B. T. Ltd, bookseller
+  - small_shop
+  - 94 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Batsford B. T. Ltd, printed_page: 370, trade: bookseller}
+- - Hoare & Sons Ltd, tailor
+  - small_shop
+  - 106 & 107 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Hoare & Sons Ltd, printed_page: 370, trade: tailor}
+- - Williamsons Ltd
+  - dining_rooms
+  - 111 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 370, trade: cafe}
+- - Charles Frederick Aylott, restaurant
+  - dining_rooms
+  - 116 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Charles Frederick Aylott, occupier_printed: Aylott Chas. Fredk., printed_page: 370, trade: restaurant}
+- - Edward Waters, hairdresser
+  - small_shop
+  - 116 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Edward Waters, occupier_printed: Waters Edward, printed_page: 370, trade: hairdresser}
+- - Lilley & Skinner Ltd
+  - small_shop
+  - 116 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 370, trade: bootmaker}
+- - Abbott W. & Sons Ltd, bootmaker
+  - small_shop
+  - 121 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Abbott W. & Sons Ltd, printed_page: 370, trade: bootmaker}
+- - Lyons J. & Co. Ltd
+  - dining_rooms
+  - 123 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 370, trade: cafe}
+- - Wright & Long, hosier
+  - small_shop
+  - 124 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Wright & Long, printed_page: 370, trade: hosier}
+- - Jewell S. & H., antique dealer
+  - small_shop
+  - 131 & 132 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Jewell S. & H., printed_page: 370, trade: antique dealer}
+- - Waverley Stores
+  - small_shop
+  - 139 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 370, trade: clothier}
+- - Mrs Mary Bell, refreshment rooms
+  - dining_rooms
+  - 144 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Mrs Mary Bell, occupier_printed: Bell Mrs. Mary, printed_page: 370, trade: refreshment rooms}
+- - Morris Borsten, hairdresser
+  - small_shop
+  - 145 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Morris Borsten, occupier_printed: Borsten Morris, printed_page: 370, trade: hairdresser}
+- - Mackenzie Jas. & Co., newsagent
+  - small_shop
+  - 149 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Mackenzie Jas. & Co., printed_page: 370, trade: newsagent}
+- - Paul Lange, tobacconist
+  - small_shop
+  - 150 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Paul Lange, occupier_printed: Lange Paul, printed_page: 370, trade: tobacconist}
+- - Robert Harris, boot repairer
+  - small_shop
+  - 151 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Robert Harris, occupier_printed: Harris Robert, printed_page: 370, trade: boot repairer}
+- - Thomas James Keegan, tailor
+  - small_shop
+  - 155 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Thomas James Keegan, occupier_printed: Keegan Thomas James, printed_page: 370, trade: tailor}
+- - Charles Robert Santer, coffee rooms
+  - dining_rooms
+  - 156 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Charles Robert Santer, occupier_printed: Santer Chas. Robt., printed_page: 370, trade: coffee rooms}
+- - William David Davies, dairy
+  - small_shop
+  - 160 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {licensee: William David Davies, occupier_printed: Davies William David, printed_page: 370, trade: dairy}
+- - Francesco Ruocco, confectioner
+  - small_shop
+  - 185 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Francesco Ruocco, occupier_printed: Ruocco Francesco, printed_page: 370, trade: confectioner}
+- - Francesco Ruocco, hairdresser
+  - small_shop
+  - 186 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Francesco Ruocco, occupier_printed: Ruocco Francesco, printed_page: 370, trade: hairdresser}
+- - Patrick McCarthy, fruiterer
+  - small_shop
+  - 186 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Patrick McCarthy, occupier_printed: McCarthy Patrick, printed_page: 370, trade: fruiterer}
+- - Nimerovsky Mrs. Deborah & Co., tobacconist
+  - small_shop
+  - 188 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Nimerovsky Mrs. Deborah & Co., printed_page: 370, trade: tobacconist}
+- - Herman V. Straten, tailor
+  - small_shop
+  - 189 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Herman V. Straten, occupier_printed: Straten Herman V., printed_page: 370, trade: tailor}
+- - James Carrol, bootmaker
+  - small_shop
+  - 190 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {licensee: James Carrol, occupier_printed: Carrol James, printed_page: 370, trade: bootmaker}
+- - Davis & Woolford, tailor
+  - small_shop
+  - 203 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Davis & Woolford, printed_page: 370, trade: tailor}
+- - Treadwell Brothers, bootmaker
+  - small_shop
+  - 203 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Treadwell Brothers, printed_page: 370, trade: bootmaker}
+- - Giovanni Gagliardi, dining rooms
+  - dining_rooms
+  - 204 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Giovanni Gagliardi, occupier_printed: Gagliardi Giovanni, printed_page: 370, trade: dining rooms}
+- - Holborn Restaurant
+  - dining_rooms
+  - 218 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 370, trade: restaurant}
+- - Lipton Ltd
+  - dining_rooms
+  - 226 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 370, trade: restaurant}
+- - Bewlay & Co. Ltd
+  - small_shop
+  - 229 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 370, trade: tobacconist}
+- - Lyons J. & Co. Ltd
+  - dining_rooms
+  - 230 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 370, trade: cafe}
+- - Albert Cecil Day, tailor
+  - small_shop
+  - 234 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Albert Cecil Day, occupier_printed: Day Albert Cecil, printed_page: 370, trade: tailor}
+- - Maynards Ltd
+  - small_shop
+  - 234 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 370, trade: confectioner}
+- - William Ernest Pryor, hairdresser
+  - small_shop
+  - 234 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {licensee: William Ernest Pryor, occupier_printed: Pryor William Ernest, printed_page: 370, trade: hairdresser}
+- - Drapkin A. I. Ltd
+  - small_shop
+  - 239B High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 370, trade: tobacconist}
+- - Vincent Infandi, confectioner
+  - small_shop
+  - 239A High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Vincent Infandi, occupier_printed: Infandi Vincent, printed_page: 370, trade: confectioner}
+- - Horace James Dain, hosier
+  - small_shop
+  - 247 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Horace James Dain, occupier_printed: Dain Horace James, printed_page: 370, trade: hosier}
+- - Herbert Richard Norton Norton, antique dealer
+  - small_shop
+  - 259 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Herbert Richard Norton Norton, occupier_printed: Norton Herbert Richard Norton, printed_page: 370, trade: antique dealer}
+- - Urquhart & Knight, tailor
+  - small_shop
+  - 259 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Urquhart & Knight, printed_page: 370, trade: tailor}
+- - Glaisher Wm. Ltd, bookseller
+  - small_shop
+  - 265 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Glaisher Wm. Ltd, printed_page: 370, trade: bookseller}
+- - J. P. Restaurants Ltd
+  - dining_rooms
+  - 266 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 370, trade: restaurant}
+- - Bourn & Tant Ltd, hosier
+  - small_shop
+  - 267 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Bourn & Tant Ltd, printed_page: 370, trade: hosier}
+- - Burton Montague Ltd
+  - small_shop
+  - 268 to 270 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 370, trade: tailor}
+- - Finlay & Co. Ltd
+  - small_shop
+  - 278 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 370, trade: tobacconist}
+- - Maison Rose
+  - small_shop
+  - 280 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 370, trade: hairdresser}
+- - Hope Bros. Ltd
+  - small_shop
+  - 281 & 282 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 370, trade: outfitter}
+- - Doland Geo. Ltd
+  - small_shop
+  - 283 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 370, trade: tailor}
+- - Barratt W. & Co. Ltd
+  - small_shop
+  - 285 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 370, trade: bootmaker}
+- - Lyons J. & Co. Ltd
+  - dining_rooms
+  - 287 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 370, trade: cafe}
+- - Priddle John & David, tailor
+  - small_shop
+  - 291 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Priddle John & David, printed_page: 370, trade: tailor}
+- - Lacey Bros. & Marchant, tailor
+  - small_shop
+  - 294 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Lacey Bros. & Marchant, printed_page: 370, trade: tailor}
+- - Express Dairy Co. Ltd
+  - small_shop
+  - 295 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 370, trade: dairy}
+- - Dunn G. A. & Co. Ltd
+  - small_shop
+  - 301 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 370, trade: hatter}
+- - Andrews Charles & Bros. Ltd, outfitter
+  - small_shop
+  - 303 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Andrews Charles & Bros. Ltd, printed_page: 370, trade: outfitter}
+- - Max Müller, hairdresser
+  - small_shop
+  - 303 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Max Müller, occupier_printed: Müller Max, printed_page: 370, trade: hairdresser}
+- - Isaacs Sam Ltd
+  - dining_rooms
+  - 306 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 370, trade: restaurant}
+- - Mack's Restaurant
+  - dining_rooms
+  - 306 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 370, trade: restaurant}
+- - Mrs Elise Kemp, hairdresser
+  - small_shop
+  - 306 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Mrs Elise Kemp, occupier_printed: Kemp Mrs. Elise, printed_page: 370, trade: hairdresser}
+- - Manfield & Sons Ltd
+  - small_shop
+  - 307 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 370, trade: bootmaker}
+- - Stoneham F. & E. Ltd, bookseller
+  - small_shop
+  - 308 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Stoneham F. & E. Ltd, printed_page: 370, trade: bookseller}
+- - Short's Lim.
+  - small_shop
+  - 309 & 310 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 370, trade: wine merchant}
+- - Curtis & Co., chemist
+  - small_shop
+  - 315 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Curtis & Co., printed_page: 370, trade: chemist}
+- - Greenfield Ltd
+  - small_shop
+  - 315A High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 370, trade: confectioner}
+- - Lyons J. & Co. Ltd
+  - dining_rooms
+  - 316 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 370, trade: cafe}
+- - Spalding A. G. & Bros. Ltd
+  - small_shop
+  - 317 & 318 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 370, trade: outfitter}
+- - Barnett B. Lim.
+  - small_shop
+  - 319 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 370, trade: pawnbroker}
+- - Kino & Co., tailor
+  - small_shop
+  - 321 & 322 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Kino & Co., printed_page: 370, trade: tailor}
+- - John Mansell Pockett, coffee rooms
+  - dining_rooms
+  - 323A High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {licensee: John Mansell Pockett, occupier_printed: Pockett Jn. Mansell, printed_page: 370, trade: coffee rooms}
+- - Charles Gad Frankland, costumier
+  - small_shop
+  - 324 & 325 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Charles Gad Frankland, occupier_printed: Frankland Chas. Gad, printed_page: 370, trade: costumier}
+- - James Horace Alderton, hosier
+  - small_shop
+  - 326A High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {licensee: James Horace Alderton, occupier_printed: Alderton Jas. Horace, printed_page: 370, trade: hosier}
+- - Cornish Jas. & Sons, bookseller
+  - small_shop
+  - 328 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Cornish Jas. & Sons, printed_page: 370, trade: bookseller}
+- - McCombie Bros. Ltd
+  - small_shop
+  - 330 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 370, trade: tailor}
+- - J. P. Restaurants Ltd
+  - dining_rooms
+  - 331 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 370, trade: restaurant}
+- - Clarkson A. & Co. Ltd
+  - small_shop
+  - 338 High Holborn
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 370, trade: optician}
+- - William Henry Noon, dining rooms
+  - dining_rooms
+  - 1 & 2 High street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: William Henry Noon, occupier_printed: Noon Wm. Henry, printed_page: 362, trade: dining rooms}
+- - Joseph Esten, clothier
+  - small_shop
+  - 4 High street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Joseph Esten, occupier_printed: Esten Joseph, printed_page: 362, trade: clothier}
+- - Alfred Goodwin Wilks, watchmaker
+  - small_shop
+  - 8 High street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Alfred Goodwin Wilks, occupier_printed: Wilks Alfred Goodwin, printed_page: 362, trade: watchmaker}
+- - Louis Dreano, wine merchant
+  - small_shop
+  - 8 High street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Louis Dreano, occupier_printed: Dreano Louis, printed_page: 362, trade: wine merchant}
+- - Spear Bros. & Clark Ltd, provision merchant
+  - small_shop
+  - 10 High street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Spear Bros. & Clark Ltd, printed_page: 362, trade: provision merchant}
+- - Mrs Winifred C. Pether, confectioner
+  - small_shop
+  - 11 High street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Mrs Winifred C. Pether, occupier_printed: Pether Mrs. Winifred C., printed_page: 362, trade: confectioner}
+- - Camillo Zaccarini, refreshment rooms
+  - dining_rooms
+  - 14 High street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Camillo Zaccarini, occupier_printed: Zaccarini Camillo, printed_page: 362, trade: refreshment rooms}
+- - Cyril Ryan, tea rooms
+  - dining_rooms
+  - 58 High street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Cyril Ryan, occupier_printed: Ryan Cyril, printed_page: 362, trade: tea rooms}
+- - A. Mansi, dining rooms
+  - dining_rooms
+  - 59 High street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: A. Mansi, occupier_printed: Mansi A., printed_page: 362, trade: dining rooms}
+- - Giuseppe Ghidetti, restaurant
+  - dining_rooms
+  - 62 High street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Giuseppe Ghidetti, occupier_printed: Ghidetti Giuseppe, printed_page: 362, trade: restaurant}
+- - Joseph Martin Scholles, baker
+  - small_shop
+  - 63 High street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Joseph Martin Scholles, occupier_printed: Scholles Joseph Martin, printed_page: 362, trade: baker}
+- - Anselmo Bozzini, restaurant
+  - dining_rooms
+  - 64 High street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Anselmo Bozzini, occupier_printed: Bozzini Anselmo, printed_page: 362, trade: restaurant}
+- - Oreste Bondi, restaurant
+  - dining_rooms
+  - 65 High street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Oreste Bondi, occupier_printed: Bondi Oreste, printed_page: 362, trade: restaurant}
+- - Mrs Alice Scamell, tobacconist
+  - small_shop
+  - 66 High street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Mrs Alice Scamell, occupier_printed: Scamell Mrs. Alice, printed_page: 362, trade: tobacconist}
 - - Frank J. Meakins, chandlers shop
   - small_shop
   - 7 Houghton street

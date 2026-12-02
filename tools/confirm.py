@@ -99,6 +99,8 @@ def main() -> int:
                 same_number = number is not None and number in numbers(e.get("number", ""))
                 loose = bool(have & want) and (have <= want or want <= have)
                 same_sign = have == want or (loose and same_number)      # "Crown" is not "Rose & Crown" down the road
+                if e.get("kind") != "pub" and not same_number:
+                    continue                 # Holborn station is not the Holborn tavern: another kind of place needs the number too
                 if same_sign and e.get("kind") != "pub":
                     found = (rec, e, f"number agrees; the street section prints it as {e.get('name')}, not under its sign")
                 elif same_sign and (same_number or number is None):

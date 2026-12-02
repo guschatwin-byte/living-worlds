@@ -34,7 +34,7 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import osm  # noqa: E402
-from directory import Directory  # noqa: E402
+from directory import Directory, court_mouths  # noqa: E402
 
 PACK = Path(__file__).resolve().parent.parent / "packs" / "wc2_1927"
 NEAR_STREET_M = 45        # a same-named place counts only if it is this close to the premises' street
@@ -42,6 +42,9 @@ NEAR_STREET_BIG_M = 120   # ...or this close, for theatres, hotels, churches and
 FAR_FROM_HAND_M = 300     # anything this far from the old estimate is printed for a second look
 NEIGHBOUR_SPAN = 4        # how far away a house number may be and still stand in for ours
 BRACKET_SPAN = 10         # how far each of two bracketing numbers may be
+OTHER_HOUSE_M = 150       # a namesake on today's map this far from where the number puts a pub is another house
+WIDE_RANGE = 5            # today's map gives one point for a block numbered "100-110": a block this many numbers wide
+                          # or wider does not say where one house in it stood, so the printed page is preferred
 
 DROP_WORDS = {"the", "hotel", "tavern", "public", "house", "ph", "inn", "ye", "olde", "old", "restaurant",
               "station", "theatre", "london", "underground", "church", "pub", "bar"}
@@ -83,8 +86,9 @@ def parse_address(address: str) -> tuple[int | None, str]:
     return (int(m.group(1)), m.group(2).strip()) if m else (None, first)
 
 
-def house_numbers(text: str) -> set[int]:
-    out: set[int] = set()
+def house_numbers(text: str) -> dict[int, int]:
+    """Each house number the tag covers, with how many numbers wide the range it came from is (0 for a single number)."""
+    out: dict[int, int] = {}
     for part in re.split(r"[;,/]", text):
         m = re.match(r"^\s*(\d+)\s*[A-Za-z]?\s*(?:-\s*(\d+))?", part)
         if not m:
@@ -94,7 +98,8 @@ def house_numbers(text: str) -> set[int]:
         # "76-78" on a street numbered odd on one side and even on the other is 76 and 78: no. 77 is across the road and
         # may be a hundred metres away. So a range whose ends are both odd or both even gives only numbers of that kind;
         # a range from an odd to an even number (or the reverse) is a run of consecutive houses.
-        out |= set(range(a, b + 1, 2 if (b - a) % 2 == 0 else 1)) if 0 <= b - a <= 20 else {a}
+        for n in (range(a, b + 1, 2 if (b - a) % 2 == 0 else 1) if 0 <= b - a <= 20 else (a,)):
+            out[n] = min(out.get(n, 99), b - a if 0 <= b - a <= 20 else 0)
     return out
 
 
@@ -142,7 +147,7 @@ def main() -> int:
     for r in csv.DictReader(open(PACK / "cross_street_names.csv"), delimiter="|"):
         crossings[norm(r["old"])] = [norm(x) for x in r["today"].split(";")]
     records = yaml.safe_load((PACK / "street_directory_1927.yaml").read_text())
-    directory = Directory(records, junction, named_segments, crossings, tokens)
+    directory = Directory(records, junction, named_segments, crossings, tokens, court_mouths(PACK))
 
     # Everything on the modern map with a name or a house number.
     named, numbered = [], defaultdict(list)
@@ -152,8 +157,8 @@ def main() -> int:
         if tags.get("name") and not tags.get("highway"):
             named.append((tokens(tags["name"]), la, lo, tags, ref))
         if tags.get("addr:housenumber") and tags.get("addr:street"):
-            for n in house_numbers(tags["addr:housenumber"]):
-                numbered[norm(tags["addr:street"])].append((n, la, lo, ref))
+            for n, span in house_numbers(tags["addr:housenumber"]).items():
+                numbered[norm(tags["addr:street"])].append((n, la, lo, ref, span))
     for nid, (la, lo, tags) in nodes.items():
         if tags:
             consider(f"node {nid}", la, lo, tags)
@@ -172,7 +177,7 @@ def main() -> int:
     if cand_file:
         rows_yaml, pubs = [], list(csv.DictReader(open(cand_file), delimiter="|"))
     legacy = {}
-    if len(sys.argv) > 2 and not cand_file:
+    if len(sys.argv) > 2 and not sys.argv[2].startswith("--") and not cand_file:
         legacy = {r["id"]: (float(r["lat"]), float(r["lon"])) for r in csv.DictReader(open(sys.argv[2]))}
     hand = {}
     existing = PACK / "positions.csv"
@@ -191,7 +196,7 @@ def main() -> int:
         if legacy and r.get("junction") in legacy:
             hand[key] = legacy[r["junction"]]
 
-    out, methods, agree, agree_dir = [], Counter(), [], []
+    out, methods, agree, agree_dir, agree_rows = [], Counter(), [], [], []
     for ptype, name, address in premises:
         key = (ptype, name, address)
         number, street = parse_address(address) if address else (None, "")
@@ -246,12 +251,14 @@ def main() -> int:
                     same = (la, lo, f"OSM {ref}: {tags['name']}")
         # 2. the house number, 3. a numbered neighbour
         exact = near = None
+        block = False
         if number is not None and on_map and numbers_ok:
             cands = numbered.get(skey, [])
             hits = [c for c in cands if c[0] == number]
             if hits:
-                c = pick(hits)
+                c = pick(sorted(hits, key=lambda c: c[4]))      # a point for this house before a point for its whole block
                 exact = (c[1], c[2], f"OSM {c[3]}: no. {number}")
+                block = c[4] >= WIDE_RANGE
             elif cands:
                 gap = min(abs(c[0] - number) for c in cands)
                 if gap <= NEIGHBOUR_SPAN:
@@ -267,14 +274,23 @@ def main() -> int:
                 b = pick([c for c in above if c[0] == min(x[0] for x in above)])
                 f = (number - a[0]) / (b[0] - a[0])
                 between = (a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f, f"OSM no. {a[0]} and no. {b[0]}")
+        printed = directory.locate(ptype, name, number, street)
+        rough = bool(printed) and "so this is rough" in printed[2]
+        # A house of the same sign is not the same house: today's White Hart on Drury lane is not the White Hart that
+        # stood at 39 High Holborn. Where the house number or the printed page puts a pub far from today's namesake,
+        # the namesake is set aside. A name tied to a place by hand (place_aliases.csv) is left alone.
+        where = exact or (printed if printed and not rough else None)
+        if same and where and ptype == "pub" and not alias and osm.metres(same[0], same[1], where[0], where[1]) > OTHER_HOUSE_M:
+            note.append(f"today's {same[2].split(': ', 1)[-1]} is {round(osm.metres(same[0], same[1], where[0], where[1]))} m from where "
+                        "the number puts this house, so it is taken as another house of the same sign")
+            same = None
         if same and exact:
             agree.append((name, round(osm.metres(same[0], same[1], exact[0], exact[1]))))
-        printed = directory.locate(ptype, name, number, street)
         if printed and (same_method == "same place today" and same or exact):
             known = exact or same
             agree_dir.append((name, round(osm.metres(known[0], known[1], printed[0], printed[1])), known[2]))
+            agree_rows.append((street or "", name, address, agree_dir[-1][1], known[2], printed[2]))
 
-        rough = bool(printed) and "so this is rough" in printed[2]
         if printed and ptype in FROM_THE_DIRECTORY and not (rough and exact):
             la, lo, ev, method = *printed, "1927 directory"       # read from the page: today's house numbers are not consulted
         elif ptype in FROM_THE_DIRECTORY and exact:
@@ -282,10 +298,12 @@ def main() -> int:
             la, lo, ev, method = exact[0], exact[1], exact[2] + "; the printed page is rough here", "house number"
         elif same:
             la, lo, ev, method = *same, same_method
-        elif exact:
+        elif exact and not (block and printed and not rough):
             la, lo, ev, method = *exact, "house number"
         elif printed:
             la, lo, ev, method = *printed, "1927 directory"
+            if exact:
+                note.append("today's map has this number only as one point for a whole block, so the printed page places it")
         elif near:
             la, lo, ev, method = *near, "numbered neighbour"
         elif between:
@@ -323,6 +341,12 @@ def main() -> int:
         within = sum(1 for _n, d in agree if d <= 25)
         print(f"where both a same-named place and its house number were found ({len(agree)}): "
               f"{within} agree within 25 m; worst: {sorted(agree, key=lambda x: -x[1])[:5]}")
+    if "--cross-check" in sys.argv:
+        # the whole comparison, one line a door, for looking at one street at a time; give a file outside the repo
+        with open(sys.argv[sys.argv.index("--cross-check") + 1], "w", newline="") as f:
+            w = csv.writer(f, delimiter="|", lineterminator="\n")
+            w.writerow(["street", "name", "address", "metres", "known_from", "printed"])
+            w.writerows(sorted(agree_rows))
     if agree_dir:
         ds = sorted(d for _n, d, _e in agree_dir)
         print(f"directory placement against a door already known from the map ({len(ds)}): "
