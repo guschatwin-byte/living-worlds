@@ -53,7 +53,8 @@ def build_request(eng, a, t: int) -> dict:
         walk = w.walk_minutes(a.loc, pid)
         if walk <= 6:
             nearby.append({"id": pid, "name": p.name, "type": p.type, "walk_minutes": walk,
-                           "open": w.is_open(pid, t)})
+                           "open": w.is_open(pid, t),
+                           **({"upstairs": True} if p.attrs.get("floor") == "upstairs" else {})})
     nearby.sort(key=lambda n: (n["walk_minutes"], n["id"]))
     centre_lat, centre_lon = here.lat, here.lon
     return {
@@ -67,7 +68,8 @@ def build_request(eng, a, t: int) -> dict:
             "purse": money.fmt(eng.balance(a.id)),
             "home": a.home, "employer": a.employer, "job": a.job,
         },
-        "here": {"id": here.id, "name": here.name, "type": here.type, "open": w.is_open(here.id, t)},
+        "here": {"id": here.id, "name": here.name, "type": here.type, "open": w.is_open(here.id, t),
+                 **({"upstairs": True} if here.attrs.get("floor") == "upstairs" else {})},
         "people_here": people[:12],
         "more_people_here": max(0, len(people) - 12),
         "nearby": nearby[:20],

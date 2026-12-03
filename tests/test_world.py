@@ -395,3 +395,42 @@ def test_a_printed_side_lies_clearly_to_one_side_of_its_street():
             checked += 1
             assert across / total > 0.25, f"{rec['street']}: '{side['side']} side' runs along the street"
     assert checked > 100
+
+
+def test_every_place_has_a_floor_and_upstairs_is_only_over_a_shop(built):
+    """Gus, 3 December 2026: every building was only its ground floor. Now each place has a floor by a rule of thumb
+    (tools/floors.py), graded as a guess, and a place is upstairs only where its house has someone at street level."""
+    store, world, eng = built
+    from collections import defaultdict
+    by_house = defaultdict(list)
+    for p in world.premises.values():
+        assert p.attrs["floor"] in ("ground", "upstairs"), p.name
+        assert (p.attrs["floor_grade"], p.attrs["floor_source"]) == ("unverified", "floor-rule-of-thumb")
+        assert p.attrs["floor_rule"]
+        by_house[p.address].append(p)
+    up = [p for p in world.premises.values() if p.attrs["floor"] == "upstairs"]
+    assert 40 <= len(up) <= 200
+    assert {p.type for p in up} == {"small_shop"}                       # never a pub or an eating place
+    import tools.floors as fl
+    for p in up:
+        assert p.attrs["trade"].replace(" ", "_") in fl.UPSTAIRS
+        assert p.attrs["floor_rule"].startswith(("an upstairs trade sharing", "upstairs trades sharing"))
+    tailor = next(p for p in up if p.address == "43 Brewer street")      # a tailor and a tobacconist at one number
+    shop =next(p for p in world.premises.values() if p.address == "43 Brewer street" and p.attrs["floor"] == "ground")
+    assert shop.attrs["trade"] == "tobacconist" and tailor.attrs["trade"] == "tailor"
+    assert fl.houses("17 & 18") == ["17", "18"] and fl.houses("37 to 39") == ["37", "38", "39"] and fl.houses("4A") == ["4A"]
+    assert fl.floors_above(4.5) == 4 and fl.floors_above(4) == 3
+
+
+def test_a_mind_is_told_when_a_place_is_upstairs():
+    store, world, eng = build()
+    walker = next(a for a in eng.agents.values()
+                  if a.job == "clerk" and world.premises[a.home].type != "gateway")
+    up = next(p for p in world.premises.values() if p.attrs.get("floor") == "upstairs")
+    walker.mind = "external"
+    walker.loc = up.id
+    req = __import__("lw.brainslot", fromlist=["build_request"]).build_request(eng, walker, 0)
+    assert req["here"].get("upstairs") is True
+    near = [n for n in req["nearby"] if n["id"] in world.premises and world.premises[n["id"]].attrs["floor"] == "upstairs"]
+    assert all(n.get("upstairs") for n in near)
+    assert not any(n.get("upstairs") for n in req["nearby"] if world.premises[n["id"]].attrs["floor"] == "ground")

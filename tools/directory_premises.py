@@ -66,6 +66,17 @@ def person(occupier: str) -> str:
     return " ".join(([title] if title else []) + fore + [surname])
 
 
+def premises_name(e: dict) -> str:
+    """The name a directory entry's premises carries in the pack (tools/floors.py matches on it too)."""
+    who = person(e.get("occupier", ""))
+    trade = e.get("kind", "").replace("_", " ")
+    return e.get("name") or (f"{who}, {trade}" if who else f"{e.get('occupier', 'Occupier not printed')}, {trade}")
+
+
+def premises_type(e: dict) -> str:
+    return "dining_rooms" if e.get("kind", "") in EATING else "small_shop"
+
+
 def main() -> int:
     records = yaml.safe_load((PACK / "street_directory_1927.yaml").read_text())
     junction = {r["id"]: (float(r["lat"]), float(r["lon"])) for r in csv.DictReader(open(PACK / "junctions.csv"))}
@@ -105,7 +116,7 @@ def main() -> int:
                 continue
             who = person(e.get("occupier", ""))
             trade = kind.replace("_", " ")
-            name = e.get("name") or (f"{who}, {trade}" if who else f"{e.get('occupier', 'Occupier not printed')}, {trade}")
+            name = premises_name(e)
             extras = {"trade": trade, "printed_page": rec["printed_page"]}
             if e.get("occupier"):
                 extras["occupier_printed"] = e["occupier"]

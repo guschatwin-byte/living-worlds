@@ -5,7 +5,8 @@
 set -u
 VOL="$1"; OUT="$2"; UA="LivingWorldsResearch/0.1 (personal local-history project; curl)"
 mkdir -p "$OUT"
-# The list of titles is written by hand to OUTDIR/_titles.txt (the search API refuses this workspace: too many requests).
+# The list of titles goes in OUTDIR/_titles.txt, one per line. The search API refuses this workspace (too many requests);
+# the ordinary Special:MediaSearch page does not: see the README for the command.
 echo "$(wc -l < "$OUT/_titles.txt") files listed for Vol. $VOL"
 [ -f "$OUT/manifest.csv" ] || echo "file|commons_title|bytes|http|fetched_utc" > "$OUT/manifest.csv"
 while IFS= read -r T; do

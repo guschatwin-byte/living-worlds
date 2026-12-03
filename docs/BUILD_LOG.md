@@ -53,7 +53,7 @@ Do this before building on a source. What WC2 found:
 | pubwiki.co.uk, 1927 public-house list | Pub signs, addresses, licensees | A volunteer transcription. Needs its own audit. | 220 pubs; 19 corrections from the printed page. |
 | OpenStreetMap (`api.openstreetmap.org`) | Street network, house numbers, today's buildings | Open Database Licence; credit "(c) OpenStreetMap contributors". Fetch in small tiles. The Overpass servers were not usable. | Works. A survey of today, not of 1927. |
 | Google Places | Reference points for the blind door check only | The points are never kept in the repo, only the distances. | Two checks of 30. It appears to make mistakes of its own (the Bath House, Dean street, is believed to be one). |
-| Goad's insurance plans, 1888-89 (Wikimedia Commons, British Library scans) | Storeys, use, notes on upstairs; a check on sides and numbering | Marked public domain. Full-size files and the search API refuse the workspace (429); use the 1,920-point size, one every four seconds. | 54 pictures fetched 3 December. Trial: `docs/goad_trial.md`. |
+| Goad's insurance plans, 1888-89 (Wikimedia Commons, British Library scans) | Storeys, use, notes on upstairs; a check on sides and numbering | Marked public domain. Full-size files and the search API refuse the workspace (429); use the 1,920-point size, one every four seconds. The titles come from the ordinary search page, `Special:MediaSearch` (search `"Insurance Plan of London Vol. IX;"`), which answers when the API does not. | 54 pictures fetched 3 December, and again in a new workspace the same morning. Trial: `docs/goad_trial.md`. Floors check: `docs/floors.md` (29 houses). |
 | Goad's plans, 1923-57 (The London Archives, LCC/VA/GOAD) | The same, nearer our date | On paper; open to visitors. Not found online. | Not seen. |
 | Hansard (`api.parliament.uk`), Met Office daily weather reports | The daily spine | Reachable. | Not yet used. |
 | Findmypast (1921 census), Ancestry (electoral registers) | People | **On hold**: their terms do not allow building the pack from their records (read 2 December by another chat; see Decisions of 2 December in `docs/STATUS.md`). | Not used. |
@@ -110,11 +110,12 @@ today's map have been read. For the next district (my judgement, not yet tried):
 7. Read once is not finished. A second reading by a fresh pass is owed for every street; on WC2 it has
    not yet been done.
 
-### 7. After every batch: the same ten steps
+### 7. After every batch: the same eleven steps
 
 ```
 python tools/map_pubs.py PUBCACHE OSMCACHE --add
 python tools/directory_premises.py
+python tools/floors.py                  # a floor for every shop and eating place; joins goad_1888.csv
 python tools/place_premises.py OSMCACHE
 python tools/confirm.py                 # then read `git diff packs/.../premises.yaml` for wrong raises
 python tools/audit_pubs.py PUBCACHE
@@ -151,6 +152,10 @@ is joined; points of one street name over 250 metres apart are two streets.
 the page names. Only name, trade and address are from the source; everything else about the person is
 invented and graded `synthetic` (standing rule 2). Staff, hours and wages are guesses in the queue.
 
+`tools/floors.py` then gives each one a floor by a rule of thumb (`docs/floors.md`): an upstairs trade (tailor,
+costumier, furrier and seven more) sharing its house with a shop, eating place or pub goes upstairs. It can only see
+the entries that were written down, which is one more reason for step 6.4.
+
 ### 10. Check the result blind
 
 A sample of 30 drawn with a fixed seed, each looked up in a source the positions did not come from,
@@ -166,6 +171,12 @@ The King street trial (`docs/goad_trial.md`) suggests reading the Goad sheet bes
 is recorded: it shows the sides, the direction of the numbers and each building's storeys. This is a
 suggestion from one street, not yet practice. The online sheets cover central London only and date
 from 1886 to about 1904.
+
+**Before trusting a sheet's numbers, find one house that is fixed in both years** (a public house, a hotel, a
+church) and check it has the same number. On 3 December the floors check found Old Compton street renumbered
+between 1889 and 1927 (the Swiss hotel, no. 21 on the sheet, no. 53 in 1927), while Wardour, Gerrard, Dean and
+Macclesfield streets and King street agree. To find a street's sheet, look at the volume's key plan first; reading a
+building took one enlarged piece at about twice full size.
 
 ---
 
@@ -195,6 +206,8 @@ from 1886 to about 1904.
 | 20 | The helper scripts were kept outside the repo and would have gone with the chat. | Writing this log. | Helpers live in `tools/helpers/`. Only downloaded material stays outside. |
 | 21 | The YAML key `no` is read as "false". | Noted in the reading method on 1 December. | The key is `number`. |
 | 22 | Time spent was never written down. | Writing this log. | Each log entry gives start and stop times. |
+| 23 | The floors tool read '2 to 18' on Wardour street as every number from 2 to 18, so a draper on the east side was put in houses across the road and two hairdressers there were sent upstairs. | Reading Goad's sheet for those houses. | Trap 6 again: on a street with odd and even sides, a range between two even or two odd numbers is that side only. Any new tool that expands a range must use the street's `parity`. |
+| 24 | Old Compton street does not carry its 1889 numbers in 1927. | The Swiss hotel: no. 21 on Goad, no. 53 in the directory. | Check a fixed house before using an old sheet's numbers (step 11). |
 
 ---
 
@@ -270,3 +283,14 @@ smaller size worked). Read King street on sheet 189 against the 1927 page: the n
 building has a storey count, nine say something about upstairs (`docs/goad_trial.md`). Helper scripts
 moved into the repo. Standing rule 9 added. Lesson for the playbook: a second map source is worth
 reading beside the directory, and the pack's folder must become a setting before a second district.
+
+**3 December, 08:06 to 08:30.** Gus chose option (c) for floors: a rule of thumb now, checked against Goad. A new
+workspace, so the repo was cloned and both Goad volumes fetched again (the search page `Special:MediaSearch` gave the
+titles when the API refused). `tools/floors.py` written: 79 shops upstairs at 71 addresses, every other place at
+street level, graded `unverified` with a new source `floor-rule-of-thumb`; the engine loads the floor, a mind is told
+when a place is upstairs, and the viewer shows it. Two tests added (50). Goad's plan read at 29 of the 71 addresses,
+all in Soho (`packs/wc2_1927/goad_1888.csv`, new source `goad-1888-89`): every building had room; five had no shop at
+street level in 1888-89. Found on the way: trap 23 (my own range mistake, mended before saving) and trap 24 (Old
+Compton street renumbered). **Checked:** each Goad reading by eye at enlargement; the rule's output by reading every
+upstairs row. **Not checked:** the 42 other addresses; whether any 1889 building still stood in 1927; whether the
+trade lists are right. (`docs/floors.md`)

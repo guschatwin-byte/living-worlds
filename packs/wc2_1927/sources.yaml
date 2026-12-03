@@ -95,3 +95,24 @@
     facts read from it are kept. A door placed from it lies between the cross streets the directory
     marks, on the surveyed street line, so its position also rests on the modern survey. Read once
     at low zoom so far; numbers and names await a second reading.
+- id: floor-rule-of-thumb
+  title: Rule of thumb for which floor a shop or eating place was on (an inference, 3 December 2026)
+  kind: inference
+  note: >-
+    Not a record. The 1927 directory almost never prints a floor, so tools/floors.py works house by
+    house from what it does print: a pub, an eating place or a trade that needed a shop window holds
+    the ground floor; a trade that often worked upstairs (tailor, costumier, furrier, photographer,
+    milliner, hairdresser, watchmaker, jeweller, embroiderer) goes upstairs when it shares its house
+    with one of those. Gus agreed to it on 3 December 2026 as a stopgap, to be checked against Goad's
+    fire insurance plans. "Upstairs" says only that a place is not at street level; which floor is not known.
+- id: goad-1888-89
+  title: "Chas. E. Goad, Insurance Plan of London, Vol. VIII (November 1888) and Vol. IX (March 1889)"
+  url: https://commons.wikimedia.org/wiki/File:Insurance_Plan_of_London_Vol._VIII;_Key_Plan_(BL_150483).tiff
+  kind: period map (fire insurance plan)
+  note: >-
+    British Library scans on Wikimedia Commons, marked public domain there. Read by eye from the
+    1,920-point pictures (about 60% of full size), kept outside the repo. Each building is drawn with
+    its street number, its height in storeys, the use of its ground floor and sometimes of the floors
+    above ("D. over", "Offs. over"). Drawn 38 to 39 years before January 1927: a reading describes the
+    building as it stood in 1888-89, and holds for 1927 only where the building survived. Readings
+    are in packs/wc2_1927/goad_1888.csv.

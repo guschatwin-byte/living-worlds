@@ -41,7 +41,7 @@ Run the ones that load the pack from the repo root (`python tools/helpers/lay.py
 | `fetch_osm.py CACHE` | Early version of `tools/osm.py --fetch`. Kept for reference. |
 | `osmload.py` | Loads saved tiles for the explorers above. |
 | `crawl1927.py CACHE`, `parse1927.py CACHE [district]` | Saves and reads pubwiki's transcription of the 1927 public-house list (all London, 40 pages). `tools/audit_pubs.py` is the kept version. |
-| `fetch_goad.sh VOLUME OUTDIR` | Fetches Goad insurance plan sheets from Wikimedia Commons at 1,920 points wide, one every four seconds, from a list of titles in `OUTDIR/_titles.txt`. The 34 MB originals and the search API both refuse the workspace. |
+| `fetch_goad.sh VOLUME OUTDIR` | Fetches Goad insurance plan sheets from Wikimedia Commons at 1,920 points wide, one every four seconds, from a list of titles in `OUTDIR/_titles.txt`. The 34 MB originals and the search API both refuse the workspace. Get the titles from the ordinary search page: `curl -A "$UA" "https://commons.wikimedia.org/w/index.php?search=%22Insurance+Plan+of+London+Vol.+IX%3B%22&title=Special:MediaSearch&type=image&limit=100" \| grep -o "File:Insurance Plan of London Vol\. IX;[^\"&]*" \| sed 's/^File://' \| sort -u`. |
 | `goadcrop.py SHEET x0,y0,x1,y1 OUT.png [scale]` | Cuts and enlarges a piece of a Goad sheet for reading by eye. |
 
 ## Keeping the status page

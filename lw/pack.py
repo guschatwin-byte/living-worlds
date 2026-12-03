@@ -61,6 +61,12 @@ def load_pack(folder: str | Path, store: Store) -> dict:
             seen_in_print = {(r["type"], r["name"], r["address"]): r for r in csv.DictReader(f, delimiter="|")
                              if r["printed_page"]}
 
+    # Which floor each shop or eating place was on: a rule of thumb, written by tools/floors.py.
+    floors = {}
+    if (folder / "floors.csv").exists():
+        with open(folder / "floors.csv", newline="") as f:
+            floors = {(r["type"], r["name"], r["address"]): r for r in csv.DictReader(f, delimiter="|")}
+
     def nearest_point(lat: float, lon: float) -> str:
         kx = math.cos(math.radians(lat))
         return min(points, key=lambda j: (j[1][0] - lat) ** 2 + ((j[1][1] - lon) * kx) ** 2)[0]
@@ -92,6 +98,12 @@ def load_pack(folder: str | Path, store: Store) -> dict:
         if printed:
             attrs["seen_in_print"] = (f"1927 street directory p.{printed['printed_page']}, under {printed['printed_under']}, "
                                       f"read at {printed['reading']}: {printed['found']}")
+        fl = floors.get((ptype, name, address))
+        attrs["floor"] = fl["floor"] if fl else "ground"
+        attrs["floor_rule"] = fl["rule"] if fl else "not a shop or eating place sharing its house: its own door at street level"
+        attrs["floor_grade"], attrs["floor_source"] = "unverified", "floor-rule-of-thumb"
+        if fl and fl["goad_1888"]:
+            attrs["floor_goad_1888"] = fl["goad_1888"] + (f" ({fl['goad_check']})" if fl["goad_check"] else "")
         attrs.update(extra or {})
         store.add_node(pid, "premises", name, grade, source, attrs, valid_from=meta.get("start"))
 

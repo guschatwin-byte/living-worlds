@@ -467,6 +467,7 @@ td.amt { text-align: right; white-space: nowrap; padding-left: 8px; }
       html += "<h3>" + esc(pl.n) + '</h3><span class="pill ' + pl.g + '">' + (GRADE_NAME[pl.g] || pl.g) + "</span>";
       html += '<dl class="kv"><dt>Kind</dt><dd>' + (TYPE_NAME[pl.t] || pl.t) + (pl.tr ? ": " + esc(pl.tr) : "") + "</dd>" +
         (pl.a ? "<dt>Address</dt><dd>" + esc(pl.a) + "</dd>" : "") +
+        (pl.fl ? "<dt>Floor</dt><dd>Upstairs (a rule of thumb, not a record)</dd>" : "") +
         "<dt>Source</dt><dd>" + esc(pl.s) + "</dd><dt>Position</dt><dd>" + (POSITION_NAME[pl.pm] || "Estimated") + "</dd>" +
         "<dt>Inside now</dt><dd>" + inside.length + "</dd></dl>";
       if (inside.length) {

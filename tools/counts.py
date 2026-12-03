@@ -99,6 +99,15 @@ def main() -> int:
         line(f"  graded {g}", n)
     for m, n in method.most_common():
         line(f"Doors placed by: {m}", n)
+    floors = rows("floors.csv") if (PACK / "floors.csv").exists() else []
+    line("Shops and eating places given a floor by the rule of thumb (tools/floors.py)", len(floors))
+    line("  put upstairs", sum(1 for r in floors if r["floor"] == "upstairs"))
+    up_houses = {r["address"] for r in floors if r["floor"] == "upstairs"}
+    line("  addresses with someone upstairs", len(up_houses))
+    line("    read on Goad's plan of 1888-89", len({r["address"] for r in floors if r["floor"] == "upstairs" and r["goad_1888"]}))
+    line("    with room for everyone put upstairs", len({r["address"] for r in floors if r["goad_check"].startswith("room")}))
+    line("    with no shop, eating house or pub at street level in 1888-89", len({r["address"] for r in floors if "no shop" in r["goad_check"]}))
+    line("Houses read on Goad's plan of 1888-89 (goad_1888.csv)", len(rows("goad_1888.csv")))
     same = sum(1 for r in renames if r["old"].lower() == r["new"].lower())
     line("Streets renamed since 1927 (assumed)", len(renames) - same)
     line("Streets that keep their name but not their 1927 numbers", same)

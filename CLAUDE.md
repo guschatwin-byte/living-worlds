@@ -51,7 +51,8 @@ plainly what is verified, what is your inference, and what you are unsure of.
 - `tools/helpers/` the small scripts for reading the directory and checking the placing (see its README).
   They have this workspace's folders written into them.
 - `tools/` the builders. `build_streets.py` and `place_premises.py` write the street network and
-  `positions.csv` from saved OpenStreetMap tiles; `court_mouths.py` lists the courts the network leaves out, so the directory can still use them as corners; `audit_pubs.py` re-reads the pub directory; `confirm.py` checks the
+  `positions.csv` from saved OpenStreetMap tiles; `court_mouths.py` lists the courts the network leaves out, so the directory can still use them as corners; `audit_pubs.py` re-reads the pub directory; `floors.py` gives every shop and eating place a floor by a rule of thumb and checks
+  it against the Goad readings in `goad_1888.csv` (`docs/floors.md`); `confirm.py` checks the
   pack against the street pages read so far (`docs/directory_reading.md` says how those are read). Downloaded
   material (map tiles, directory pages) stays outside the repo. Never commit it.
 - A door placed from memory must say so: do not grade a hand estimate as survey.

@@ -137,6 +137,12 @@ out += ["- [ ] A transcription entry can also carry the wrong postal district: t
         "east side of Trafalgar square and no hotel, so the pack now follows the page. When the hotel closed is not known here."]
 memory = sorted((p for p in prem if p.attrs.get("position_method", "").startswith("hand") and p.type != "gateway"),
                 key=lambda p: (p.type, p.name))
+_floors = list(csv.DictReader(open(PACK / "floors.csv"), delimiter="|")) if (PACK / "floors.csv").exists() else []
+_up = [r for r in _floors if r["floor"] == "upstairs"]
+_up_addr = {r["address"] for r in _up}
+_read = {r["address"] for r in _up if r["goad_1888"]}
+_room = {r["address"] for r in _up if r["goad_check"].startswith("room")}
+_noshop = {r["address"] for r in _up if "no shop" in r["goad_check"]}
 out += ["", "## Where things stand: doors still placed from memory", "",
         f"{len(memory)} premises could not be placed from the map. In the check of 1 December 2026 "
         "(`docs/position_check.md`) such doors were 16 to 162 metres out. Each needs its street read "
@@ -186,13 +192,18 @@ made_lines = [
     "Jermyn street SW1, which may be today's Babmaes Street and so inside the map).",
     "- [ ] Two streets of one name on today's map are told apart by distance: points more than 250 metres from the rest "
     "are another street, and a house number more than 120 metres from its street's line is not used. Chosen figures.",
-    "- [ ] Every place is a single door at street level; the engine has no floors. 91 addresses hold two or more of the "
-    "shops and eating places read from the directory. Gus raised this on 3 December; options are in docs/STATUS.md. "
-    "Goad's fire insurance plans: the 1888-89 sheets (Vols VIII and IX) were fetched from Wikimedia Commons on "
-    "3 December (54 pictures, outside the repo). King street was read from sheet 189 against the 1927 page "
-    "(docs/goad_trial.md): storeys for every building, a note on upstairs for nine of 34, no upstairs tenants named. "
-    "Nothing from them is in the pack. Not known: whether each building of 1888 stood in 1927. The 1923-57 set is at "
-    "The London Archives, LCC/VA/GOAD; not found online, and the year its sheets show for these streets is not known.",
+    f"- [ ] Floors are a rule of thumb (tools/floors.py, Gus's go-ahead of 3 December): {len(_up)} shops are upstairs, every other "
+    "place is at street level, all graded unverified. The directory almost never prints a floor. Which trades count as "
+    "'upstairs trades', which as shop fronts, and which upstairs trade keeps the shop front when only they share a "
+    "house, are my judgement. 'Upstairs' does not say which floor.",
+    f"- [ ] Goad's plan of 1888-89 has been read at {len(_read)} of the {len(_up_addr)} addresses with someone upstairs "
+    f"(docs/floors.md). {len(_room)} had room above the ground floor for everyone the rule puts there. {len(_noshop)} had no "
+    f"shop, eating house or pub at street level in 1888-89 ({'; '.join(sorted(_noshop))}): either the house was given a "
+    f"shop front later or the rule is wrong there. The other {len(_up_addr - _read)} are not read. Goad is 38 years "
+    "before 1927: a pass says the rule is possible, not that it is right. The 1923-57 set (The London Archives, "
+    "LCC/VA/GOAD) is not online.",
+    "- [ ] Old Compton street was renumbered between 1889 and 1927 (the Swiss hotel is no. 21 on Goad's sheet, no. 53 in "
+    "1927). Its two Goad readings are matched to 1927 numbers by counting houses from a corner: an inference.",
     "- [ ] Before a second district: the pack's folder (packs/wc2_1927) is written into eleven of the twelve tools, six "
     "helpers, the engine's default and the tests, and must become a setting. See docs/BUILD_LOG.md.",
     "- [ ] Five hotels are printed the way the page prints licensed houses but are not in the transcribed pub list, so "
