@@ -184,15 +184,33 @@ Things learnt that change how a street is recorded:
 - Tottenham court road is on PDF 553 col 4 (west side from Oxford street) to 554 col 3 (the east
   side ends there, at no. 268). Oxford street's north side starts PDF 426 col 5; its south side
   starts PDF 427 col 4, bottom.
+- Pages found in the small hours of 3 December (PDF): Rathbone place 469 cols 1-3; Percy street
+  442 cols 3-4 (Peter street, Soho, starts at the foot of col 5); Gresse street 254 col 4; Newman
+  street 405 cols 1-3 (only nos. 70-94 read); Panton street 433 cols 1-2; Soho street 518 col 3
+  (Soho square is in cols 1-2, unread); Ingestre place 300 cols 3-4; Haymarket 274 col 5 to 275
+  col 3; Red Lion street (Holborn) 472 cols 1-2, unread. Running heads: 431 PAL, 432 PAL-PAN,
+  433 PAN-PAR, 439 PEL-PEM, 440 PEM-PEN, 441 PEN, 442 PEN-PET, 466 QUE, 467 QUE-RAI, 468 RAI-RAN,
+  469 RAN-RAY, 470 RAY-RED, 471 RED, 472 RED-REG, 474 REGENT STREET, 517 SLO-SNO, 518 SOH-SOU,
+  519 SOU, 549 THR, 551 THU-TOO, 552 TOO-TOR, 553 TOT, 554 TOT-TOW, 272 HAR-HAT, 273 HAT-HAV,
+  274 HAV-HAY, 275 HAY-HEM, 299 HUR-IDO, 300 IDO-INV, 301 INV-ISL. (On some pages `heads2.py`
+  comes out blank; `tops.py` shows the head.)
+- **`runs_on_to` / `runs_on_from`** (metres) on a street record say how far the street runs past
+  the map's edge to its printed end, so an incomplete side can still be laid out (Percy street).
+- **A hotel printed like a licensed house** (sign in italics, then the keeper) but absent from the
+  transcribed pub list is recorded as `kind: hotel` with a note, and is not added as a pub: Swiss
+  hotel, Crown hotel, Horse Shoe hotel, Bedford Head hotel, Stone's hotel.
 - Pages found on the night of 2 December (PDF): New Oxford street 401 col 3 to 402 col 2; Museum
   street 392 cols 1-2; Great Russell street 246 col 5 to 247 col 3; Oxford street 426-429;
   running heads 389 MOR, 390 MOR-MOU, 391 MOU-MUR, 392 MUR-NAS, 393 NAV-NET, 394 NET-NEW,
   396-404 NEW, 424 ORC-ORS, 426 OVI-OXF, 428 OXFORD STREET, 430 PAD-PAL.
 
-Still to read inside the map, Soho and the west: Little Pulteney street, Peter street, Edward
-street, Broad street (Golden square) and Great Pulteney street as far as the edge, Archer street,
-Rupert court, Church street (Soho), Moor street, Manette street, Soho square, Soho street, Carlisle
-street, Sutton street, Ingestre place, Lexington street, Haymarket, Panton street, Oxendon street.
-North: Oxford street (east end), Tottenham Court road (south end), Kingsway, Coptic street,
-Bury street, Bloomsbury street, Little Russell street, Dyott street, Newman street, Rathbone
-place, Percy street, Gresse street. The WC2 list above still stands.
+Still to read inside the map, Soho and the west: Little Pulteney street, Peter street (PDF 442
+col 5), Edward street, Broad street (Golden square) and Great Pulteney street as far as the edge,
+Archer street, Rupert court, Church street (Soho), Moor street, Manette street, Soho square (PDF
+518), Carlisle street, Sutton street, Lexington street, Oxendon street, Whitcomb street again,
+Jermyn street (east end), Norris street, Orange street, Suffolk street. North: Kingsway (PDF
+322-323), Coptic street, Bury street, Bloomsbury street, Little Russell street, Dyott street,
+Stephen street, Hanway street, Red Lion street (PDF 472), Southampton row (south end), the rest
+of Newman street. Every pub in the pack has now been found on a page; these streets are owed for
+their shops, and for the 33 pubs of other districts still waiting at the edge. The WC2 list above
+still stands.

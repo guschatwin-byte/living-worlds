@@ -2244,6 +2244,120 @@
   - documented
   - po-directory-1927-streets
   - {licensee: Bernard Goodwin, occupier_printed: Goodwin Bernard, printed_page: 334, trade: tobacconist}
+- - Giovanni Ruocco, hairdresser
+  - small_shop
+  - 2 Gresse street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Giovanni Ruocco, occupier_printed: Ruocco Giovanni, printed_page: 337, trade: hairdresser}
+- - James Preston, greengrocer
+  - small_shop
+  - 2 Gresse street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: James Preston, occupier_printed: Preston James, printed_page: 337, trade: greengrocer}
+- - Pall Mall Restaurant
+  - dining_rooms
+  - 9 & 10 Haymarket
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 357, trade: restaurant}
+- - Noble & Co., jeweller
+  - small_shop
+  - 11 Haymarket
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Noble & Co., printed_page: 357, trade: jeweller}
+- - Burberrys Ltd
+  - small_shop
+  - 18 to 21 Haymarket
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 357, trade: outfitter}
+- - Bowter J. I. & Co., saddler
+  - small_shop
+  - 22 Haymarket
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Bowter J. I. & Co., printed_page: 357, trade: saddler}
+- - Greens Ltd
+  - small_shop
+  - 23 Haymarket
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 357, trade: wine merchant}
+- - Wallace Thomas F. & Co., wine merchant
+  - small_shop
+  - 23 Haymarket
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Wallace Thomas F. & Co., printed_page: 357, trade: wine merchant}
+- - Randall H. E. Lim.
+  - small_shop
+  - 24 Haymarket
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 357, trade: bootmaker}
+- - Straker W. Ltd
+  - small_shop
+  - 30 Haymarket
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 357, trade: stationer}
+- - Lilleywhite's Ltd
+  - small_shop
+  - 31 Haymarket
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 357, trade: wireless supplies}
+- - Neil & Craig (Misses), tea rooms
+  - dining_rooms
+  - 33 Haymarket
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Neil & Craig (Misses), printed_page: 357, trade: tea rooms}
+- - Heppell's Ltd
+  - small_shop
+  - 35 Haymarket
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 357, trade: chemist}
+- - Dixon's Ernest Ltd
+  - small_shop
+  - 39 Haymarket
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 357, trade: confectioner}
+- - Jackson (C. F.) & Guttridge (J.), wine merchant
+  - small_shop
+  - 56 Haymarket
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Jackson (C. F.) & Guttridge (J.), printed_page: 357, trade: wine merchant}
+- - Prichard & Constance Ltd
+  - small_shop
+  - 57 Haymarket
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 357, trade: chemist}
+- - D. Gordon, hairdresser
+  - small_shop
+  - 58 Haymarket
+  - documented
+  - po-directory-1927-streets
+  - {licensee: D. Gordon, occupier_printed: Gordon D., printed_page: 357, trade: hairdresser}
+- - Raikes Mrs., tea rooms
+  - dining_rooms
+  - 58 Haymarket
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Raikes Mrs., printed_page: 357, trade: tea rooms}
+- - John Richards, hairdresser
+  - small_shop
+  - 59 Haymarket
+  - documented
+  - po-directory-1927-streets
+  - {licensee: John Richards, occupier_printed: Richards Jn., printed_page: 357, trade: hairdresser}
 - - Lockwood & Bradley, tailor
   - small_shop
   - 5 High Holborn
@@ -3006,6 +3120,24 @@
   - documented
   - po-directory-1927-streets
   - {licensee: Alfred Charlwood, occupier_printed: Charlwood Alfred, printed_page: 379, trade: coffee rooms}
+- - Tobias Blanker, chandlers shop
+  - small_shop
+  - 12 Ingestre place
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Tobias Blanker, occupier_printed: Blanker Tobias, printed_page: 383, trade: chandlers shop}
+- - Marks Bloom, tailor
+  - small_shop
+  - 13 Ingestre place
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Marks Bloom, occupier_printed: Bloom Marks, printed_page: 383, trade: tailor}
+- - Barnett Salkand, hairdresser
+  - small_shop
+  - 14 Ingestre place
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Barnett Salkand, occupier_printed: Salkand Barnett, printed_page: 383, trade: hairdresser}
 - - Edward Isaacs, banana merchant
   - small_shop
   - 7 James street
@@ -5034,6 +5166,150 @@
   - documented
   - po-directory-1927-streets
   - {printed_page: 509, trade: hatter}
+- - Candido Garzena, restaurant
+  - dining_rooms
+  - 3 Panton street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Candido Garzena, occupier_printed: Garzena Candido, printed_page: 515, trade: restaurant}
+- - George Turner, confectioner
+  - small_shop
+  - 4 Panton street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: George Turner, occupier_printed: Turner George, printed_page: 515, trade: confectioner}
+- - Miss Maude W. Camwell, tea rooms
+  - dining_rooms
+  - 4 Panton street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Miss Maude W. Camwell, occupier_printed: Camwell Miss Maude W., printed_page: 515, trade: tea rooms}
+- - Prouse J. & Sons Ltd
+  - small_shop
+  - 6 Panton street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 515, trade: bootmaker}
+- - Nathan L. & H. Ltd
+  - small_shop
+  - 12 Panton street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 515, trade: costumier}
+- - L. Bucchioni, confectioner
+  - small_shop
+  - 13A Panton street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: L. Bucchioni, occupier_printed: Bucchioni L., printed_page: 515, trade: confectioner}
+- - Wildman Philip & Son, tailor
+  - small_shop
+  - 13A Panton street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Wildman Philip & Son, printed_page: 515, trade: tailor}
+- - Saccone & Speed Ltd
+  - small_shop
+  - 14 Panton street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 515, trade: wine merchant}
+- - Paul Grosjean, hairdresser
+  - small_shop
+  - 26 Panton street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Paul Grosjean, occupier_printed: Grosjean Paul, printed_page: 515, trade: hairdresser}
+- - Drew & Sons, tailor
+  - small_shop
+  - 27 Panton street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Drew & Sons, printed_page: 515, trade: tailor}
+- - Horace Wiseman Nicholls, tailor
+  - small_shop
+  - 29 Panton street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Horace Wiseman Nicholls, occupier_printed: Nicholls Horace Wiseman, printed_page: 515, trade: tailor}
+- - Andrea Vinciguerra, confectioner
+  - small_shop
+  - 30 Panton street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Andrea Vinciguerra, occupier_printed: Vinciguerra Andrea, printed_page: 515, trade: confectioner}
+- - Halford A. D. C. & Co., wine merchant
+  - small_shop
+  - 31 Panton street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Halford A. D. C. & Co., printed_page: 515, trade: wine merchant}
+- - Wishart & Co. Ltd
+  - small_shop
+  - 35 Panton street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 515, trade: tobacconist}
+- - Comedy Restaurant
+  - dining_rooms
+  - 38 Panton street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 515, trade: restaurant}
+- - T. M. Lewin, shirtmaker
+  - small_shop
+  - 39 Panton street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: T. M. Lewin, occupier_printed: Lewin T. M., printed_page: 515, trade: shirtmaker}
+- - Gore W. H. & Co., outfitter
+  - small_shop
+  - 40 Panton street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Gore W. H. & Co., printed_page: 515, trade: outfitter}
+- - Rudolph Stulik, restaurant
+  - dining_rooms
+  - 1 Percy street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Rudolph Stulik, occupier_printed: Stulik Rudolph, printed_page: 525, trade: restaurant}
+- - Benjamin Lucraft, musical instrument maker
+  - small_shop
+  - 5 Percy street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Benjamin Lucraft, occupier_printed: Lucraft Benj., printed_page: 525, trade: musical instrument maker}
+- - Charles Imhof, watchmaker
+  - small_shop
+  - 28 Percy street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Charles Imhof, occupier_printed: Imhof Chas., printed_page: 525, trade: watchmaker}
+- - Burnett & Leslie Ltd
+  - small_shop
+  - 29 Percy street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 525, trade: tailor}
+- - Wine Growers (1922) Ltd
+  - small_shop
+  - 29 Percy street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 525, trade: wine merchant}
+- - Harry Ansell, antique dealer
+  - small_shop
+  - 33 Percy street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Harry Ansell, occupier_printed: Ansell Harry, printed_page: 525, trade: antique dealer}
+- - Albert Sevi, restaurant
+  - dining_rooms
+  - 36 Percy street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Albert Sevi, occupier_printed: Sevi Albert, printed_page: 525, trade: restaurant}
 - - John Mansell Pockett, dining rooms
   - dining_rooms
   - 2 & 3 Portugal street
@@ -5052,6 +5328,108 @@
   - documented
   - po-directory-1927-streets
   - {licensee: Miss Gladys Jones, occupier_printed: Jones Miss Gladys, printed_page: 535, trade: tea rooms}
+- - Barnes & Mullins, musical instrument maker
+  - small_shop
+  - 3 Rathbone place
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Barnes & Mullins, printed_page: 552, trade: musical instrument maker}
+- - Augustus Poli, restaurant
+  - dining_rooms
+  - 5 Rathbone place
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Augustus Poli, occupier_printed: Poli Augustus, printed_page: 552, trade: restaurant}
+- - Radio Stocks
+  - small_shop
+  - 14 Rathbone place
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 552, trade: wireless supplies}
+- - Stefano Schia, confectioner
+  - small_shop
+  - 20 Rathbone place
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Stefano Schia, occupier_printed: Schia Stefano, printed_page: 552, trade: confectioner}
+- - Ludwig Lauser, baker
+  - small_shop
+  - 22 Rathbone place
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Ludwig Lauser, occupier_printed: Lauser Ludwig, printed_page: 552, trade: baker}
+- - Maximillian Mertens, tailor
+  - small_shop
+  - 22 Rathbone place
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Maximillian Mertens, occupier_printed: Mertens Maximillian, printed_page: 552, trade: tailor}
+- - Mrs Mary Hinton, dairy
+  - small_shop
+  - 23 Rathbone place
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Mrs Mary Hinton, occupier_printed: Hinton Mrs. Mary, printed_page: 552, trade: dairy}
+- - Fern L. & Co., coffee merchant
+  - small_shop
+  - 27 Rathbone place
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Fern L. & Co., printed_page: 552, trade: coffee merchant}
+- - Mrs Bertha Stein, tobacconist
+  - small_shop
+  - 29 Rathbone place
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Mrs Bertha Stein, occupier_printed: Stein Mrs. Bertha, printed_page: 552, trade: tobacconist}
+- - Samuel Fred. Wood, boot repairer
+  - small_shop
+  - 29 Rathbone place
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Samuel Fred. Wood, occupier_printed: Wood Samuel Fred., printed_page: 552, trade: boot repairer}
+- - Thomas Wing, dining rooms
+  - dining_rooms
+  - 31 Rathbone place
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Thomas Wing, occupier_printed: Wing Thomas, printed_page: 552, trade: dining rooms}
+- - Beare & Son, musical instrument maker
+  - small_shop
+  - 32 Rathbone place
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Beare & Son, printed_page: 552, trade: musical instrument maker}
+- - Vincent
+  - small_shop
+  - 32 Rathbone place
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 552, trade: furrier}
+- - Erich Hersberg, tailor
+  - small_shop
+  - 41 Rathbone place
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Erich Hersberg, occupier_printed: Hersberg Erich, printed_page: 552, trade: tailor}
+- - Sevetrino Parmigiani, provision dealer
+  - small_shop
+  - 48 Rathbone place
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Sevetrino Parmigiani, occupier_printed: Parmigiani Sevetrino, printed_page: 552, trade: provision dealer}
+- - Edwin Evans, shirtmaker
+  - small_shop
+  - 50 Rathbone place
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Edwin Evans, occupier_printed: Evans Edwin, printed_page: 552, trade: shirtmaker}
+- - Egidio Corradini, refreshment rooms
+  - dining_rooms
+  - 57 Rathbone place
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Egidio Corradini, occupier_printed: Corradini Egidio, printed_page: 552, trade: refreshment rooms}
 - - Joe Fresco, fruit salesman
   - small_shop
   - 25 Rose street
@@ -5172,6 +5550,72 @@
   - documented
   - po-directory-1927-streets
   - {licensee: George Alfred Link, occupier_printed: Link Geo. Alfred, printed_page: 571, trade: fruit salesman}
+- - Louis Shor, furrier
+  - small_shop
+  - 2 Soho street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Louis Shor, occupier_printed: Shor Louis, printed_page: 601, trade: furrier}
+- - Benjamin Barnato, chemist
+  - small_shop
+  - 3 Soho street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Benjamin Barnato, occupier_printed: Barnato Benjamin, printed_page: 601, trade: chemist}
+- - Percy Cohen, tobacconist
+  - small_shop
+  - 4 Soho street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Percy Cohen, occupier_printed: Cohen Percy, printed_page: 601, trade: tobacconist}
+- - Primo O. Conti, confectioner
+  - small_shop
+  - 4 Soho street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Primo O. Conti, occupier_printed: Conti Primo O., printed_page: 601, trade: confectioner}
+- - Luigi Bassi, restaurant
+  - dining_rooms
+  - 5 Soho street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Luigi Bassi, occupier_printed: Bassi Luigi, printed_page: 601, trade: restaurant}
+- - Carl Hirschman, tailor
+  - small_shop
+  - 6 Soho street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Carl Hirschman, occupier_printed: Hirschman Carl, printed_page: 601, trade: tailor}
+- - Owen Williams, fruiterer
+  - small_shop
+  - 6 Soho street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Owen Williams, occupier_printed: Williams Owen, printed_page: 601, trade: fruiterer}
+- - Luigi Trompetto, wine merchant
+  - small_shop
+  - 7 Soho street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Luigi Trompetto, occupier_printed: Trompetto Luigi, printed_page: 601, trade: wine merchant}
+- - John Reek, hairdresser
+  - small_shop
+  - 12 Soho street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: John Reek, occupier_printed: Reek John, printed_page: 601, trade: hairdresser}
+- - Abel Abler, restaurant
+  - dining_rooms
+  - 13 Soho street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Abel Abler, occupier_printed: Abler Abel, printed_page: 601, trade: restaurant}
+- - Maurice Comola, restaurant
+  - dining_rooms
+  - 14 Soho street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Maurice Comola, occupier_printed: Comola Maurice, printed_page: 601, trade: restaurant}
 - - Southampton Restaurant
   - dining_rooms
   - 21 Southampton buildings

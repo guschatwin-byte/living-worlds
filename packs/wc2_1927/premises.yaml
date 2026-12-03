@@ -17,6 +17,8 @@
 - [Hotel Metropole, hotel, "Northumberland Avenue", documented, po-directory-1927-streets, {note: "Read on the west side of Northumberland avenue in the 1927 directory (p.494) at high zoom, printed 'Métropole Hôtel', between Great Scotland yard and Whitehall place. Not in the pack before 2 December."}]
 - [First Avenue Hotel, hotel, "High Holborn", documented, po-directory-1927-streets, {note: "Read on the north side of High Holborn in the 1927 directory (p.370) at high zoom, printed 'First Avenue Hotel' without a number between no. 42 and no. 47, between Warwick court and Brownlow street. Not in the pack before the night of 2 December."}]
 - [Holborn Empire Music Hall, theatre, "High Holborn", documented, po-directory-1927-streets, {note: "Read on the south side of High Holborn in the 1927 directory (p.371) at high zoom, printed '242 & 243 Holborn Empire Music Hall' (and London Theatres of Varieties Ltd at the same numbers), the first house east of Little Turnstile. Not in the pack before the night of 2 December."}]
+- [Haymarket Theatre, theatre, "Haymarket", documented, po-directory-1927-streets, {note: "Read on the east side of Haymarket in the 1927 directory (p.358) at high zoom, printed 'Haymarket Theatre' between no. 7 and no. 8. Not in the pack before 3 December."}]
+- [Capitol Cinema Theatre, theatre, "Haymarket", documented, po-directory-1927-streets, {note: "A cinema. Read on the west side of Haymarket in the 1927 directory (p.358) at high zoom, printed 'Capitol Cinema Theatre' between Jermyn street and St. James's market. Not in the pack before 3 December."}]
 
 # ---- restaurants and the Corner Houses
 - [Simpson's-in-the-Strand, restaurant, "100 Strand", unverified, general-knowledge]
@@ -62,7 +64,7 @@
 - [London Pavilion, theatre, "Piccadilly Circus", unverified, general-knowledge]
 - [Criterion Theatre, theatre, "Piccadilly Circus", unverified, general-knowledge]
 - [Prince of Wales Theatre, theatre, "Coventry Street", unverified, general-knowledge]
-- [Comedy Theatre, theatre, "Panton Street", unverified, general-knowledge]
+- [Comedy Theatre, theatre, "Panton Street", documented, po-directory-1927-streets]
 - [Playhouse Theatre, theatre, "Northumberland Avenue", documented, po-directory-1927-streets]
 - [Little Theatre, theatre, "John Street, Adelphi", unverified, general-knowledge]
 
@@ -89,7 +91,7 @@
 - [Leicester Square Underground Station, tube_station, "Cranbourn Street", documented, po-directory-1927-streets]
 - [Aldwych Underground Station, tube_station, "Strand", unverified, general-knowledge]
 - [Holborn Underground Station, tube_station, "Kingsway", documented, po-directory-1927-streets]
-- [Piccadilly Circus Underground Station, tube_station, "Piccadilly Circus", unverified, general-knowledge]
+- [Piccadilly Circus Underground Station, tube_station, "Piccadilly Circus", documented, po-directory-1927-streets]
 - [Tottenham Court Road Underground Station, tube_station, "Oxford Street", documented, po-directory-1927-streets]
 
 # ---- offices, press, shops, galleries

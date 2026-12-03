@@ -2908,3 +2908,207 @@
     - {number: "268A", kind: tobacconist, name: Lesdon, checked: "zoomed"}
     - {number: "268", kind: theatre, name: Court Playhouse, note: "Haase & Silverman, proprietors", checked: "zoomed"}
     - {number: "268", kind: bootmaker, name: Court Shoe Co, checked: "zoomed"}
+- street: Rathbone place
+  printed_page: 552
+  from: Oxford street
+  to: Percy street
+  note: "printed as Rathbone pl. W.1, from 54 Oxford st. to Percy st.: in the north-west corner of the map. Numbered consecutively: the east side runs north from Oxford street, 2 to 28, and the west side comes back south, 29 to 57. The page prints no cross street on the west side. Read at high zoom; makers, agents and the many tenants of no. 36 were read but mostly not written down"
+  sides:
+    - side: east
+      starts_at: from
+      runs: ["2-6", ">Blackhorse yard", "7-22", ">Gresse street", "23-25", ">Percy mews", "26-28", ">Percy street"]
+    - side: west
+      starts_at: to
+      runs: ["29-57"]
+  premises:
+    - {number: "3", kind: musical_instrument_maker, occupier: "Barnes & Mullins", checked: "zoomed"}
+    - {number: "5", kind: restaurant, occupier: "Poli Augustus", checked: "zoomed"}
+    - {number: "6", kind: pub, name: Black Horse, occupier: "Fdk. & Mrs. Ida Kagi", checked: "zoomed"}
+    - {number: "14", kind: wireless_supplies, name: Radio Stocks, checked: "zoomed"}
+    - {number: "20", kind: confectioner, occupier: "Schia Stefano", checked: "zoomed"}
+    - {number: "22", kind: tailor, occupier: "Mertens Maximillian", checked: "zoomed"}
+    - {number: "22", kind: baker, occupier: "Lauser Ludwig", note: "surname reads Lauser or Lanner", checked: "zoomed"}
+    - {number: "23", kind: dairy, occupier: "Hinton Mrs. Mary", checked: "zoomed"}
+    - {number: "25", kind: pub, name: Wheatsheaf, occupier: "Joseph L. Taylor", checked: "zoomed"}
+    - {number: "27", kind: coffee_merchant, occupier: "Fern L. & Co.", checked: "zoomed"}
+    - {number: "29", kind: tobacconist, occupier: "Stein Mrs. Bertha", checked: "zoomed"}
+    - {number: "29", kind: boot_repairer, occupier: "Wood Samuel Fred.", checked: "zoomed"}
+    - {number: "31", kind: dining_rooms, occupier: "Wing Thomas", checked: "zoomed"}
+    - {number: "32", kind: musical_instrument_maker, occupier: "Beare & Son", checked: "zoomed"}
+    - {number: "32", kind: furrier, name: Vincent, note: "manufacturing furrier", checked: "zoomed"}
+    - {number: "37 to 40", kind: artists_colourman, name: "Winsor & Newton Limited", note: "printed '37, 38, 39 & 40', artists' colormen", checked: "zoomed"}
+    - {number: "41", kind: tailor, occupier: "Hersberg Erich", checked: "zoomed"}
+    - {number: "46", kind: office, name: "Post, Money Order, Telegraph & Telephone Call Office", checked: "zoomed"}
+    - {number: "48", kind: provision_dealer, occupier: "Parmigiani Sevetrino", note: "foreign provision dealer", checked: "zoomed"}
+    - {number: "50", kind: shirtmaker, occupier: "Evans Edwin", checked: "zoomed"}
+    - {number: "57", kind: refreshment_rooms, occupier: "Corradini Egidio", checked: "zoomed"}
+- street: Percy street
+  printed_page: 525
+  from: Rathbone place
+  to: Tottenham court road
+  runs_on_to: 50
+  note: "printed as Percy st. W.1, from Rathbone place & Charlotte street to 258 Tottenham court road: it runs along the map's north edge and its Tottenham court road end may lie just past it, so both sides are marked incomplete. Numbered consecutively: the south side runs east from Rathbone place, 1 to 19, and the north side comes back west, 21 to 38, with the Marquis of Granby the one house past Charlotte street. The north side is written from the Rathbone place end, the reverse of the printed order. Today's map has 115 m of the street inside the map and about 50 m more to Tottenham court road (measured from the map's edge to the road's building line); the houses are laid out over the whole length and those that fall past the edge are left out. Read at high zoom; makers and agents were read but mostly not written down"
+  sides:
+    - side: south
+      starts_at: from
+      complete: false
+      runs: ["1-19", ">Tottenham court road"]
+    - side: north
+      starts_at: from
+      complete: false
+      runs: ["38-38", ">Charlotte street", "37-21", ">Tottenham court road"]
+  premises:
+    - {number: "1", kind: restaurant, occupier: "Stulik Rudolph", checked: "zoomed"}
+    - {number: "5", kind: musical_instrument_maker, occupier: "Lucraft Benj.", note: "pianoforte maker", checked: "zoomed"}
+    - {number: "12", kind: club, name: New Albert Club, checked: "zoomed"}
+    - {number: "19", kind: costumier, occupier: "Gilbert Bertram", checked: "zoomed"}
+    - {number: "21", kind: restaurant, occupier: "Matteoda & Ferraris", checked: "zoomed"}
+    - {number: "22", kind: restaurant, occupier: "Donetti Prospero", checked: "zoomed"}
+    - {number: "25 & 26", kind: hotel, name: Central Hotel, checked: "zoomed"}
+    - {number: "28", kind: watchmaker, occupier: "Imhof Chas.", checked: "zoomed"}
+    - {number: "29", kind: tailor, name: "Burnett & Leslie Ltd", checked: "zoomed"}
+    - {number: "29", kind: wine_merchant, name: "Wine Growers (1922) Ltd", checked: "zoomed"}
+    - {number: "33", kind: antique_dealer, occupier: "Ansell Harry", checked: "zoomed"}
+    - {number: "36", kind: restaurant, occupier: "Sevi Albert", checked: "zoomed"}
+    - {number: "38", kind: pub, name: Marquis of Granby, occupier: "Alfd. Abrahams", checked: "zoomed"}
+- street: Gresse street
+  printed_page: 337
+  from: Rathbone place
+  to: Stephen street
+  note: "printed as Gresse st. W.1, from 22 Rathbone place, as one list with no sides: in the north-west corner of the map. Read at high zoom; the printers and makers in Henry Buildings and Percy Buildings were read but not written down. The Bricklayers' Arms is printed between Stephen street and Stephen's mews"
+  sides:
+    - side: unstated
+      starts_at: from
+      runs: ["2-9", ">Gresse mews", "@Henry Buildings", ">Stephen street", "31-31", ">Stephen's mews"]
+  premises:
+    - {number: "2", kind: hairdresser, occupier: "Ruocco Giovanni", checked: "zoomed"}
+    - {number: "2", kind: greengrocer, occupier: "Preston James", checked: "zoomed"}
+    - {after: "9", kind: office, name: Henry Buildings, checked: "zoomed"}
+    - {number: "31", kind: pub, name: "Bricklayers' Arms", pack_name: Bricklayers Arms, occupier: "Frederick Francis Hoatson", checked: "zoomed"}
+- street: Newman street
+  printed_page: 488
+  from: Oxford street
+  to: Goodge street
+  note: "printed as Newman street, W.1, from 90 Oxford street to 61 Goodge street: only its south end is inside the map. Numbered consecutively, up the east side and back down the west. Only the end of the west side was read at high zoom, nos. 70 to 94, to find the public house: the Blue Posts is the first house south of Eastcastle street. The rest of the street (makers, showrooms, gown manufacturers) was seen at low zoom and is not written down. The west side is written from the Oxford street end, the reverse of the printed order, and marked incomplete"
+  sides:
+    - side: west
+      starts_at: from
+      complete: false
+      runs: ["94-84", "81-81", ">Eastcastle street", "76-70"]
+  premises:
+    - {number: "81", kind: pub, name: Blue Posts, occupier: "Lewis Canter", checked: "zoomed"}
+    - {number: "72", kind: bookseller, occupier: "Baker Thomas", checked: "zoomed"}
+- street: Panton street
+  printed_page: 515
+  from: Haymarket
+  to: Leicester square
+  note: "printed as Panton street, S.W.1, from 24 Haymarket to 43 Leicester square, pp.515 and 516: in the south-west of the map. Numbered consecutively: the south side runs east from Haymarket, 2 to 23, and the north side comes back west from Leicester square, 26 to 40. Read at high zoom; offices, agents and the tenants of Broadmead House were read but mostly not written down. Stone's hotel is printed like a licensed house but is not in the transcribed pub list"
+  sides:
+    - side: south
+      starts_at: from
+      runs: ["2-6", "@Comedy Theatre", ">Oxendon street", "11-18", ">Whitcomb street", "19-23"]
+    - side: north
+      starts_at: to
+      runs: ["26-30", ">Whitcomb street", "31-35", ">Oxendon street", "36-40", ">Haymarket"]
+  premises:
+    - {number: "3", kind: restaurant, occupier: "Garzena Candido", checked: "zoomed"}
+    - {number: "4", kind: confectioner, occupier: "Turner George", checked: "zoomed"}
+    - {number: "4", kind: tea_rooms, occupier: "Camwell Miss Maude W.", checked: "zoomed"}
+    - {number: "6", kind: bootmaker, name: "Prouse J. & Sons Ltd", checked: "zoomed"}
+    - {after: "6", kind: theatre, name: Comedy Theatre, side: south, checked: "zoomed"}
+    - {number: "12", kind: costumier, name: "Nathan L. & H. Ltd", checked: "zoomed"}
+    - {number: "13A", kind: confectioner, occupier: "Bucchioni L.", checked: "zoomed"}
+    - {number: "13A", kind: tailor, occupier: "Wildman Philip & Son", checked: "zoomed"}
+    - {number: "14", kind: wine_merchant, name: "Saccone & Speed Ltd", checked: "zoomed"}
+    - {number: "26", kind: hairdresser, occupier: "Grosjean Paul", checked: "zoomed"}
+    - {number: "27", kind: tailor, occupier: "Drew & Sons", checked: "zoomed"}
+    - {number: "28", kind: hotel, name: Crowland House Hotel, checked: "zoomed"}
+    - {number: "29", kind: tailor, occupier: "Nicholls Horace Wiseman", checked: "zoomed"}
+    - {number: "30", kind: confectioner, occupier: "Vinciguerra Andrea", checked: "zoomed"}
+    - {number: "31", kind: wine_merchant, occupier: "Halford A. D. C. & Co.", checked: "zoomed"}
+    - {number: "32 to 34", kind: hotel, name: "Stone's hotel", occupier: "Clarke, Baker & Co", note: "printed '32, 33 & 34 Stone's hotel, Clarke, Baker & Co' in the form the page uses for licensed houses, but not in the transcribed pub list; recorded as a hotel and not added as a pub until that is settled", checked: "zoomed"}
+    - {number: "35", kind: tobacconist, name: "Wishart & Co. Ltd", checked: "zoomed"}
+    - {number: "36", kind: pub, name: Union Arms, occupier: "Patrick & McGregor Ltd", checked: "zoomed"}
+    - {number: "38", kind: restaurant, name: Comedy Restaurant, checked: "zoomed"}
+    - {number: "39", kind: shirtmaker, occupier: "Lewin T. M.", note: "shirt tailor", checked: "zoomed"}
+    - {number: "40", kind: outfitter, occupier: "Gore W. H. & Co.", note: "tropical outfitters", checked: "zoomed"}
+- street: Soho street
+  printed_page: 601
+  from: Oxford street
+  to: Soho square
+  note: "printed as Soho street, W.1, from 59 Oxford street to 11 Soho square, as one list with no sides: a street some sixty metres long. Numbered 2 to 14, most likely up one side and back down the other, but the page does not say, so every door is placed along the middle of the street in the order printed. Read at high zoom"
+  sides:
+    - side: unstated
+      starts_at: from
+      runs: ["2-14"]
+  premises:
+    - {number: "2", kind: furrier, occupier: "Shor Louis", note: "manufacturing furrier", checked: "zoomed"}
+    - {number: "3", kind: chemist, occupier: "Barnato Benjamin", note: "printed 'drug store'", checked: "zoomed"}
+    - {number: "4", kind: tobacconist, occupier: "Cohen Percy", checked: "zoomed"}
+    - {number: "4", kind: confectioner, occupier: "Conti Primo O.", checked: "zoomed"}
+    - {number: "5", kind: restaurant, occupier: "Bassi Luigi", checked: "zoomed"}
+    - {number: "6", kind: fruiterer, occupier: "Williams Owen", checked: "zoomed"}
+    - {number: "6", kind: tailor, occupier: "Hirschman Carl", note: "ladies' tailor", checked: "zoomed"}
+    - {number: "7", kind: wine_merchant, occupier: "Trompetto Luigi", checked: "zoomed"}
+    - {number: "9 & 10", kind: pub, name: Coronet, occupier: "Patrick & McGregor Ltd", checked: "zoomed"}
+    - {number: "12", kind: hairdresser, occupier: "Reek John", checked: "zoomed"}
+    - {number: "13", kind: restaurant, occupier: "Abler Abel", checked: "zoomed"}
+    - {number: "14", kind: restaurant, occupier: "Comola Maurice", checked: "zoomed"}
+- street: Ingestre place
+  printed_page: 383
+  from: Broad street, Golden square
+  note: "printed as Ingestre place, W.1, from 50 Broad street, Golden square, as one list with no sides, the numbers falling from 16 at the Broad street end: just inside the map's west edge. Read at high zoom. The Lion Tap is the first house printed, so it stood at the Broad street end. With no sides printed, every door is placed along the middle of the street in the order printed"
+  sides:
+    - side: unstated
+      starts_at: from
+      runs: ["16-12", ">Silver place", "8-6", "@Ingestre buildings"]
+  premises:
+    - {number: "16", kind: pub, name: Lion Tap, occupier: "John & Miss Elizabeth Worster", checked: "zoomed"}
+    - {number: "14", kind: hairdresser, occupier: "Salkand Barnett", checked: "zoomed"}
+    - {number: "13", kind: tailor, occupier: "Bloom Marks", checked: "zoomed"}
+    - {number: "12", kind: chandlers_shop, occupier: "Blanker Tobias", checked: "zoomed"}
+- street: Haymarket
+  printed_page: 357
+  from: Pall mall
+  to: Coventry street
+  note: "printed as Haymarket, S.W.1, from 1 Pall mall to 21 Coventry st., pp.357 and 358: in the south-west of the map. Numbered consecutively: the east side runs north from Pall mall, 3 to 35, and the west side comes back south from Piccadilly, 39 to 71, ending at Charles street with His Majesty's Theatre and the Carlton Hotel. Read at high zoom, except the first five houses (their numbers), Fribourg & Treyer, and the last two buildings, which were seen at low zoom only. Offices, agents, building societies and the tenants of Panton House, Coventry House and Albion Chambers were read but mostly not written down"
+  sides:
+    - side: east
+      starts_at: from
+      runs: ["3-7", "@Haymarket Theatre", "8-11", "@Dewar house", ">Orange street", "18-24", ">Panton street", "25-28", ">Arundel place", "@Embassy House", "30-35", ">Coventry street"]
+    - side: west
+      starts_at: to
+      runs: ["39-39", "@London Electric Rly (Piccadilly circus station)", "45-45", ">Jermyn street", "@Capitol Cinema Theatre", ">St. James's market", "53-56", ">Norris street", "57-71", ">Charles street", "@His Majesty's Theatre", "@Carlton Hotel"]
+  premises:
+    - {number: "3", kind: tailor, name: "Humphreys & Crook Ltd", checked: "zoomed; number at low zoom"}
+    - {number: "4", kind: cutler, occupier: "Hill Edwin & Son", checked: "zoomed; number at low zoom"}
+    - {after: "7", kind: theatre, name: Haymarket Theatre, side: east, checked: "zoomed"}
+    - {number: "9 & 10", kind: restaurant, name: Pall Mall Restaurant, checked: "zoomed"}
+    - {number: "11", kind: jeweller, occupier: "Noble & Co.", checked: "zoomed"}
+    - {after: "11", kind: office, name: Dewar house, side: east, note: "Dewar John & Sons Ltd. whisky distillers", checked: "zoomed"}
+    - {number: "18 to 21", kind: outfitter, name: Burberrys Ltd, note: "weatherproofers", checked: "zoomed"}
+    - {number: "22", kind: saddler, occupier: "Bowter J. I. & Co.", checked: "zoomed"}
+    - {number: "23", kind: wine_merchant, name: Greens Ltd, checked: "zoomed"}
+    - {number: "23", kind: wine_merchant, occupier: "Wallace Thomas F. & Co.", checked: "zoomed"}
+    - {number: "24", kind: bootmaker, name: "Randall H. E. Lim.", checked: "zoomed"}
+    - {number: "25", kind: office, name: Panton House, note: "among its tenants Garrard & Co. Ltd, goldsmiths & jewellers to the Crown", checked: "zoomed"}
+    - {number: "26", kind: bank, name: Westminster Bank Ltd, checked: "zoomed"}
+    - {number: "27", kind: bank, name: Midland Bank Ltd, checked: "zoomed"}
+    - {number: "28", kind: stores, name: "Haymarket Stores, Civil Service Co-operative Society Limited", checked: "zoomed"}
+    - {after: "28", kind: office, name: Embassy House, side: east, checked: "zoomed"}
+    - {number: "30", kind: stationer, name: "Straker W. Ltd", checked: "zoomed"}
+    - {number: "31", kind: wireless_supplies, name: "Lilleywhite's Ltd", checked: "zoomed"}
+    - {number: "33", kind: tea_rooms, occupier: "Neil & Craig (Misses)", checked: "zoomed"}
+    - {number: "33 & 34", kind: tobacconist, name: "Fribourg & Treyer", checked: "low zoom"}
+    - {number: "35", kind: chemist, name: "Heppell's Ltd", checked: "zoomed"}
+    - {number: "39", kind: confectioner, name: "Dixon's Ernest Ltd", checked: "zoomed"}
+    - {after: "39", kind: tube_station, name: "London Electric Rly (Piccadilly circus station)", pack_name: Piccadilly Circus Underground Station, side: west, checked: "zoomed"}
+    - {number: "45", kind: pub, name: "Rayners'", pack_name: Rayners, occupier: "Patrick & McGregor Ltd", checked: "zoomed"}
+    - {after: "45", kind: cinema, name: Capitol Cinema Theatre, side: west, checked: "zoomed"}
+    - {number: "56", kind: wine_merchant, occupier: "Jackson (C. F.) & Guttridge (J.)", checked: "zoomed"}
+    - {number: "57", kind: chemist, name: "Prichard & Constance Ltd", note: "pharmaceutical chemists", checked: "zoomed"}
+    - {number: "58", kind: hairdresser, occupier: "Gordon D.", checked: "zoomed"}
+    - {number: "58", kind: tea_rooms, occupier: "Raikes Mrs.", checked: "zoomed"}
+    - {number: "59", kind: hairdresser, occupier: "Richards Jn.", checked: "zoomed"}
+    - {after: "71", kind: theatre, name: "His Majesty's Theatre", side: west, checked: "low zoom"}
+    - {after: "71", kind: hotel, name: Carlton Hotel, side: west, checked: "low zoom"}

@@ -135,7 +135,8 @@ def test_people_are_complete_and_real_ones_are_marked(built):
                          "Walter Lewis Carter": "31 Newton Street, High Holborn WC2",
                          "H Frost": "3 Duncannon street, Strand WC2",
                          "Mrs Madeline Yeomans": "83 Chancery Lane WC2",
-                         "Mrs Sara Elizabeth Pheasant": "12 & 13 Duke Street, Adelphi WC2"}
+                         "Mrs Sara Elizabeth Pheasant": "12 & 13 Duke Street, Adelphi WC2",
+                         "John Worster": "16 Ingestre place, Golden square W1"}
     assert len({a.name.lower() for a in real}) == len(real)       # one real person, one house
     assert sum(1 for a in real if a.name.endswith("Hislop")) == 1  # named at three houses, kept as one man
     knight = next(a for a in real if a.name == "William Cecil Knight")

@@ -178,6 +178,14 @@ made_lines = [
     "on west over what was Broad street. Chambers and upstairs offices were read there but not written down.",
     "- [ ] Two placing rules rest on a chosen figure: a block on today's map five numbers wide or more gives way to the "
     "printed page, and a same-named pub more than 150 metres from where the number puts ours is another house.",
+    "- [ ] Five hotels are printed the way the page prints licensed houses but are not in the transcribed pub list, so "
+    "none is counted as a pub: Swiss hotel (53 Old Compton street), Crown hotel (51 New Oxford street), Horse Shoe hotel "
+    "(264 to 267 Tottenham Court road), Bedford Head hotel (235 & 236 Tottenham Court road), Stone's hotel (32 to 34 "
+    "Panton street). Whether each held a licence in 1927 wants a source.",
+    "- [ ] Percy street is laid out as running 50 metres past the map's north edge to Tottenham Court road; the 50 metres "
+    "was measured on today's map.",
+    "- [ ] Soho street, Ingestre place and Gresse street are printed without sides, so their doors are placed along the "
+    "middle of the street in the printed order.",
     "- [ ] Courts the street network leaves out are used as corners from today's map (packs/wc2_1927/court_mouths.csv): "
     "Hand court, Warwick court, Fulwood place, Great Turnstile, Bloomsbury court, St Anne's court, Hunt's court, Neal's "
     "yard, Bream's buildings. That each stands where it did in 1927 is assumed.",

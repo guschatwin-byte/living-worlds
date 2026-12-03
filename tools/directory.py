@@ -292,17 +292,26 @@ class Directory:
         i, f = hit
         lo = next((k for k in range(i - 1, -1, -1) if items[k][0] == "corner" and items[k][2] is not None), None)
         hi = next((k for k in range(i + 1, len(items)) if items[k][0] == "corner" and items[k][2] is not None), None)
-        if not side.get("complete", True) and hi is None:
+        # A street that runs on past the map's edge to its printed end: the record may say how far ('runs_on_to' or
+        # 'runs_on_from', metres measured on today's map). The last stretch is then laid out to that end, and a door
+        # that falls past the edge is left out.
+        runs_on = rec.get("runs_on_to" if forward else "runs_on_from") if hi is None else None
+        if not side.get("complete", True) and hi is None and not runs_on:
             return None                       # the far end of this side has not been read yet
         s_lo = items[lo][2] if lo is not None else (0.0 if forward else cum[-1])
         s_hi = items[hi][2] if hi is not None else (cum[-1] if forward else 0.0)
+        if runs_on:
+            s_hi = s_hi + runs_on if forward else s_hi - runs_on
         block = [k for k in range((lo if lo is not None else -1) + 1, hi if hi is not None else len(items))
                  if items[k][0] != "corner"]
         total = sum(items[k][2] for k in block)
         before = sum(items[k][2] for k in block if k < i) + f * items[i][2]
         s = s_lo + (s_hi - s_lo) * (before / total if total else 0.5)
+        if runs_on and not 0.0 <= s <= cum[-1]:
+            return None                       # past the map's edge
         lat, lon = self._point(pts, cum, s, side.get("side"))
-        ends = (items[lo][1] if lo is not None else "the street's end", items[hi][1] if hi is not None else "the street's end")
+        ends = (items[lo][1] if lo is not None else "the street's end",
+                items[hi][1] if hi is not None else "the street's end" + (f", {runs_on} m past the map's edge" if runs_on else ""))
         where = f"{side['side']} side, " if side.get("side") in COMPASS else ""
         rough = "; no cross street is printed on this side, so this is rough" if lo is None and hi is None and cum[-1] > 100 else ""
         if not rough and total and abs(s_hi - s_lo) / total > 30:
