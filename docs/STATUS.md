@@ -105,6 +105,9 @@ the machine is coherent. They do not yet show it is 1927.
   early-morning licences are not modelled.
 - **No weather, illness, crime or police work.** No conversation, and nobody's
   circle of acquaintance changes.
+- **No local happenings.** Nothing that the papers reported in the district that month (a fire, an
+  accident, a death, a wedding, a shop closing) happens in the simulation yet. Added to the plan on
+  2 December (Next loops, below).
 - **About fifteen behaviour numbers still sit in the code** (how fast hunger
   builds, how often people go to the pub). They are unvalidated and move into the
   graded pack next.
@@ -151,6 +154,39 @@ people the sources name, and stage nothing; **a pub located within the current m
 its postal district** (60 added that night; by 3 December 75 are in, one that was put in has been taken out, 19 are shown by the printed page to stand past the edge, and 33 more wait until their street shows whether they are
 inside).
 
+**Decisions of 2 December.** (Recorded in the project's copy of this page by another chat with Gus on
+2 December, and carried into this file word for word on 3 December so that the two copies agree. The
+session that read the directory overnight did not check any of it.)
+
+- **Local news from the papers is added to the plan** (Next loops, below), so that what the papers
+  reported happening in the district can happen in the simulation, to the real people it names. Gus
+  added the same morning: the people the reports name are made into characters of their own, not only
+  linked to people already in the pack; and if an event really happened then, it happens in the
+  simulation on its date.
+- **A phone line to 1927 Gus is added to the plan** (Next loops, below), at Gus's request that evening.
+  Gus of 1927 can ring Gus of today during the day, in Gus's own cloned voice, to ask questions, give
+  updates or tell stories. He knows he is from the future and that Gus is watching; he is in on the game,
+  stuck in 1927 and making the most of it. The world keeps running while they talk.
+- **Findmypast (the 1921 census forms) and Ancestry (the London electoral registers) are on hold.**
+  Their terms were read that morning, and neither allows building the pack from their records. Gus chose
+  to hold off, including on asking Findmypast for permission. Findmypast's terms (section 2, "Obtaining
+  access to and use of Records") bar building a database by systematic downloading, screen scraping or
+  programmatic access, harvesting personal details, derivative works, and any business, commercial or
+  public use without a corporate subscription; they invite requests for other uses. Ancestry's terms
+  (effective 12 May 2026, sections 1.3 and 2.2) bar copying beyond normal human use by any method,
+  letting anyone else use the login, using its data to develop an AI system, and downloading for anything
+  but family history research. Both allow Gus's own family history research.
+- **What the British Newspaper Archive's terms say** (page last updated January 2015). It is run by
+  Findmypast's newspaper company with the British Library, and is the likely home of the local papers
+  (my inference). Personal, academic and non-commercial use is allowed with a reference and copyright
+  statement; commercial use needs a licence; an account is for one person at a time and its sign-in must
+  not be shared; use is capped at 6,000 pages a month; and high use that looks like automatic
+  downloading is treated as abuse. Gus confirmed on 2 December that Living Worlds is a personal
+  project, which fits the personal, non-commercial use the terms allow (my reading). One question is
+  still open before it is used: whether my reading pages through Gus's sign-in counts as sharing it.
+
+All of the above is a reading of the terms, not legal advice.
+
 **Why the map looked empty, and what has changed** (Gus asked on 1 December). Only pubs and landmarks
 were on it: 277 places. On 1 December 204 shops and eating places read from the directory went on, and
 896 more by the small hours of 3 December, so there are now 1,394 places. Still missing: the 535 directory entries not yet
@@ -187,4 +223,6 @@ uploaded again, because the copy lives only in that session's workspace.
 | Population from the 1921 census | District job mix within 5 points of the census |
 | Households and welfare | A family of five's weekly budget balances against a real 1926 budget |
 | The daily spine for January | Weather, wireless and headlines for every day, each sourced |
+| Local life from the papers | **Added 2 December.** For every day of January 1927, what the papers reported happening inside the map (fires, accidents, deaths, inquests and weddings; shops, pubs and theatres opening or closing; cases at Bow Street court), each with its paper, date and page, placed at its street or door. Every person a report names is matched to the pack where they are already in it, and otherwise added to it as a new real person, in the district from 1 January. Each carries only what the report states as sourced (name, and age, job, address and relations where given); the rest is invented and marked so, as for the directory's people. **Decided by Gus on 2 December: an event that really happened happens in the simulation, on its date.** Not yet settled: what happens when Gus's own character gets in the way of one, which belongs with the minds. First step: find which papers covered the district that month, confirm their terms allow this use (the open question above), and have the site allowed in Settings > Capabilities. Candidates found on 2 December from Findmypast's newspaper title pages: the **Westminster & Pimlico News**, listed as covering 1887 to 1973 (unchecked: whether January 1927 issues are actually there, and how far its reporting reached into Covent Garden and the Strand); and the **Westminster Gazette**, a London paper listed to January 1928. The Holborn and Finsbury Guardian ran to 1951, but the archive's digitised issues stop at 1916. |
 | Minds | Gus first, then whoever is within two links of him |
+| A phone line to 1927 Gus | **Added 2 December (evening), Gus's idea.** Gus of 1927 can ring Gus of today on his mobile during the day, in Gus's own cloned voice, to ask questions, give updates or tell stories, and Gus can ring him. He knows he is from the future and that Gus is watching, and Gus has given him the phone: he is in on the game, stuck in 1927 and making the most of it. **The world does not stop for a call.** He talks from wherever the simulation has him at that minute, with whoever is around him, and anything that happens around him on the call (someone bumps into him, his bus is due in five minutes) is what the engine really has happening there, never something the voice makes up. **Bar:** a two-minute call in which everything he says about where he is, who is with him and what he has to do next matches the simulation at that minute, and anything he agrees to on the call (to meet someone at six) becomes a plan the engine then carries out. **Needs:** the Minds loop first; the world running live, one simulated second per real second (the kernel is cheap enough to do this; the fallback is to run each day ahead in bursts, play it back in real time, and re-run the rest of the day from the moment a call changes his plans); and his mind planning in chunks, with routine left to the code, so it is called on perhaps 20 to 100 times a day rather than thousands (an estimate). **Pieces** (from general knowledge, unchecked): an ElevenLabs voice agent connected to a phone number through a service such as Twilio, which looks up his situation in the simulation during the call. **Cost.** From search results on 2 December, not yet confirmed on ElevenLabs' own pricing page: instant voice cloning from the Starter plan at $6 a month; professional voice cloning, trained on 30 minutes to 3 hours of Gus's speech, from the Creator plan at $22 a month; no charge per voice, with speech paid for out of the plan's credits. Rough estimates, unchecked: his mind well under $1 a day on an open-source model at that number of decisions; calls about 10 cents a minute; mind and calls together under $20 a month at a couple of minutes a day and the odd hour-long call. Not yet checked: whether the plan's credits cover the calls, or whether they are billed on top. **Not yet settled:** whether the phone is an object other people in 1927 can see him use, and what they make of it. |
