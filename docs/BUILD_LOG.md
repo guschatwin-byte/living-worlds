@@ -1,0 +1,272 @@
+# Living Worlds: build log and playbook
+
+Begun 3 December 2026 at Gus's request, so that the next district can be built faster than WC2 was.
+It has three parts: **the playbook** (what to do, in order, for a new district), **the traps** (each
+mistake made on WC2 and the rule it left behind), and **the log** (what was done, by day).
+
+**How this is kept.** Standing rule 9 in `CLAUDE.md`: every save that changes the method (a new source,
+a new rule or figure, a mistake found, a tool added) adds a dated entry to the log at the foot, and
+changes the playbook or the traps if the next district should do something differently because of it.
+From 3 December each entry says when the work started and stopped, because that is the one thing the
+history of WC2 cannot tell us (see "What WC2 cost").
+
+Where a line below is my judgement and not something checked, it says so.
+
+---
+
+## Part 1. The playbook: building a district, in order
+
+### 0. What is already done and carries over
+
+| Thing | Standing |
+|---|---|
+| The engine, its rules, the 48 tests, the 30-day soak, the viewer | Carry over as they are. |
+| The 1927 directory (Volume 1, a PDF Gus bought on 1 December) | One file serves every district it prints. Its street section runs alphabetically across PDF pages 13 to 617 and has already given streets in WC2, W1, WC1 and SW1. Whether it reaches a given outer district is not checked: look for one of that district's streets first. It lives only in a chat's workspace and must be uploaded again to each new chat. |
+| Its page numbers | PDF page = printed page minus 83, for the street section. |
+| The 1927 pub list | The transcription covers all London: 3,235 entries with a postal district, on 40 pages. `tools/helpers/crawl1927.py` saves them again in minutes; `tools/audit_pubs.py` reads them. |
+| The allowed sites | Set once at claude.ai, Settings > Capabilities; a running chat picks up a change in about a minute. The list that works is in `docs/STATUS.md` under "Reaching the outside world". |
+| The helper scripts | In `tools/helpers/`, with a README. |
+| Gus's decisions | Real names from the sources; nothing staged; the district is the rectangle of the map; a pub inside the map goes in whatever its postal district; a very large building is placed correctly if the point is inside its outline; tested work is saved straight to `main`. |
+
+**Not yet ready to carry over:** eleven of the twelve tools, six of the helpers, the engine's default and
+the tests have `packs/wc2_1927` written into them. The first job for a second district is to make the pack's folder a setting.
+(Checked by search on 3 December; not yet done.)
+
+### 1. Fix the box before anything else
+
+1. Draw the rectangle with Gus on a map, and choose it so that the main streets are whole. WC2's west
+   edge was moved once (3 December, to take in Regent Street). Because the box is a rectangle and streets
+   slant, that one change brought in 117 more named streets and 31 pubs, and exposed two faults.
+2. Write the four numbers into `tools/osm.py`. If the box grows later, add a block of tiles; never
+   re-fetch the old ones (`BLOCKS` in that file).
+3. List, before reading anything: streets whose name occurs twice inside the box (King street, Covent
+   Garden, and King street, St James's), and streets that run on past the edge (Oxford street,
+   Tottenham Court road). Both cost time on WC2 because they were found late.
+
+### 2. Sources: read the terms first, then ask for the sites
+
+Do this before building on a source. What WC2 found:
+
+| Source | Use | Terms and limits | Result |
+|---|---|---|---|
+| Post Office London Directory 1927, Volume 1 (S&N Genealogy Supplies; listed at £12.45 on 1 December, from an earlier chat's search; what Gus paid is not recorded) | Streets, numbers, occupiers | The publisher has locked text-copying. It is never unlocked and its text layer is never pulled out. Pages are viewed as pictures and read by eye; file and pictures stay outside the repo. | The backbone. 101 streets read. |
+| pubwiki.co.uk, 1927 public-house list | Pub signs, addresses, licensees | A volunteer transcription. Needs its own audit. | 220 pubs; 19 corrections from the printed page. |
+| OpenStreetMap (`api.openstreetmap.org`) | Street network, house numbers, today's buildings | Open Database Licence; credit "(c) OpenStreetMap contributors". Fetch in small tiles. The Overpass servers were not usable. | Works. A survey of today, not of 1927. |
+| Google Places | Reference points for the blind door check only | The points are never kept in the repo, only the distances. | Two checks of 30. It appears to make mistakes of its own (the Bath House, Dean street, is believed to be one). |
+| Goad's insurance plans, 1888-89 (Wikimedia Commons, British Library scans) | Storeys, use, notes on upstairs; a check on sides and numbering | Marked public domain. Full-size files and the search API refuse the workspace (429); use the 1,920-point size, one every four seconds. | 54 pictures fetched 3 December. Trial: `docs/goad_trial.md`. |
+| Goad's plans, 1923-57 (The London Archives, LCC/VA/GOAD) | The same, nearer our date | On paper; open to visitors. Not found online. | Not seen. |
+| Hansard (`api.parliament.uk`), Met Office daily weather reports | The daily spine | Reachable. | Not yet used. |
+| Findmypast (1921 census), Ancestry (electoral registers) | People | **On hold**: their terms do not allow building the pack from their records (read 2 December by another chat; see Decisions of 2 December in `docs/STATUS.md`). | Not used. |
+| British Newspaper Archive | Local news | Personal use allowed; one open question about sign-in (same place). | Not used. |
+| Vision of Britain, World Radio History, BBC Genome | Census tables, wireless | Allowed, but the connection is cut or the site refuses automated visitors. | Not usable from the workspace. |
+
+Ask Gus for every site in one go, with the exact host names. Requests from the workspace carry no
+personal details (a contact name in a request was stopped by a safety check on 3 December).
+
+### 3. The street network
+
+`python tools/osm.py CACHE --fetch`, `python tools/build_streets.py CACHE`, `python tools/court_mouths.py CACHE`.
+
+Then look for three things the WC2 network had: a break of a few metres in a street's line (now joined
+if under 60 metres); two streets of one name (points over 250 metres from the rest are taken as another
+street); courts the network leaves out (used as corners only; nobody walks them yet).
+
+### 4. The reading list, before any reading
+
+On WC2 the pages were found street by street from estimates, and only 101 of the 502 named streets on
+today's map have been read. For the next district (my judgement, not yet tried):
+
+1. Make the header contact sheets for the whole street section once (`tools/helpers/headers.py`).
+2. List every named street in the box from the network, and find each one's page. Streets renamed since
+   1927 will not be found under today's name: note them as they turn up.
+3. Read in page order, longest streets first within a session, in batches of about twelve small streets.
+
+### 5. Pubs
+
+1. `python tools/audit_pubs.py CACHE` for the district's own postal district: two independent readings
+   must agree. (The first reading of WC2, by an AI page reader, missed 8 of 113 because it could not
+   follow the continuation pages for D and P. A plain parser found them.)
+2. `python tools/map_pubs.py PUBCACHE OSMCACHE --add` for pubs of other districts inside the box. It
+   checks, roughly, that a pub lies in the district its entry gives; those lines are from general knowledge.
+3. A pub on a street not yet read is placed from today's map and stays **unconfirmed** until its street
+   is read. The Crown, Brewer street, was 250 metres out that way.
+
+### 6. Reading a street (the full method is `docs/directory_reading.md`)
+
+1. Low zoom (95 dpi) for the layout only: columns, sides, the cross streets in bold italic.
+2. **Every name and number that is written down is read at 250 dpi**, and a doubtful letter or digit at
+   420. At low zoom a 45 was read as 40 and Anstiss as Austins; at 250 an E was read as an H.
+3. Record the street in `street_directory_1927.yaml`: from, to, each side with its compass label, its
+   runs of numbers and its corners in printed order, then the entries. A side's label must point away
+   from the street's line; a test fails otherwise.
+4. **Write down every entry, not only shops and pubs** (my judgement, from hindsight). On WC2 the
+   offices, agents and makers were mostly left out at first, and the question of who was upstairs then
+   needed exactly those entries. Reading a page twice costs more than writing it down once.
+5. Run `python tools/helpers/lay.py "Street name"` at once: it shows whether each printed corner was
+   found on the map. A corner that has changed its name goes in `cross_street_names.csv`, with how it
+   is known.
+6. A street that runs past the box's edge gets `runs_on_to` or `runs_on_from` (metres to its printed end)
+   so that its houses are spread over the true length and those outside are dropped.
+7. Read once is not finished. A second reading by a fresh pass is owed for every street; on WC2 it has
+   not yet been done.
+
+### 7. After every batch: the same ten steps
+
+```
+python tools/map_pubs.py PUBCACHE OSMCACHE --add
+python tools/directory_premises.py
+python tools/place_premises.py OSMCACHE
+python tools/confirm.py                 # then read `git diff packs/.../premises.yaml` for wrong raises
+python tools/audit_pubs.py PUBCACHE
+python -m pytest -q
+python -m lw.cli soak --days 30 --out reports/soak_30_days.json
+python tools/queue.py > docs/verification_queue.md
+python tools/counts.py > docs/counts.md
+python tools/coverage.py
+```
+
+Then bring `docs/STATUS.md` up to date (with `tools/helpers/status_edit.py`), commit with the two
+attribution lines, push, and write the status page to the project (read the project's copy first:
+another chat may have added to it, and anything it has that the repo lacks is carried in word for word).
+
+### 8. Placing doors: the order of trust
+
+1. A shop or eating place read from the page is placed by the page: between the corners it prints, on
+   its side.
+2. Anything else: the same place on today's map, then today's house number, then the page, then a
+   neighbour, then a hand estimate that says it is one.
+3. The page gives way to today's house number only where the page is rough (a side with no corner, or a
+   long run with few numbers) **and** the street has kept its numbers.
+4. **Find out whether a street has kept its numbers before trusting today's.** Villiers, Rupert and
+   Brewer streets and High street, St Giles, have not. `tools/helpers/along.py` shows it.
+
+The figures behind these rules are all chosen, not measured, and are in the queue: a block on today's
+map five numbers wide or more gives way to the page; a same-named pub over 150 metres away is another
+house; a house number over 120 metres from its street's line is on a namesake; a break under 60 metres
+is joined; points of one street name over 250 metres apart are two streets.
+
+### 9. People and shops
+
+`tools/directory_premises.py` makes a premises of each shop or eating place read, kept by the person
+the page names. Only name, trade and address are from the source; everything else about the person is
+invented and graded `synthetic` (standing rule 2). Staff, hours and wages are guesses in the queue.
+
+### 10. Check the result blind
+
+A sample of 30 drawn with a fixed seed, each looked up in a source the positions did not come from,
+before anything is changed in response. The bar is 30 of 30 within 25 metres (or inside the outline of
+a large building). WC2's first blind check had 20 of 30 (23 once the large-building rule was agreed);
+the second, on a fresh sample, 25 of 30: **the bar is not met.** Do this early and
+after every big change; the placer also prints a larger comparison on every run (687 of 802 within 25
+metres on 3 December).
+
+### 11. A second map source, if there is one
+
+The King street trial (`docs/goad_trial.md`) suggests reading the Goad sheet beside each street as it
+is recorded: it shows the sides, the direction of the numbers and each building's storeys. This is a
+suggestion from one street, not yet practice. The online sheets cover central London only and date
+from 1886 to about 1904.
+
+---
+
+## Part 2. The traps: what went wrong on WC2 and the rule it left
+
+| # | What happened | How it was found | The rule now |
+|---|---|---|---|
+| 1 | The Crown, Brewer street, was placed 250 metres out from today's no. 14: in 1927 the street began elsewhere. | Reading Brewer street. | Today's house numbers are a guess until the street is read. Check each street for renumbering. |
+| 2 | Both sides of High street, St Giles, fell across the road: I had labelled them east and west on a street that runs east-west. | Doors 19 to 22 metres from today's. | A test fails if a side's label runs along its street. |
+| 3 | Museum street came out 479 metres long instead of 252: a 24-metre break in the map's line sent it round the block. Four other streets had the same fault unnoticed. | Laying out Museum street. | Breaks under 60 metres are joined. After any change to how lines are traced, run `pathdiff.py` to see every door that moved. |
+| 4 | The White Hart, 39 High Holborn, was put on today's White Hart in Drury lane, 750 metres off. | It was held back as doubtful. | A same-named pub over 150 metres from where the number puts ours is another house. |
+| 5 | `confirm.py` raised Holborn station on the strength of the Holborn tavern, and the Gaiety Theatre on the strength of a Gaiety cinema. | Reading the diff after the run. | Always read the diff of `premises.yaml` after `confirm.py`. A match on another street needs the same kind. |
+| 6 | "76-78" on today's map was taken to include 77, which is across the road. | The Fox & Grapes, 32 metres out. | A range between two even or two odd numbers gives only that kind. |
+| 7 | Today's map gives one point for a block such as "100-110". | The White Horse, 100 High Holborn, 41 metres out. | A block five numbers wide gives way to the page. |
+| 8 | Widening the box brought a second King street; the code traced one line 1,440 metres through both. | The street's length. | Namesakes are told apart by distance. List them when the box is drawn. |
+| 9 | Pubs of Princes street SW1 and Warwick street, Pimlico, were matched to streets of the same names near Regent Street. | Looking at what the run had added: 33 pubs the first time, 31 once mended. | The pub tool checks the postal district, roughly. Undone with `git checkout` before anything was saved. |
+| 10 | Names and numbers misread at low zoom. | A second look at high zoom. | Step 6.2 above. |
+| 11 | Wilson street was matched to Shelton Street from general knowledge; it is Dryden Street. | Reading Endell street. | Every old street name matched to a new one is an assumption and goes in the queue. |
+| 12 | I gave Gus a figure (266 of 385 streets with something on them) that I could not reproduce next day. | Trying to. | Every figure in the status page comes from a tool that can be run again (`counts.py`, `coverage.py`). |
+| 13 | The status page kept stale claims after long runs (47 tests, 66 pubs). | Reading it in full. | Read the whole page before a save that follows a long run. |
+| 14 | Kingsway Tavern was placed at a guess of where "51 market street" was. No such street is printed in WC2; the page has it on Parker street. | Reading Parker street. | Do not guess where an unknown address is. Leave it unplaced until the page is read. |
+| 15 | Morley's Hotel stood in the pack from memory; the 1927 page prints the Union of South Africa there. | Reading Trafalgar square. | A landmark from memory is unverified until its page is read. |
+| 16 | A commit message said doors on Drury lane had moved when none had. | Checking the diff afterwards. | Check a claim against the diff before writing it. The status page carries the correction. |
+| 17 | Another chat had added decisions to the project's copy of the status page; my write would have wiped them. | The write was refused. | Read the project's copy before writing; carry its additions in word for word. |
+| 18 | The first pub reading, by an AI page reader, missed 8 of 113. | A plain parser over the saved pages. | Two independent readings for any list; one of them a plain program where the source allows. |
+| 19 | Offices and makers were not written down at first reading. | Gus's question about upstairs, 3 December. | Step 6.4 above. |
+| 20 | The helper scripts were kept outside the repo and would have gone with the chat. | Writing this log. | Helpers live in `tools/helpers/`. Only downloaded material stays outside. |
+| 21 | The YAML key `no` is read as "false". | Noted in the reading method on 1 December. | The key is `number`. |
+| 22 | Time spent was never written down. | Writing this log. | Each log entry gives start and stop times. |
+
+---
+
+## Part 3. What WC2 cost, as far as the record shows
+
+**Verified from the commit history and `docs/counts.md`:**
+
+- 30 November (evening) to 3 December (morning): 36 saves to `main` before this log, in six bursts of work.
+- 101 streets read, 1,830 entries written down, 1,272 with a named occupier; 1,113 shops and eating
+  places and 220 pubs on the map; 778 real people. That is 101 of the 502 named streets on today's map
+  of the box, so the district is about one-fifth read by count of streets (more by length of frontage,
+  since the main streets came first; not measured).
+- Outside the repo: about 660 page pictures and enlargements of the directory (93 MB), map tiles (48 MB),
+  Goad sheets (55 MB).
+
+**Not known:** how long the reading took. The times of the saves do not measure it: on the morning of
+2 December four saves of nineteen streets landed within 32 minutes, which is faster than they can have
+been read, so batches were read earlier and saved together (my inference). From now on the log records it.
+
+**Still owed on WC2 before it is a model to copy:** a second reading of every street; the door bar; the
+rest of the streets; households; the 150 unchecked prices, wages and hours. The full list is
+`docs/verification_queue.md`.
+
+---
+
+## Part 4. The log
+
+Entries before 3 December are rebuilt from the commit history and the status page; the save is named
+so each can be checked. Times are London time.
+
+**30 November, evening.** The engine: world database, clock, old money, streets, opening hours,
+routines, referee, the slot for a mind. First district from general knowledge and a first reading of
+the pub list. (`2c2f26e`, `ccb951d`)
+
+**1 December, morning.** Pub list audited with a plain parser: 113 in WC2, eight more than the first
+reading. Street network from OpenStreetMap; doors placed from addresses; first blind door check, 20 of
+30. Found where the allowed-sites list lives. (`fe3189b`, `e634ce5`, `5647d2a`)
+
+**1 December, daytime (Gus).** Save to `main`. WC2 first. Bought the 1927 directory. Use the real people
+the sources name; stage nothing. Large buildings have their own rule. A pub inside the map goes in.
+
+**1 December, evening.** The directory arrived with text-copying locked, so it is read as pictures.
+43 streets read (the first nine at low zoom, which was a mistake: they are owed a second reading).
+Doors placed between printed corners. Real licensees keep the pubs. 60 pubs of other districts added.
+The first 204 shops and eating places, with their keepers. Rupert street found to be renumbered.
+(`b8f8462` to `fc57304`)
+
+**2 December, early morning.** 19 streets, most of them Soho; Wardour street alone gave 99 shops.
+D'Arblay, Berwick and Brewer streets read as far as the old west edge. Pubs past the edge set aside.
+Wilson street corrected. (`3cd7936` to `d9e5882`)
+
+**2 December, daytime (another chat with Gus).** Local news from the papers and a phone line to 1927
+Gus added to the plan. Findmypast and Ancestry put on hold after their terms were read.
+
+**2 December, night, to 00:27 on the 3rd.** 39 streets: 24 small WC2 streets, then High street (St
+Giles), High Holborn, New Oxford, Museum and Great Russell streets, the east end of Oxford street and
+the south end of Tottenham Court road, and eight more. The wrong-side fault, the round-the-block fault,
+the block-point rule and the same-sign rule all date from this night. Courts used as corners. Every pub
+then in the pack found on the printed page. Second blind check, 25 of 30. Counts moved into a generated
+file. (`40533d2` to `95f55cc`)
+
+**3 December, 06:33 to 06:52.** Gus: include Regent Street; hotels printed like licensed houses stay
+hotels; and is every building only its ground floor? The west edge moved: 117 more streets, 31 pubs,
+two namesake faults mended before saving. (`893cf72`)
+
+**3 December, 07:02 to 07:16.** Gus asked whether Goad's plans are online. Found: 1888-89 sheets on
+Wikimedia Commons; the 1923-57 set on paper at The London Archives. Looked at through Gus's browser
+because the workspace could not reach Wikimedia. (`ef95822`)
+
+**3 December, 07:30 to 07:50.** Gus allowed the three Wikimedia sites and asked for this log.
+Fetched both Goad volumes (54 pictures; the full-size files and the search API refused, the standard
+smaller size worked). Read King street on sheet 189 against the 1927 page: the numbering agrees, every
+building has a storey count, nine say something about upstairs (`docs/goad_trial.md`). Helper scripts
+moved into the repo. Standing rule 9 added. Lesson for the playbook: a second map source is worth
+reading beside the directory, and the pack's folder must become a setting before a second district.

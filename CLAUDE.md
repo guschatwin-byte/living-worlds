@@ -34,12 +34,22 @@ plainly what is verified, what is your inference, and what you are unsure of.
 8. **Say what is real.** When data changes, regenerate
    `docs/verification_queue.md` with `python tools/queue.py` and update the
    counts in `docs/STATUS.md`.
+9. **Keep the build log.** Gus's instruction of 3 December 2026, so that the next
+   district is quicker than the first. Read `docs/BUILD_LOG.md` before starting
+   work on a district. Every save that changes the method (a new source, a new
+   rule or chosen figure, a mistake found, a tool added) adds a dated entry to its
+   log, with the time the work started and stopped, and changes its playbook or
+   its list of traps if the next district should do something differently. Say in
+   the entry what was checked and what was not.
 
 ## Layout
 
 - `lw/` the engine. `packs/wc2_1927/` the first district. `tests/` the tests.
 - `viewer/` the page that plays a day back. `viewer/data.json` is generated; do not commit it.
 - `docs/STATUS.md` the current state, written for Gus. `docs/verification_queue.md` the work list.
+- `docs/BUILD_LOG.md` how a district is built: the playbook, the traps, and the dated log (rule 9).
+- `tools/helpers/` the small scripts for reading the directory and checking the placing (see its README).
+  They have this workspace's folders written into them.
 - `tools/` the builders. `build_streets.py` and `place_premises.py` write the street network and
   `positions.csv` from saved OpenStreetMap tiles; `court_mouths.py` lists the courts the network leaves out, so the directory can still use them as corners; `audit_pubs.py` re-reads the pub directory; `confirm.py` checks the
   pack against the street pages read so far (`docs/directory_reading.md` says how those are read). Downloaded

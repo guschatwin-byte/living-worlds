@@ -188,10 +188,13 @@ made_lines = [
     "are another street, and a house number more than 120 metres from its street's line is not used. Chosen figures.",
     "- [ ] Every place is a single door at street level; the engine has no floors. 91 addresses hold two or more of the "
     "shops and eating places read from the directory. Gus raised this on 3 December; options are in docs/STATUS.md. "
-    "Goad's fire insurance plans: the 1888-89 sheets (Vols VIII and IX) are on Wikimedia Commons, marked public domain. "
-    "Parts of sheet 189 were read in the browser on 3 December: storeys, use and notes such as 'D. over', but no upstairs "
-    "tenants named. None is in the workspace (site not allowed). The 1923-57 set is at The London Archives, LCC/VA/GOAD; "
-    "not found online, and the year its sheets show for these streets is not known.",
+    "Goad's fire insurance plans: the 1888-89 sheets (Vols VIII and IX) were fetched from Wikimedia Commons on "
+    "3 December (54 pictures, outside the repo). King street was read from sheet 189 against the 1927 page "
+    "(docs/goad_trial.md): storeys for every building, a note on upstairs for nine of 34, no upstairs tenants named. "
+    "Nothing from them is in the pack. Not known: whether each building of 1888 stood in 1927. The 1923-57 set is at "
+    "The London Archives, LCC/VA/GOAD; not found online, and the year its sheets show for these streets is not known.",
+    "- [ ] Before a second district: the pack's folder (packs/wc2_1927) is written into eleven of the twelve tools, six "
+    "helpers, the engine's default and the tests, and must become a setting. See docs/BUILD_LOG.md.",
     "- [ ] Five hotels are printed the way the page prints licensed houses but are not in the transcribed pub list, so "
     "none is counted as a pub: Swiss hotel (53 Old Compton street), Crown hotel (51 New Oxford street), Horse Shoe hotel "
     "(264 to 267 Tottenham Court road), Bedford Head hotel (235 & 236 Tottenham Court road), Stone's hotel (32 to 34 "
