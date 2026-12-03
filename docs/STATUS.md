@@ -46,7 +46,7 @@ Thirty simulated days, 4,204 people, 1,136,956 events, 284,806 payments, 44 seco
 | Automated tests | 47 of 47 pass |
 | Pub list audit: two independent readings of the transcription agree on every WC2 pub taken from it | Yes, all 113 (re-run 2 December). The 66 pubs of other districts are outside this audit: 64 read once from the transcription, 2 from the printed page. |
 | Pubs on the streets read so far: sign and number agree with the printed page | 186 of 189: every pub in the pack has now been found on the printed page (one is printed under its owner's name, not its sign; two have no number in the pack or on the page) |
-| Door positions: a sample of 30, each within 25 metres of its true door, or inside its outline for a building over 50 metres across | **Not met: 23 of 30** in the blind check; 26 of 30 on the same sample after nine streets were read from the directory (`docs/position_check.md`). Not re-run since; a fresh blind sample is due once more streets are read. |
+| Door positions: a sample of 30, each within 25 metres of its true door, or inside its outline for a building over 50 metres across | **Not met: 25 of 30** in a second blind check on 3 December, with a fresh sample of 30 drawn from all 1,384 places, most of them now shops (`docs/position_check.md`). The first, on 1 December, had 23 of 30. Of the 23 doors in the new sample that were placed from the printed page, 18 were within 25 metres. One of the five misses (the Bath House, 96 Dean street, 412 metres) I believe to be the reference's mistake, not the pack's: Google Places puts it at the wrong end of Dean street, against both the printed page and today's map. The other four are at rebuilt places: Centre Point, the north end of Charing Cross road, and modern blocks on Long acre and High Holborn. |
 
 Lateness earned its place as a bar: the first runs had hundreds of people late
 every day, which exposed four separate mistakes in how routines handled time.
@@ -174,7 +174,7 @@ uploaded again, because the copy lives only in that session's workspace.
 
 | Loop | Bar |
 |---|---|
-| Street geometry from surveyed data | Network **done 1 December**. Door bar (a sample of 30 premises each within 25 metres of its true door, or inside the outline of a building over 50 metres across) **not met: 23 of 30** blind, 26 of 30 after the first nine streets. |
+| Street geometry from surveyed data | Network **done 1 December**. Door bar (a sample of 30 premises each within 25 metres of its true door, or inside the outline of a building over 50 metres across) **not met: 25 of 30** in the second blind check (3 December); 23 of 30 in the first. |
 | The printed street directory | Every street in the district read twice (once at high zoom), with the two readings agreeing; every numbered door placed from it; real occupiers wired into the population. 101 streets read so far; all 189 pubs checked against the page; 1,100 shops and eating places on the map, 637 of them kept by the person the page names. |
 | Directory audit | **Done 1 December.** Two independent readings agree on every WC2 pub; D and P complete |
 | Verification queue | Under 20 items left, none a visitor would notice |

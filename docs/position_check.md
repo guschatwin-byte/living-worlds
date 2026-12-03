@@ -125,3 +125,102 @@ station (36 m).
    reading of each at high zoom.
 2. A period map (the Ordnance Survey 25-inch sheets), for buildings that have gone.
 3. A fresh blind sample once the streets are read, since this one has now been looked at twice.
+
+# Second blind check of door positions, 3 December 2026
+
+**The bar is still not met: 25 of 30 are within 25 metres** (23 of 30 in the first blind check on 1 December).
+One of the five misses is, I believe, the reference's mistake and not the pack's (below); if so it is 26 of 30.
+
+## How the check was made
+
+- The positions are the ones committed at `ed39806`, before anything was looked up. Nothing was changed in
+  response to the check.
+- Every premises except the ways out and the placeholders was shuffled with a new fixed seed (1928) and taken in
+  that order: 1,384 places, most of them now shops read from the directory, so this sample is mostly shops where the
+  first was mostly pubs and landmarks.
+- Each was looked up by its address in Google Places, which is a separate source from the map the positions came
+  from. The reference points are not kept in the repo, only the distances.
+- Eight were passed over, for reasons fixed before the distances were worked out: a street whose numbers today are
+  not 1927's (3), a second business at an address already in the sample (2), a lookup that returned the street's own
+  point twice over instead of an address (2), and a hospital that has since moved (1). The sample is the first 30
+  that could be checked.
+- Three of the 30 reference points are marked "interpolated": Google had no building for that number and placed it
+  by its position in the run of numbers. They are counted, and they are two of the five misses.
+
+## Result by method
+
+| How the door was placed | Within 25 m | Distances |
+|---|---|---|
+| 1927 directory | 18 of 23 | 1, 2, 3, 3, 3, 5, 6, 7, 7, 7, 8, 10, 11, 13, 18, 18, 22, 23, 27, 32, 32, 116, 412 m |
+| house number | 5 of 5 | 1, 1, 2, 2, 21 m |
+| same place today | 2 of 2 | 1, 24 m |
+
+## The five misses
+
+- **Bath House, 96 Dean street: 412 m. I believe the reference is wrong here.** Google Places puts "The Bath
+  House, 96 Dean St" at the Shaftesbury avenue end of the street. The 1927 page prints no. 96 on the west side
+  between Diadem court and the Oxford street end, and today's map has no. 90 Dean Street at that end too. Dean
+  street is numbered up one side and back down the other, so the nineties are at the Oxford street end. Inference,
+  from two sources that agree against the third.
+- **Excelsior, 153 Charing Cross road: 116 m**, against an interpolated point. The page prints it on the west side
+  after George yard, near the Oxford street end; Google's interpolated no. 153 is a hundred metres further south.
+  Unsure which is right. The street has been rebuilt at that end.
+- **Enterprise, 96 Long acre: 32 m**, against an interpolated point.
+- **A. H. Burt, confectioner, 103 New Oxford street: 32 m.** Today no. 103 is Centre Point, and the reference is the
+  middle of that building.
+- **Isaacs Sam Ltd, 306 High Holborn: 27 m.** A modern block; today's map also has its no. 306 28 m from the page's.
+
+## What this shows
+
+- The printed page places an ordinary numbered shop well: 18 of the 23 doors placed from it were within 25 metres,
+  and 14 within 13 metres.
+- The misses are at rebuilt places (Centre Point, the north end of Charing Cross road, modern blocks on High
+  Holborn), where a 1927 number and today's number are no longer the same door, and one is a bad reference point.
+- A sample of 30 from 1,384 is small. The larger comparison the placer prints on every run, against every door
+  today's map can also place, had 678 of 792 within 25 metres (86 in 100) at this commit, which is about the same rate.
+- The first check's failures were all doors placed from memory. None was drawn this time (26 remain, 7 of them ways
+  out), so this check says nothing new about them.
+
+| # | Premises | Address | How it was placed | Distance | Looked up |
+|---|---|---|---|---|---|
+| 1 | H. Bresdoff, hairdresser | 62 New Oxford street | 1927 directory | 18 m | the address; an interpolated point |
+| 3 | Isaacs Sam Ltd | 306 High Holborn | 1927 directory | 27 m ✗ | the address |
+| 4 | Mrs N. Larsky, cafe | 3 Wardour street | 1927 directory | 7 m | the address |
+| 6 | William Ernest Pryor, hairdresser | 234 High Holborn | 1927 directory | 7 m | the address |
+| 8 | Miss Doris Browne, hairdresser | 1 New street | 1927 directory | 13 m | the address, on New Row |
+| 10 | Welsh Harp | 47 Chandos Place WC2 | house number | 2 m | the pub, still trading |
+| 11 | Northumberland | 10 & 11 Northumberland Street, Strand WC2 | house number | 1 m | the address |
+| 12 | Hewett Saml. Ltd, fruit salesman | 43 Floral street | 1927 directory | 8 m | the address |
+| 13 | Bath House | 96 Dean street, Soho W1 | 1927 directory | 412 m ✗ | the address |
+| 14 | Read B. Ltd, fruit merchant | 46 & 47 Floral street | 1927 directory | 23 m | the address |
+| 16 | Excelsior | 153 Charing Cross road WC2 | 1927 directory | 116 m ✗ | the address; an interpolated point |
+| 17 | Cooper Hy. & Co. Ltd, chemist | 24 Greek street | 1927 directory | 11 m | the address (23-24) |
+| 20 | Megrditch Nestelan, hairdresser | 12 New street | 1927 directory | 3 m | the address, on New Row |
+| 21 | Sudbury Dairy Co | 74 Wardour street | 1927 directory | 3 m | the address |
+| 22 | London Pavilion | Piccadilly Circus | same place today | 24 m | the building |
+| 23 | Pritchard R. & J. Ltd | 79 & 81 Oxford street | 1927 directory | 2 m | the address |
+| 24 | John Collard Milton, hairdresser | 11 Wardour street | 1927 directory | 18 m | the address |
+| 25 | W. Hairsine, chemist | 52 Wardour street | 1927 directory | 1 m | the address |
+| 26 | Coach & Horses | 42 Wellington street, Strand WC2 | same place today | 1 m | the address |
+| 27 | Royal Connaught | 262 High Holborn WC1 | house number | 21 m | the address |
+| 28 | Mash & Austin Ltd, fruiterer | 7 Garrick street | house number | 1 m | the address |
+| 29 | Lawrence & Co., tailor | 11 Great Russell street | 1927 directory | 7 m | the address |
+| 30 | Francesco Venosi, hairdresser | 33 Old Compton street | 1927 directory | 6 m | the address |
+| 31 | Enterprise | 96 Long Acre WC2 | 1927 directory | 32 m ✗ | the address; an interpolated point |
+| 32 | Alberto Morelli, refreshment rooms | 21 Wellington street | 1927 directory | 22 m | the address |
+| 33 | Albert Henry Burt, confectioner | 103 New Oxford street | 1927 directory | 32 m ✗ | the address (Centre Point) |
+| 35 | Armand Jack Pennarts, tailor | 29 Old Compton street | 1927 directory | 10 m | the address |
+| 36 | Cranbourne | 1 Upper St Martin's lane WC2 | house number | 2 m | the address |
+| 37 | Dovey, Ripley & Co., ironmonger | 14 Endell street | 1927 directory | 5 m | the address |
+| 38 | Lafleur J. R. & Son Ltd, musical instrument dealer | 147 Wardour street | 1927 directory | 3 m | the address |
+
+Passed over, in the order drawn:
+
+- No. 2, G. R. M. Costantini, tailor: Rupert street: today's numbers are not 1927's.
+- No. 5, Mrs Elise Kemp, hairdresser: same address as no. 3.
+- No. 7, Andrews Charles & Bros. Ltd, outfitter: 303 High Holborn: Google returned the street's own point, not an address.
+- No. 9, Max Müller, hairdresser: same address as no. 7.
+- No. 15, Thomas Reading, grocer: Little Earl street: today's numbers are not 1927's.
+- No. 18, Boots Cash Chemists (Southern) Ltd: 82 High Holborn: Google returned the street's own point, not an address.
+- No. 19, Fabrizio Ruocco, confectioner: Broad street: renamed and renumbered.
+- No. 34, Charing Cross Hospital: Charing Cross Hospital has moved; the lookup found the new one.
