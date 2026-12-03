@@ -1,8 +1,8 @@
 # Living Worlds: build log and playbook
 
 Begun 3 December 2026 at Gus's request, so that the next district can be built faster than WC2 was.
-It has three parts: **the playbook** (what to do, in order, for a new district), **the traps** (each
-mistake made on WC2 and the rule it left behind), and **the log** (what was done, by day).
+It has four parts: **the playbook** (what to do, in order, for a new district), **the traps** (each
+mistake made on WC2 and the rule it left behind), **what WC2 cost**, and **the log** (what was done, by day).
 
 **How this is kept.** Standing rule 9 in `CLAUDE.md`: every save that changes the method (a new source,
 a new rule or figure, a mistake found, a tool added) adds a dated entry to the log at the foot, and
@@ -79,7 +79,7 @@ today's map have been read. For the next district (my judgement, not yet tried):
 1. Make the header contact sheets for the whole street section once (`tools/helpers/headers.py`).
 2. List every named street in the box from the network, and find each one's page. Streets renamed since
    1927 will not be found under today's name: note them as they turn up.
-3. Read in page order, longest streets first within a session, in batches of about twelve small streets.
+3. Read in page order, in batches of about twelve small streets; give a long street a batch of its own.
 
 ### 5. Pubs
 
@@ -264,7 +264,7 @@ two namesake faults mended before saving. (`893cf72`)
 Wikimedia Commons; the 1923-57 set on paper at The London Archives. Looked at through Gus's browser
 because the workspace could not reach Wikimedia. (`ef95822`)
 
-**3 December, 07:30 to 07:50.** Gus allowed the three Wikimedia sites and asked for this log.
+**3 December, 07:30 to 07:55.** Gus allowed the three Wikimedia sites and asked for this log.
 Fetched both Goad volumes (54 pictures; the full-size files and the search API refused, the standard
 smaller size worked). Read King street on sheet 189 against the 1927 page: the numbering agrees, every
 building has a storey count, nine say something about upstairs (`docs/goad_trial.md`). Helper scripts
