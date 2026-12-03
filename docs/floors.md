@@ -75,7 +75,8 @@ of Volume IX (March 1889), each piece enlarged to about twice full size.
 | 189 Wardour street | confectioner; tailor | offices, 4 storeys |
 
 For each of the five, either the house had been given a shop front by 1927 (in my general knowledge common enough in
-Soho, but not checked) or the rule is wrong there. The rule has been left as it is. A furniture warehouse in the
+Soho, but not checked) or the rule is wrong there. The rule itself has been left as it is, and since the evening of 3 December the six businesses the rule has upstairs
+at these five addresses are marked doubtful (next section). A furniture warehouse in the
 period's usage could itself be a furniture shop (general knowledge, not checked).
 
 **What a pass is worth.** Goad drew these buildings 38 years before January 1927. A pass says the rule is possible in
@@ -93,6 +94,23 @@ floor at any of the 29.
    even on the east and odd on the west, both rising northward, with the same numbers at Lisle street, Gerrard
    street and Edward street; Gerrard street numbered westward along the north side and back along the south; a public
    house at 11 Macclesfield street in both years.
+
+## What a failed check does (decided 3 December, 23:24)
+
+Until that evening the check only reported. Gus then agreed to my suggestion that a failure should change something.
+
+- **No room.** Where the building had fewer floors above the ground than the rule puts businesses there, the one
+  likeliest to have had the shop front (the order in rule 3; equal trades by their order on the page) comes back to
+  street level, one at a time, until the rest fit. Its record says why and quotes the Goad reading. **This has not
+  yet happened anywhere:** all 29 buildings read had room.
+- **No shop, eating house or pub at street level in 1888-89.** Nobody moves, because a shop front could be put into a
+  house after 1889 (general knowledge, not checked). Everyone the rule has upstairs there is marked doubtful: six
+  businesses at the five addresses in the table above. The mark is in the world database (`floor_doubt`) and on the
+  viewer. A mind is not told, since a person in the street could not know it (standing rule 4); a test holds that.
+- **A house Goad has not been read for** is left alone.
+
+The mark does not say the business was at street level. It says the one piece of evidence we have does not support
+the rule there. Two tests cover this (`tests/test_world.py`): one with made-up houses for each case, one on the pack.
 
 ## Not done
 

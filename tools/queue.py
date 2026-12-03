@@ -143,6 +143,8 @@ _up_addr = {r["address"] for r in _up}
 _read = {r["address"] for r in _up if r["goad_1888"]}
 _room = {r["address"] for r in _up if r["goad_check"].startswith("room")}
 _noshop = {r["address"] for r in _up if "no shop" in r["goad_check"]}
+_doubt = [r for r in _up if r.get("doubt")]
+_down = [r for r in _floors if r["rule"].startswith("put upstairs by the rule of thumb, but")]
 out += ["", "## Where things stand: doors still placed from memory", "",
         f"{len(memory)} premises could not be placed from the map. In the check of 1 December 2026 "
         "(`docs/position_check.md`) such doors were 16 to 162 metres out. Each needs its street read "
@@ -202,6 +204,10 @@ made_lines = [
     f"shop front later or the rule is wrong there. The other {len(_up_addr - _read)} are not read. Goad is 38 years "
     "before 1927: a pass says the rule is possible, not that it is right. The 1923-57 set (The London Archives, "
     "LCC/VA/GOAD) is not online.",
+    f"- [ ] A failed check against Goad now acts (Gus, 3 December). Too few floors: the likeliest shop front comes back "
+    f"to street level ({len(_down)} so far). No shop at street level in 1888-89: the business stays upstairs but is marked "
+    f"doubtful ({len(_doubt)} businesses at {len({r['address'] for r in _doubt})} addresses). That a shop front could be "
+    "put into a house after 1889 is general knowledge, not checked; so is which business should come down.",
     "- [ ] Old Compton street was renumbered between 1889 and 1927 (the Swiss hotel is no. 21 on Goad's sheet, no. 53 in "
     "1927). Its two Goad readings are matched to 1927 numbers by counting houses from a corner: an inference.",
     "- [ ] Before a second district: the pack's folder (packs/wc2_1927) is written into eleven of the twelve tools, six "

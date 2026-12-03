@@ -37,7 +37,8 @@ def export_days(store, world, engine, days: list[int]) -> dict:
                          "j": j_index[p.junction], "g": p.grade, "s": sources[p.source]["title"],
                          "pm": p.attrs.get("position_method", ""), "tr": p.attrs.get("trade", ""),
                          "h": world.hours_rule(pid),
-                         **({"fl": "upstairs"} if p.attrs.get("floor") == "upstairs" else {})})
+                         **({"fl": "upstairs"} if p.attrs.get("floor") == "upstairs" else {}),
+                         **({"fd": p.attrs["floor_doubt"]} if p.attrs.get("floor_doubt") else {})})
 
     agents = sorted(engine.agents.values(), key=lambda a: a.idx)
     people = []

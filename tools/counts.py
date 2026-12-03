@@ -107,6 +107,8 @@ def main() -> int:
     line("    read on Goad's plan of 1888-89", len({r["address"] for r in floors if r["floor"] == "upstairs" and r["goad_1888"]}))
     line("    with room for everyone put upstairs", len({r["address"] for r in floors if r["goad_check"].startswith("room")}))
     line("    with no shop, eating house or pub at street level in 1888-89", len({r["address"] for r in floors if "no shop" in r["goad_check"]}))
+    line("  sent back to street level because Goad shows too few floors", sum(1 for r in floors if r["rule"].startswith("put upstairs by the rule of thumb, but")))
+    line("  left upstairs but marked doubtful (no shop at street level in 1888-89)", sum(1 for r in floors if r.get("doubt")))
     line("Houses read on Goad's plan of 1888-89 (goad_1888.csv)", len(rows("goad_1888.csv")))
     same = sum(1 for r in renames if r["old"].lower() == r["new"].lower())
     line("Streets renamed since 1927 (assumed)", len(renames) - same)

@@ -28,6 +28,11 @@ the use of the ground floor, anything it says about upstairs), read by eye. For 
 rule puts someone upstairs and Goad has been read, the tool asks two things: did the building have
 enough floors above the ground for everyone the rule puts there, and did it have a shop at street level
 in 1888? Goad is 38 years early, so a pass says the rule is possible, not that it is right.
+
+What a failed check does (Gus's decision of 3 December 2026): where the building had too few floors,
+the business likeliest to have had the shop front comes back to street level until the rest fit; where
+it had no shop at street level in 1888-89, nobody moves but everyone upstairs there is marked doubtful
+(the `doubt` column), because a shop front could be put into a house later.
 """
 from __future__ import annotations
 
@@ -141,6 +146,64 @@ def assign(records: list[dict]) -> dict:
     return out
 
 
+# What a failed check does: Gus's decision of 3 December 2026 (23:24). My suggestion, his go-ahead.
+SENT_DOWN = ("put upstairs by the rule of thumb, but Goad's plan of 1888-89 shows too few floors above the "
+             "ground: back at street level")
+DOUBT = "Goad's plan of 1888-89 shows no shop, eating house or pub at street level in this house"
+
+
+def check_against_goad(up_by_house: dict, goad: dict) -> dict:
+    """The check against Goad, house by house, and what a failed check does.
+
+    up_by_house: {(street, house number): [rows the rule put upstairs there]}; a row is a dict with floor,
+    rule, goad_1888, goad_check, doubt, and _kind and _order (its trade and its place on the page).
+    goad: {(street, house number): a row of goad_1888.csv}.
+
+    No room (more businesses upstairs than the building had floors above the ground): the business likeliest
+    to have had the shop front (RANK, then its order on the page) is sent back to street level, one at a
+    time, until the rest fit. No shop, eating house or pub at street level in 1888-89: nobody moves, since a
+    shop front could be put into a house later, but everyone the rule has upstairs there is marked doubtful.
+    Goad is 38 years early: a pass still says only that the rule is possible."""
+    n = {"read": 0, "not read": 0, "room": 0, "no room": 0, "no shop": 0, "sent down": 0, "doubtful": 0}
+    for (street, h), ups in sorted(up_by_house.items()):
+        g = goad.get((street, h))
+        if not g:
+            n["not read"] += 1
+            continue
+        n["read"] += 1
+        said = (f"Goad {g['year']}, sheet {g['sheet']}: {g['storeys'] or '?'} storeys, ground floor {g['ground'] or '?'}"
+                + (f", upstairs {g['upstairs']}" if g["upstairs"] else "") + (f" ({g['note']})" if g["note"] else ""))
+        still = [r for r in ups if r["floor"] == "upstairs"]      # a row spanning two houses may already be down
+        verdict = []
+        st = storeys_value(g["storeys"])
+        if st is not None:
+            room, put = floors_above(st), len(still)
+            if put <= room:
+                n["room"] += 1
+                verdict.append(f"room for {put} upstairs")
+            else:
+                n["no room"] += 1
+                down = sorted(still, key=lambda r: (RANK.index(r["_kind"]), r["_order"]))[: put - room]
+                for r in down:
+                    r["floor"], r["rule"], r["doubt"] = "ground", SENT_DOWN, ""
+                    r["goad_1888"] = said
+                    r["goad_check"] = f"NO ROOM: the rule put {put} upstairs, {room} floors above the ground; sent back to street level"
+                    n["sent down"] += 1
+                still = [r for r in still if r["floor"] == "upstairs"]
+                verdict.append(f"room for {len(still)} upstairs once {len(down)} sent back to street level "
+                               f"(the rule put {put} there, {room} floors above the ground)")
+        if g["ground"] and not FRONT.search(g["ground"]):
+            n["no shop"] += 1
+            verdict.append("no shop, eating house or pub at street level in 1888-89")
+            for r in still:
+                n["doubtful"] += 0 if r["doubt"] else 1
+                r["doubt"] = DOUBT
+        for r in still:
+            r["goad_1888"] = r["goad_1888"] or said
+            r["goad_check"] = "; ".join(verdict)
+    return n
+
+
 def main() -> int:
     records = yaml.safe_load((PACK / "street_directory_1927.yaml").read_text())
     decided = assign(records)
@@ -151,52 +214,30 @@ def main() -> int:
 
     pack_rows = yaml.safe_load((PACK / "premises_directory.yaml").read_text()) or []
     in_pack = {(r[1], r[0], r[2]) for r in pack_rows}
-    rows, up_by_house = [], defaultdict(list)
+    rows, seen = [], set()
     for rec in records:
-        for e in rec.get("premises", []):
+        for i, e in enumerate(rec.get("premises", [])):
             key = (premises_type(e), premises_name(e), f"{e.get('number', '')} {rec['street']}")
-            if key not in in_pack or id(e) not in decided:
+            if key not in in_pack or id(e) not in decided or key in seen:
                 continue
+            seen.add(key)
             floor, rule, shares = decided[id(e)]
             rows.append({"type": key[0], "name": key[1], "address": key[2], "floor": floor, "rule": rule,
-                         "shares_with": shares, "goad_1888": "", "goad_check": ""})
-            if floor == "upstairs":
-                for h in houses(e["number"], by_side(rec)):
-                    up_by_house[(rec["street"], h)].append(rows[-1])
-    seen, unique = set(), []
+                         "shares_with": shares, "goad_1888": "", "goad_check": "", "doubt": "",
+                         "_kind": e.get("kind", ""), "_order": i,
+                         "_houses": [(rec["street"], h) for h in houses(e["number"], by_side(rec))]})
+    up_by_house = defaultdict(list)
     for r in rows:
-        if (r["type"], r["name"], r["address"]) not in seen:
-            seen.add((r["type"], r["name"], r["address"]))
-            unique.append(r)
-    rows = unique
+        if r["floor"] == "upstairs":
+            for house in r["_houses"]:
+                up_by_house[house].append(r)
+    put_up = sum(1 for r in rows if r["floor"] == "upstairs")
 
-    # The check against Goad, house by house.
-    checks = {"room": 0, "no room": 0, "no shop in 1888": 0, "not read": 0}
-    for (street, h), ups in sorted(up_by_house.items()):
-        g = goad.get((street, h))
-        if not g:
-            checks["not read"] += 1
-            continue
-        st = storeys_value(g["storeys"])
-        said = (f"Goad {g['year']}, sheet {g['sheet']}: {g['storeys'] or '?'} storeys, ground floor {g['ground'] or '?'}"
-                + (f", upstairs {g['upstairs']}" if g["upstairs"] else "") + (f" ({g['note']})" if g["note"] else ""))
-        verdict = []
-        n_up = len({id(r) for r in ups})
-        if st is not None:
-            if n_up <= floors_above(st):
-                checks["room"] += 1
-                verdict.append(f"room for {n_up} upstairs")
-            else:
-                checks["no room"] += 1
-                verdict.append(f"NO ROOM: {n_up} upstairs, {floors_above(st)} floors above the ground")
-        if g["ground"] and not FRONT.search(g["ground"]):
-            checks["no shop in 1888"] += 1
-            verdict.append("no shop, eating house or pub at street level in 1888-89")
-        for r in ups:
-            r["goad_1888"] = said if not r["goad_1888"] else r["goad_1888"]
-            r["goad_check"] = "; ".join(verdict)
+    checks = check_against_goad(up_by_house, goad)
 
     up = [r for r in rows if r["floor"] == "upstairs"]
+    down = [r for r in rows if r["rule"] == SENT_DOWN]
+    doubted = [r for r in up if r["doubt"]]
     by_rule = defaultdict(int)
     for r in rows:
         by_rule[(r["floor"], r["rule"])] += 1
@@ -204,20 +245,22 @@ def main() -> int:
     read = {r["address"] for r in up if r["goad_1888"]}
     print(f"floors for {len(rows)} shops and eating places read from the directory: "
           f"{len(rows) - len(up)} ground, {len(up)} upstairs, at {len(up_addr)} addresses")
-    for (floor, rule), n in sorted(by_rule.items(), key=lambda kv: -kv[1]):
-        print(f"  {floor:9} {n:4}  {rule}")
+    for (floor, rule), k in sorted(by_rule.items(), key=lambda kv: -kv[1]):
+        print(f"  {floor:9} {k:4}  {rule}")
     print(f"  check against Goad 1888-89, addresses with someone upstairs: {len(read)} read, "
           f"{len({r['address'] for r in up if r['goad_check'].startswith('room')})} with room, "
-          f"{len({r['address'] for r in up if 'NO ROOM' in r['goad_check']})} without, "
           f"{len({r['address'] for r in up if 'no shop' in r['goad_check']})} with no shop at street level, "
           f"{len(up_addr - read)} not yet read")
-    for (street, h), ups in sorted(up_by_house.items()):
-        if ups[0]["goad_check"] and ("NO ROOM" in ups[0]["goad_check"] or "no shop" in ups[0]["goad_check"]):
-            print(f"    {h} {street}: {ups[0]['goad_check']} [{ups[0]['goad_1888']}]")
+    print(f"  what the failed checks did: {len(down)} of the {put_up} the rule put upstairs sent back to street level "
+          f"for want of room; {len(doubted)} left upstairs but marked doubtful, at {len({r['address'] for r in doubted})} addresses")
+    for r in down + doubted:
+        print(f"    {r['address']}: {r['name']}: {'sent back to street level' if r in down else 'marked doubtful'} "
+              f"[{r['goad_1888']}]")
     if "--report" in sys.argv:
         return 0
+    fields = ["type", "name", "address", "floor", "rule", "shares_with", "goad_1888", "goad_check", "doubt"]
     with open(PACK / "floors.csv", "w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=list(rows[0]), delimiter="|", lineterminator="\n")
+        w = csv.DictWriter(f, fieldnames=fields, delimiter="|", lineterminator="\n", extrasaction="ignore")
         w.writeheader()
         w.writerows(rows)
     return 0

@@ -104,6 +104,8 @@ def load_pack(folder: str | Path, store: Store) -> dict:
         attrs["floor_grade"], attrs["floor_source"] = "unverified", "floor-rule-of-thumb"
         if fl and fl["goad_1888"]:
             attrs["floor_goad_1888"] = fl["goad_1888"] + (f" ({fl['goad_check']})" if fl["goad_check"] else "")
+        if fl and fl.get("doubt"):
+            attrs["floor_doubt"] = fl["doubt"]      # Goad's plan fails the rule here: kept upstairs, but marked
         attrs.update(extra or {})
         store.add_node(pid, "premises", name, grade, source, attrs, valid_from=meta.get("start"))
 

@@ -20,7 +20,7 @@ Where a line below is my judgement and not something checked, it says so.
 
 | Thing | Standing |
 |---|---|
-| The engine, its rules, the 48 tests, the 30-day soak, the viewer | Carry over as they are. |
+| The engine, its rules, the tests (52 on 3 December), the 30-day soak, the viewer | Carry over as they are. |
 | The 1927 directory (Volume 1, a PDF Gus bought on 1 December) | One file serves every district it prints. Its street section runs alphabetically across PDF pages 13 to 617 and has already given streets in WC2, W1, WC1 and SW1. Whether it reaches a given outer district is not checked: look for one of that district's streets first. It lives only in a chat's workspace and must be uploaded again to each new chat. |
 | Its page numbers | PDF page = printed page minus 83, for the street section. |
 | The 1927 pub list | The transcription covers all London: 3,235 entries with a postal district, on 40 pages. `tools/helpers/crawl1927.py` saves them again in minutes; `tools/audit_pubs.py` reads them. |
@@ -154,7 +154,10 @@ invented and graded `synthetic` (standing rule 2). Staff, hours and wages are gu
 
 `tools/floors.py` then gives each one a floor by a rule of thumb (`docs/floors.md`): an upstairs trade (tailor,
 costumier, furrier and seven more) sharing its house with a shop, eating place or pub goes upstairs. It can only see
-the entries that were written down, which is one more reason for step 6.4.
+the entries that were written down, which is one more reason for step 6.4. Where a house has been read on Goad's plan
+(`goad_1888.csv`), a failed check acts: too few floors sends the likeliest shop front back to street level; no shop at
+street level in 1888-89 leaves the business upstairs but marked doubtful. Read the houses the rule puts someone
+upstairs in before trusting the rule in a new district.
 
 ### 10. Check the result blind
 
@@ -208,6 +211,7 @@ building took one enlarged piece at about twice full size.
 | 22 | Time spent was never written down. | Writing this log. | Each log entry gives start and stop times. |
 | 23 | The floors tool read '2 to 18' on Wardour street as every number from 2 to 18, so a draper on the east side was put in houses across the road and two hairdressers there were sent upstairs. | Reading Goad's sheet for those houses. | Trap 6 again: on a street with odd and even sides, a range between two even or two odd numbers is that side only. Any new tool that expands a range must use the street's `parity`. |
 | 24 | Old Compton street does not carry its 1889 numbers in 1927. | The Swiss hotel: no. 21 on Goad, no. 53 in the directory. | Check a fixed house before using an old sheet's numbers (step 11). |
+| 25 | This chat's copy of the repo was a save behind: another chat had built the floors rule that morning in a workspace of its own, and this one did not have it. | Gus asked whether this chat knew of it; the project's pages and a fetch showed it. | Two chats work on one repo. After any pause, fetch `origin/main` and read the project's pages before answering or changing anything. |
 
 ---
 
@@ -294,3 +298,15 @@ street level in 1888-89. Found on the way: trap 23 (my own range mistake, mended
 Compton street renumbered). **Checked:** each Goad reading by eye at enlargement; the rule's output by reading every
 upstairs row. **Not checked:** the 42 other addresses; whether any 1889 building still stood in 1927; whether the
 trade lists are right. (`docs/floors.md`)
+
+**3 December, 23:21 to 23:37.** Gus asked whether this chat knew of the floors rule. It did not until it fetched:
+another chat had saved it that morning (trap 25). He then agreed that a failed check against Goad should act.
+`check_against_goad` in `tools/floors.py` now sends the likeliest shop front back to street level where the building
+had too few floors (nowhere yet), and marks a business doubtful where there was no shop at street level in 1888-89
+(six businesses at five addresses). The mark reaches the world database and the viewer, never a mind. Two tests
+added (52). The viewer page was republished; it had not been since the morning, so it had not shown floors at all.
+Gus also asked for people to behave like people: nobody is out on New Year's morning. Measured (53 of 4,325 awake at
+half past midnight, all at work indoors) and added to the plan as a loop of its own; nothing built. **Checked:**
+every old column of `floors.csv` is unchanged by the rewrite, compared cell by cell; each case in the new test; the
+page's own script against the new data. **Not checked:** the too-few-floors rule on a real house, since none fails;
+how the published page looks on screen.

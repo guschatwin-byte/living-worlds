@@ -434,3 +434,56 @@ def test_a_mind_is_told_when_a_place_is_upstairs():
     near = [n for n in req["nearby"] if n["id"] in world.premises and world.premises[n["id"]].attrs["floor"] == "upstairs"]
     assert all(n.get("upstairs") for n in near)
     assert not any(n.get("upstairs") for n in req["nearby"] if world.premises[n["id"]].attrs["floor"] == "ground")
+
+
+def test_a_failed_goad_check_sends_a_business_down_or_marks_it():
+    """Gus, 3 December 2026 (23:24): where Goad's plan shows too few floors for everyone the rule puts upstairs, the
+    likeliest shop front comes back to street level; where it shows no shop at street level, nobody moves but
+    everyone upstairs there is marked doubtful."""
+    import tools.floors as fl
+
+    def row(kind, order):
+        return {"floor": "upstairs", "rule": "r", "goad_1888": "", "goad_check": "", "doubt": "", "_kind": kind, "_order": order}
+
+    def goad(storeys, ground):
+        return {"year": "1889", "sheet": "X", "storeys": storeys, "ground": ground, "upstairs": "", "note": ""}
+
+    # Two storeys leave one floor above the ground; three were put there. The hairdresser and the tailor come down.
+    hair, tailor, photo = row("hairdresser", 2), row("tailor", 0), row("photographer", 1)
+    n = fl.check_against_goad({("A street", "1"): [photo, tailor, hair]}, {("A street", "1"): goad("2", "S.")})
+    assert [r["floor"] for r in (hair, tailor, photo)] == ["ground", "ground", "upstairs"]
+    assert hair["rule"] == tailor["rule"] == fl.SENT_DOWN and "NO ROOM" in hair["goad_check"]
+    assert photo["goad_check"].startswith("room for 1 upstairs once 2 sent back") and not photo["doubt"]
+    assert (n["no room"], n["sent down"], n["doubtful"]) == (1, 2, 0)
+    # A single storey has nothing above the ground: everyone comes down. Two tailors come down in page order.
+    t1, t2 = row("tailor", 5), row("tailor", 3)
+    fl.check_against_goad({("B street", "2"): [t1, t2]}, {("B street", "2"): goad("1", "S.")})
+    assert t1["floor"] == t2["floor"] == "ground"
+    # Room, but tenements at street level in 1889: both stay upstairs and both are marked.
+    a, b = row("tailor", 0), row("costumier", 1)
+    n = fl.check_against_goad({("C street", "3"): [a, b]}, {("C street", "3"): goad("4", "Tens.")})
+    assert a["floor"] == b["floor"] == "upstairs" and a["doubt"] == b["doubt"] == fl.DOUBT
+    assert (n["room"], n["no shop"], n["sent down"], n["doubtful"]) == (1, 1, 0, 2)
+    # A house Goad has not been read for is left alone.
+    c = row("tailor", 0)
+    n = fl.check_against_goad({("D street", "4"): [c]}, {})
+    assert c["floor"] == "upstairs" and not c["doubt"] and n["not read"] == 1
+
+
+def test_doubtful_floors_are_marked_in_the_world_and_never_told_to_a_mind():
+    store, world, eng = build()
+    up = [p for p in world.premises.values() if p.attrs["floor"] == "upstairs"]
+    doubted = [p for p in up if p.attrs.get("floor_doubt")]
+    # every upstairs place whose house Goad shows without a shop front is marked, and nothing else is
+    assert {p.id for p in doubted} == {p.id for p in up if "no shop" in p.attrs.get("floor_goad_1888", "")}
+    assert "19 Gerrard street" in {p.address for p in doubted}
+    assert not any(p.attrs.get("floor_doubt") for p in world.premises.values() if p.attrs["floor"] == "ground")
+    # nobody is left upstairs in a building Goad shows to have had no room for them
+    assert not any("NO ROOM" in p.attrs.get("floor_goad_1888", "") for p in up)
+    # standing rule 4: the doubt is ours, not something a person in the street could see
+    import json
+    walker = next(a for a in eng.agents.values() if a.job == "clerk" and world.premises[a.home].type != "gateway")
+    walker.mind, walker.loc = "external", doubted[0].id
+    req = __import__("lw.brainslot", fromlist=["build_request"]).build_request(eng, walker, 0)
+    assert req["here"].get("upstairs") is True
+    assert "Goad" not in json.dumps(req) and "doubt" not in json.dumps(req).lower()
