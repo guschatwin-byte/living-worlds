@@ -2758,3 +2758,153 @@
     - {number: "102", kind: tea_rooms, name: Sun Dial Tea Rooms, checked: "zoomed"}
     - {number: "106", kind: restaurant, name: Plane Tree Restaurant Ltd, checked: "zoomed"}
     - {number: "118", kind: chemist, name: "Phillips' Pharmacies Ltd", checked: "zoomed"}
+- street: Oxford street
+  printed_page: 509
+  from: Tottenham court road
+  to: Marble arch
+  note: "printed as Oxford street, W.1, from Tottenham court road to Marble arch, pp.509 to 511: only its east end is inside the map, which stops just west of Wardour street. North side even, south side odd, both listed from the east. Read at high zoom on the north side as far as Newman street (nos. 2 to 88) and on the south side as far as no. 129, the second house past Wardour street; nos. 113 to 121 on the south side were seen at low zoom only and are not written down. Both sides are marked incomplete, so nothing is placed past the last corner the map knows. The many upstairs tenants (Oxford House, Phoenix House, Central House, Evelyn House, Commerce House) were read but not written down. The page prints two stations: the London Electric Rly's on the north side at Tottenham court road, and the Central London Railway's on the south side between nos. 15 and 17"
+  sides:
+    - side: south
+      parity: odd
+      starts_at: from
+      complete: false
+      runs: [">Charing cross road", "1-15", "@Central London Railway (Tottenham Court Road Station)", "17-59", ">Soho street", "61-89", ">Dean street", "91-101", ">Great Chapel street", "103-125", ">Wardour street", "127-143"]
+    - side: north
+      parity: even
+      starts_at: from
+      complete: false
+      runs: [">Tottenham court road", "4-46", ">Hanway street", "50-52", ">Rathbone place", "54-68", ">Perry's place", "70-88", ">Newman street", "90-114", ">Berners street"]
+  premises:
+    - {number: "3", kind: tailor, occupier: "Lockwood & Bradley", checked: "zoomed"}
+    - {number: "5", kind: bank, name: Barclays Bank Ltd, checked: "zoomed"}
+    - {number: "7", kind: bootmaker, name: "Sears J. & Co. (True-Form Boot Co.) Ltd", checked: "zoomed"}
+    - {number: "9 to 15", kind: office, name: Oxford House, checked: "zoomed"}
+    - {after: "15", kind: tube_station, name: "Central London Railway (Tottenham Court Road Station)", pack_name: Tottenham Court Road Underground Station, side: south, checked: "low zoom"}
+    - {number: "17", kind: restaurant, name: Isaacs Sam Ltd, note: "fish restaurant", checked: "zoomed"}
+    - {number: "19 to 23", kind: tailor, name: Doland Geo. Ltd, checked: "zoomed"}
+    - {number: "25", kind: tobacconist, name: "Baker Albert & Co. (1898) Ltd", checked: "zoomed"}
+    - {number: "25 & 27", kind: restaurant, name: Lipton Ltd, checked: "zoomed"}
+    - {number: "29 & 31", kind: tailor, name: Berman Harry Ltd, checked: "zoomed"}
+    - {number: "33", kind: shirtmaker, name: Reed Austin Ltd, checked: "zoomed"}
+    - {number: "35", kind: tailor, name: Vernon Heaton Co., checked: "zoomed"}
+    - {number: "35", kind: hairdresser, occupier: "Wolkow Saml.", note: "ladies' hairdresser", checked: "zoomed"}
+    - {number: "37", kind: confectioner, occupier: "Greenfield Louis", checked: "zoomed"}
+    - {number: "39", kind: restaurant, name: "Gilpin's Restaurant Ltd", checked: "zoomed"}
+    - {number: "41", kind: tailor, occupier: "Burn Fred", note: "surname reads Burn or Buru", checked: "zoomed"}
+    - {number: "43", kind: hairdresser, occupier: "Forsander & Strandberg", checked: "zoomed"}
+    - {number: "45", kind: tailor, occupier: "Jamieson & Blair", checked: "zoomed"}
+    - {number: "47", kind: cafe, name: "Lyons J. & Co. Ltd", checked: "zoomed"}
+    - {number: "51", kind: hosier, occupier: "Lyle Leonard", checked: "zoomed"}
+    - {number: "53", kind: pub, name: Shamrock, occupier: "Gerald Mooney", checked: "zoomed"}
+    - {number: "55", kind: hairdresser, occupier: "Kopitko Adolphe", checked: "zoomed"}
+    - {number: "57", kind: hosier, name: "Luxor (Men's Wear) Ltd", checked: "zoomed"}
+    - {number: "59", kind: jeweller, occupier: "Silver D. & Co.", checked: "zoomed"}
+    - {number: "61", kind: pub, name: "Old Queen's Head", pack_name: Old Queens Head, occupier: "Pioneer Catering Co. Ltd", checked: "zoomed"}
+    - {number: "65", kind: bootmaker, name: "Sears J. & Co. (True-Form Boot Co.) Ltd", checked: "zoomed"}
+    - {number: "69", kind: hosier, name: Bolders, checked: "zoomed"}
+    - {number: "73 to 77", kind: antique_dealer, name: "Gill & Reigate Ltd", note: "antique dealers, cabinet manufacturers & decorators", checked: "zoomed"}
+    - {number: "79 & 81", kind: restaurant, name: "Pritchard R. & J. Ltd", checked: "zoomed"}
+    - {number: "85", kind: jeweller, name: Crown Emporium Ltd, checked: "zoomed"}
+    - {number: "87", kind: hotel, name: Dean Hotel, checked: "zoomed"}
+    - {number: "89", kind: tailor, name: Burton Montague Ltd, checked: "zoomed"}
+    - {number: "95 to 99", kind: tailor, name: "Price's (Tailors) Ltd", checked: "zoomed"}
+    - {number: "103", kind: costumier, name: Marné Maison, checked: "zoomed"}
+    - {number: "103", kind: bootmaker, name: Lotus Ltd, checked: "zoomed"}
+    - {number: "105 to 109", kind: hatter, name: Heath Henry Ltd, note: "hat makers", checked: "zoomed"}
+    - {number: "123 & 125", kind: bank, name: Lloyds Bank Ltd, checked: "zoomed"}
+    - {number: "127", kind: pub, name: Canadian, occupier: "Henry Finch Ltd", note: "the first house west of Wardour street, which meets Oxford street a few metres inside the map's west edge", checked: "zoomed"}
+    - {number: "129", kind: furrier, name: "Zerdin's", checked: "zoomed"}
+    - {number: "4", kind: hosier, name: Horne Bros. Ltd, checked: "zoomed"}
+    - {number: "6", kind: pub, name: The Tottenham, pack_name: Tottenham, occupier: "Wm. Jas. Pettitt", checked: "zoomed"}
+    - {number: "8", kind: tailor, occupier: "Tobias Brothers", checked: "zoomed"}
+    - {number: "10", kind: cafe, name: "Lyons J. & Co. Ltd", checked: "zoomed"}
+    - {number: "12", kind: tobacconist, name: "Salmon & Gluckstein Ltd", checked: "zoomed"}
+    - {number: "12", kind: photographer, occupier: "Emberson Thomas", checked: "zoomed"}
+    - {number: "18 & 20", kind: clothier, occupier: "Simmons Bros.", checked: "zoomed"}
+    - {number: "22", kind: china_dealer, occupier: "Savill W. & Co.", note: "china & glass warehouse", checked: "zoomed"}
+    - {number: "24", kind: jeweller, name: "Sanders & Co. Ltd", checked: "zoomed"}
+    - {number: "26 to 32", kind: restaurant, name: Frascati Restaurant, note: "printed '26, 28, 30 & 32'", checked: "zoomed"}
+    - {number: "34 & 36", kind: office, name: Central House, checked: "zoomed"}
+    - {number: "36", kind: bootmaker, name: "Barratt W. & Co. Ltd", checked: "zoomed"}
+    - {number: "38", kind: hosier, name: "Dennis's", checked: "zoomed"}
+    - {number: "40 & 42", kind: bootmaker, name: Dolcis Shoe Co, checked: "zoomed"}
+    - {number: "44", kind: bootmaker, name: Stylfit Shoe Co. Ltd, checked: "zoomed"}
+    - {number: "46", kind: stores, name: "Aërated Bread Co. Ltd", note: "no trade printed", checked: "zoomed"}
+    - {number: "50", kind: jeweller, occupier: "Pase B. W. & Co.", note: "surname reads Pase or Paso", checked: "zoomed"}
+    - {number: "52", kind: bank, name: Midland Bank Ltd, checked: "zoomed"}
+    - {number: "54 & 56", kind: hatter, name: "Dunn G. A. & Co. Ltd", checked: "zoomed"}
+    - {number: "58", kind: tailor, occupier: "Alexander Philippe", note: "ladies' tailor", checked: "zoomed"}
+    - {number: "68", kind: restaurant, name: "Fleming's (James) Restaurants Limited", checked: "zoomed"}
+    - {number: "70", kind: bootmaker, name: Stylfit Shoe Co. Ltd, checked: "zoomed"}
+    - {number: "72", kind: hosier, name: Etam Ltd, checked: "zoomed"}
+    - {number: "74", kind: furrier, occupier: "Gilbert Bertram", checked: "zoomed"}
+    - {number: "76", kind: bank, name: Midland Bank Ltd, checked: "zoomed"}
+    - {number: "78 & 80", kind: bootmaker, name: Dolcis Shoe Co, checked: "zoomed"}
+    - {number: "82", kind: costumier, name: "Louraine (Maison) Ltd", checked: "zoomed"}
+    - {number: "88", kind: jeweller, name: Walker James Ltd, checked: "zoomed"}
+- street: Tottenham court road
+  printed_page: 636
+  from: Oxford street
+  to: Hampstead road
+  note: "printed as Tottenham court road, W.1, from 2 Oxford st. to 1 Hampstead road, pp.636 and 637: only its south end is inside the map. Numbered consecutively: the west side runs north from Oxford street (1 upward) and the east side comes back south to end at no. 268 by New Oxford street. Read at high zoom on the west side as far as no. 39, just past Percy street, and on the east side from Store street (no. 227) down to no. 268. Both sides are marked incomplete and the east side is written from the Oxford street end, the reverse of the printed order. Tudor place, printed after no. 19, is not on today's map"
+  sides:
+    - side: west
+      starts_at: from
+      complete: false
+      runs: ["1-5", ">Hanway street", "6-19", ">Tudor place", "20-27", ">Stephen street", "29-38", ">Percy street", "39-39"]
+    - side: east
+      starts_at: from
+      complete: false
+      runs: ["268-263", ">Great Russell street", "@Young Men's Christian Association (Central)", "262-259", ">Bedford avenue", "258-237", ">Bayley street", "236-227", ">Store street"]
+  premises:
+    - {number: "1", kind: hosier, name: Horne Bros. Ltd, note: "printed '1 & 1A'", checked: "zoomed"}
+    - {number: "1", kind: restaurant, name: "Maisy's Ltd", checked: "zoomed"}
+    - {number: "1A", kind: tobacconist, occupier: "Beedle Morgan & Co.", checked: "zoomed"}
+    - {number: "2", kind: hosier, occupier: "Esdale & Bond", checked: "zoomed"}
+    - {number: "6", kind: pub, name: Blue Posts, occupier: "Clifton Barritt", checked: "zoomed"}
+    - {number: "7", kind: tailor, name: Ardons Ltd, checked: "zoomed"}
+    - {number: "8", kind: restaurant, name: Isaacs Sam Ltd, note: "fish restaurant", checked: "zoomed"}
+    - {number: "9A", kind: tobacconist, name: "Drapkin A. I. Ltd", checked: "zoomed"}
+    - {number: "9B", kind: confectioner, occupier: "Secar Mrs. Emma Jane", checked: "zoomed"}
+    - {number: "10", kind: bootmaker, name: "Freeman, Hardy & Willis Ltd", checked: "zoomed"}
+    - {number: "11", kind: tailor, occupier: "Lockwood & Bradley", checked: "zoomed"}
+    - {number: "11B", kind: hatter, name: "Dunn G. A. & Co. Ltd", checked: "zoomed"}
+    - {number: "11B", kind: hairdresser, occupier: "Yff Jan", checked: "zoomed"}
+    - {number: "11B", kind: tailor, occupier: "Platowsky Lewis", checked: "zoomed"}
+    - {number: "12", kind: photographer, occupier: "Phillips Chas. Jas.", checked: "zoomed"}
+    - {number: "13", kind: bootmaker, name: "Barratt W. & Co. Ltd", checked: "zoomed"}
+    - {number: "14", kind: costumier, name: Jewel, checked: "zoomed"}
+    - {number: "16", kind: photographer, name: "Cole's Studio", checked: "zoomed"}
+    - {number: "16", kind: tailor, occupier: "Chait Morris", note: "ladies' tailor", checked: "zoomed"}
+    - {number: "17", kind: bird_dealer, occupier: "Chapman Geo. Bruce", note: "bird importer", checked: "zoomed"}
+    - {number: "19", kind: pub, name: Black Horse, occupier: "Abraham Rose", checked: "zoomed"}
+    - {number: "20 & 21", kind: stores, name: "Woolworth F. W. & Co. Ltd", checked: "zoomed"}
+    - {number: "22", kind: cinema, name: "Gaiety (The)", note: "cinematograph theatre", checked: "zoomed"}
+    - {number: "23", kind: pawnbroker, occupier: "Smith Sidney", checked: "zoomed"}
+    - {number: "24", kind: cinema, name: Grand Centrals Ltd, note: "cinematograph theatre", checked: "zoomed"}
+    - {number: "26", kind: confectioner, occupier: "Milward Geo. Alfd.", note: "printed '26 & 37'", checked: "zoomed"}
+    - {number: "27", kind: chemist, name: "Boots Cash Chemists (Southern) Ltd", checked: "zoomed"}
+    - {number: "27", kind: fishmonger, name: "Milestone & Staniforth Ltd", checked: "zoomed"}
+    - {number: "29", kind: furrier, name: "Stuart's", checked: "zoomed"}
+    - {number: "30", kind: cinema, name: Carlton Theatre, note: "printed 'Carlton Theatre (cinematograph)'", checked: "zoomed"}
+    - {number: "32", kind: provision_dealer, occupier: "Rühmann Frederick William", note: "ham & tongue dealer", checked: "zoomed"}
+    - {number: "33", kind: tobacconist, occupier: "Mason R. & Co.", checked: "zoomed"}
+    - {number: "33", kind: photographer, name: London Court Studio, checked: "zoomed"}
+    - {number: "35", kind: confectioner, occupier: "Shouldis Geo.", checked: "zoomed"}
+    - {number: "36", kind: cinema, name: Majestic Picturedrome, checked: "zoomed"}
+    - {number: "36A", kind: tobacconist, occupier: "Simons Arth. & Maurice", checked: "zoomed"}
+    - {number: "37", kind: confectioner, occupier: "Milward Geo. Alfd.", note: "printed '37 & 26'", checked: "zoomed"}
+    - {number: "38", kind: jeweller, name: "Lawrence & Laurence Ltd", checked: "zoomed"}
+    - {number: "39", kind: bootmaker, occupier: "Kay Brothers", checked: "zoomed"}
+    - {number: "231", kind: fruiterer, name: Shearns Ltd, checked: "zoomed"}
+    - {number: "235 & 236", kind: hotel, name: Bedford Head hotel, occupier: "R. E. Jones Ltd", note: "printed 'Bedford Head hotel, R. E. Jones Ltd. proprietors', the last house before Bayley street; printed in the form the page uses for licensed houses but not in the transcribed pub list, so recorded as a hotel and not added as a pub until that is settled", checked: "zoomed"}
+    - {number: "237", kind: bank, name: Midland Bank Ltd, checked: "zoomed"}
+    - {number: "256", kind: tailor, occupier: "Reid James Wardlaw", checked: "zoomed"}
+    - {number: "259", kind: tailor, name: "McCombie Bros. Ltd", checked: "zoomed"}
+    - {number: "259A", kind: optician, name: Maurice Ltd, checked: "zoomed"}
+    - {number: "262", kind: bank, name: Barclays Bank Ltd, checked: "zoomed"}
+    - {after: "262", kind: office, name: "Young Men's Christian Association (Central)", side: east, checked: "zoomed"}
+    - {number: "264 to 267", kind: hotel, name: Horse Shoe hotel, occupier: "Pioneer Catering Co. Ltd", note: "printed in the form the page uses for licensed houses but not in the transcribed pub list, so recorded as a hotel and not added as a pub until that is settled", checked: "zoomed"}
+    - {number: "268A", kind: tobacconist, name: Lesdon, checked: "zoomed"}
+    - {number: "268", kind: theatre, name: Court Playhouse, note: "Haase & Silverman, proprietors", checked: "zoomed"}
+    - {number: "268", kind: bootmaker, name: Court Shoe Co, checked: "zoomed"}

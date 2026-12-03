@@ -32,7 +32,7 @@ EATING = {"dining_rooms", "coffee_rooms", "refreshment_rooms", "cafe", "tea_room
           "eel_pie_shop", "fried_fish_shop", "oyster_rooms"}
 SHOPS = {"confectioner", "tobacconist", "grocer", "butcher", "baker", "dairy", "dairyman", "fruiterer", "fishmonger", "chemist",
          "bootmaker", "boot_repairer", "hairdresser", "tailor", "hosier", "milliner", "florist", "bookseller", "watchmaker",
-         "jeweller", "haberdasher", "umbrella_maker", "furrier", "saddler", "cycle_maker", "bird_dealer", "china_dealer", "leather_seller", "linendraper",
+         "jeweller", "haberdasher", "umbrella_maker", "shirtmaker", "furrier", "saddler", "cycle_maker", "bird_dealer", "china_dealer", "leather_seller", "linendraper",
          "draper", "gramophone_dealer", "wine_merchant", "wine_retailer", "provision_dealer", "provision_merchant",
          "corn_chandler", "furniture_dealer", "trunk_maker", "pawnbroker", "fruit_salesman", "fruit_broker", "fruit_importer",
          "potato_salesman", "banana_merchant", "laundress", "undertaker", "theatrical_costumier", "violin_dealer",

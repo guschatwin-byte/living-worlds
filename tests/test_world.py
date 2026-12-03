@@ -56,7 +56,8 @@ def test_pubs_come_from_the_1927_directory(built):
     from pathlib import Path
     pack = Path(__file__).resolve().parent.parent / "packs" / "wc2_1927"
     past = list(csv.DictReader(open(pack / "pubs_beyond_the_map.csv"), delimiter="|"))
-    assert len(past) == 3 and not any((p.name, p.address) == (r["name"], r["address"]) for p in pubs for r in past)
+    # 3 read on the page past the edge, + 16 on Oxford street and Tottenham court road that their numbers put past it
+    assert len(past) == 19 and not any((p.name, p.address) == (r["name"], r["address"]) for p in pubs for r in past)
     assert any(p.name == "Blue Posts" and p.address == "22 Berwick street, Soho W1" for p in pubs)
     outside_wc2 = [p for p in pubs if "WC2" not in p.address]
     assert len(outside_wc2) == 75 and all(not p.attrs["position_method"].startswith("hand") for p in outside_wc2)

@@ -156,9 +156,13 @@ def main() -> int:
         want = tokens(name)
         hits = []
         for rec in records:
-            if ptype not in ANYWHERE and norm(rec["street"]) not in (norm(street), renames.get(norm(street))):
+            own = norm(rec["street"]) in (norm(street), renames.get(norm(street)))
+            if ptype not in ANYWHERE and not own:
                 continue
-            e = next((e for e in rec.get("premises", []) if e.get("kind") in kinds and e.get("name") and (
+            # Under another street a namesake of a looser kind is not the same place: the Gaiety cinematograph theatre
+            # in Tottenham court road is not the Gaiety Theatre in the Strand. There the kind must be the pack's own.
+            e = next((e for e in rec.get("premises", []) if e.get("kind") in (kinds if own or e.get("pack_name") else {ptype})
+                      and e.get("name") and (
                 (have := tokens(e.get("pack_name") or e["name"])) == want
                 or (len(have & want) >= 2 and (have <= want or want <= have)))), None)
             if e:

@@ -4716,6 +4716,324 @@
   - documented
   - po-directory-1927-streets
   - {printed_page: 501, trade: cafe}
+- - Lockwood & Bradley, tailor
+  - small_shop
+  - 3 Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Lockwood & Bradley, printed_page: 509, trade: tailor}
+- - Horne Bros. Ltd
+  - small_shop
+  - 4 Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 509, trade: hosier}
+- - Sears J. & Co. (True-Form Boot Co.) Ltd
+  - small_shop
+  - 7 Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 509, trade: bootmaker}
+- - Tobias Brothers, tailor
+  - small_shop
+  - 8 Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Tobias Brothers, printed_page: 509, trade: tailor}
+- - Lyons J. & Co. Ltd
+  - dining_rooms
+  - 10 Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 509, trade: cafe}
+- - Salmon & Gluckstein Ltd
+  - small_shop
+  - 12 Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 509, trade: tobacconist}
+- - Thomas Emberson, photographer
+  - small_shop
+  - 12 Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Thomas Emberson, occupier_printed: Emberson Thomas, printed_page: 509, trade: photographer}
+- - Isaacs Sam Ltd
+  - dining_rooms
+  - 17 Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 509, trade: restaurant}
+- - Simmons Bros., clothier
+  - small_shop
+  - 18 & 20 Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Simmons Bros., printed_page: 509, trade: clothier}
+- - Doland Geo. Ltd
+  - small_shop
+  - 19 to 23 Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 509, trade: tailor}
+- - Savill W. & Co., china dealer
+  - small_shop
+  - 22 Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Savill W. & Co., printed_page: 509, trade: china dealer}
+- - Sanders & Co. Ltd
+  - small_shop
+  - 24 Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 509, trade: jeweller}
+- - Baker Albert & Co. (1898) Ltd
+  - small_shop
+  - 25 Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 509, trade: tobacconist}
+- - Lipton Ltd
+  - dining_rooms
+  - 25 & 27 Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 509, trade: restaurant}
+- - Frascati Restaurant
+  - dining_rooms
+  - 26 to 32 Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 509, trade: restaurant}
+- - Berman Harry Ltd
+  - small_shop
+  - 29 & 31 Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 509, trade: tailor}
+- - Reed Austin Ltd
+  - small_shop
+  - 33 Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 509, trade: shirtmaker}
+- - Samuel Wolkow, hairdresser
+  - small_shop
+  - 35 Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Samuel Wolkow, occupier_printed: Wolkow Saml., printed_page: 509, trade: hairdresser}
+- - Vernon Heaton Co.
+  - small_shop
+  - 35 Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 509, trade: tailor}
+- - Barratt W. & Co. Ltd
+  - small_shop
+  - 36 Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 509, trade: bootmaker}
+- - Louis Greenfield, confectioner
+  - small_shop
+  - 37 Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Louis Greenfield, occupier_printed: Greenfield Louis, printed_page: 509, trade: confectioner}
+- - Dennis's
+  - small_shop
+  - 38 Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 509, trade: hosier}
+- - Gilpin's Restaurant Ltd
+  - dining_rooms
+  - 39 Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 509, trade: restaurant}
+- - Dolcis Shoe Co
+  - small_shop
+  - 40 & 42 Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 509, trade: bootmaker}
+- - Fred Burn, tailor
+  - small_shop
+  - 41 Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Fred Burn, occupier_printed: Burn Fred, printed_page: 509, trade: tailor}
+- - Forsander & Strandberg, hairdresser
+  - small_shop
+  - 43 Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Forsander & Strandberg, printed_page: 509, trade: hairdresser}
+- - Stylfit Shoe Co. Ltd
+  - small_shop
+  - 44 Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 509, trade: bootmaker}
+- - Jamieson & Blair, tailor
+  - small_shop
+  - 45 Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Jamieson & Blair, printed_page: 509, trade: tailor}
+- - Lyons J. & Co. Ltd
+  - dining_rooms
+  - 47 Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 509, trade: cafe}
+- - Pase B. W. & Co., jeweller
+  - small_shop
+  - 50 Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Pase B. W. & Co., printed_page: 509, trade: jeweller}
+- - Leonard Lyle, hosier
+  - small_shop
+  - 51 Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Leonard Lyle, occupier_printed: Lyle Leonard, printed_page: 509, trade: hosier}
+- - Dunn G. A. & Co. Ltd
+  - small_shop
+  - 54 & 56 Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 509, trade: hatter}
+- - Adolphe Kopitko, hairdresser
+  - small_shop
+  - 55 Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Adolphe Kopitko, occupier_printed: Kopitko Adolphe, printed_page: 509, trade: hairdresser}
+- - Luxor (Men's Wear) Ltd
+  - small_shop
+  - 57 Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 509, trade: hosier}
+- - Philippe Alexander, tailor
+  - small_shop
+  - 58 Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Philippe Alexander, occupier_printed: Alexander Philippe, printed_page: 509, trade: tailor}
+- - Silver D. & Co., jeweller
+  - small_shop
+  - 59 Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Silver D. & Co., printed_page: 509, trade: jeweller}
+- - Sears J. & Co. (True-Form Boot Co.) Ltd
+  - small_shop
+  - 65 Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 509, trade: bootmaker}
+- - Fleming's (James) Restaurants Limited
+  - dining_rooms
+  - 68 Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 509, trade: restaurant}
+- - Bolders
+  - small_shop
+  - 69 Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 509, trade: hosier}
+- - Stylfit Shoe Co. Ltd
+  - small_shop
+  - 70 Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 509, trade: bootmaker}
+- - Etam Ltd
+  - small_shop
+  - 72 Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 509, trade: hosier}
+- - Gill & Reigate Ltd
+  - small_shop
+  - 73 to 77 Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 509, trade: antique dealer}
+- - Bertram Gilbert, furrier
+  - small_shop
+  - 74 Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Bertram Gilbert, occupier_printed: Gilbert Bertram, printed_page: 509, trade: furrier}
+- - Dolcis Shoe Co
+  - small_shop
+  - 78 & 80 Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 509, trade: bootmaker}
+- - Pritchard R. & J. Ltd
+  - dining_rooms
+  - 79 & 81 Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 509, trade: restaurant}
+- - Louraine (Maison) Ltd
+  - small_shop
+  - 82 Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 509, trade: costumier}
+- - Crown Emporium Ltd
+  - small_shop
+  - 85 Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 509, trade: jeweller}
+- - Walker James Ltd
+  - small_shop
+  - 88 Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 509, trade: jeweller}
+- - Burton Montague Ltd
+  - small_shop
+  - 89 Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 509, trade: tailor}
+- - Price's (Tailors) Ltd
+  - small_shop
+  - 95 to 99 Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 509, trade: tailor}
+- - Lotus Ltd
+  - small_shop
+  - 103 Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 509, trade: bootmaker}
+- - Marné Maison
+  - small_shop
+  - 103 Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 509, trade: costumier}
+- - Heath Henry Ltd
+  - small_shop
+  - 105 to 109 Oxford street
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 509, trade: hatter}
 - - John Mansell Pockett, dining rooms
   - dining_rooms
   - 2 & 3 Portugal street
@@ -4974,6 +5292,174 @@
   - documented
   - po-directory-1927-streets
   - {occupier_printed: Rayden & Reid Ltd, printed_page: 581, trade: wine merchant}
+- - Beedle Morgan & Co., tobacconist
+  - small_shop
+  - 1A Tottenham court road
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Beedle Morgan & Co., printed_page: 636, trade: tobacconist}
+- - Horne Bros. Ltd
+  - small_shop
+  - 1 Tottenham court road
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 636, trade: hosier}
+- - Maisy's Ltd
+  - dining_rooms
+  - 1 Tottenham court road
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 636, trade: restaurant}
+- - Esdale & Bond, hosier
+  - small_shop
+  - 2 Tottenham court road
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Esdale & Bond, printed_page: 636, trade: hosier}
+- - Ardons Ltd
+  - small_shop
+  - 7 Tottenham court road
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 636, trade: tailor}
+- - Isaacs Sam Ltd
+  - dining_rooms
+  - 8 Tottenham court road
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 636, trade: restaurant}
+- - Drapkin A. I. Ltd
+  - small_shop
+  - 9A Tottenham court road
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 636, trade: tobacconist}
+- - Mrs Emma Jane Secar, confectioner
+  - small_shop
+  - 9B Tottenham court road
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Mrs Emma Jane Secar, occupier_printed: Secar Mrs. Emma Jane, printed_page: 636, trade: confectioner}
+- - Freeman, Hardy & Willis Ltd
+  - small_shop
+  - 10 Tottenham court road
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 636, trade: bootmaker}
+- - Dunn G. A. & Co. Ltd
+  - small_shop
+  - 11B Tottenham court road
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 636, trade: hatter}
+- - Jan Yff, hairdresser
+  - small_shop
+  - 11B Tottenham court road
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Jan Yff, occupier_printed: Yff Jan, printed_page: 636, trade: hairdresser}
+- - Lewis Platowsky, tailor
+  - small_shop
+  - 11B Tottenham court road
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Lewis Platowsky, occupier_printed: Platowsky Lewis, printed_page: 636, trade: tailor}
+- - Lockwood & Bradley, tailor
+  - small_shop
+  - 11 Tottenham court road
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Lockwood & Bradley, printed_page: 636, trade: tailor}
+- - Charles James Phillips, photographer
+  - small_shop
+  - 12 Tottenham court road
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Charles James Phillips, occupier_printed: Phillips Chas. Jas., printed_page: 636, trade: photographer}
+- - Barratt W. & Co. Ltd
+  - small_shop
+  - 13 Tottenham court road
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 636, trade: bootmaker}
+- - Jewel
+  - small_shop
+  - 14 Tottenham court road
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 636, trade: costumier}
+- - Cole's Studio
+  - small_shop
+  - 16 Tottenham court road
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 636, trade: photographer}
+- - Morris Chait, tailor
+  - small_shop
+  - 16 Tottenham court road
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Morris Chait, occupier_printed: Chait Morris, printed_page: 636, trade: tailor}
+- - George Bruce Chapman, bird dealer
+  - small_shop
+  - 17 Tottenham court road
+  - documented
+  - po-directory-1927-streets
+  - {licensee: George Bruce Chapman, occupier_printed: Chapman Geo. Bruce, printed_page: 636, trade: bird dealer}
+- - Sidney Smith, pawnbroker
+  - small_shop
+  - 23 Tottenham court road
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Sidney Smith, occupier_printed: Smith Sidney, printed_page: 636, trade: pawnbroker}
+- - George Alfred Milward, confectioner
+  - small_shop
+  - 26 Tottenham court road
+  - documented
+  - po-directory-1927-streets
+  - {licensee: George Alfred Milward, occupier_printed: Milward Geo. Alfd., printed_page: 636, trade: confectioner}
+- - Boots Cash Chemists (Southern) Ltd
+  - small_shop
+  - 27 Tottenham court road
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 636, trade: chemist}
+- - Milestone & Staniforth Ltd
+  - small_shop
+  - 27 Tottenham court road
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 636, trade: fishmonger}
+- - James Wardlaw Reid, tailor
+  - small_shop
+  - 256 Tottenham court road
+  - documented
+  - po-directory-1927-streets
+  - {licensee: James Wardlaw Reid, occupier_printed: Reid James Wardlaw, printed_page: 636, trade: tailor}
+- - Maurice Ltd
+  - small_shop
+  - 259A Tottenham court road
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 636, trade: optician}
+- - McCombie Bros. Ltd
+  - small_shop
+  - 259 Tottenham court road
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 636, trade: tailor}
+- - Court Shoe Co
+  - small_shop
+  - 268 Tottenham court road
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 636, trade: bootmaker}
+- - Lesdon
+  - small_shop
+  - 268A Tottenham court road
+  - documented
+  - po-directory-1927-streets
+  - {printed_page: 636, trade: tobacconist}
 - - Henry James Potterton, theatrical costumier
   - small_shop
   - 13 Upper St Martin's lane

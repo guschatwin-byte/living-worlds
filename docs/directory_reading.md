@@ -177,6 +177,13 @@ Things learnt that change how a street is recorded:
 - **A break in a street's line.** Where today's map leaves a few metres of a street out of the
   network, `lay.py` shows the street far too long and a corner listed twice. `tools/directory.py`
   now joins a break of under 60 metres; a longer one needs the street network looked at.
+- **A namesake under another street.** The Gaiety cinematograph theatre, 22 Tottenham court road,
+  was taken for the Gaiety Theatre in the Strand and raised its grade for an hour. `confirm.py`
+  now needs the same kind (theatre, not cinema) before it accepts a name found under another
+  street. Look at `git diff packs/wc2_1927/premises.yaml` after every `confirm.py` run.
+- Tottenham court road is on PDF 553 col 4 (west side from Oxford street) to 554 col 3 (the east
+  side ends there, at no. 268). Oxford street's north side starts PDF 426 col 5; its south side
+  starts PDF 427 col 4, bottom.
 - Pages found on the night of 2 December (PDF): New Oxford street 401 col 3 to 402 col 2; Museum
   street 392 cols 1-2; Great Russell street 246 col 5 to 247 col 3; Oxford street 426-429;
   running heads 389 MOR, 390 MOR-MOU, 391 MOU-MUR, 392 MUR-NAS, 393 NAV-NET, 394 NET-NEW,
