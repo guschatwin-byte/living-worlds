@@ -134,7 +134,7 @@ Running heads found, for finding the next streets (PDF page: head): 46 BAS-BAT; 
 
 Things learnt that change how a street is recorded:
 
-- **The map stops at longitude -0.1360.** That cuts D'Arblay street just west of Berwick street,
+- **(Superseded 3 December: the west edge is now -0.1440, to take in Regent Street. D'Arblay, Berwick and Brewer streets are whole on the map and the rest of each is owed.)** The map stops at longitude -0.1360. That cuts D'Arblay street just west of Berwick street,
   Berwick street at D'Arblay street, and Brewer street at Bridle lane. A side that runs on past
   the edge is marked `complete: false`, so nothing is placed beyond its last corner that the map
   knows; and where the page lists a side back towards the map, the side is written from the end

@@ -39,6 +39,7 @@ pub|Cranbourne|1 Upper St Martin's lane WC2|648|Upper St Martin's lane|Cranbourn
 pub|Craven Arms|Craven passage, Strand WC2|238|Craven passage|Craven Arms|sign agrees; no number in the pack|high zoom|John Alfred Newman|Jno. Alfd. Newman|yes
 pub|Cross Keys|31 Endell Street, Long acre WC2|276|Endell street|Cross Keys|sign and number agree|high zoom|Alexander Prudhomme|Alex. Prudhomme|yes
 pub|Crown|1 Great St Andrew Street WC2|330|Great St Andrew street|Crown|sign and number agree|high zoom|Charles Mortimer|Charles Mortimer|yes
+pub|Crown|14 Brewer street, Golden square W1|159|Brewer street|Crown|sign and number agree|high zoom|Thomas William Morris|Thomas William Morris|yes
 pub|Crown & Anchor|22 Neal street WC2|476|Neal street|Crown & Anchor|sign and number agree|high zoom|Mrs Mary Ann Lovett|Mrs. Mary Ann Lovett|yes
 pub|Crown & Grapes|7 Little Newport street WC2|428|Little Newport street|Crown & Grapes|sign and number agree|high zoom|Patrick & McGregor|Patrick & McGregor Ltd|yes
 pub|Crown & Two Chairmen|32 Dean street, Soho W1|248|Dean street|Crown & Two Chairmen|sign and number agree|high zoom|Frederick John Tully|Fredk. John Tully|yes
@@ -71,6 +72,7 @@ pub|Golden Lion|51 Dean street W1|248|Dean street|Golden Lion|sign and number ag
 pub|Grapes|1 Bow street, Covent garden WC2|156|Bow street|Grapes|sign and number agree|high zoom|Frank Fortescue|Frank Fortescue|yes
 pub|Grapes|21 James street, Covent garden WC2|386|James street|Grapes|sign and number agree|high zoom|Harry Church|Harry Church|yes
 pub|Green Man|45 Bedford street, Strand WC2|134|Bedford street|Green Man|sign and number agree|low zoom|Bertie Norman Trimmer|Bertie Norman Trimmer|yes
+pub|Green Man|57 Berwick street W1|141|Berwick street|Green Man|sign and number agree|high zoom|Alfred Lavender|Alfd. Lavender|yes
 pub|Green Man & French Horn|54 St Martin's lane WC2|581|St Martin's lane|Green Man & French Horn|sign and number agree|high zoom|David J Gillings|David J. Gillings|yes
 pub|Griffin Tavern|31 Villiers street, Strand WC2|660|Villiers street|Griffin tavern|sign and number agree|high zoom|Knowland Brothers|Knowland Bros|yes
 pub|Hand & Crown|93 New Oxford street WC1|484|New Oxford street|Hand & Crown|sign and number agree|high zoom|Albert Henry Barnes|Albt. Hy. Barnes|yes
@@ -138,6 +140,7 @@ pub|Princess of Wales|24 Villiers street, Strand WC2|660|Villiers street|Princes
 pub|Queens Head|16 Denman Street W1|249|Denman street|Queen's Head|sign and number agree|high zoom|Philip John Kemp|Philip John Kemp|yes
 pub|Rayners|45 Haymarket SW1|357|Haymarket|Rayners'|sign and number agree|high zoom|Patrick & McGregor Ltd|Patrick & McGregor Ltd|yes
 pub|Red Lion|20 Great Windmill street W1|334|Great Windmill street|Red Lion|sign and number agree|high zoom|Mrs Harriet Rees|Mrs. Harriet Rees|yes
+pub|Red Lion|22 D'Arblay street, Soho W1|246|D'Arblay street|Red Lion|sign and number agree|high zoom|David Kleinfeld|David Kleinfeld|yes
 pub|Red Lion|29 Floral street WC2|297|Floral street|Red Lion|sign and number agree|high zoom|Ray Koss|Ray Koss|yes
 pub|Robin Hood|281 High Holborn WC1|370|High Holborn|Robin Hood|sign and number agree|high zoom|Miss Ada Pauline Hulbert|Miss Ada Pauline Hulbert|yes
 pub|Rose & Crown|119A Charing Cross road WC2|200|Charing Cross road|Rose & Crown|sign and number agree|high zoom|John Battista Pecorini|John Battista Pecorini|yes
@@ -217,9 +220,6 @@ office|Somerset House|Strand|614|Strand|Somerset House|name on the page|low zoom
 office|Union of South Africa|Trafalgar Square|638|Trafalgar square|Union of South Africa|name on the page|high zoom|||
 police_station|Bow Street Police Station|Bow Street|156|Bow street|Bow Street Police Station|name on the page|high zoom|||
 press|Odhams Press|Long Acre|435|Long acre|Odhams Press Ltd|name on the page|high zoom|||
-pub beyond the map|Crown|14 Brewer street|159|Brewer street|Crown|on the page; stands past the map's edge|high zoom||Thomas William Morris|
-pub beyond the map|Green Man|57 Berwick street|141|Berwick street|Green Man|on the page; stands past the map's edge|high zoom||Alfd. Lavender|
-pub beyond the map|Red Lion|22 D'Arblay street|246|D'Arblay street|Red Lion|on the page; stands past the map's edge|high zoom||David Kleinfeld|
 pub not in the pack|Bodega|2 Bedford street|134|Bedford street|Bodega|on the page; not in the pack|low zoom||Bodega Co. (The) Lim.|
 restaurant|Gatti's Adelaide Gallery|9 to 13 King William street|400|King William street|Gatti's Restaurant Ltd|name on the page|high zoom|||
 restaurant|Kettner's|37 to 39 Greek street|334|Greek street|Kettner's Ltd|name on the page|high zoom|||

@@ -396,6 +396,36 @@
   - documented
   - po-directory-1927-streets
   - {licensee: Mrs Nellie Pierce, occupier_printed: Pierce Mrs. Nellie, printed_page: 159, trade: dining rooms}
+- - Frederick Charles Walter, dining rooms
+  - dining_rooms
+  - 12 Brewer street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Frederick Charles Walter, occupier_printed: Walter Fredk. Chas., printed_page: 159, trade: dining rooms}
+- - Charles John Austin, oilman
+  - small_shop
+  - 14 Brewer street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Charles John Austin, occupier_printed: Austin Charles John, printed_page: 159, trade: oilman}
+- - Walker Brothers, butcher
+  - small_shop
+  - 21A Brewer street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Walker Brothers, printed_page: 159, trade: butcher}
+- - Hall Nicholas & Sons, grocer
+  - small_shop
+  - 22 Brewer street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Hall Nicholas & Sons, printed_page: 159, trade: grocer}
+- - Thomas Pearce, hairdresser
+  - small_shop
+  - 23 Brewer street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Thomas Pearce, occupier_printed: Pearce Thomas, printed_page: 159, trade: hairdresser}
 - - John Rintoul, baker
   - small_shop
   - 36 Brewer street
@@ -708,6 +738,54 @@
   - documented
   - po-directory-1927-streets
   - {licensee: Leopold Greenfield, occupier_printed: Greenfield Leopold, printed_page: 246, trade: grocer}
+- - Sam Sugarman, butcher
+  - small_shop
+  - 9 D'Arblay street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Sam Sugarman, occupier_printed: Sugarman Sam, printed_page: 246, trade: butcher}
+- - Benjamin Harris, embroiderer
+  - small_shop
+  - 10 D'Arblay street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Benjamin Harris, occupier_printed: Harris Benjamin, printed_page: 246, trade: embroiderer}
+- - Sydney Charles Godfrey, restaurant
+  - dining_rooms
+  - 10 D'Arblay street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Sydney Charles Godfrey, occupier_printed: Godfrey Sydney Chas., printed_page: 246, trade: restaurant}
+- - Alfred Woodthorpe, watchmaker
+  - small_shop
+  - 13 D'Arblay street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Alfred Woodthorpe, occupier_printed: Woodthorpe Alfred, printed_page: 246, trade: watchmaker}
+- - William John Beale, confectioner
+  - small_shop
+  - 21 D'Arblay street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: William John Beale, occupier_printed: Beale William John, printed_page: 246, trade: confectioner}
+- - Richard Thomas Richards, dairyman
+  - small_shop
+  - 25 D'Arblay street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Richard Thomas Richards, occupier_printed: Richards Rd. Thos., printed_page: 246, trade: dairyman}
+- - Cook Brothers, watchmaker
+  - small_shop
+  - 26 D'Arblay street
+  - documented
+  - po-directory-1927-streets
+  - {occupier_printed: Cook Brothers, printed_page: 246, trade: watchmaker}
+- - Giovanni Moretti, confectioner
+  - small_shop
+  - 29 D'Arblay street
+  - documented
+  - po-directory-1927-streets
+  - {licensee: Giovanni Moretti, occupier_printed: Moretti Giovanni, printed_page: 246, trade: confectioner}
 - - Joseph Fulberg, fishmonger
   - small_shop
   - 30 D'Arblay street

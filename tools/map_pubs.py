@@ -26,8 +26,26 @@ from place_premises import parse_address  # noqa: E402
 
 PACK = Path(__file__).resolve().parent.parent / "packs" / "wc2_1927"
 # A locality printed after the street that puts the house somewhere else in London.
-ELSEWHERE = ("portman", "manchester sq", "grosvenor", "marylebone", "st james", "fitzroy", "oxford street", "smithfield",
+# Words after the street that put an entry elsewhere in London. "st james" and "oxford street" were in this list
+# until the map's west edge moved to Regent Street on 3 December 2026: Duke street, St James's, and Poland, Ramillies
+# and Wells streets, Oxford street, are now inside it.
+ELSEWHERE = ("portman", "manchester sq", "grosvenor", "marylebone", "fitzroy", "smithfield", "pimlico",
              "snow hill", "clerkenwell", "pall mall", "islington", "camden", "regents park", "hackney", "lambeth")
+
+
+def district_fits(district: str, lat: float, lon: float) -> bool:
+    """Is a placed point on the right side of the postal-district lines for the district its entry gives?
+
+    Streets of one name stand in more than one district: Princes street W1 is by Hanover square and Princes street
+    SW1 was in Westminster; James street W1 is off Oxford street and James street WC2 is in Covent Garden. Only a
+    point clearly on the wrong side fails. The lines are rough and from general knowledge, not from a boundary map:
+    SW1 lies south of Piccadilly and Coventry street; W1 lies north of them and west of Charing Cross road."""
+    piccadilly = 51.50995 + 0.394 * (lon + 0.13455) if lon < -0.13455 else 51.5100
+    if district == "SW1":
+        return lat < piccadilly + 0.0005
+    if district == "W1":
+        return lat > piccadilly - 0.0005 and lon < -0.1270
+    return True
 STRONG = ("same place today", "same site today", "house number", "1927 directory")
 # The postal districts the map reaches into. An entry filed under a district further off is looked at only by hand.
 NEIGHBOURS = ("W1", "WC1", "SW1", "EC4")
@@ -113,6 +131,9 @@ def main() -> int:
             result = "on a street the map covers; today's place of that name is already another house in the pack"
         elif not r or r["method"] not in STRONG:
             result = "on a street the map covers, but neither today's map nor the directory read so far can place it"
+        elif not district_fits(c["district"], float(r["lat"]), float(r["lon"])):
+            result = (f"another street of the same name: today's map places it outside {c['district']}, "
+                      "the postal district its entry gives")
         else:
             la, lo = float(r["lat"]), float(r["lon"])
             inside = box[0] <= la <= box[1] and box[2] <= lo <= box[3]

@@ -13,25 +13,32 @@ import sys
 import time
 import xml.etree.ElementTree as ET
 
-# The district box, a little wider than the hand-drawn one it replaces.
-WEST, EAST, SOUTH, NORTH = -0.1360, -0.1110, 51.5062, 51.5186
-COLS, ROWS = 4, 2          # eight tiles keeps each request far below the API's 50,000-node limit
+# The district box. Its west edge stood at -0.1360 until 3 December 2026, when Gus decided the map should take in
+# Regent Street: -0.1440 has both sides of it from Waterloo Place to Langham Place, and with it the rest of Soho,
+# Golden Square and the streets north of Oxford Street as far as Great Portland Street.
+WEST, EAST, SOUTH, NORTH = -0.1440, -0.1110, 51.5062, 51.5186
+
+# The tiles are fetched in blocks, so that a block already saved is not fetched again when the box grows.
+# (file prefix, west, east, columns, rows): small tiles keep each request far below the API's 50,000-node limit.
+BLOCKS = [("tile", -0.1360, -0.1110, 4, 2),        # the first box, fetched 1 December: tile_0_0 to tile_1_3
+          ("tile_w", -0.1440, -0.1360, 2, 2)]      # the strip out to Regent Street, fetched 3 December
 
 
 def fetch(cache: str) -> None:
     os.makedirs(cache, exist_ok=True)
-    dx, dy = (EAST - WEST) / COLS, (NORTH - SOUTH) / ROWS
-    for r in range(ROWS):
-        for c in range(COLS):
-            box = f"{WEST + c * dx:.5f},{SOUTH + r * dy:.5f},{WEST + (c + 1) * dx:.5f},{SOUTH + (r + 1) * dy:.5f}"
-            path = os.path.join(cache, f"tile_{r}_{c}.osm")
-            if os.path.exists(path) and os.path.getsize(path) > 1000:
-                continue
-            res = subprocess.run(["curl", "-sS", "-m", "180", "-o", path, "-w", "%{http_code}",
-                                  f"https://api.openstreetmap.org/api/0.6/map?bbox={box}"],
-                                 capture_output=True, text=True)
-            print(box, res.stdout.strip(), res.stderr.strip()[:100])
-            time.sleep(2)          # one request at a time, with a pause
+    for prefix, west, east, cols, rows in BLOCKS:
+        dx, dy = (east - west) / cols, (NORTH - SOUTH) / rows
+        for r in range(rows):
+            for c in range(cols):
+                box = f"{west + c * dx:.5f},{SOUTH + r * dy:.5f},{west + (c + 1) * dx:.5f},{SOUTH + (r + 1) * dy:.5f}"
+                path = os.path.join(cache, f"{prefix}_{r}_{c}.osm")
+                if os.path.exists(path) and os.path.getsize(path) > 1000:
+                    continue
+                res = subprocess.run(["curl", "-sS", "-m", "180", "-o", path, "-w", "%{http_code}",
+                                      f"https://api.openstreetmap.org/api/0.6/map?bbox={box}"],
+                                     capture_output=True, text=True)
+                print(box, res.stdout.strip(), res.stderr.strip()[:100])
+                time.sleep(2)          # one request at a time, with a pause
 
 
 def load(cache: str):

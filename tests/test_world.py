@@ -50,17 +50,20 @@ def test_pubs_come_from_the_1927_directory(built):
     # - 1 (Crown, Brewer street) that the printed page showed to stand past the map's edge,
     # + 8 on High Holborn once its pages were read: 4 the page could now place, and 4 it confirmed (Henekeys, the two
     #   Irish Houses, and a White Hart that had been taken for the one on Drury lane),
-    # + 1 on New Oxford street once it was read (Hand & Crown)
-    assert len(pubs) == 189
+    # + 1 on New Oxford street once it was read (Hand & Crown),
+    # + 31 when the map's west edge moved to take in Regent Street (Gus's decision of 3 December): 28 placed from
+    #   today's map on streets not yet read, and 3 that the page had shown to stand past the old edge
+    assert len(pubs) == 220
     import csv
     from pathlib import Path
     pack = Path(__file__).resolve().parent.parent / "packs" / "wc2_1927"
     past = list(csv.DictReader(open(pack / "pubs_beyond_the_map.csv"), delimiter="|"))
-    # 3 read on the page past the edge, + 16 on Oxford street and Tottenham court road that their numbers put past it
-    assert len(past) == 19 and not any((p.name, p.address) == (r["name"], r["address"]) for p in pubs for r in past)
+    # the 8 on Tottenham court road that their numbers put past the map's north edge (those past the old west edge
+    # came off this list when the edge moved to Regent Street)
+    assert len(past) == 8 and not any((p.name, p.address) == (r["name"], r["address"]) for p in pubs for r in past)
     assert any(p.name == "Blue Posts" and p.address == "22 Berwick street, Soho W1" for p in pubs)
     outside_wc2 = [p for p in pubs if "WC2" not in p.address]
-    assert len(outside_wc2) == 75 and all(not p.attrs["position_method"].startswith("hand") for p in outside_wc2)
+    assert len(outside_wc2) == 106 and all(not p.attrs["position_method"].startswith("hand") for p in outside_wc2)
     assert any(p.name == "Irish House" and p.address == "8 Shaftesbury avenue W1" for p in outside_wc2)
     # a namesake is not the same house: today's White Hart on Drury lane is 750 m from no. 39 High Holborn
     hart = next(p for p in pubs if p.address == "39 High Holborn WC1")

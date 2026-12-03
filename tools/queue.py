@@ -178,10 +178,21 @@ made_lines = [
     "on west over what was Broad street. Chambers and upstairs offices were read there but not written down.",
     "- [ ] Two placing rules rest on a chosen figure: a block on today's map five numbers wide or more gives way to the "
     "printed page, and a same-named pub more than 150 metres from where the number puts ours is another house.",
+    "- [ ] The map's west edge was moved from -0.1360 to -0.1440 on 3 December to take in Regent Street (Gus's decision). "
+    "117 more named streets came with it, none read yet; 28 pubs in the strip are placed from today's map alone.",
+    "- [ ] The pub tool checks that a placed pub lies in the postal district its entry gives, by rough lines from general "
+    "knowledge: SW1 south of Piccadilly and Coventry street; W1 north of them and west of Charing Cross road. A boundary "
+    "map would settle them. Three pubs are set aside by it (two in Princes street SW1; the Three Crowns, Wells street, "
+    "Jermyn street SW1, which may be today's Babmaes Street and so inside the map).",
+    "- [ ] Two streets of one name on today's map are told apart by distance: points more than 250 metres from the rest "
+    "are another street, and a house number more than 120 metres from its street's line is not used. Chosen figures.",
+    "- [ ] Every place is a single door at street level; the engine has no floors. 91 addresses hold two or more of the "
+    "shops and eating places read from the directory. Gus raised this on 3 December; options are in docs/STATUS.md.",
     "- [ ] Five hotels are printed the way the page prints licensed houses but are not in the transcribed pub list, so "
     "none is counted as a pub: Swiss hotel (53 Old Compton street), Crown hotel (51 New Oxford street), Horse Shoe hotel "
     "(264 to 267 Tottenham Court road), Bedford Head hotel (235 & 236 Tottenham Court road), Stone's hotel (32 to 34 "
-    "Panton street). Whether each held a licence in 1927 wants a source.",
+    "Panton street). Whether each held a licence in 1927 wants a source; Gus confirmed on 3 December that they stay "
+    "hotels until one is found.",
     "- [ ] Percy street is laid out as running 50 metres past the map's north edge to Tottenham Court road; the 50 metres "
     "was measured on today's map.",
     "- [ ] Soho street, Ingestre place and Gresse street are printed without sides, so their doors are placed along the "

@@ -42,6 +42,7 @@ NEAR_STREET_BIG_M = 120   # ...or this close, for theatres, hotels, churches and
 FAR_FROM_HAND_M = 300     # anything this far from the old estimate is printed for a second look
 NEIGHBOUR_SPAN = 4        # how far away a house number may be and still stand in for ours
 BRACKET_SPAN = 10         # how far each of two bracketing numbers may be
+NAMESAKE_M = 120          # a house number this far from the line of the street it should be on is on a namesake
 OTHER_HOUSE_M = 150       # a namesake on today's map this far from where the number puts a pub is another house
 WIDE_RANGE = 5            # today's map gives one point for a block numbered "100-110": a block this many numbers wide
                           # or wider does not say where one house in it stood, so the printed page is preferred
@@ -255,6 +256,11 @@ def main() -> int:
         if number is not None and on_map and numbers_ok:
             cands = numbered.get(skey, [])
             hits = [c for c in cands if c[0] == number]
+            # Two streets of one name (King Street, Covent Garden, and King Street, St James's): where the street
+            # has been read, a house number far from its line belongs to the other street.
+            near_line = [c for c in hits if (directory.off_line(street, c[1], c[2]) or 0) <= NAMESAKE_M]
+            if len(near_line) < len(hits):
+                hits = near_line
             if hits:
                 c = pick(sorted(hits, key=lambda c: c[4]))      # a point for this house before a point for its whole block
                 exact = (c[1], c[2], f"OSM {c[3]}: no. {number}")

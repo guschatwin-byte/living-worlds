@@ -17,6 +17,7 @@ from collections import defaultdict
 
 SIDE_OFFSET_M = 9          # from the centre-line to the building line
 ANCHOR_SLOTS = 4           # an unnumbered building counts as this many house numbers of frontage
+NAMESAKE_GAP_M = 250       # points of one street name further than this from the rest are another street of that name
 BRIDGE_M = 60              # a break this short between two pieces of one street is joined by a straight line
 CORNER_REACH_M = 35        # a cross street must come this close to the street to count as meeting it
 COMPASS = {"north": (0.0, 1.0), "south": (0.0, -1.0), "east": (1.0, 0.0), "west": (-1.0, 0.0)}
@@ -134,6 +135,39 @@ class Directory:
                     adj[v].add(u)
         return adj
 
+    def _this_street(self, k, rec):
+        """The points of the street the record means, where today's map has two streets of one name.
+
+        King Street, Covent Garden, and King Street, St James's, are both 'King Street' on the map. Points of one
+        name that lie more than NAMESAKE_GAP_M from the rest are another street; the one kept is the one nearest
+        the cross streets the record names as its ends, or failing that the one with most points."""
+        left = set(self.street_nodes[k])
+        groups = []
+        while left:
+            group, stack = set(), [left.pop()]
+            while stack:
+                u = stack.pop()
+                group.add(u)
+                near = {v for v in left if self._m(u, v) <= NAMESAKE_GAP_M}
+                left -= near
+                stack.extend(near)
+            groups.append(group)
+        if len(groups) == 1:
+            return groups[0]
+        ends = [n for name in (rec.get("from"), rec.get("to"), rec.get("begins_at"), rec.get("ends_at")) if name
+                for kk in self.modern(name) if kk != k for n in self.street_nodes[kk]]
+        if ends:
+            return min(groups, key=lambda g: min(self._m(u, v) for u in g for v in ends))
+        return max(groups, key=len)
+
+    def off_line(self, street, lat, lon):
+        """How far a point is from the line of a street that has been read, in metres; None if the street has no line."""
+        rec = self._record(street) if street else None
+        got = self.path(rec) if rec and rec.get("placing") is not False else None
+        if not got:
+            return None
+        return self._project(got[0], got[1], *_xy(lat, lon, self.lat0))[0]
+
     def path(self, rec):
         """The street as one line of points, running from its printed 'from' end to its 'to' end."""
         key = rec["street"]
@@ -143,7 +177,7 @@ class Directory:
         names = self.modern(rec["street"])
         if names:
             k = names[0]
-            nodes = sorted(self.street_nodes[k])
+            nodes = sorted(self._this_street(k, rec))
             a, b = max(((p, q) for p in nodes for q in nodes), key=lambda pq: self._m(*pq))
             line = (self._shortest(self.street_adj[k], a, b) or self._shortest(self._bridged(k), a, b)
                     or self._shortest(self.adj, a, b, prefer=k))
