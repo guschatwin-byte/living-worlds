@@ -59,6 +59,7 @@ Do this before building on a source. What WC2 found:
 | Findmypast (1921 census), Ancestry (electoral registers) | People | **On hold**: their terms do not allow building the pack from their records (read 2 December by another chat; see Decisions of 2 December in `docs/STATUS.md`). | Not used. |
 | British Newspaper Archive | Local news | Personal use allowed; one open question about sign-in (same place). | Not used. |
 | Vision of Britain, World Radio History, BBC Genome | Census tables, wireless | Allowed, but the connection is cut or the site refuses automated visitors. | Not usable from the workspace. |
+| Overseas papers that printed London cables: Papers Past (New Zealand), Trove (Australia) | What London's papers reported, when the London papers themselves cannot be reached | Free to read. Papers Past articles come up through web search and can be read. Trove refuses automated readers: only its one-line summaries show in search results, and Gus must open an article himself. | Used on 4 December for New Year's Eve (`docs/new_year_1927.md`). A lead, to be confirmed on a London paper. |
 
 Ask Gus for every site in one go, with the exact host names. Requests from the workspace carry no
 personal details (a contact name in a request was stopped by a safety check on 3 December).
@@ -310,3 +311,12 @@ half past midnight, all at work indoors) and added to the plan as a loop of its 
 every old column of `floors.csv` is unchanged by the rewrite, compared cell by cell; each case in the new test; the
 page's own script against the new data. **Not checked:** the too-few-floors rule on a real house, since none fails;
 how the published page looks on screen.
+
+**4 December, 00:17 to 00:25.** Gus asked for the statements about New Year to be checked, and whether New Year
+really was no great occasion in 1927. Searched the web: the bank-holiday history, reports of New Year's Eve in London
+for 1921, 1922, 1926 and 1929, and Hansard on late licences (`docs/new_year_1927.md`). Found: an ordinary working
+Saturday, after a big night. **Checked:** each line of that page against the search result or page it came from.
+**Not checked:** the London papers themselves; the one report of the night of 31 December 1926 is known only from a
+one-line summary, because Trove would not serve the article. Gus also steered the floors work: research what
+buildings were like and apply a rule of thumb, in place of reading Goad house by house. Recorded; not started.
+
