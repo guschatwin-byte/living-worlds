@@ -51,6 +51,8 @@ class Engine:
         self._wants = [(k, world.c[f"want.{k}"]["rise_per_hour"], world.c[f"want.{k}"].get("ease_per_hour", 0.0), WANT_LEANING[k])
                        for k in WANTS] if "want.company" in world.c else []
         self._shift_minutes: dict[str, int] = {}             # how long each shift's working week is
+        self._regard: dict[tuple[str, str], float] = {}      # what one person thinks of another they know (lw/promises.py)
+        self._pseq = 0
         self.bal: dict[str, int] = defaultdict(int)
         self._q: list[tuple] = []
         self._qseq = 0
@@ -296,6 +298,31 @@ class Engine:
         if do == "draw":                             # take from what they have put by; nothing else happens
             return self._draw(a, t, int(intent["amount"]), str(intent.get("for", "a meal"))[:40])
 
+        if do == "arrange":                          # ask someone they know to meet for a drink on a named evening
+            a.flags["arranged"] = t
+            b, place, when = self.agents.get(intent.get("with")), intent.get("at"), int(intent.get("when", 0))
+            if (b is None or b.visit is not None or b.id == a.id or b.id not in getattr(self, "knows", {}).get(a.id, ())
+                    or place not in w.premises or w.premises[place].type != "pub" or not (t < when <= t + 14 * DAY)
+                    or "promise.accept" not in w.c or w.closes_at(place, when) is None):
+                return True
+            stay = int(w.number("promise.stay_minutes"))
+            def at_work(p) -> bool:                  # on shift at the hour, or due on before the evening is out
+                if not p.shift:
+                    return False
+                nxt = w.shifts.next_opening(p.shift, when)
+                return w.shifts.is_open(p.shift, when) or (nxt is not None and nxt < when + stay + 60)
+            free = (not at_work(a) and not at_work(b)
+                    and not any(p["state"] in ("made", "going") and abs(p["when"] - when) < 4 * 60 for p in b.promises + a.promises))
+            agrees = self._rng(a, salt=7307).random() < w.number("promise.accept") * lean(b, "sociable") * self.regard(b.id, a.id) / 50.0
+            if free and agrees and b.mind != "external":           # the referee's dice on the friend's own character
+                # (a friend with an outside mind would have to be asked, not thrown for: not built yet)
+                self._pseq += 1
+                until = when + stay
+                for p, q in ((a, b), (b, a)):
+                    p.promises.append({"id": f"p{self._pseq}", "with": q.id, "at": place, "when": when, "until": until, "state": "made"})
+                    self.note(t, "arranged", p, {"with": q.name, "at": w.premises[place].name, "when": when})
+            return True
+
         if do == "ask_help":                         # ask someone they know, who is with them, for the price of a meal
             a.flags["asked_help"] = t
             b = self.agents.get(intent.get("of"))
@@ -305,7 +332,8 @@ class Engine:
                 return True
             amount = int(w.number("help.meals")) * meal
             can = self.balance(b.id) - amount >= w.number("help.lender_keeps_meals") * meal
-            will = self._rng(a, salt=5519).random() < w.c["help.chance"][int(round(b.leanings["neighbourly"] * 2))]
+            thinks = max(0.3, min(1.5, self.regard(b.id, a.id) / 50.0))      # a friend who keeps their word is lent to sooner
+            will = self._rng(a, salt=5519).random() < w.c["help.chance"][int(round(b.leanings["neighbourly"] * 2))] * thinks
             if can and will:                         # the referee's dice, on the lender's own neighbourliness
                 self.transfer(t, b.id, a.id, amount, "lent to someone they know")
                 a.owes.append({"to": b.id, "amount": amount})
@@ -354,7 +382,14 @@ class Engine:
             why = [str(x)[:60] for x in (intent.get("why") or [])][:3]          # the mind's own reasons, if it gave any
             self.note(t, "pub_visit", a, {"pints": pints, "spent": pints * pint, **({"why": why} if why else {}),
                                           **({"round": True} if again else {})})
-            self._begin(a, t, "drink", place, t + minutes, pints=pints)
+            # Someone who is in the house they promised to be in, at the hour, is keeping their promise, whether
+            # the routine sent them or an outside mind simply went.
+            wait = int(w.number("promise.wait_minutes", 25))
+            due = next((p for p in a.promises if p["state"] in ("made", "going") and p["at"] == place
+                        and p["when"] - 30 <= t <= p["when"] + wait), None)
+            if due:
+                due["state"] = "going"
+            self._begin(a, t, "drink", place, t + minutes, pints=pints, **({"promise": due["id"]} if due else {}))
             return True
 
         if do == "attend":
@@ -425,6 +460,8 @@ class Engine:
             a.drink += act.get("pints", 0)          # what they have had now tells on them, and wears off by the hour
             if a.wants:
                 a.wants["drink"] = max(0.0, a.wants["drink"] - act.get("pints", 0) * w.c["want.drink"]["ease_per_pint"])
+            if act.get("promise"):
+                self._promise_end(a, act["promise"], t)
         elif act["kind"] == "sleep" and not act.get("on") and self._getting_up(a, t):
             return                                  # the body had its say: they sleep on
         a.act = {}
@@ -449,6 +486,30 @@ class Engine:
         self.note(t, "stuck", a, {})
         self._begin(a, t, "idle", a.loc, t + 30, why="could not decide")
 
+    def regard(self, a_id: str, b_id: str) -> float:
+        """What a thinks of b, 0 to 100: it starts middling, rises when b keeps their word and falls when they do not."""
+        return self._regard.get((a_id, b_id), self.world.c["promise.regard"]["start"] if "promise.regard" in self.world.c else 50.0)
+
+    def _regard_move(self, a_id: str, b_id: str, what: str) -> None:
+        if "promise.regard" in self.world.c:
+            self._regard[(a_id, b_id)] = max(0.0, min(100.0, self.regard(a_id, b_id) + self.world.c["promise.regard"][what]))
+
+    def _promise_end(self, a: Agent, pid: str, t: int) -> None:
+        """Someone has kept an arrangement and their evening there is over. Did the friend come? Kept on both
+        sides, regard rises; if the friend never set out, this one was left waiting, and thinks the less of them."""
+        mine = next((p for p in a.promises if p["id"] == pid), None)
+        if mine is None or mine["state"] != "going":
+            return
+        mine["state"] = "kept"
+        other = self.agents[mine["with"]]
+        theirs = next((p for p in other.promises if p["id"] == pid), None)
+        if theirs is not None and theirs["state"] in ("going", "kept"):
+            self._regard_move(a.id, other.id, "kept")
+            self.note(t, "kept_word", a, {"with": other.name})
+        else:
+            self._regard_move(a.id, other.id, "broken")
+            self.note(t, "let_down", a, {"by": other.name})
+
     def saved(self, a: Agent) -> int:
         """What a person has put by, in farthings: kept apart from the purse they spend from."""
         return self.bal[f"saved:{a.id}"]
@@ -464,11 +525,20 @@ class Engine:
     def _pay_back(self, a: Agent, t: int) -> None:
         """Money has come in: pay back what was lent, as far as it can be spared (two plain meals are kept)."""
         keep = 2 * self.world.amount("price.meal_home")
-        for debt in list(a.owes):
+        for n, debt in enumerate(list(a.owes)):
             if self.balance(a.id) - debt["amount"] < keep:
                 break
+            if "promise.repay_chance" in self.world.c and a.leanings and (
+                    self._rng(a, salt=8101 + n).random() >= self.world.c["promise.repay_chance"][int(round(a.leanings["steady"] * 2))]):
+                if not debt.get("put_off"):          # they could pay, and do not: the lender thinks the less of them
+                    debt["put_off"] = True
+                    self._regard_move(debt["to"], a.id, "broken")
+                    self.note(t, "put_off", a, {"to": self.agents[debt["to"]].name, "amount": debt["amount"]})
+                continue
             self.transfer(t, a.id, debt["to"], debt["amount"], "paid back")
             self.note(t, "repaid", a, {"to": self.agents[debt["to"]].name, "amount": debt["amount"]})
+            if not debt.get("put_off"):
+                self._regard_move(debt["to"], a.id, "kept")
             a.owes.remove(debt)
 
     def _getting_on(self, a: Agent, t: int) -> None:

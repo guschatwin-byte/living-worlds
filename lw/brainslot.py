@@ -14,11 +14,14 @@ from __future__ import annotations
 
 from .character import in_words as character_words
 from .household import in_words as household_words
+from .promises import open_words, standing_words
 from .record import lately
 from . import money
 from .clock import fmt, is_dark
 
 INTENT_GUIDE = [
+    {"do": "arrange", "with": "<id of someone you know>", "at": "<id of a public house>", "when": "<minute to meet>",
+     "note": "they may or may not agree; if they do, being in that house at that hour keeps your word"},
     {"do": "move", "to": "<premises id>"},
     {"do": "eat", "at": "<premises id you are in>", "meal": "<price key>"},
     {"do": "drink", "at": "<pub id you are in>", "minutes": 60},
@@ -73,6 +76,8 @@ def build_request(eng, a, t: int) -> dict:
                                                       "the worse for drink"]),
             "lately": lately(a.memory),              # their own notable days, from the log: nobody else's
             **({"household": household_words(a)} if a.household else {}),
+            **({"promised": open_words(a, eng), "every_week": standing_words(a, eng)} if (a.promises or a.owes or a.standing) else {}),
+            "people_you_know": sorted(getattr(eng, "knows", {}).get(a.id, ()))[:12],
             **({"character": character_words(a),
                 "wanting": {k: _word(a.wants[k], ["not at all", "a little", "rather", "badly"]) for k in ("company", "amusement", "drink")}}
                if a.leanings else {}),

@@ -277,6 +277,19 @@ household.lodgings_share: [0.6, synthetic, character-engine, "The share of spare
 household.lodger_sends:  [[0.0, 0.15, 0.3], synthetic, character-engine, "The share of spare money a single person in lodgings in the district sends home, by home-lovingness. A guess."]
 body.oversleep.someone_at_home: [0.6, synthetic, character-engine, "Someone with a wife, a mother or the household of the house to get them up sleeps through this much as often as someone on their own. A guess."]
 
+# ---- Plans and promises. Stage four of the character engine (docs/character_engine.md), built 4 December 2026.
+# Every figure is a guess: no source was found for how often people met by arrangement or kept their word.
+promise.standing_share:  [0.09, synthetic, character-engine, "The chance that a person in work, of middling sociability, starts a weekly evening with a friend at a pub; half as much for the least sociable, half as much again for the most. It gives about one person in seven such an evening. A guess."]
+promise.evening_minute:  [1170, synthetic, character-engine, "When friends meet: half past seven in the evening (minutes after midnight). A guess."]
+promise.stay_minutes:    [90, synthetic, character-engine, "How long they mean to stay. A guess."]
+promise.arrange_chance:  [0.2, synthetic, character-engine, "The chance that someone of middling sociability, leaving a pub where a friend is drinking, fixes another evening with them. A guess."]
+promise.days_ahead:      [[2, 6], synthetic, character-engine, "An arrangement is made for between this many days ahead. A guess."]
+promise.accept:          [0.7, synthetic, character-engine, "The chance that a friend of middling sociability and middling regard agrees to an arrangement they are free for. A guess."]
+promise.keep:            [{base: 25, steady: 30, regard: 0.4, tired: 0.5, early_start: 20, cost: 15}, synthetic, character-engine, "What holds a person to a promise when the time comes (a base, their steadiness, their regard for the friend above or below middling) and what pulls against it (tiredness over 60, an early start, a thin purse). A guess."]
+promise.wait_minutes:    [25, synthetic, character-engine, "How long after the hour before a promise not set out for is counted broken. A guess."]
+promise.regard:          [{start: 50, kept: 5, broken: -15}, synthetic, character-engine, "Regard for someone they know, 0 to 100: where it starts, and what a kept and a broken word do to it. A guess."]
+promise.repay_chance:    [[0.5, 0.85, 1.0], synthetic, character-engine, "The chance, each time money comes in, that a person of low, middling or high steadiness pays back what they were lent, if they can spare it. A guess."]
+
 # ---- How people treat an occasion, and who the visitors are. All modelling choices.
 outing.decide_hours_before:    [6, synthetic, popsynth, "A person makes up their mind about an occasion the first time they are free to think of it in the six hours before it."]
 outing.rest_before_work_hours: [4, synthetic, popsynth, "Nobody goes out for an occasion who would have under four hours between leaving it and their next shift."]

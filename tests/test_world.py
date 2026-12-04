@@ -978,3 +978,76 @@ def test_a_mind_is_told_its_own_household(fortnight):
     store, world, eng = fortnight
     a = next(x for x in eng.residents if x.household["kind"] == "family" and x.sex == "m")
     assert build_request(eng, a, eng.t)["you"]["household"] == in_words(a) and "at home" in in_words(a)
+
+
+# ------------------------------------------------- the character engine, stage four: plans and promises
+def test_promises_are_kept_or_broken_and_each_is_accounted_for(fortnight):
+    """Standing rule 10 among friends: a word kept and a word broken both happen, both are logged, and the
+    steadiest keep more of theirs."""
+    from lw.measures import promise_bars
+    store, world, eng = fortnight
+    bars = promise_bars(store, eng)
+    assert bars["accounted"] and bars["kept_by_character"], bars
+    assert bars["met_as_arranged"] > 500 and bars["word_broken"] > 50 and bars["left_waiting"] > 30 and bars["arrangements_made"] > 100
+    assert all(json.loads(d)["why"] for (d,) in store.db.execute("SELECT data FROM event WHERE kind='broke_word'"))
+    # someone left waiting, who has never met that friend as arranged, thinks the less of them
+    from collections import Counter
+    seen = Counter(a.name for a in eng.residents)                                   # a few names are borne by two people
+    by_name = {a.name: a for a in eng.residents if seen[a.name] == 1}
+    met = {(actor, json.loads(d)["with"]) for actor, d in store.db.execute("SELECT actor, data FROM event WHERE kind='kept_word'")}
+    checked = 0
+    for actor, d in store.db.execute("SELECT actor, data FROM event WHERE kind='let_down'").fetchall():
+        friend = json.loads(d)["by"]
+        if friend in by_name and (actor, friend) not in met:
+            assert eng.regard(actor, by_name[friend].id) < 50
+            checked += 1
+    assert checked > 10
+    assert any(v > 50 for v in eng._regard.values())                               # and friends who met think the more
+    # a weekly evening is for two people who know each other and are both free that evening
+    with_one = [a for a in eng.residents if a.standing]
+    assert 0.08 < len(with_one) / len(eng.residents) < 0.22
+    for a in with_one[::20]:
+        s = a.standing[0]
+        b = eng.agents[s["with"]]
+        assert b.id in eng.knows[a.id] and b.standing[0]["with"] == a.id and b.standing[0]["weekday"] == s["weekday"]
+        t = ((s["weekday"] - 5) % 7) * DAY + s["minute"]
+        assert not any(p.shift and world.shifts.is_open(p.shift, t) for p in (a, b))
+    assert not eng.violations
+
+
+def test_what_is_arranged_becomes_a_plan_the_engine_carries_out():
+    """The bar set for the phone line on 2 December: anything agreed (to meet someone at six) becomes a plan
+    the engine then carries out. An arrangement is an intent like any other, so an outside mind can make one."""
+    from lw.brainslot import build_request
+    store, world, eng = build()
+    world.c["promise.accept"] = 5.0                                    # forced: the friend agrees, and means to come
+    world.c["promise.keep"] = {**world.c["promise.keep"], "base": 500}
+    eng.start()
+    t, when = tmin(1927, 1, 4, 12), tmin(1927, 1, 6, 19, 30)           # asked on Tuesday, for Thursday evening
+    eng.run_until(t)
+    def free(p):
+        return p.wage and not p.standing and not p.promises and not (p.shift and (world.shifts.is_open(p.shift, when) or world.shifts.is_open(p.shift, when - 120)))
+    me = next(a for a in eng.residents if a.local_pub and free(a) and any(free(eng.agents[b]) for b in eng.knows[a.id]))
+    friend = next(eng.agents[b] for b in sorted(eng.knows[me.id]) if free(eng.agents[b]))
+    assert eng._apply(me, {"do": "arrange", "with": friend.id, "at": me.local_pub, "when": when}, t)
+    assert [p["with"] for p in friend.promises] == [me.id] and [p["with"] for p in me.promises] == [friend.id]
+    assert any(friend.name in line for line in build_request(eng, me, t)["you"]["promised"])
+    eng.run_until(when + 30)
+    assert friend.loc == me.local_pub and friend.act.get("kind") == "drink" and friend.act.get("promise") == friend.promises[0]["id"]
+    eng.run_until(when + 6 * 60)
+    assert friend.promises[0]["state"] == "kept"
+    assert any(m["kind"] in ("kept_word", "let_down") for m in friend.memory)
+
+
+def test_a_loan_that_could_be_paid_and_is_put_off_costs_regard():
+    store, world, eng = build()
+    world.c["promise.repay_chance"] = [0.0, 0.0, 0.0]                  # forced: nobody pays back
+    eng.start()
+    payday = tmin(1927, 1, 7, 18)
+    eng.run_until(payday - 1)
+    debtor = next(a for a in eng.residents if a.employed and a.wage and a.household.get("kind") == "lodger")
+    lender = eng.agents[sorted(eng.knows[debtor.id])[0]]
+    debtor.owes.append({"to": lender.id, "amount": 32})
+    eng.run_until(payday + 1)
+    assert debtor.owes and debtor.owes[0].get("put_off") and eng.regard(lender.id, debtor.id) < 50
+    assert any(m["kind"] == "put_off" for m in debtor.memory)

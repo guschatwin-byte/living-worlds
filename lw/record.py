@@ -15,7 +15,7 @@ from .clock import fmt
 
 # The kinds of logged event a person would remember.
 NOTABLE = {"overslept", "laid_up", "late_for_work", "stayed_away", "docked", "went_without", "rent_arrears",
-           "made_up", "family_short",
+           "made_up", "family_short", "arranged", "kept_word", "broke_word", "let_down", "put_off",
            "rise", "put_by", "drew_savings", "helped", "was_helped", "repaid",
            "casual_work_none", "casual_work_found", "attend"}
 
@@ -60,6 +60,16 @@ def in_words(item: dict) -> str:
         return f"was lent {money.fmt(d.get('amount', 0))} for a meal by {d.get('by')}"
     if kind == "repaid":
         return f"paid back {money.fmt(d.get('amount', 0))} to {d.get('to')}"
+    if kind == "arranged":
+        return f"arranged to meet {d.get('with')} at {d.get('at')}, {fmt(d.get('when', 0))}"
+    if kind == "kept_word":
+        return f"met {d.get('with')} as arranged"
+    if kind == "broke_word":
+        return f"did not meet {d.get('with')} as arranged ({d.get('why', 'did not get away')})"
+    if kind == "let_down":
+        return f"waited for {d.get('by')}, who did not come"
+    if kind == "put_off":
+        return f"put off paying {d.get('to')} back"
     if kind == "made_up":
         return (f"gave up {money.fmt(d.get('gave_up', 0))} of pocket money so that the family had what it needs"
                 + (f" (still {money.fmt(d['short'])} short)" if d.get("short") else ""))

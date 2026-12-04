@@ -11,7 +11,8 @@ from __future__ import annotations
 
 import random
 
-from .character import favoured, lean, pub_pull, round_pull
+from .character import favoured, lean, pub_pull, round_pull, soon, steady_now, tight
+from .promises import todays
 from .clock import DAY, minute_of_day, weekday
 
 EATERY_ORDER = ["coffee_stall", "cafe", "dining_rooms", "teashop", "corner_house", "pub"]
@@ -69,10 +70,18 @@ class RoutineBrain:
 
         # ---- an occasion: someone who means to see the New Year in stays up for it ----
         out = self._outing(a, eng, t, nxt)
+        if not out and (a.promises or a.standing):      # or something they have promised to do
+            out = self._promise_due(a, eng, t, rng, nxt, travel)
         if out:
             leave = out["arrive"] - eng.trip_minutes(a, a.loc, out["at"])
             if t >= leave - 2:
                 out["going"] = True
+                if out.get("id"):                       # a promise to meet a friend for a drink
+                    stay = max(20, out["until"] - max(t + eng.trip_minutes(a, a.loc, out["at"]), out["when"]))
+                    stay = min(stay, out.get("room", stay))     # work comes first: away in time for the next shift
+                    return [{"do": "move", "to": out["at"]},
+                            {"do": "drink", "at": out["at"], "minutes": stay, "promise": out["id"],
+                             "why": [f"had promised {eng.agents[out['with']].name}"]}]
                 return [{"do": "move", "to": out["at"]},
                         {"do": "attend", "at": out["at"], "until": out["until"], "what": out["what"]}]
             free = min(free, leave - t)                 # whatever they do first, they must be away in time
@@ -197,9 +206,81 @@ class RoutineBrain:
                       if eng.agents[b_id].loc == a.loc and eng.agents[b_id].act.get("kind") == "drink")
         pull, why = round_pull(a, eng, t, must_be_up, friends)
         minutes = min(closes - t, 35 + rng.randrange(0, 36))
-        if not favoured(rng, pull, w.number("choice.noise")) or minutes + 10 > free:
-            return None
+        on_to_work = eng.trip_minutes(a, a.loc, a.employer) if (a.employed and free < FOREVER) else 0
+        if not favoured(rng, pull, w.number("choice.noise")) or minutes + 10 + on_to_work > free:
+            return self._fix_another_evening(a, eng, t, rng)        # going home: "same again one night next week?"
         return [{"do": "drink", "at": a.loc, "minutes": minutes, "why": why}]
+
+    def _fix_another_evening(self, a, eng, t: int, rng) -> list[dict] | None:
+        """Leaving a pub where a friend is drinking, a person may fix another evening with them. They ask; the
+        referee's dice, on the friend's own character and regard, say whether the friend agrees."""
+        w = eng.world
+        if "promise.arrange_chance" not in w.c or a.flags.get("arranged") is not None:
+            return None
+        if rng.random() >= w.number("promise.arrange_chance") * lean(a, "sociable"):
+            return None
+        for b_id in sorted(getattr(eng, "knows", {}).get(a.id, ())):
+            b = eng.agents[b_id]
+            if (b.loc == a.loc and b.act.get("kind") == "drink" and b.visit is None
+                    and not any(p["with"] == b_id and p["state"] in ("made", "going") for p in a.promises)
+                    and not any(s["with"] == b_id for s in a.standing)):
+                lo, hi = w.c["promise.days_ahead"]
+                when = t - minute_of_day(t) + (lo + rng.randrange(0, hi - lo + 1)) * DAY + int(w.number("promise.evening_minute"))
+                return [{"do": "arrange", "with": b_id, "at": a.loc, "when": when}]
+        return None
+
+    def _promise_due(self, a, eng, t: int, rng, nxt: int | None, travel: int) -> dict | None:
+        """The next thing this person has promised to do today, if they mean to keep it.
+
+        A promise is weighed once, when it is time to set out: their steadiness and their regard for the friend
+        against tiredness, an early start and a thin purse. The dice choose, favouring the stronger. Someone at
+        work at the hour cannot come. A promise not set out for is broken, and logged with its reason."""
+        w = eng.world
+        todays(a, eng, t)
+        wait = int(w.number("promise.wait_minutes", 25))
+        due = None
+        for p in a.promises:
+            if p["state"] != "made":
+                continue
+            if t > p["when"] + wait:                     # the hour has gone by: at work, asleep, or it slipped
+                p["state"] = "broken"
+                eng.note(t, "broke_word", a, {"with": eng.agents[p["with"]].name, "why": "could not get away"})
+            elif due is None or p["when"] < due["when"]:
+                due = p
+        if len(a.promises) > 12:
+            del a.promises[:len(a.promises) - 12]
+        if due is None or due["when"] - t > 3 * 60:      # not yet on their mind (a night worker may sleep through it)
+            return None
+        leave = due["when"] - eng.trip_minutes(a, a.loc, due["at"])
+        if t < leave - 2:
+            due["arrive"] = due["when"]
+            return due                                   # not yet: but whatever they do first, they must be away in time
+        # Work comes first: is there room for it before the next shift, there and on to work?
+        there = eng.trip_minutes(a, a.loc, due["at"])
+        on_to_work = eng.trip_minutes(a, due["at"], a.employer) if (nxt is not None and a.employed) else 0
+        due["room"] = (nxt - max(t + there, due["when"]) - on_to_work - 10) if nxt is not None else FOREVER
+        if due["room"] < 20:
+            due["state"] = "broken"
+            eng.note(t, "broke_word", a, {"with": eng.agents[due["with"]].name, "why": "work came first"})
+            return None
+        k = w.c["promise.keep"]
+        must_be_up = (nxt - travel - 40) if nxt is not None else FOREVER
+        hold = k["base"] + k["steady"] * steady_now(a, t) + k["regard"] * (eng.regard(a.id, due["with"]) - 50.0)
+        drags = {"too tired": k["tired"] * max(0.0, a.fatigue - 60.0), "an early start": k["early_start"] * soon(t, must_be_up),
+                 "short of money": k["cost"] * tight(a, eng, 2)}
+        pint = w.amount("price.pint_mild")
+        if eng.balance(a.id) < pint or w.closes_at(due["at"], max(t, due["when"])) is None:
+            due["state"] = "broken"
+            eng.note(t, "broke_word", a, {"with": eng.agents[due["with"]].name, "why": "had not the price of a drink" if eng.balance(a.id) < pint else "the house was shut"})
+            return None
+        if not favoured(rng, hold - sum(drags.values()), w.number("choice.noise")):
+            due["state"] = "broken"
+            worst = max(sorted(drags), key=lambda name: drags[name])
+            eng.note(t, "broke_word", a, {"with": eng.agents[due["with"]].name, "why": worst if drags[worst] > 0 else "did not feel like it"})
+            return None
+        due["state"] = "going"
+        due["arrive"] = due["when"]
+        return due
 
     # ---- occasions ---------------------------------------------------------
     def _outing(self, a, eng, t: int, nxt: int | None) -> dict | None:

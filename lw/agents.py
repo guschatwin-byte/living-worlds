@@ -44,6 +44,8 @@ class Agent:
     leanings: dict = field(default_factory=dict)  # lasting character, 0 low to 1 high: steady, sociable, drink, thrift, devout, home
     wants: dict = field(default_factory=dict)     # what they are wanting now, 0 to 100: company, amusement, drink
     asked: dict | None = None     # a friend has asked them along: by whom, where, and until when it stands
+    standing: list = field(default_factory=list)   # weekly arrangements with a friend: with whom, where, which evening
+    promises: list = field(default_factory=list)   # what they have said they will do: with whom, where, when, and how it stands
     household: dict = field(default_factory=dict)  # who they live with and who depends on them (lw/household.py)
     docked: int = 0               # pay lost this week for lateness, farthings; taken off on payday
     late_this_week: bool = False  # late or absent since the last payday

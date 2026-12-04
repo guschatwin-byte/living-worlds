@@ -449,6 +449,8 @@ td.amt { text-align: right; white-space: nowrap; padding-left: 8px; }
       (p.hp ? "The directory prints \u201c" + esc(p.hp) + "\u201d before the name; the rest is invented."
             : "Invented: drawn by dice from the proportions of the 1921 census, not a fact about this person.") +
       " The others in the household are counted, not simulated.</p>" : "";
+    if (p.sa) house += '<h2 style="margin-top:12px">Every week</h2><p>' + esc(p.sa.join("; ")) +
+      '.</p><p class="note">Invented: a standing arrangement drawn by dice. Whether it is kept each week depends on the two of them.</p>';
     return house + '<h2 style="margin-top:12px">Character</h2><p>' + esc(bits.join("; ")) +
       '.</p><p class="note">Invented: drawn by dice, not a fact about this person. It decides how they weigh an evening out against staying in, and how well they get up.</p>';
   }

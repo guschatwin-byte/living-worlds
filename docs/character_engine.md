@@ -31,7 +31,9 @@ write every person outright, that is a different build; neither is started.
 | 1. Bodies that fail | **Built and saved 4 December** (below). |
 | 2. Traits and competing wants | **Built and saved 4 December** (below), with both sides of standing rule 10. |
 | 3. Households | **Built and saved 4 December** (below). The others in a household are counted, not simulated. |
-| 4. Plans and promises | After that. |
+| 4. Plans and promises | **Built and saved 4 December** (below). Longer aims (saving for something, a better place) are not built. |
+
+**Still to come, in Gus's order of 20:16:** the first mind for a cast, and the author. Neither is started.
 
 ### Stage one as built
 
@@ -140,6 +142,44 @@ real budget (the need is four guessed figures; the Households and welfare loop w
 against a real one of 1926); marriages between people who are both in the simulation; kin who live apart. The
 single keep far more of their wage than they did under the stand-in and have little to spend it on, so their
 purses grow: that is a gap in what there is to buy, not a finding.
+
+### Stage four as built: plans and promises
+
+- **A week has a shape.** About one person in seven (622) has a standing evening each week with a friend at a pub,
+  drawn by seeded dice for people in work who know each other and are both free that evening.
+- **Friends make arrangements.** Leaving a pub where a friend is drinking, a person may fix another evening with
+  them. They ask; the referee's dice, on the friend's own sociability and regard, say whether the friend agrees.
+  An outside mind can ask in the same way, and what is agreed becomes a plan the engine carries out (the bar set
+  for the phone line on 2 December; tested).
+- **A person tries to keep a promise.** When it is time to set out, their steadiness and their regard for the
+  friend are weighed against tiredness, an early start and a thin purse, and the dice choose, favouring the
+  stronger. **Work comes first:** nobody leaves a shift or is made late for one by a promise.
+- **Regard.** What one person thinks of another starts middling. A kept word raises it; a friend left waiting, or
+  a loan put off, lowers it. Regard tells on who is asked along, who is lent to and who will agree to meet again.
+- **A debt is a promise.** Whether a loan is paid back when money comes in now depends on steadiness.
+
+**Standing rule 10: what promises let go wrong and what they let go right** (thirty days, seed 1927).
+
+| | Can go wrong | Can go right |
+|---|---|---|
+| Among friends | A word broken 346 times: too tired (145), short of money (82), could not get away (60), without the price of a drink (38), an early start (21). A friend left waiting 317 times, who thinks the less of them for it. | A person turned up as promised 3,821 times, and 3,504 of those met the friend as arranged. The steadiest keep 96 promises in 100, the least steady 83. 799 new arrangements were made over a glass. |
+| At home and with neighbours | A loan that could have been paid was put off 34 times, and the lender thinks the less of the borrower. | A loan was paid back 118 times, and the lender thinks the more of them. |
+| At work | Nothing new: a promise never makes anyone late (the thirty-day check caught 22 such cases while this was being built, and the rule that work comes first was added because of it). | Nothing new. Getting on is still only the absence of lateness. |
+
+**The whole engine after four stages** (seed 1927, thirty days). About 590 people are in a pub on an average
+evening (it was about 630 before any of this, at a flat chance). 689 mornings go wrong and 255 people arrive
+late, each with its cause; 63 times someone is too ill to get up. **New Year's morning: 75 sleep through, 9 more
+are too ill to get up, and 40 are late; 23 have drink still telling on them and 56 are short of sleep.** 54
+people earn a rise on 28 January. Meals gone without: 49 a day, against 55 before.
+
+**How rule 10 was checked:** each cell counted from the thirty-day run, and tests of both sides (a promise kept
+and a promise broken, with its reason; a friend left waiting thinks the less of the one who did not come; a loan
+put off costs regard; what is arranged is carried out).
+
+**Not built, and queued:** longer aims (saving for something, looking for a better place); a day planned in the
+morning beyond the promises due that day; promises to family (home for Sunday dinner), since nobody is at home to
+be let down; arrangements anywhere but a pub; two outside minds arranging with each other (the second would have
+to be asked, not thrown for); forgiveness (regard only moves by kept and broken words).
 
 ## 1. What a person is today (measured 4 December, seed 1927)
 

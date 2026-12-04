@@ -235,6 +235,12 @@ made_lines = [
     "guesses: a household's need (10s a wife, 4s 6d a child, 12s rent and 5s food beyond the district), the share "
     "handed over and how home-lovingness moves it, board at six-tenths of what is spare. Wanted: a real family "
     "budget of 1926. Not built: wives, children and parents as people; births, illness and death; kin.",
+    "- [ ] Plans and promises (docs/character_engine.md, section 0; built 4 December). Ten figures are guesses: one "
+    "person in seven with a weekly evening at a pub with a friend; a fifth of sociable leave-takings fixing another "
+    "evening; seven in ten friends agreeing; the weights that hold a person to their word; regard rising 5 for a "
+    "kept word and falling 15 for a broken one; a loan repaid by half, 85 in 100 or all, by steadiness. Wanted: any "
+    "source for how people of 1927 arranged to meet and where besides a pub (clubs, chapels, each other's houses). "
+    "Not built: longer aims; promises to family; two outside minds arranging with each other.",
     "- [ ] New Year's Eve, 31 December 1926 (docs/new_year_1927.md; built 4 December on Gus's 'run them'). Every number "
     "is a guess, because no report gives one: 150 guests at each of four hotels, 400 visitors in each of Trafalgar Square "
     "and Piccadilly Circus, 300 passing through to St Paul's, 15 in 100 of the district's own people to the squares, 5 in "

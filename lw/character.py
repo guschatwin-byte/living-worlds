@@ -85,7 +85,7 @@ def pub_pull(a, eng, t: int, wd: int, must_be_up: int, asked: dict | None) -> tu
              "wanted a drink": c["drink"] * W["drink"] * lean(a, "drink"),
              "wanted a change": c["amusement"] * W["amusement"], f"it was {DAYS[wd]}": c["day"][wd]}
     if asked:
-        terms[f"asked along by {eng.agents[asked['by']].name}"] = c["asked"] * lean(a, "sociable")
+        terms[f"asked along by {eng.agents[asked['by']].name}"] = c["asked"] * lean(a, "sociable") * eng.regard(a.id, asked["by"]) / 50.0
     if w.occasion_near(t):
         terms["it was a night for it"] = c["occasion"]
     drag = (c["cost"] * lean(a, "thrift") * tight(a, eng, 3)

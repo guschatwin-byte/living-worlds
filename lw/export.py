@@ -13,6 +13,7 @@ from . import money
 from .clock import DAY, fmt, sun_times, to_datetime
 from .character import LEANINGS
 from .household import in_words as household_words
+from .promises import standing_words
 from .record import NOTABLE, in_words
 from .store import GRADES
 
@@ -54,6 +55,7 @@ def export_days(store, world, engine, days: list[int]) -> dict:
                        "j": "visitor for the night" if a.visit else (a.job or "no regular work").replace("_", " "),
                        **({"v": a.visit["what"]} if a.visit else {}),
                        **({"le": "".join(str(int(round(a.leanings[k] * 2))) for k in LEANINGS)} if a.leanings else {}),
+                       **({"sa": standing_words(a, engine)} if a.standing else {}),
                        **({"hh": household_words(a), **({"hp": a.household["printed"]} if a.household.get("printed") else {})}
                           if a.household else {}),
                        "e": p_index[a.employer] if a.employer else -1, "h": p_index[a.home],

@@ -67,3 +67,27 @@ def society_holds(eng) -> dict:
              and laid[1] <= 2 * laid[0] + 20 and broke[1] <= 2 * broke[0] + 100)
     return {"holds": bool(holds), "pub_visits_first_and_last_week": pubs, "meals_gone_without": without,
             "too_ill_to_get_up": laid, "without_the_price_of_a_meal_person_days": broke}
+
+
+def promise_bars(store, eng) -> dict:
+    """Stage four. ACCOUNTED: every promise ends kept or broken, or is still to come: none is lost. KEPT BY
+    CHARACTER: the steadiest keep more of their promises than the least steady. A kept promise is one the
+    person turned up for, whether or not the friend did."""
+    kept = defaultdict(int)
+    broke = defaultdict(int)
+    for kind, actor in store.db.execute("SELECT kind, actor FROM event WHERE kind IN ('kept_word', 'let_down', 'broke_word')"):
+        (broke if kind == "broke_word" else kept)[actor] += 1
+    def share(level):
+        grp = [a for a in eng.residents if a.leanings and a.leanings["steady"] == level]
+        k, b = sum(kept[a.id] for a in grp), sum(broke[a.id] for a in grp)
+        return k / (k + b) if k + b else 0.0
+    wait = int(eng.world.number("promise.wait_minutes", 25))
+    lost = sum(1 for a in eng.residents for p in a.promises
+               if p["state"] not in ("made", "going", "kept", "broken") or (p["state"] == "made" and eng.t > p["when"] + wait + 24 * 60))
+    count = lambda k: store.db.execute("SELECT COUNT(*) FROM event WHERE kind=?", (k,)).fetchone()[0]
+    return {"arrangements_made": count("arranged") // 2, "turned_up": count("kept_word") + count("let_down"),
+            "met_as_arranged": count("kept_word"), "left_waiting": count("let_down"), "word_broken": count("broke_word"),
+            "loans_put_off": count("put_off"), "loans_repaid": count("repaid"),
+            "kept_in_100_least_steady": round(100 * share(0.0)), "kept_in_100_steadiest": round(100 * share(1.0)),
+            "accounted": lost == 0, "kept_by_character": share(1.0) > share(0.0)}
+

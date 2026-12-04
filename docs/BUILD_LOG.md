@@ -434,3 +434,18 @@ soak. **Not checked:** the census tables by eye; whether England and Wales in 19
 who work in WC2 in 1927; any figure about money. Lesson for the playbook: a table the workspace cannot fetch may
 still be readable through search and a page reader; say so in the source's note, and grade it for that.
 
+**4 December, 21:30 to 22:00.** Stage four of the character engine: plans and promises (`lw/promises.py`). A
+weekly evening for one person in seven; arrangements made between friends, or asked for by a mind, as an intent
+the referee decides; a promise weighed when it is time to set out; regard between people who know each other; a
+loan repaid or put off by steadiness. Ten figures, all guesses; three tests (80); a promise bar in the soak.
+**What it lets go wrong:** a word broken, a friend left waiting, a loan put off. **What it lets go right:** a
+friend met as arranged, a loan repaid, regard that grows. **Checked:** thirty days counted before the tests
+(made, kept, broken and why, by steadiness; regard); each cell of the rule 10 table against the final run; that
+what is arranged is carried out, by a test; tests and soak. **Not checked:** any figure against a source.
+**Mistakes found before saving:** the first draw gave half the district a weekly evening and pub visits rose by
+a third (cut to one in seven, and to people in work); the soak then FAILED, rightly: 22 people were late for work
+with no cause in the log, because a promise had kept them in the pub. Work now comes first. Two people sharing a
+name broke a test's lookup (17 names are borne by two people). Lesson for the playbook: the bar "every lateness
+has a cause" also catches new ways of being late that nobody meant to add; when it fails, decide whether the new
+cause is real before logging it as one.
+
