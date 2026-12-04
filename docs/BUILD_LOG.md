@@ -406,3 +406,18 @@ rule 10 to `CLAUDE.md` and trap 29. Nothing in the engine changed. **Checked:** 
 in `docs/character_engine.md` section 0 name no aim for people doing well; tests and soak. **Not checked:** whether
 stage two, being built in the other chat as this was saved, already covers the good side; that chat had not saved
 it. Lesson for the playbook: name both sides of a behaviour before choosing its figures.
+
+**4 December, 20:45 to 21:10.** Stage two of the character engine: traits and competing wants (`lw/character.py`),
+and measures for the new bars (`lw/measures.py`). Gus added standing rule 10 while it was being built, so both
+sides went in before the save. **What it lets go wrong:** lateness by character, heavy nights, pay docked, a loan
+unpaid. **What it lets go right:** a rise after good weeks, money put by and drawn on, a meal lent by a neighbour
+and paid back, company because a friend asked. Twenty-two figures, all graded as guesses; seven tests (73).
+**Checked:** thirty days counted before the tests were written (pub evenings by leaning and by day, pints in a
+night, causes on 1 January, rises by steadiness, savings by carefulness, loans and repayments); each cell of the
+rule 10 table against that run; tests of both sides; the soak with three new bars. **Not checked:** any figure
+against a source. **Mistakes found before saving:** someone walked to a pub five minutes before it shut and could
+then decide nothing (the engine's "could not decide" count caught it); a person with money in hand but no time to
+eat drew on savings eight times running (the same count caught it); an apostrophe broke the page's script (the
+stub caught it). Lesson for the playbook: after adding any choice that can be made again at once, look at the
+"could not decide" count before anything else.
+

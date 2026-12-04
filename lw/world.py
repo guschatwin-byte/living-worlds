@@ -117,6 +117,10 @@ class World:
                 return b
         return None
 
+    def occasion_near(self, t: int) -> bool:
+        """Is this the day or night of an occasion: one under way, or due within eight hours?"""
+        return any(p["from"] - 8 * 60 <= t < p["until"] for parts in self.occasions.values() for p in parts)
+
     def going_on(self, pid: str, t: int) -> str | None:
         """What is happening at this place at t, if an occasion is under way there: something anyone
         standing there can see for themselves. Nothing is said before it begins or after it ends."""

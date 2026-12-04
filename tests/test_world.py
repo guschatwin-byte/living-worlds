@@ -751,8 +751,151 @@ def test_a_person_remembers_their_own_bad_morning_and_a_mind_is_told_only_its_ow
 def test_the_figures_for_the_body_are_all_marked_as_choices_and_real_people_are_not_spared(new_year):
     store, world, eng, seen = new_year
     rows = store.db.execute("SELECT key, grade, source_id FROM const WHERE key LIKE 'body.%' OR key LIKE 'record.%'").fetchall()
-    assert len(rows) == 13 and all((g, s) == ("synthetic", "character-engine") for _, g, s in rows)
+    assert len(rows) == 14 and all((g, s) == ("synthetic", "character-engine") for _, g, s in rows)
     # Gus, 4 December: the real people the directory names get an invented character like anyone else
     real = {a.id for a in eng.residents if a.named_in}
     hit = {r[0] for r in store.db.execute("SELECT DISTINCT actor FROM event WHERE kind='overslept'").fetchall()}
     assert real & hit
+
+
+# ------------------------------------------------- the character engine, stage two: leanings and competing wants
+@pytest.fixture(scope="module")
+def fortnight():
+    """Sixteen days from the start, for the bars that need two whole weeks."""
+    store, world, eng = build()
+    eng.run_until(16 * DAY)
+    eng.flush()
+    return store, world, eng
+
+
+def test_everyone_has_a_character_and_it_is_marked_as_invented(fortnight):
+    from lw.character import LEANINGS
+    store, world, eng = fortnight
+    res = eng.residents
+    assert all(set(a.leanings) == set(LEANINGS) and all(v in (0.0, 0.5, 1.0) for v in a.leanings.values()) for a in res)
+    assert all(not a.leanings for a in eng.agents.values() if a.visit)            # visitors are a crowd, not characters
+    shares = world.c["leaning.shares"]
+    for name, want in shares.items():                                             # the dice give what the pack asks for
+        got = [sum(1 for a in res if a.leanings[name] == lv) / len(res) for lv in (0.0, 0.5, 1.0)]
+        assert all(abs(g - w) < 0.03 for g, w in zip(got, want)), (name, got)
+    assert all(a.leanings["devout"] >= 0.5 for a in res if a.churchgoer)
+    # Gus, 4 December: the real people the directory names get an invented character like anyone else, and it says so
+    real = next(a for a in res if a.named_in)
+    attrs = json.loads(store.db.execute("SELECT attrs FROM node WHERE id=?", (real.id,)).fetchone()[0])
+    assert set(attrs["leanings"]) == {"steady", "sociable", "fond of drink", "careful with money", "devout", "home-loving",
+                                      "neighbourly"}
+    assert attrs["leanings_are"].startswith("invented")
+    keys = [r[0] for r in store.db.execute("SELECT key FROM const WHERE (key LIKE 'leaning.%' OR key LIKE 'want.%' "
+                                           "OR key LIKE 'choice.%' OR key LIKE 'work.%' OR key LIKE 'save.%' OR key LIKE 'help.%') "
+                                           "AND grade='synthetic' AND source_id='character-engine'")]
+    assert len(keys) == 21                              # every one a guess, and graded as one
+
+
+def test_character_tells_and_it_lasts(fortnight):
+    """The bars put to Gus on 4 December: one person's second week is more like their own first week than like
+    a stranger's; and people differ for reasons that are theirs."""
+    from lw.measures import character_bars
+    store, world, eng = fortnight
+    bars = character_bars(store, eng)
+    assert bars["sameness"] and bars["difference"], bars
+    # the least steady are late several times as often as the steadiest
+    def late_per_head(level):
+        grp = [a for a in eng.residents if a.leanings["steady"] == level]
+        return sum(1 for a in grp for m in a.memory if m["kind"] == "late_for_work") / len(grp)
+    assert late_per_head(0.0) > 2 * late_per_head(1.0)
+    assert not eng.violations
+
+
+def test_a_drink_has_its_reasons_and_a_friend_asking_is_one_of_them(fortnight):
+    store, world, eng = fortnight
+    rows = store.db.execute("SELECT t, actor, place, data FROM event WHERE kind='pub_visit' ORDER BY seq").fetchall()
+    first = [(t, actor, place, json.loads(d)) for t, actor, place, d in rows if '"round"' not in d]
+    assert all(d.get("why") for _, _, _, d in first)                               # every visit says why
+    asked = [(t, actor, place, d) for t, actor, place, d in first if any(w.startswith("asked along by ") for w in d["why"])]
+    assert len(asked) > 100
+    by_name = {a.name: a for a in eng.residents}
+    for t, actor, place, d in asked[::25]:                                         # the friend is real, known to them, and went there
+        friend = by_name[next(w for w in d["why"] if w.startswith("asked along by "))[len("asked along by "):]]
+        assert friend.id in eng.knows[actor]
+        assert store.db.execute("SELECT COUNT(*) FROM event WHERE kind='pub_visit' AND actor=? AND place=? AND t BETWEEN ? AND ?",
+                                (friend.id, place, t - 90, t + 90)).fetchone()[0] >= 1
+    # one more is only ever had in the pub a person is already in, and some nights run long
+    rounds = [(t, actor, place) for t, actor, place, d in rows if '"round"' in d]
+    assert rounds
+    for t, actor, place in rounds[::200]:
+        assert store.db.execute("SELECT COUNT(*) FROM event WHERE kind='pub_visit' AND actor=? AND place=? AND t<? AND t>?",
+                                (actor, place, t, t - 6 * 60)).fetchone()[0] >= 1
+    night = {}
+    for t, actor, place, d in rows:
+        night[(actor, (t - 360) // DAY)] = night.get((actor, (t - 360) // DAY), 0) + json.loads(d)["pints"]
+    assert max(night.values()) >= 6 and sum(1 for v in night.values() if v >= 5) < 0.1 * len(night)
+
+
+def test_lateness_is_docked_from_the_weeks_wage(fortnight):
+    store, world, eng = fortnight
+    docked = store.db.execute("SELECT t, actor, data FROM event WHERE kind='docked' AND t < ? ORDER BY seq",
+                              (tmin(1927, 1, 7, 18),)).fetchall()                   # before the first payday of the run
+    assert docked
+    lost = {}
+    for t, actor, data in docked:
+        lost[actor] = lost.get(actor, 0) + json.loads(data)["pay"]
+        assert json.loads(data)["minutes"] % 15 == 0
+    for actor, pay in list(lost.items())[:40]:
+        a = eng.agents[actor]
+        paid = store.db.execute("SELECT amount FROM ledger WHERE payee=? AND reason=? AND t=?",
+                                (actor, "week's wages", tmin(1927, 1, 7, 18))).fetchone()[0]
+        assert paid == a.wage - pay and 0 < pay < a.wage / 4
+    assert sum(eng.bal.values()) == 0                                              # the employer keeps what was docked
+
+
+def test_a_mind_is_told_its_own_character_and_wants(fortnight):
+    from lw.brainslot import build_request
+    store, world, eng = fortnight
+    a = next(x for x in eng.residents if x.leanings["drink"] == 1.0 and x.leanings["steady"] == 0.0)
+    you = build_request(eng, a, eng.t)["you"]
+    assert you["character"]["fond of drink"] == "high" and you["character"]["steady"] == "low"
+    assert set(you["wanting"]) == {"company", "amusement", "drink"}
+    text = json.dumps(build_request(eng, a, eng.t))
+    assert "leaning.shares" not in text and "choice." not in text                  # never the pack's figures
+
+
+def test_character_works_both_ways_the_careful_put_by_and_the_neighbourly_help(fortnight):
+    """Gus, 4 December 2026, 20:50: character should shape how people do in good ways too, not only when
+    things go wrong: people who save, who help a neighbour, who get on at work."""
+    store, world, eng = fortnight
+    res = eng.residents
+    # the careful have something put by after two paydays; those who are not careful have nothing
+    def saved(level):
+        return sorted(eng.saved(a) for a in res if a.leanings["thrift"] == level and a.employed)
+    assert saved(0.0)[-1] == 0 and saved(1.0)[len(saved(1.0)) // 2] > saved(0.5)[len(saved(0.5)) // 2] > 0
+    assert all(eng.bal[k] >= 0 for k in eng.bal if k.startswith("saved:")) and sum(eng.bal.values()) == 0
+    # someone short of a meal was lent the price of one by a person who knows them, who could spare it
+    helped = store.db.execute("SELECT t, actor, data FROM event WHERE kind='was_helped' ORDER BY seq").fetchall()
+    assert len(helped) > 10
+    by_name = {a.name: a for a in res}
+    meal = world.amount("price.meal_home")
+    for t, actor, data in helped[::5]:
+        d = json.loads(data)
+        lender = by_name[d["by"]]
+        assert lender.id in eng.knows[actor] and d["amount"] == int(world.number("help.meals")) * meal
+        assert store.db.execute("SELECT COUNT(*) FROM ledger WHERE t=? AND payer=? AND payee=? AND amount=?",
+                                (t, lender.id, actor, d["amount"])).fetchone()[0] == 1
+    lent = {r[0] for r in store.db.execute("SELECT DISTINCT actor FROM event WHERE kind='helped'")}
+    assert sum(1 for i in lent if eng.agents[i].leanings["neighbourly"] == 1.0) > sum(1 for i in lent if eng.agents[i].leanings["neighbourly"] == 0.0)
+    assert store.db.execute("SELECT COUNT(*) FROM event WHERE kind='repaid'").fetchone()[0] > 0      # and it is paid back
+
+
+def test_a_run_of_good_weeks_can_earn_a_rise_and_a_late_week_cannot():
+    store, world, eng = build()
+    world.c["work.rise_chance"] = 1.0                   # forced: in the run the first rises come on 28 January
+    eng.start()
+    payday = tmin(1927, 1, 7, 18)
+    eng.run_until(payday - 1)
+    good, late = [a for a in eng.residents if a.employed and a.wage and not a.late_this_week][:2]
+    good.good_weeks = late.good_weeks = 3
+    late.late_this_week = True
+    was = good.wage, late.wage
+    eng.run_until(payday + 1)
+    assert good.wage > was[0] and (good.wage - was[0]) % 4 == 0 and good.good_weeks == 0
+    assert late.wage == was[1] and late.good_weeks == 0
+    assert any(m["kind"] == "rise" for m in good.memory) and not any(m["kind"] == "rise" for m in late.memory)

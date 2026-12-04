@@ -232,6 +232,34 @@ body.laid_up.hours_least:        [4, synthetic, character-engine, "The shortest 
 body.laid_up.hours_most:         [7, synthetic, character-engine, "The longest. A guess."]
 record.memory_keep:              [12, synthetic, character-engine, "How many notable things a person carries in mind, newest kept. A modelling choice."]
 
+# ---- Character: leanings, wants and choices. Stage two of the character engine (docs/character_engine.md),
+# built 4 December 2026. Every figure is chosen, not found. The yardstick wanted is the New Survey of London
+# Life and Labour, volume 9 (1935), not yet read.
+leaning.shares:        [{steady: [0.2, 0.55, 0.25], sociable: [0.25, 0.5, 0.25], drink: [0.35, 0.45, 0.2], thrift: [0.25, 0.5, 0.25], home: [0.25, 0.5, 0.25], neighbourly: [0.25, 0.5, 0.25]}, synthetic, character-engine, "The share of people who are low, middling and high in each leaning. The same for men and women, young and old, and every trade: a guess with nothing behind it yet."]
+leaning.devout:        [{churchgoer: [0.0, 0.4, 0.6], other: [0.7, 0.3, 0.0]}, synthetic, character-engine, "The same shares for devoutness, for those who go to church and those who do not. A guess."]
+want.start:            [40, synthetic, character-engine, "How strong each want is when the run begins (0 to 100), before a person's leaning is applied. A guess."]
+want.company:          [{rise_per_hour: 1.3, ease_per_hour: 40}, synthetic, character-engine, "The want of company: how fast it builds through the waking day and how fast an hour in a pub, a church or a crowd eases it. Faster for the sociable. A guess."]
+want.amusement:        [{rise_per_hour: 1.0, ease_per_hour: 35}, synthetic, character-engine, "The want of a change from work and home. A guess."]
+want.drink:            [{rise_per_hour: 1.2, ease_per_pint: 30}, synthetic, character-engine, "The want of a drink: faster for those fond of it; each pint eases it. A guess."]
+choice.pub:            [{company: 0.3, drink: 0.4, amusement: 0.2, day: [0, 0, 2, 4, 12, 15, -2], asked: 20, occasion: 12, cost: 30, early_start: 30, devout: 14, women: 40}, synthetic, character-engine, "What pulls a person to the pub of an evening (each want, the day of the week from Monday, a friend asking, a night such as New Year's Eve) and what holds them back (the cost to a thin purse, an early start, devoutness, and being a woman in 1927). Chosen so that the district makes about as many pub visits as before character was added, which was itself a guess."]
+choice.stay_in:        [{base: 41, home: 24, tired: 0.35}, synthetic, character-engine, "The pull of staying in: the same for all, more for the home-loving, more when tired. A guess."]
+choice.another_round:  [{drink: 0.3, fond: 18, friends: 10, occasion: 10, had: 9, early_start: 25, cost: 25, tired: 0.5}, synthetic, character-engine, "What keeps a person in the pub for one more (still wanting a drink, fondness for it, each friend there up to two, a night for it) and what sends them home (each pint already telling, more so for the steady; an early start; the cost; being tired). A guess."]
+choice.noise:          [12, synthetic, character-engine, "How far chance can overrule the stronger pull: the higher, the less a person's character decides. A guess."]
+choice.church:         [[0.0, 0.5, 0.95], synthetic, character-engine, "The chance that a churchgoer of low, middling or high devoutness goes on a given Sunday. A guess."]
+choice.show:           [0.10, unverified, general-knowledge, "The chance that someone with money and a free Saturday evening goes to a theatre, for a middling want of a change. It was in the code as 1 in 10 before; moved here unchanged."]
+body.oversleep.steady_scale: [1.0, synthetic, character-engine, "How much steadiness tells on getting up: the least steady sleep through half as often again, the steadiest half as often. A guess."]
+work.dock_by_minutes:  [15, synthetic, character-engine, "Lateness is docked from the week's wage by the quarter-hour, each begun quarter counting. A guess: no source was found for how employers treated lateness in 1927."]
+# Character works both ways (Gus, 4 December, 20:50): the steady get on, the careful put by, the neighbourly help.
+work.rise_after_weeks: [4, synthetic, character-engine, "A person must have this many weeks running without being late or absent before a rise is thought of. A guess: no source was found for how people got on at work in 1927."]
+work.rise_chance:      [0.01, synthetic, character-engine, "The chance on each payday after that, for someone of middling steadiness; half as much for the least steady, half as much again for the steadiest. A guess."]
+work.rise_share:       [0.04, synthetic, character-engine, "The rise, as a share of the week's wage. A guess."]
+save.share:            [[0.0, 0.2, 0.4], synthetic, character-engine, "The share of what is spare on payday that a person of low, middling or high carefulness puts by. Spare is what is left after housekeeping, the week's rent and a fortnight of plain meals. A guess."]
+save.draw_meals:       [6, synthetic, character-engine, "Someone who cannot pay for a meal and has money put by draws the price of this many plain meals. A guess."]
+help.chance:           [[0.05, 0.3, 0.7], synthetic, character-engine, "The chance that a person of low, middling or high neighbourliness stands a meal to someone they know who cannot pay for one and asks. A guess."]
+help.meals:            [2, synthetic, character-engine, "What is lent: the price of this many plain meals. It is owed, and paid back when money next comes in. A guess."]
+help.lender_keeps_meals: [10, synthetic, character-engine, "Nobody lends who would be left with less than the price of this many plain meals. A guess."]
+work.careful_days:     [14, synthetic, character-engine, "For this many days after being docked a person is on their guard: one step steadier than their nature. A guess."]
+
 # ---- How people treat an occasion, and who the visitors are. All modelling choices.
 outing.decide_hours_before:    [6, synthetic, popsynth, "A person makes up their mind about an occasion the first time they are free to think of it in the six hours before it."]
 outing.rest_before_work_hours: [4, synthetic, popsynth, "Nobody goes out for an occasion who would have under four hours between leaving it and their next shift."]

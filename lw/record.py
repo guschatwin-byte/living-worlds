@@ -10,10 +10,12 @@ The memory is never invented: each line is an event the referee logged, kept in 
 """
 from __future__ import annotations
 
+from . import money
 from .clock import fmt
 
 # The kinds of logged event a person would remember.
-NOTABLE = {"overslept", "laid_up", "late_for_work", "stayed_away", "went_without", "rent_arrears",
+NOTABLE = {"overslept", "laid_up", "late_for_work", "stayed_away", "docked", "went_without", "rent_arrears",
+           "rise", "put_by", "drew_savings", "helped", "was_helped", "repaid",
            "casual_work_none", "casual_work_found", "attend"}
 
 
@@ -43,6 +45,20 @@ def in_words(item: dict) -> str:
     if kind == "stayed_away":
         cause = d.get("cause")
         return "did not get to work at all" + (f" ({cause.get('why')}: {_why(cause)})" if cause else "")
+    if kind == "docked":
+        return f"docked {money.fmt(d.get('pay', 0))} for {d.get('minutes')} minutes' lateness"
+    if kind == "rise":
+        return f"given a rise of {money.fmt(d.get('by', 0))} a week, after weeks without being late"
+    if kind == "put_by":
+        return f"put {money.fmt(d.get('amount', 0))} by ({money.fmt(d.get('saved', 0))} saved)"
+    if kind == "drew_savings":
+        return f"drew {money.fmt(d.get('amount', 0))} from what was put by, for {d.get('for', 'a meal')}"
+    if kind == "helped":
+        return f"lent {d.get('whom')} {money.fmt(d.get('amount', 0))} for a meal"
+    if kind == "was_helped":
+        return f"was lent {money.fmt(d.get('amount', 0))} for a meal by {d.get('by')}"
+    if kind == "repaid":
+        return f"paid back {money.fmt(d.get('amount', 0))} to {d.get('to')}"
     if kind == "went_without":
         return "went without a meal"
     if kind == "rent_arrears":
@@ -51,6 +67,9 @@ def in_words(item: dict) -> str:
         return "looked for a day's work and found none"
     if kind == "casual_work_found":
         return "found a day's work"
+    if kind == "pub_visit":
+        why = "; ".join(d.get("why") or [])
+        return ("stayed for another" if d.get("round") else "went for a drink") + (f": {why}" if why else "")
     if kind == "attend":
         what = d.get("what") or "church"
         return {"church": "went to church", "show": "went to a show"}.get(what, f"an occasion: {what}")

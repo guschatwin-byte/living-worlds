@@ -440,6 +440,14 @@ td.amt { text-align: right; white-space: nowrap; padding-left: 8px; }
     return home ? "At home" : "Waits at " + pl.n;
   }
   function cap(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
+  var LEANING = ["steady", "sociable", "fond of drink", "careful with money", "devout", "home-loving", "neighbourly"], LEVEL = ["low", "middling", "high"];
+  function character(p) {            // six leanings drawn by dice: invented, and shown as invented
+    if (!p.le) return "";
+    var bits = [];
+    for (var k = 0; k < LEANING.length; k++) bits.push(LEANING[k] + " " + LEVEL[+p.le.charAt(k)]);
+    return '<h2 style="margin-top:12px">Character</h2><p>' + esc(bits.join("; ")) +
+      '.</p><p class="note">Invented: drawn by dice, not a fact about this person. It decides how they weigh an evening out against staying in, and how well they get up.</p>';
+  }
   function pick(kind, i) { sel = { kind: kind, i: i }; card(); draw(); }
   window.__pick = pick;
   function card() {
@@ -471,12 +479,13 @@ td.amt { text-align: right; white-space: nowrap; padding-left: 8px; }
         html += '<tr><td class="t">' + hhmm(Math.max(s[0], day.t0) - day.t0) + "</td><td>" + (live ? "<strong>" : "") + esc(label) + (live ? "</strong>" : "") + "</td></tr>";
       });
       html += "</table>";
+      html += character(p);
       if (d.n && d.n.length) {            // what the day did to them, from the event log (the cause is the log's own)
         html += '<h2 style="margin-top:12px">What happened today</h2><table>';
         d.n.forEach(function (n) {
           html += '<tr><td class="t">' + hhmm(n[0] - day.t0) + "</td><td>" + esc(cap(n[1])) + "</td></tr>";
         });
-        html += '</table><p class="note">Invented, like everything a person does here: the dice decide who sleeps through, weighted by drink and short sleep.</p>';
+        html += '</table><p class="note">Invented, like everything a person does here. The reasons come from the engine itself: what the person was wanting, who asked them, and what the night before left behind.</p>';
       }
       if (d.m.length) {
         html += '<h2 style="margin-top:12px">Money today</h2><table>';

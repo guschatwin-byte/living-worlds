@@ -219,6 +219,15 @@ made_lines = [
     "sleeping on lasts 15 to 150 minutes; two and a half pints still telling may keep someone in bed four to seven "
     "hours. Wanted: any source for how often people were late or absent in 1927, what it cost them, and how strong "
     "a pint of mild was. The rates at which hunger and tiredness build are still in the code, not the pack.",
+    "- [ ] The character engine, stage two (docs/character_engine.md, section 0; built 4 December). Twenty-two "
+    "figures of character are chosen, not found: the shares of people low, middling and high in each of seven "
+    "leanings (the same for men and women, every age and every trade, which cannot be right); how fast the wants of "
+    "company, a change and a drink build; every weight in the choice between the pub and home; lateness docked by "
+    "the quarter-hour; a rise of 4 in 100 after four good weeks at a chance of 1 in 100 a week; the careful putting "
+    "by a fifth or two-fifths of what is spare; a neighbour lending the price of two meals. Wanted: the New Survey "
+    "of London Life and Labour, volume 9 (1935), for how people spent their evenings and how often; any source for "
+    "saving, lending between neighbours, wage rises and the treatment of lateness. Not built: the sack; turning up "
+    "early or working harder; saving by those without a payday.",
     "- [ ] New Year's Eve, 31 December 1926 (docs/new_year_1927.md; built 4 December on Gus's 'run them'). Every number "
     "is a guess, because no report gives one: 150 guests at each of four hotels, 400 visitors in each of Trafalgar Square "
     "and Piccadilly Circus, 300 passing through to St Paul's, 15 in 100 of the district's own people to the squares, 5 in "

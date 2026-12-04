@@ -13,6 +13,7 @@ import re
 import random
 from collections import defaultdict
 
+from .character import draw_leanings
 from .agents import Agent
 from .store import Store
 from .world import World
@@ -182,6 +183,10 @@ def populate(store: Store, world: World, seed: int = 1927) -> tuple[list[Agent],
                         visit={"occasion": occasion, "at": place, "what": part["what"],
                                "arrive": part["from"] + vr.randrange(0, part["arrive_over"] + 1),
                                "until": part["until"] - vr.randrange(0, part["leave_over"] + 1)}))
+
+    # ---- character: lasting leanings, drawn with dice of their own (lw/character.py)
+    if "leaning.shares" in world.c:
+        draw_leanings(agents, world, seed)
 
     # ---- write them into the world database
     for a in agents:

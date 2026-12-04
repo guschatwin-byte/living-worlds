@@ -16,6 +16,7 @@ import json
 import random
 from collections import defaultdict
 
+from .character import WANTS, WANT_LEANING, lean, steady_now
 from .record import NOTABLE
 from . import money
 from .agents import Agent
@@ -45,6 +46,10 @@ class Engine:
         self.brain = RoutineBrain()
         self._wears_off = world.number("body.drink.wears_off_per_hour", 0.0)     # drink: pints an hour
         self._memory_keep = int(world.number("record.memory_keep", 0))
+        # Wants (lw/character.py): how fast each builds through the waking day and how fast company eases it.
+        self._wants = [(k, world.c[f"want.{k}"]["rise_per_hour"], world.c[f"want.{k}"].get("ease_per_hour", 0.0), WANT_LEANING[k])
+                       for k in WANTS] if "want.company" in world.c else []
+        self._shift_minutes: dict[str, int] = {}             # how long each shift's working week is
         self.bal: dict[str, int] = defaultdict(int)
         self._q: list[tuple] = []
         self._qseq = 0
@@ -205,6 +210,13 @@ class Engine:
         a.fatigue = max(0.0, min(100.0, a.fatigue + hours * rate))
         if a.drink:
             a.drink = max(0.0, a.drink - hours * self._wears_off)
+        if a.wants and not asleep:
+            in_company = kind in ("drink", "attend")
+            for want, rise, ease, leaning in self._wants:
+                if in_company and ease:
+                    a.wants[want] = max(0.0, a.wants[want] - hours * ease)
+                else:
+                    a.wants[want] = min(100.0, a.wants[want] + hours * rise * lean(a, leaning))
         a.needs_t = t
 
     def _begin(self, a: Agent, t: int, kind: str, place: str, until: int, **extra) -> None:
@@ -249,6 +261,8 @@ class Engine:
                         cause = a.woke if a.woke and a.woke.get("for_shift") == began else None
                         self.note(t, "late_for_work", a, {"minutes": t - began, "cause": (
                             {k: cause[k] for k in ("why", "minutes", "pints", "tiredness")} if cause else None)})
+                        a.late_this_week = True
+                        self._dock(a, t, t - began)
             self._begin(a, t, "work", a.loc, intent["until"], casual=casual)
             return True
 
@@ -262,6 +276,26 @@ class Engine:
 
         if do == "idle":
             self._begin(a, t, "idle", a.loc, intent["until"], why=intent.get("why", ""))
+            return True
+
+        if do == "draw":                             # take from what they have put by; nothing else happens
+            return self._draw(a, t, int(intent["amount"]), str(intent.get("for", "a meal"))[:40])
+
+        if do == "ask_help":                         # ask someone they know, who is with them, for the price of a meal
+            a.flags["asked_help"] = t
+            b = self.agents.get(intent.get("of"))
+            meal = w.amount("price.meal_home")
+            if (b is None or b.visit is not None or b.loc != a.loc or b.id not in getattr(self, "knows", {}).get(a.id, ())
+                    or b.act.get("kind") == "sleep" or not b.leanings):
+                return True
+            amount = int(w.number("help.meals")) * meal
+            can = self.balance(b.id) - amount >= w.number("help.lender_keeps_meals") * meal
+            will = self._rng(a, salt=5519).random() < w.c["help.chance"][int(round(b.leanings["neighbourly"] * 2))]
+            if can and will:                         # the referee's dice, on the lender's own neighbourliness
+                self.transfer(t, b.id, a.id, amount, "lent to someone they know")
+                a.owes.append({"to": b.id, "amount": amount})
+                self.note(t, "was_helped", a, {"by": b.name, "amount": amount})
+                self.note(t, "helped", b, {"whom": a.name, "amount": amount})
             return True
 
         if do == "eat":
@@ -300,8 +334,11 @@ class Engine:
             if pints < 1 or minutes < 10:
                 return False
             self.transfer(t, a.id, f"biz:{place}", pints * pint, f"{pints} pint(s) of mild")
+            again = bool(a.flags.get("pub"))            # already in a pub tonight: this is one more
             a.flags["pub"] = True
-            self.note(t, "pub_visit", a, {"pints": pints, "spent": pints * pint})
+            why = [str(x)[:60] for x in (intent.get("why") or [])][:3]          # the mind's own reasons, if it gave any
+            self.note(t, "pub_visit", a, {"pints": pints, "spent": pints * pint, **({"why": why} if why else {}),
+                                          **({"round": True} if again else {})})
             self._begin(a, t, "drink", place, t + minutes, pints=pints)
             return True
 
@@ -368,8 +405,11 @@ class Engine:
             pay = w.amount("wage.casual_day")
             self.transfer(t, f"biz:{a.loc}", a.id, pay, "casual day's pay")
             self.note(t, "casual_pay", a, {"pay": pay})
+            self._pay_back(a, t)
         elif act["kind"] == "drink":
             a.drink += act.get("pints", 0)          # what they have had now tells on them, and wears off by the hour
+            if a.wants:
+                a.wants["drink"] = max(0.0, a.wants["drink"] - act.get("pints", 0) * w.c["want.drink"]["ease_per_pint"])
         elif act["kind"] == "sleep" and not act.get("on") and self._getting_up(a, t):
             return                                  # the body had its say: they sleep on
         a.act = {}
@@ -394,6 +434,77 @@ class Engine:
         self.note(t, "stuck", a, {})
         self._begin(a, t, "idle", a.loc, t + 30, why="could not decide")
 
+    def saved(self, a: Agent) -> int:
+        """What a person has put by, in farthings: kept apart from the purse they spend from."""
+        return self.bal[f"saved:{a.id}"]
+
+    def _draw(self, a: Agent, t: int, amount: int, what_for: str) -> bool:
+        amount = min(amount, self.saved(a))
+        if amount <= 0:
+            return False
+        self.transfer(t, f"saved:{a.id}", a.id, amount, "drawn from what was put by")
+        self.note(t, "drew_savings", a, {"amount": amount, "for": what_for})
+        return True
+
+    def _pay_back(self, a: Agent, t: int) -> None:
+        """Money has come in: pay back what was lent, as far as it can be spared (two plain meals are kept)."""
+        keep = 2 * self.world.amount("price.meal_home")
+        for debt in list(a.owes):
+            if self.balance(a.id) - debt["amount"] < keep:
+                break
+            self.transfer(t, a.id, debt["to"], debt["amount"], "paid back")
+            self.note(t, "repaid", a, {"to": self.agents[debt["to"]].name, "amount": debt["amount"]})
+            a.owes.remove(debt)
+
+    def _getting_on(self, a: Agent, t: int) -> None:
+        """Payday, the week's wage in hand and the housekeeping handed over. Character works both ways
+        (Gus, 4 December 2026): debts to neighbours are paid back; a run of weeks without lateness may earn the
+        steady a rise; the careful put something by. Every figure is the pack's, and every one a guess."""
+        w = self.world
+        if not a.leanings or "save.share" not in w.c:
+            return
+        self._pay_back(a, t)
+        a.good_weeks = 0 if a.late_this_week else a.good_weeks + 1
+        a.late_this_week = False
+        if (a.good_weeks >= w.number("work.rise_after_weeks")
+                and self._rng(a, salt=6151).random() < w.number("work.rise_chance") * lean(a, "steady")):
+            rise = max(4, int(a.wage * w.number("work.rise_share")) // 4 * 4)       # to the nearest penny
+            a.wage += rise
+            a.good_weeks = 0
+            self.note(t, "rise", a, {"by": rise, "wage": a.wage})
+        meal = w.amount("price.meal_home")
+        spare = self.balance(a.id) - a.rent - a.arrears - 14 * meal
+        put_by = int(spare * w.c["save.share"][int(round(a.leanings["thrift"] * 2))]) if spare > 0 else 0
+        if put_by > 0:
+            self.transfer(t, a.id, f"saved:{a.id}", put_by, "put by")
+            self.note(t, "put_by", a, {"amount": put_by, "saved": self.saved(a)})
+
+    def _dock(self, a: Agent, t: int, minutes_late: int) -> None:
+        """What lateness costs: pay for the time lost, by the quarter-hour, taken off on payday; and for a
+        while afterwards the person is on their guard. (How employers really treated lateness in 1927 is not
+        known: the pack's two figures are guesses.)"""
+        w = self.world
+        if "work.dock_by_minutes" not in w.c or not a.wage or not a.shift:
+            return
+        week = self._shift_minutes.get(a.shift)
+        if week is None:                             # the length of this shift's working week, counted once
+            week, s = 0, t - minute_of_day(t)
+            for _ in range(60):
+                opens = w.shifts.next_opening(a.shift, s - 1) if not w.shifts.is_open(a.shift, s) else s
+                if opens is None or opens >= t - minute_of_day(t) + 7 * DAY:
+                    break
+                ends = w.shifts.closes_at(a.shift, opens)
+                week += ends - opens
+                s = ends + 1
+            self._shift_minutes[a.shift] = week
+        step = int(w.number("work.dock_by_minutes"))
+        lost = -(-minutes_late // step) * step        # each begun quarter-hour counts
+        pay = min(a.wage - a.docked, int(a.wage * lost / max(week, 1)))
+        if pay > 0:
+            a.docked += pay
+            a.careful_until = t + int(w.number("work.careful_days")) * DAY
+            self.note(t, "docked", a, {"minutes": lost, "pay": pay})
+
     def _getting_up(self, a: Agent, t: int) -> bool:
         """The body's say in getting up. True if the person sleeps on instead.
 
@@ -411,9 +522,11 @@ class Engine:
             lo, hi = w.number("body.laid_up.hours_least"), w.number("body.laid_up.hours_most")
             why, minutes = "laid up", int(60 * (lo + (hi - lo) * r.random()))
         else:
-            chance = min(w.number("body.oversleep.most_chance"),
-                         w.number("body.oversleep.base_chance") + w.number("body.oversleep.per_pint_left") * a.drink
-                         + w.number("body.oversleep.per_point_tired") * tired)
+            chance = (w.number("body.oversleep.base_chance") + w.number("body.oversleep.per_pint_left") * a.drink
+                      + w.number("body.oversleep.per_point_tired") * tired)
+            if a.leanings:                               # the steady have their ways of getting up; the easy-going less so
+                chance *= 1.0 + w.number("body.oversleep.steady_scale", 0.0) * (0.5 - steady_now(a, t))
+            chance = min(w.number("body.oversleep.most_chance"), chance)
             if r.random() >= chance:
                 return False
             lo, hi = w.number("body.oversleep.minutes_least"), w.number("body.oversleep.minutes_most")
@@ -431,6 +544,7 @@ class Engine:
             ends = w.shifts.closes_at(a.shift, max(shift, t))
             if ends is not None and t + minutes + self.trip_minutes(a, a.home, a.employer) >= ends:
                 self.note(t, "stayed_away", a, {"shift_began": shift, "cause": cause})
+                a.late_this_week = True
         self._begin(a, t, "sleep", a.loc, t + minutes, on=True)
         return True
 
@@ -480,14 +594,19 @@ class Engine:
         elif what == "payday":
             for a in self.agents.values():
                 if a.employed and a.wage:
-                    self.transfer(t, f"biz:{a.employer}", a.id, a.wage, "week's wages")
+                    self.transfer(t, f"biz:{a.employer}", a.id, a.wage - a.docked, "week's wages")   # less what lateness cost
+                    a.docked = 0
                     self._housekeeping(a, t)
+                    self._getting_on(a, t)
             self.note(t, "payday", None, {})
         elif what == "rent":
             for a in self.agents.values():
                 if not a.rent:
                     continue
                 due = a.rent + a.arrears
+                short = due - max(0, self.balance(a.id))
+                if short > 0:                         # what was put by is for a week like this
+                    self._draw(a, t, short, "the rent")
                 paid = min(due, max(0, self.balance(a.id)))
                 self.transfer(t, a.id, f"landlord:{a.home}", paid, "week's rent")
                 a.arrears = due - paid

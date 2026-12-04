@@ -29,7 +29,7 @@ write every person outright, that is a different build; neither is started.
 | Stage | Standing |
 |---|---|
 | 1. Bodies that fail | **Built and saved 4 December** (below). |
-| 2. Traits and competing wants | Next. |
+| 2. Traits and competing wants | **Built and saved 4 December** (below), with both sides of standing rule 10. |
 | 3. Households | After that. |
 | 4. Plans and promises | After that. |
 
@@ -47,7 +47,7 @@ write every person outright, that is a different build; neither is started.
 - **Thirteen figures, all in the pack** (`body.`, `record.`), all graded as modelling choices under a new source,
   `character-engine`. None has a source: how often people overslept or stayed away in 1927 is not known.
 
-**What the run shows** (seed 1927, thirty days): 778 times someone sleeps through, 217 late arrivals, every one
+**What the run showed when stage one was saved** (seed 1927, thirty days; stage two has since changed the figures): 778 times someone sleeps through, 217 late arrivals, every one
 with its cause, nobody missing a whole shift. **On 1 January 95 people sleep through and 37 are late for work**,
 against 16 to 35 sleeping through and 0 to 16 late on other days. Of the 95, 71 are short of sleep after the night
 out, 3 have drink still telling, and 23 have no reason but chance.
@@ -56,6 +56,52 @@ out, 3 have drink still telling, and 23 have no reason but chance.
 engine drinks more than three or four pints, which is not a hangover. Heavy nights need people who are fond of
 drink and friends who say "one more", and that is stage two. Who is late is still luck: everyone wants the same
 things.
+
+### Stage two as built: traits and competing wants
+
+- **Seven lasting leanings**, each low, middling or high, drawn once for every person by seeded dice from shares in
+  the pack: steady, sociable, fond of drink, careful with money, devout, home-loving, neighbourly. The shares are
+  the same for men and women, young and old, and every trade, which is certainly wrong and is in the queue.
+- **Three wants that rise and ease:** company, a change, a drink. They build through the waking day (faster for
+  the sociable and for those fond of drink) and ease in a pub, a church or a crowd.
+- **An evening is weighed, not thrown for.** The pull of the pub (the wants, the day of the week, a friend asking,
+  a night such as New Year's Eve) against what holds a person back (a thin purse, an early start, devoutness, being
+  a woman in 1927) and the pull of home (more for the home-loving, more when tired). Dice then choose, favouring
+  the stronger. Every visit logs its two main reasons.
+- **Friends ask, and friends keep you there.** Someone going for a drink asks along the people they know who are
+  with them. In the pub, one more is weighed again at the bottom of each glass.
+- **Lateness costs.** Pay is docked by the quarter-hour, and for a fortnight afterwards the person is on their guard.
+
+**Standing rule 10 (Gus, 4 December, 20:50 and 21:02): realism covers both sides.** What stage two lets go wrong
+and what it lets go right:
+
+| | Can go wrong | Can go right |
+|---|---|---|
+| At work | Sleeping through and being late, more for the least steady and after a heavy night; pay docked. | The steady are seldom late. Four weeks running without lateness may earn a rise: 40 people got one on 28 January, 22 of them among the steadiest. |
+| At home | Rent unpaid; a meal gone without. | The careful put money by each payday (the most careful have a middle figure of 16s 5½d saved after four weeks, the least careful nothing) and draw on it for the rent or a meal. |
+| Among friends | One more because friends are there: about one evening in fifteen runs to five pints or more. A loan not yet paid back (2 at the end of the month). | A friend's asking brings company (1,669 evenings began that way). Someone short of a meal is lent the price of one by a person they know, 95 times in the month, and 90 of those were paid back when money next came in. |
+
+On most days nothing much happens to most people: 870 mornings go wrong in thirty days among 4,325 people.
+
+**What the run shows** (seed 1927, thirty days). About 550 people are in a pub on an average evening (about 950 on
+a Friday, 370 on a Monday); it was about 630 before character, and the weights were set to land near that, which
+was itself a guess. Men who are neither sociable nor fond of drink spend 0.4 evenings a week in a pub; men who are
+both, 1.8. Women, 0.45 against men's 1.2. The least steady men are late 12 times per 100 in the month, the
+steadiest 2.4. **New Year's morning: 100 sleep through and 49 are late; 25 have drink still telling on them, 73
+are short of sleep, 9 are too ill to get up.** On 31 December 131 people had five pints or more. Meals gone
+without fell from 55 a day to 48.
+
+**Bars** (all in the thirty-day check): a person's second week is more like their own first than a stranger's
+(0.43 evenings' difference against 0.65); people differ for reasons that are theirs (1.74 evenings a week against
+0.42); society holds over the month; every lateness has a cause; same seed, same history.
+
+**How rule 10 was checked:** by the table above, each cell counted from the run, and by tests of both sides
+(lateness docked; a rise earned by good weeks and not after a late one; savings by carefulness; a meal lent by
+someone who knows the borrower and could spare it, and paid back).
+
+**Not built, and queued:** nobody is sacked, however often late; nobody turns up early or works harder than
+another (getting on is only the absence of lateness); the unemployed cannot save, having no payday; a loan is
+always paid back when money comes (whether a person keeps their word belongs to stage four).
 
 ## 1. What a person is today (measured 4 December, seed 1927)
 

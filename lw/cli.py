@@ -15,6 +15,7 @@ from collections import Counter
 
 from . import money
 from .build import build
+from .measures import character_bars, society_holds
 from .clock import DAY, fmt
 
 
@@ -100,6 +101,8 @@ def cmd_soak(args) -> int:
     late_by_day = [d["late_for_work"] + d.get("stayed_away", 0) for d in eng.daily]
     early, late_on = sum(late_by_day[2:9]), sum(late_by_day[-7:])        # two whole weeks, clear of New Year's Day
     steady = len(late_by_day) < 16 or late_on <= 2 * early + 10
+    character = character_bars(store, eng) if args.days >= 16 and any(a.leanings for a in eng.residents) else None
+    society = society_holds(eng)
     report = {
         "days": args.days, "seed": args.seed, "people": len(eng.residents), "visitors_for_an_occasion": len(eng.agents) - len(eng.residents), "premises": len(world.premises),
         "events": events, "payments": payments, "seconds": round(secs, 1),
@@ -121,6 +124,8 @@ def cmd_soak(args) -> int:
             "late_or_absent_with_no_cause_in_the_log": no_cause,
             "late_or_absent_days_2_to_8": early, "late_or_absent_last_7_days": late_on, "lateness_holds_steady": steady,
         },
+        "character": character or "not measured: needs sixteen days and people with leanings",
+        "society": society,
         "the_evening_before_1_january": eng.lead_in or {},
         "last_day": eng.daily[-1] if eng.daily else {},
     }
@@ -129,7 +134,8 @@ def cmd_soak(args) -> int:
         with open(args.out, "w") as f:
             json.dump(report, f, indent=2, ensure_ascii=False)
     ok = (not eng.violations and same and differs and report["books_balance"] and stuck == 0
-          and no_cause == 0 and steady)
+          and no_cause == 0 and steady and society["holds"]
+          and (character is None or (character["sameness"] and character["difference"])))
     print("SOAK PASSED" if ok else "SOAK FAILED")
     return 0 if ok else 1
 

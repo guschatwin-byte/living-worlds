@@ -4,7 +4,7 @@ Generated from the world database by `tools/queue.py`. Do not edit by hand.
 
 Premises: 1448. Documented 1378, not yet checked 52, placeholder 18.
 
-Rule constants: 203. Documented 8, not yet checked 158, stand-in 35.
+Rule constants: 226. Documented 8, not yet checked 159, stand-in 57.
 
 ## Premises to check: did it exist at this address in January 1927?
 
@@ -247,12 +247,25 @@ Rule constants: 203. Documented 8, not yet checked 158, stand-in 35.
 - [ ] `body.oversleep.most_chance`  (The chance never goes above this. A guess.)
 - [ ] `body.oversleep.per_pint_left`  (Added to that chance for each pint still telling on them at getting-up time. A guess.)
 - [ ] `body.oversleep.per_point_tired`  (Added for each point of tiredness above 'rested' at getting-up time: someone woken after three hours' sleep is about 40 points short. A guess.)
+- [ ] `body.oversleep.steady_scale`  (How much steadiness tells on getting up: the least steady sleep through half as often again, the steadiest half as often. A guess.)
 - [ ] `body.rested_below`  (Tiredness on waking (0 fresh, 100 dropping) below which a person has had sleep enough. A guess.)
+- [ ] `choice.another_round`  (What keeps a person in the pub for one more (still wanting a drink, fondness for it, each friend there up to two, a night for it) and what sends them home (each pint already telling, more so for the steady; an early start; the cost; being tired). A guess.)
+- [ ] `choice.church`  (The chance that a churchgoer of low, middling or high devoutness goes on a given Sunday. A guess.)
+- [ ] `choice.noise`  (How far chance can overrule the stronger pull: the higher, the less a person's character decides. A guess.)
+- [ ] `choice.pub`  (What pulls a person to the pub of an evening (each want, the day of the week from Monday, a friend asking, a night such as New Year's Eve) and what holds them back (the cost to a thin purse, an early start, devoutness, and being a woman in 1927). Chosen so that the district makes about as many pub visits as before character was added, which was itself a guess.)
+- [ ] `choice.stay_in`  (The pull of staying in: the same for all, more for the home-loving, more when tired. A guess.)
+- [ ] `help.chance`  (The chance that a person of low, middling or high neighbourliness stands a meal to someone they know who cannot pay for one and asks. A guess.)
+- [ ] `help.lender_keeps_meals`  (Nobody lends who would be left with less than the price of this many plain meals. A guess.)
+- [ ] `help.meals`  (What is lent: the price of this many plain meals. It is owed, and paid back when money next comes in. A guess.)
 - [ ] `hours.always`
+- [ ] `leaning.devout`  (The same shares for devoutness, for those who go to church and those who do not. A guess.)
+- [ ] `leaning.shares`  (The share of people who are low, middling and high in each leaning. The same for men and women, young and old, and every trade: a guess with nothing behind it yet.)
 - [ ] `outing.decide_hours_before`  (A person makes up their mind about an occasion the first time they are free to think of it in the six hours before it.)
 - [ ] `outing.rest_before_work_hours`  (Nobody goes out for an occasion who would have under four hours between leaving it and their next shift.)
 - [ ] `pop.unemployed_residents`  (Men without regular work living in the district. To be replaced by census figures.)
 - [ ] `record.memory_keep`  (How many notable things a person carries in mind, newest kept. A modelling choice.)
+- [ ] `save.draw_meals`  (Someone who cannot pay for a meal and has money put by draws the price of this many plain meals. A guess.)
+- [ ] `save.share`  (The share of what is spare on payday that a person of low, middling or high carefulness puts by. Spare is what is left after housekeeping, the week's rent and a fortnight of plain meals. A guess.)
 - [ ] `share.household_live_in`  (Lives in at work with board. Share of wages sent home or put by.)
 - [ ] `share.household_renter`  (Rents in the district. Share of wages left after own rent and food.)
 - [ ] `share.keep_commuter`  (Lives outside the district. Share of wages left after fares; covers rent, family and meals at home.)
@@ -271,6 +284,15 @@ Rule constants: 203. Documented 8, not yet checked 158, stand-in 35.
 - [ ] `visitor.age_max`  (Oldest visitor. A guess.)
 - [ ] `visitor.age_min`  (Youngest visitor. A guess.)
 - [ ] `visitor.share_men`  (The share of visitors for an occasion who are men. A guess.)
+- [ ] `want.amusement`  (The want of a change from work and home. A guess.)
+- [ ] `want.company`  (The want of company: how fast it builds through the waking day and how fast an hour in a pub, a church or a crowd eases it. Faster for the sociable. A guess.)
+- [ ] `want.drink`  (The want of a drink: faster for those fond of it; each pint eases it. A guess.)
+- [ ] `want.start`  (How strong each want is when the run begins (0 to 100), before a person's leaning is applied. A guess.)
+- [ ] `work.careful_days`  (For this many days after being docked a person is on their guard: one step steadier than their nature. A guess.)
+- [ ] `work.dock_by_minutes`  (Lateness is docked from the week's wage by the quarter-hour, each begun quarter counting. A guess: no source was found for how employers treated lateness in 1927.)
+- [ ] `work.rise_after_weeks`  (A person must have this many weeks running without being late or absent before a rise is thought of. A guess: no source was found for how people got on at work in 1927.)
+- [ ] `work.rise_chance`  (The chance on each payday after that, for someone of middling steadiness; half as much for the least steady, half as much again for the steadiest. A guess.)
+- [ ] `work.rise_share`  (The rise, as a share of the week's wage. A guess.)
 
 ## The 1927 pub list after the audit of 1 December 2026
 
@@ -434,6 +456,7 @@ Gus's decision of 1 December 2026: a pub located within the current map goes in,
 - [ ] A failed check against Goad now acts (Gus, 3 December). Too few floors: the likeliest shop front comes back to street level (0 so far). No shop at street level in 1888-89: the business stays upstairs but is marked doubtful (6 businesses at 5 addresses). That a shop front could be put into a house after 1889 is general knowledge, not checked; so is which business should come down.
 - [ ] Storeys and floor levels are a rule of thumb (tools/buildings.py, docs/buildings.md; Gus's steer of 4 December). Nearly every house is given four storeys, the middle of the 66 read on Goad's plan. Untested on the main streets (Strand, Oxford street, High Holborn, New Oxford street): read about twenty houses there. The order in which upstairs trades take the floors, photographers at the top, and the label for the other upper floors ('rooms let as lodgings, or workrooms') are my judgement. The Survey of London chapters behind the figures were read through a summary.
 - [ ] The character engine, stage one (docs/character_engine.md, section 0; built 4 December). Thirteen figures for the body are chosen, not found: drink wears off at 0.4 of a pint an hour; a rested, sober person sleeps through one waking in 200; each pint still telling adds 8 in 100 and each point of tiredness 1.2 in 100; sleeping on lasts 15 to 150 minutes; two and a half pints still telling may keep someone in bed four to seven hours. Wanted: any source for how often people were late or absent in 1927, what it cost them, and how strong a pint of mild was. The rates at which hunger and tiredness build are still in the code, not the pack.
+- [ ] The character engine, stage two (docs/character_engine.md, section 0; built 4 December). Twenty-two figures of character are chosen, not found: the shares of people low, middling and high in each of seven leanings (the same for men and women, every age and every trade, which cannot be right); how fast the wants of company, a change and a drink build; every weight in the choice between the pub and home; lateness docked by the quarter-hour; a rise of 4 in 100 after four good weeks at a chance of 1 in 100 a week; the careful putting by a fifth or two-fifths of what is spare; a neighbour lending the price of two meals. Wanted: the New Survey of London Life and Labour, volume 9 (1935), for how people spent their evenings and how often; any source for saving, lending between neighbours, wage rises and the treatment of lateness. Not built: the sack; turning up early or working harder; saving by those without a payday.
 - [ ] New Year's Eve, 31 December 1926 (docs/new_year_1927.md; built 4 December on Gus's 'run them'). Every number is a guess, because no report gives one: 150 guests at each of four hotels, 400 visitors in each of Trafalgar Square and Piccadilly Circus, 300 passing through to St Paul's, 15 in 100 of the district's own people to the squares, 5 in 100 to St Paul's, half of resident churchgoers to a watch-night service, and every clock time. To check in the London papers of 1 and 3 January 1927: whether Piccadilly Circus and Trafalgar Square filled that night (reported for 1929 and 1936, not for 1926); which hotels had late leave (the Hotel Victoria is my addition; the Piccadilly Hotel is left out); whether any ordinary pub had extra time; whether each of the six churches held a watch-night service; the weather.
 - [ ] The 1,700 visitors for New Year's Eve are invented people with no money, no home in the pack and no life beyond the one outing. That the hotels' waiters and late kitchen and hall staff stayed until 2.15 is an inference, and their extra hours are unpaid here.
 - [ ] The run begins at six in the evening of 31 December 1926 (sim.start), with everyone moderately hungry and tired (45 on a scale of 100): modelling choices. Friday 31 December was a payday; the cash people start with stands for it. Two reports found on 4 December are known only at second hand and want reading in full: the Evening Post (New Zealand) of 2 January 1937 on Papers Past, and the article behind the Trove summary of 31 December 1926.

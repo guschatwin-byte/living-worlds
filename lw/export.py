@@ -11,6 +11,7 @@ from collections import defaultdict
 
 from . import money
 from .clock import DAY, fmt, sun_times, to_datetime
+from .character import LEANINGS
 from .record import NOTABLE, in_words
 from .store import GRADES
 
@@ -51,6 +52,7 @@ def export_days(store, world, engine, days: list[int]) -> dict:
         people.append({"n": a.name, "x": a.sex, "a": a.age,
                        "j": "visitor for the night" if a.visit else (a.job or "no regular work").replace("_", " "),
                        **({"v": a.visit["what"]} if a.visit else {}),
+                       **({"le": "".join(str(int(round(a.leanings[k] * 2))) for k in LEANINGS)} if a.leanings else {}),
                        "e": p_index[a.employer] if a.employer else -1, "h": p_index[a.home],
                        "w": money.fmt(a.wage) if a.wage else "", "r": money.fmt(a.rent) if a.rent else "",
                        "p": p_index[a.local_pub] if a.local_pub else -1,
@@ -84,10 +86,13 @@ def export_days(store, world, engine, days: list[int]) -> dict:
             if payee in id_to_idx:
                 spend[id_to_idx[payee]].append([t, amount, reason, -1])
         notes = defaultdict(list)                  # what happened to each person that day, in the log's own words
-        marks = ",".join("?" * len(NOTABLE))
+        kinds = sorted(NOTABLE | {"pub_visit"})
+        marks = ",".join("?" * len(kinds))
         for t, kind, actor, data in store.db.execute(
                 f"SELECT t,kind,actor,data FROM event WHERE kind IN ({marks}) AND t>=? AND t<? ORDER BY seq",
-                (*sorted(NOTABLE), t0, t1)):
+                (*kinds, t0, t1)):
+            if kind == "pub_visit" and '"why"' not in data:
+                continue
             if actor in id_to_idx and kind != "attend":       # outings already show in the day's list
                 notes[id_to_idx[actor]].append([t, in_words({"t": t, "kind": kind, "data": json.loads(data)})])
         date = to_datetime(t0).date()

@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import random
 
+from .character import favoured, lean, pub_pull, round_pull
 from .clock import DAY, minute_of_day, weekday
 
 EATERY_ORDER = ["coffee_stall", "cafe", "dining_rooms", "teashop", "corner_house", "pub"]
@@ -79,6 +80,10 @@ class RoutineBrain:
         # ---- 3. sleep ------------------------------------------------------
         # They must be up in time to get ready and get to work: never sleep past that.
         must_be_up = (nxt - travel - 40) if nxt is not None else FOREVER
+        if a.leanings and not out:                      # in the pub with a glass just emptied: one more, or home?
+            more = self._another_round(a, eng, t, rng, purse, must_be_up, free)
+            if more:
+                return more
         wake_at = min(next_time_of_day(t, a.wake_default), must_be_up, t + 10 * 60)
         to_wake = wake_at - t
         night = mod >= 21 * 60 or mod < 5 * 60
@@ -95,6 +100,15 @@ class RoutineBrain:
                                    allow_home=True, returning=False)
             if meal:
                 return meal
+            meal_price = w.amount("price.meal_home")
+            if free > 90 and a.leanings and purse < 3 * meal_price:      # time enough, and the purse is the trouble
+                if eng.saved(a) > 0:           # what they have put by is for a day like this
+                    return [{"do": "draw", "amount": int(w.number("save.draw_meals")) * meal_price, "for": "a meal"}]
+                if a.flags.get("asked_help") is None:      # or someone they know, who is with them now
+                    for b_id in sorted(getattr(eng, "knows", {}).get(a.id, ())):
+                        b = eng.agents[b_id]
+                        if b.loc == a.loc and b.visit is None and b.act.get("kind") != "sleep":
+                            return [{"do": "ask_help", "of": b_id}]
             a.flags["no_food_until"] = t + 180
             if free > 90:                      # there was time; the purse was the trouble
                 eng.note(t, "went_without", a, {"hunger": round(a.hunger)})
@@ -112,28 +126,45 @@ class RoutineBrain:
             if markets:
                 return [{"do": "move", "to": markets[0]}, {"do": "seek_work", "at": markets[0]}]
 
-        if wd == 6 and a.churchgoer and 10 * 60 <= mod < 10 * 60 + 50 and not a.flags.get("church"):
-            churches = w.nearest(a.loc, w.of_type("church"))
+        if (wd == 6 and a.churchgoer and 10 * 60 <= mod < 10 * 60 + 50 and not a.flags.get("church")
+                and not a.flags.get("not_church")):
+            if a.leanings and rng.random() >= w.c["choice.church"][int(round(a.leanings["devout"] * 2))]:
+                a.flags["not_church"] = True              # not this Sunday
+                churches = []
+            else:
+                churches = w.nearest(a.loc, w.of_type("church"))
             service_end = t - mod + 12 * 60 + 15
             if churches and (nxt is None or service_end + eng.trip_minutes(a, churches[0], a.employer) + 10 <= nxt):
                 return [{"do": "move", "to": churches[0]},
                         {"do": "attend", "at": churches[0], "until": service_end, "what": "church"}]
 
-        if 18 * 60 <= mod < 22 * 60 and not a.flags.get("pub") and a.local_pub:
-            p_go = [0.16, 0.16, 0.18, 0.20, 0.34, 0.40, 0.14][wd] * (1.0 if a.sex == "m" else 0.35)
+        asked = a.asked if a.asked and t <= a.asked["until"] else None
+        pub = asked["to"] if asked else a.local_pub
+        if 18 * 60 <= mod < 22 * 60 and not a.flags.get("pub") and pub:
             pint = w.amount("price.pint_mild")
-            walk = eng.trip_minutes(a, a.loc, a.local_pub)
+            walk = eng.trip_minutes(a, a.loc, pub)
             stay = 45 + rng.randrange(0, 76)
-            back = eng.trip_minutes(a, a.local_pub, a.employer) if nxt is not None else 0
-            if (purse >= 3 * pint and rng.random() < p_go and w.is_open(a.local_pub, t + walk)
+            back = eng.trip_minutes(a, pub, a.employer) if nxt is not None else 0
+            if a.leanings:                              # the pull of the pub weighed against the pull of home
+                pull, why = pub_pull(a, eng, t, wd, must_be_up, asked)
+                go = favoured(rng, pull, w.number("choice.noise"))
+            else:                                       # a pack without character: the old flat chance
+                why = []
+                go = rng.random() < [0.16, 0.16, 0.18, 0.20, 0.34, 0.40, 0.14][wd] * (1.0 if a.sex == "m" else 0.35)
+            shuts = w.closes_at(pub, t + walk)           # no use arriving as the towels go on
+            if shuts is not None:
+                stay = min(stay, shuts - (t + walk))
+            if (go and purse >= 3 * pint and shuts is not None and stay >= 20
                     and walk + stay + back + 10 <= free):
-                return [{"do": "move", "to": a.local_pub},
-                        {"do": "drink", "at": a.local_pub, "minutes": stay}]
+                self._ask_friends(a, eng, t, pub)
+                return [{"do": "move", "to": pub},
+                        {"do": "drink", "at": pub, "minutes": stay, "why": why}]
 
         if wd == 5 and 18 * 60 + 45 <= mod < 19 * 60 + 40 and not a.flags.get("show") and free > 6 * 60:
             seat = w.amount("price.theatre_gallery")
             theatres = w.of_type("theatre")
-            if theatres and purse >= seat + w.amount("price.pint_mild") * 4 and rng.random() < 0.10:
+            keen = (0.5 + a.wants["amusement"] / 100.0) if a.wants else 1.0
+            if theatres and purse >= seat + w.amount("price.pint_mild") * 4 and rng.random() < w.number("choice.show", 0.10) * keen:
                 th = theatres[rng.randrange(len(theatres))]
                 return [{"do": "move", "to": th},
                         {"do": "attend", "at": th, "until": t - mod + 22 * 60 + 45, "what": "show"}]
@@ -142,6 +173,33 @@ class RoutineBrain:
             at_home_until = horizon if nxt is None else min(horizon, nxt - travel - 10)
             return [{"do": "move", "to": a.home}, {"do": "idle", "until": at_home_until, "why": "at home"}]
         return [{"do": "idle", "until": horizon, "why": "at home" if at_home else "passing the time"}]
+
+    # ---- character: friends, and one more ----------------------------------
+    def _ask_friends(self, a, eng, t: int, pub: str) -> None:
+        """Someone going for a drink asks along whoever they know that is with them at that moment
+        (workmates leaving together, people in the same house). The asking stands for three-quarters of an hour."""
+        for b_id in sorted(getattr(eng, "knows", {}).get(a.id, ())):
+            b = eng.agents[b_id]
+            if b.loc == a.loc and b.visit is None and b.act.get("kind") != "sleep" and not b.flags.get("pub"):
+                b.asked = {"by": a.id, "to": pub, "until": t + 45}
+
+    def _another_round(self, a, eng, t: int, rng, purse: int, must_be_up: int, free: int) -> list[dict] | None:
+        """In the pub, the last glass empty: stay for one more, or go? Wanting it, friends there and a night for it
+        pull one way; what is already drunk, an early start, a thin purse and tiredness pull the other."""
+        w = eng.world
+        if not a.flags.get("pub") or a.loc == a.employer or w.premises[a.loc].type != "pub":
+            return None
+        closes = w.closes_at(a.loc, t)
+        pint = w.amount("price.pint_mild")
+        if closes is None or closes - t < 20 or purse < pint:
+            return None
+        friends = sum(1 for b_id in getattr(eng, "knows", {}).get(a.id, ())
+                      if eng.agents[b_id].loc == a.loc and eng.agents[b_id].act.get("kind") == "drink")
+        pull, why = round_pull(a, eng, t, must_be_up, friends)
+        minutes = min(closes - t, 35 + rng.randrange(0, 36))
+        if not favoured(rng, pull, w.number("choice.noise")) or minutes + 10 > free:
+            return None
+        return [{"do": "drink", "at": a.loc, "minutes": minutes, "why": why}]
 
     # ---- occasions ---------------------------------------------------------
     def _outing(self, a, eng, t: int, nxt: int | None) -> dict | None:
@@ -165,7 +223,10 @@ class RoutineBrain:
                         continue                                 # (someone who comes off work late can still join)
                     if p["living_here"] and eng.lives_outside(a):
                         continue                                 # they have a church of their own at home
-                    if r.random() >= p["resident_chance"]:
+                    keen = 1.0
+                    if a.leanings:                               # the sociable are likelier to join a crowd, the devout a service
+                        keen = a.leanings["devout"] / 0.8 if p["who"] == "churchgoer" else lean(a, "sociable")
+                    if r.random() >= p["resident_chance"] * keen:
                         continue
                     place = w.nearest(a.loc, p["places"])[0]
                     until = p["until"] - r.randrange(0, p["leave_over"] + 1)
