@@ -376,3 +376,15 @@ Square filled on that night; whether the six churches held a service; the London
 is an excerpt, the 1926 one a summary line, the 1925 one a page that names no source); the page in Gus's own
 browser; the cards for a person and a place by eye (only in the stub). **Not built:** police beats, cabs, late transport, coffee-stall trade, restaurants and clubs. Lessons for
 the playbook: step 12 and traps 26 to 28.
+
+**4 December, 06:33 to 06:45.** Gus asked for options for a character engine: people who behave as if they had
+agency, with hungover lateness on New Year's Day as his example. Nothing built. The options, what I would choose
+and what he has to decide are in `docs/character_engine.md`. **Checked:** what a person is in the engine today,
+by reading the code and counting from a run (drink changes only the purse; 1,063 drank on 31 December, none more
+than three pints; nobody can be late because the engine wakes everyone on the minute; a person decides about
+eleven times a day; the circle of acquaintance is never consulted); the cost of Stanford's 25-character town and
+the existence of the New Survey's leisure volume, by search. **Not checked:** how often people were late in 1927
+(no source); the two papers on large simulations beyond their search summaries; today's prices for language
+models; my estimates of how long each option takes to build. Lesson for the playbook, if B is chosen: decide what
+a person is before deciding how they choose.
+

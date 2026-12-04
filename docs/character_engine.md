@@ -1,0 +1,160 @@
+# The character engine: options put to Gus (4 December 2026)
+
+Gus, 4 December, 06:33: "we're starting to get to the place where we need to work out how we get the NPC's to
+behave like they have agency. For instance, the fact no-one is late for work on New Years day is not realistic.
+Likelihood is that people would be hungover for example. I want you to really think about how we can build this
+character engine. Dont just go with the first thing you come up with, this is a key part of the project so it's
+vital we get it right. Give me some options and we'll decide"
+
+**Nothing on this page is decided or built.** It sets out what a person is in the engine today, what agency would
+need, the options, what I would choose and why, and what Gus has to decide. Where a line is my judgement and not
+something measured or read, it says so.
+
+## 1. What a person is today (measured 4 December, seed 1927)
+
+| | Today | How I know |
+|---|---|---|
+| What makes two people differ | Job, shift, home, wage, rent, age, sex, a local pub, churchgoer yes or no, a usual getting-up time. Two barmen on one shift differ in nothing else. | The person record, `lw/agents.py`. |
+| What a person feels | Hunger and tiredness. Nothing else. | The same. |
+| What yesterday leaves behind | Money in the purse and rent owed. No memory of anything. | The same; the day's notes are wiped at midnight. |
+| How free time is chosen | A flat chance, the same for everybody, by day of the week. | `lw/brain.py`, section 5. |
+| Why nobody is ever late | A person works back from the start of the shift to a getting-up time, and the engine wakes them on that minute, every time. Lateness cannot happen. | `lw/brain.py`, lines 81 to 90. |
+| What drink does | It costs money and time. It changes nothing else. On the evening of 31 December 1,063 people had a drink: 238 had one pint, 455 two, 370 three, nobody more. | `lw/engine.py`, line 275; counted from the event log. |
+| Who a person knows | Everyone has a circle (middle value seven people). It is never consulted when deciding anything. | Counted; searched `lw/brain.py` and `lw/engine.py`. |
+| How often a person decides | About eleven times a day: 46,868 decisions a day across the 4,325. | Counted over days 0 to 6. |
+
+## 2. What agency needs (my framing, not a source)
+
+1. **Differences that last.** Two people in the same spot choose differently, for reasons that are theirs.
+2. **Yesterday matters today.** A late night, a warning from the foreman, a quarrel, a win: each changes what comes next.
+3. **Wants that pull against each other.** One more with the lads against the early shift. Without a conflict there is nothing to choose.
+4. **Stakes.** The world and other people answer back: docked pay, a cold shoulder, a sore head.
+
+Today's engine has none of the four. Each option below is judged by how many it supplies.
+
+## 3. There are two decisions, not one
+
+### Decision 1. How deep does the coded character go?
+
+**A. Bodies that fail.** Keep today's routine. Add what the body carries overnight (drink taken, short sleep,
+being poorly) and let the engine make mornings go wrong by seeded dice weighted on it: sleeping through, a slow
+start, staying away.
+*New Year's morning:* some of the 1,063 who drank and the 902 who were out past midnight are late, and the log
+says why. *Supplies:* part of 2 and 4. *Size:* small, one long run. *Weakness:* it is not agency. Everyone still
+wants the same things, so who is late is luck. I would treat it as the first rung of B, not as a place to stop.
+
+**B. A character sheet and competing wants.** Each person gets half a dozen lasting leanings (say: steady,
+sociable, fond of drink, careful with money, devout, home-loving) and a few wants that rise and fall (company,
+amusement, rest, drink, duty, worry about money). When free, each thing they could do is scored against their own
+wants and leanings, and seeded dice choose, favouring the best. A friend asking counts, so the circle of
+acquaintance starts to matter. Bodies fail as in A. Every choice logs its two or three main reasons.
+*New Year's morning:* who was out, how much they drank and whether they got in now follow from who they are. The
+steady man with a sore head clocks in. The easy-going one whose mates kept him out does not, is warned, and is
+more careful the next Friday.
+*Supplies:* 1, 2, 3 and most of 4. *Size:* medium, perhaps three or four long runs (my estimate). The thirty-day
+check might take minutes where it takes 40 seconds (my estimate). *Weaknesses:* people live in the moment, with no
+plans and no promises. It brings thirty to fifty new numbers (how common each leaning is, how much each want
+weighs), every one a stand-in until a source replaces it. It needs tuning, and a new kind of check that society
+does not drift somewhere silly over a month (everyone sacked, everyone drunk). This is the family of method that
+life-simulation games use (general knowledge).
+
+**C. Habits, promises and aims, on top of B.** People keep a week (the club on Tuesday, the pictures on
+Saturday, mother's on Sunday), make arrangements with each other (meet at the Lamb at eight) and hold a few longer
+aims (clear the arrears, save for a suit, find a better place). The day is planned in the morning and planned
+again when something gets in the way. Breaking an arrangement costs standing with that person.
+*New Year's morning:* he is late, is docked for it, and still turns up at his sister's as promised.
+*Supplies:* all four, and it is the only option in which two people act together. *Size:* large. *Weaknesses:*
+the most to build; and most promises and duties in 1927 were to family, which the simulation does not have yet,
+so much of it should wait for households. **One slice cannot wait:** keeping a promise. The phone-line bar
+already says that anything Gus's character agrees to becomes a plan the engine carries out, and a person with a
+mind will want to make arrangements with people who have none.
+
+### Decision 2. Where does a language model come in?
+
+**None.** Everything in code. Cheapest and wholly repeatable, but nobody can hold a conversation, which the plan
+for minds needs.
+
+**D. A cast with minds, a crowd without.** A few people (Gus's character first, then those he deals with) have a
+language model choosing their intentions for the day and speaking for them; code carries out the routine. Everyone
+else runs on A, B or C. Anyone can be given a mind at the moment a minded person speaks to them, because the model
+is handed that person's own sheet, state and diary, the diary written from the event log. This is the Minds loop
+already in the plan. What it asks of the character engine: **one person record that both kinds of mind read and
+write.** It also needs every reply recorded so that a run can be played again (standing rule 6 would then read
+"same seed and same recorded replies, same history"), and a guard against the model's modern knowledge and manners
+(standing rule 4). A cast of twenty deciding 20 to 100 times a day is 400 to 2,000 calls a day (my estimate).
+
+**E. A language model for everybody.** Possible in 2026, and I would not do it. (i) *Scale:* 46,868 decisions a
+day, and one request is already 4,829 characters before any personality or memory is added: somewhere between 55
+and 100 million tokens for each simulated day (my estimate from those two measured figures). (ii) The thirty-day
+check, which now takes 40 seconds and has caught every engine fault so far, would need 1.4 million calls. (iii) A
+run could no longer be repeated from its seed. (iv) Nothing would make the population behave like 1927 and not like
+2026. For reference: Stanford's town of 25 such characters in 2023 took thousands of dollars and several days for
+two simulated days (the paper's own statement, found by search on 4 December; prices have fallen since and I have
+not checked by how much). A 2025 system, AgentSociety, ran over ten thousand such agents; a 2026 survey says it
+needed distributed computing and stricter control of what the agents may do (search results; the papers were not
+read).
+
+**F. A language model writes each person once; code plays them.** One call per person writes a sheet, a week of
+habits, a few aims and a short life, kept in the pack and marked invented. *For:* far more variety than dice
+give, at a one-off cost of 4,325 calls; a ready briefing if the person later gets a mind. *Against:* the model,
+not a source, would then decide what share of the district are drinkers or chapel-goers, and nothing says its mix
+is right (my judgement: such models favour colourful people); it invites modern attitudes; and it attaches a lot
+of invented detail to the real people the directory names. *A middle course:* dice draw the skeleton from
+proportions in the pack, each graded; the model writes the words around that skeleton, and only for someone who
+needs them (a cast member, or a person Gus opens on the page).
+
+## 4. Considered and set aside
+
+- **People as statistics.** Draw each person's day from tables of what people of their kind did at each hour.
+  It would be the easiest to defend on evidence, and it gives no reasons: a man is late because a table said so.
+  That is the opposite of what was asked. The tables are still wanted, as the yardstick for B (section 7).
+- **Written incidents** (a row with the landlord, a child taken ill) dealt out by dice. Useful later as things
+  that happen to people; as the engine itself it comes close to staging scenes, which standing rule 2 forbids.
+
+## 5. What I would choose, and why (Gus decides)
+
+**B as the base, reached through A, with the promise-keeping slice of C early; D for the cast on the same person
+record; F only in its middle course; not E.**
+
+- A alone gives lateness and not agency.
+- C first would build plans for people who have no families.
+- B is the least that supplies all four things in section 2, runs for all 4,325, and stays repeatable and cheap
+  enough to keep the thirty-day check.
+- What Gus's character will actually meet is a person's record (who they are, what happened to them, whom they
+  know), more than the method that picked their evening. So the record is the thing to get right first, and it is
+  the same under B, C and D.
+
+In order: (1) the person record and what the body carries overnight (A); (2) leanings, wants, friends asking, and
+consequences at work (B); (3) promises; (4) the first mind (D); (5) habits and aims with households (C).
+
+## 6. Bars I would propose
+
+"Late for work: 0" has done its job (it caught four engine faults) and would be retired. In its place:
+
+1. **Cause.** Every lateness, absence or missed meal has a cause in the log that a diary can state.
+2. **Difference.** Two people with the same job and shift do not live the same week.
+3. **Sameness.** One person's second week is more like their own first week than like a stranger's.
+4. **Society holds.** Thirty days without drifting somewhere silly.
+5. **The yardstick.** For named hours, the numbers in pubs, at shows, in church and out of doors agree with a
+   sourced figure or description (the bar already proposed for this loop).
+6. **Same seed, same history**, as now.
+
+## 7. What is not known
+
+- **How often people were late or stayed away in 1927**, on New Year's morning or any other. I have no source.
+  My inference, from general knowledge only: with work scarce and no protection, the penalties were sharp, so it
+  was uncommon but not nil. The rate would be a guess in the pack until a source is found.
+- **What the leanings should be and how common each was.** The obvious yardstick is the New Survey of London Life
+  and Labour, volume 9, "Life and Leisure" (1935; its existence and subject confirmed by search on 4 December).
+  Not read. Its fieldwork is a few years after 1927.
+- **How long each option takes to build.** The sizes above are estimates.
+
+## 8. For Gus to decide
+
+1. **Depth:** A, B or C; or the staged route in section 5.
+2. **The language model:** the cast only (D); as an author too (F, or its middle course); or everybody (E).
+3. **Real people.** Do the people the directory names get an invented character like anyone else, including an
+   unflattering one (a real licensee drawn by the dice as fond of drink)? Or a plainer sheet? It would be marked
+   invented either way.
+4. **Retiring "nobody is late"** for the bars in section 6.
+5. **Households:** whether to bring them forward, since a person without a household is half a character.
