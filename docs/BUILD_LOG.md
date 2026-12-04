@@ -242,6 +242,7 @@ Added 4 December with New Year's Eve (`docs/new_year_1927.md`). The order that w
 | 26 | The run was made to begin at six on 31 December, so minutes before 1 January are below nought; the code used -1 and 0 to mean "before everything". Nobody ate on the first evening, and lateness that evening would have gone uncounted. | The first evening's figures: 6 meals among 4,325 people. | Never use a fixed number to mean "long ago": use the present minute. Look at the first hours of a run after moving its start. A test watches the first evening's meals. The page's code had the same fault (a remainder of a number below nought). |
 | 27 | A note in the pack cited a report (watch-night services, 1936) that the research page did not hold: written from memory. | Checking each note against the research page before saving. | A note that names a report must match a line of the research page. Check the notes against it before a save; if the report cannot be found, the note says "general knowledge". |
 | 28 | The two squares and the way to St Paul's were counted as doors by three tools and the page, and the 1,700 visitors as people of the district in six places. | The counts changed (1,441 places for 1,438 doors) and a test of meals per head failed. | A new kind of place or person is counted by every tool unless told otherwise: search the tools for `gateway` and for counts of people, and decide for each. |
+| 29 | The character engine was asked for and planned through one example of things going wrong (hungover lateness). Stage one lets only mornings go wrong, and the stages after it had no stated aim for people doing well: getting on at work, saving, helping, keeping their word. | Gus, 4 December, 20:51: realism must cover both sides. | Standing rule 10: every change to behaviour lists what it lets go wrong and what it lets go right; the missing side is built in the same piece of work, from the pack's graded figures, never staged. |
 
 ---
 
@@ -398,3 +399,10 @@ the tests were written (who sleeps through, why, and how many are late each day)
 rates of recovery, to choose one; tests and soak. **Not checked:** any figure against a source (none found); the
 too-ill-to-get-up path on a real night, since nobody drinks enough yet (a forced case tests it). Lesson for the
 playbook: when a bar is retired, write its replacement into the soak in the same save, or nothing guards the gap.
+
+**4 December, 20:52 to 20:57.** Gus asked, from another chat, that the project check itself for one-sidedness:
+realism means the good and the ordinary as well as things going wrong, unless he asks for one side. Added standing
+rule 10 to `CLAUDE.md` and trap 29. Nothing in the engine changed. **Checked:** that stage one and the order of work
+in `docs/character_engine.md` section 0 name no aim for people doing well; tests and soak. **Not checked:** whether
+stage two, being built in the other chat as this was saved, already covers the good side; that chat had not saved
+it. Lesson for the playbook: name both sides of a behaviour before choosing its figures.

@@ -41,6 +41,17 @@ plainly what is verified, what is your inference, and what you are unsure of.
    log, with the time the work started and stopped, and changes its playbook or
    its list of traps if the next district should do something differently. Say in
    the entry what was checked and what was not.
+10. **Realism covers both sides.** Gus's instruction of 4 December 2026. Real people
+   do well as well as badly: they turn up early, work hard and get on, save, help a
+   neighbour, keep their word, put family first, and on most days nothing much
+   happens. Whenever a change adds behaviour, traits, wants or events, write down
+   what it lets go wrong and what it lets go right, at work, at home and among
+   friends. If either list is empty, build the missing side in the same piece of
+   work, unless Gus has asked for one side only; if it cannot be built yet, tell Gus
+   and queue it. Both sides come from the same rules and seeded dice (rule 3), with
+   their figures in the pack and graded (rule 5). Balance means what the sources
+   support, not an even split, and nothing is staged to even things up (rule 2).
+   The build-log entry and the report to Gus say how this was checked.
 
 ## Layout
 
