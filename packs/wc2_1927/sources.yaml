@@ -119,3 +119,26 @@
     above ("D. over", "Offs. over"). Drawn 38 to 39 years before January 1927: a reading describes the
     building as it stood in 1888-89, and holds for 1927 only where the building survived. Readings
     are in packs/wc2_1927/goad_1888.csv.
+
+- id: survey-of-london-33-34
+  title: "Survey of London, volumes 33 and 34: St Anne Soho (London County Council, 1966), on British History Online"
+  url: https://www.british-history.ac.uk/survey-london/vols33-4
+  kind: architectural history
+  note: >-
+    Read on 4 December 2026 through a summary of two chapters, not the full text: the General
+    Introduction (pp. 1-19) and Shaftesbury Avenue and Charing Cross Road (pp. 296-312). Used for
+    what buildings on the two new streets of 1886-7 were (most of them four to six storeys, shops
+    below, offices, flats or chambers above) and for what became of Soho's old houses (tenements,
+    workshops, shops, eating-houses). It does not say which floor held what in an ordinary house.
+
+- id: building-rule-of-thumb
+  title: Rule of thumb for how tall a house was and what its upper floors held (an inference, 4 December 2026)
+  kind: inference
+  note: >-
+    Not a record. Gus's steer of 4 December 2026: research what the buildings were like and apply a
+    rule of thumb, in place of reading Goad's plan house by house. tools/buildings.py gives a house
+    the storeys Goad shows where it has been read; on Shaftesbury avenue and Charing Cross road the
+    middle of what the Survey of London reports; elsewhere the middle value of the houses read on
+    Goad's plan, on the same street where three or more have been read. Businesses the floors rule
+    puts upstairs are given the first floor upward in the order of the likeliest shop front,
+    photographers at the top. docs/buildings.md has the sources and how the rule fared.

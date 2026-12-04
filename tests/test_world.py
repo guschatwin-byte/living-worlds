@@ -487,3 +487,50 @@ def test_doubtful_floors_are_marked_in_the_world_and_never_told_to_a_mind():
     req = __import__("lw.brainslot", fromlist=["build_request"]).build_request(eng, walker, 0)
     assert req["here"].get("upstairs") is True
     assert "Goad" not in json.dumps(req) and "doubt" not in json.dumps(req).lower()
+
+
+def test_every_shop_and_pub_has_storeys_and_a_floor_level(built):
+    """Gus, 4 December 2026: research what the buildings were like and apply a rule of thumb (tools/buildings.py).
+    Every shop, eating place and pub with a house number has its storeys, graded; an upstairs place has a floor."""
+    store, world, eng = built
+    import tools.buildings as b
+    import tools.floors as fl
+    housed = [p for p in world.premises.values() if p.type in b.HOUSE_TYPES and b.split_address(p.address)]
+    assert len(housed) > 1200
+    for p in housed:
+        st = fl.storeys_value(p.attrs["storeys"])
+        assert 1 <= st <= 8, p.name
+        assert p.attrs["storeys_grade"] in ("approximate", "unverified") and p.attrs["storeys_basis"]
+        assert p.attrs["storeys_source"] in store._sources and p.attrs["floors_above_source"] in store._sources
+        # a reading of Goad is only ever 'approximate' for 1927; a rule from the readings is 'unverified'
+        if p.attrs["storeys_basis"].startswith("read on Goad"):
+            assert (p.attrs["storeys_grade"], p.attrs["storeys_source"]) == ("approximate", "goad-1888-89")
+        level = p.attrs["floor_level"]
+        assert (level > 0) == (p.attrs["floor"] == "upstairs"), p.name
+        assert level <= max(1, fl.floors_above(st)), p.name
+        if p.attrs.get("trade") == "photographer" and level:
+            assert level == max(1, fl.floors_above(st))            # at the top, for the light
+    # the two streets of 1886-7 take the Survey of London's figure
+    new = [p for p in housed if b.split_address(p.address)[1].lower() in ("shaftesbury avenue", "charing cross road")
+           and not p.attrs["storeys_basis"].startswith("read on Goad")]
+    assert new and all(p.attrs["storeys"] == "5" and p.attrs["storeys_source"] == "survey-of-london-33-34" for p in new)
+    # a theatre, a station or a church is not a house: the rule leaves it alone
+    assert not any("storeys" in p.attrs for p in world.premises.values() if p.type in ("theatre", "tube_station", "church"))
+    assert b.split_address("33 Rose street, Covent garden WC2") == ("33", "Rose street") and b.split_address("Strand") is None
+    assert b.half(4.25) == 4.5 and b.show(4.5) == "4½" and b.show(4.0) == "4"
+
+
+def test_the_storeys_rule_is_tested_against_the_houses_read():
+    """Each house read on Goad's plan is set aside in turn and the rule asked what it would have said."""
+    import csv
+    import yaml
+    import tools.buildings as b
+    import tools.floors as fl
+    goad = {(r["street"], r["number"]): r for r in csv.DictReader(open(b.PACK / "goad_1888.csv"), delimiter="|")}
+    rule = b.Rule(goad, yaml.safe_load((b.PACK / "consts.yaml").read_text()))
+    out = [abs(rule.storeys(s, n, without_reading=True)[0] - fl.storeys_value(g["storeys"])) for (s, n), g in goad.items()]
+    assert len(out) >= 60
+    assert sum(1 for d in out if d <= 0.5) / len(out) > 0.75          # 55 of 66 on 4 December 2026
+    read = rule.storeys("King street", "6")
+    assert read[0] == 4 and read[2] == "approximate"                   # the Essex Serpent's house, as Goad drew it
+    assert rule.storeys("King street", "6", without_reading=True)[2] == "unverified"

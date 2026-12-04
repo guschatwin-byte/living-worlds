@@ -111,12 +111,13 @@ today's map have been read. For the next district (my judgement, not yet tried):
 7. Read once is not finished. A second reading by a fresh pass is owed for every street; on WC2 it has
    not yet been done.
 
-### 7. After every batch: the same eleven steps
+### 7. After every batch: the same twelve steps
 
 ```
 python tools/map_pubs.py PUBCACHE OSMCACHE --add
 python tools/directory_premises.py
 python tools/floors.py                  # a floor for every shop and eating place; joins goad_1888.csv
+python tools/buildings.py               # after place_premises the first time: storeys and floor levels (docs/buildings.md)
 python tools/place_premises.py OSMCACHE
 python tools/confirm.py                 # then read `git diff packs/.../premises.yaml` for wrong raises
 python tools/audit_pubs.py PUBCACHE
@@ -159,6 +160,11 @@ the entries that were written down, which is one more reason for step 6.4. Where
 (`goad_1888.csv`), a failed check acts: too few floors sends the likeliest shop front back to street level; no shop at
 street level in 1888-89 leaves the business upstairs but marked doubtful. Read the houses the rule puts someone
 upstairs in before trusting the rule in a new district.
+
+`tools/buildings.py` then gives every shop, eating place and pub its storeys and each upstairs place a floor
+(`docs/buildings.md`). **For a new district, read a sample of houses on an old plan first, on each kind of street:**
+the rule is only the middle of what has been read, and on WC2 the sample (66 houses, all on side streets) left
+the main streets untested. About twenty houses per kind of street is my suggestion, not a tested figure.
 
 ### 10. Check the result blind
 
@@ -319,4 +325,14 @@ Saturday, after a big night. **Checked:** each line of that page against the sea
 **Not checked:** the London papers themselves; the one report of the night of 31 December 1926 is known only from a
 one-line summary, because Trove would not serve the article. Gus also steered the floors work: research what
 buildings were like and apply a rule of thumb, in place of reading Goad house by house. Recorded; not started.
+
+**4 December, 00:32 to 00:48.** Gus: run both jobs, storeys and floors first. Researched what the buildings were
+like (Survey of London on Soho and on Shaftesbury Avenue and Charing Cross Road; the 80-foot limit of the 1894
+Building Act) and wrote `tools/buildings.py`: storeys for 1,335 shops, eating places and pubs, and a floor for each of
+the 79 upstairs places. The 37 King street readings went into `goad_1888.csv` (66 houses read). New sources
+`survey-of-london-33-34` and `building-rule-of-thumb`; five figures under `building.` in `consts.yaml`; two tests
+(54). **Checked:** the rule against the 66 houses read, each set aside in turn (55 within half a storey, 59 within
+one); every figure in `docs/buildings.md` against the tool's output or the search result it came from. **Not
+checked:** the Survey of London pages themselves (read through a summary); any main street; whether a house of 1889
+stood in 1927. Lesson for the playbook (step 9): sample each kind of street before trusting a rule built from the sample.
 

@@ -95,6 +95,11 @@ floor at any of the 29.
    street and Edward street; Gerrard street numbered westward along the north side and back along the south; a public
    house at 11 Macclesfield street in both years.
 
+**Since then (4 December):** the 37 houses of King street read for the trial (`docs/goad_trial.md`) were entered in
+`goad_1888.csv`, so 66 houses are read and 30 of the 71 addresses with someone upstairs are checked: 1 & 2 King
+street, where the rule has a costumier above three fruit salesmen, had 5½ storeys and a shop. All 30 had room; the
+same five lack a shop front. Storeys and floor numbers for every house are a separate rule: `docs/buildings.md`.
+
 ## What a failed check does (decided 3 December, 23:24)
 
 Until that evening the check only reported. Gus then agreed to my suggestion that a failure should change something.

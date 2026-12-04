@@ -198,3 +198,12 @@ type.dwelling:       [{hours: always, staff: [], rent: price.rent_tenement}, unv
 type.rooms:          [{hours: always, staff: [], rent: price.rent_room}, synthetic, placeholder]
 type.shelter:        [{hours: always, staff: []}, unverified, general-knowledge]
 type.gateway:        [{hours: always, staff: []}, synthetic, popsynth, "A way out of the district: where commuters go home to."]
+
+# ---- Buildings: how tall a house was and what its upper floors held, where no plan has been read.
+# Used by tools/buildings.py. Gus's steer of 4 December 2026; docs/buildings.md has the sources.
+building.storeys.new_streets:  [{streets: ["Shaftesbury avenue", "Charing Cross road"], storeys: 5}, approximate, survey-of-london-33-34, "Most buildings on the two streets, opened in 1886-7, were four to six storeys. The middle is used for every house on them."]
+building.above.new_streets:    ["offices, flats or chambers", approximate, survey-of-london-33-34, "On the two new streets shops had the ground floors, with mostly offices, flats or residential chambers above."]
+building.above.older_streets:  ["rooms let as lodgings, or workrooms", unverified, survey-of-london-33-34, "Soho's old houses were turned into tenements, and workshops, shops and eating-houses spread through the district. The source does not say which floor held what; this wording, and applying it to every older street in the district, are my inference."]
+building.above.pub:            ["the house's own rooms", unverified, general-knowledge, "A publican and staff living over the bar."]
+building.storeys.sample_min:   [3, unverified, building-rule-of-thumb, "How many houses must have been read on a street before the street's own middle value is used in place of the whole sample's. A chosen figure."]
+

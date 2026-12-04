@@ -208,6 +208,11 @@ made_lines = [
     f"to street level ({len(_down)} so far). No shop at street level in 1888-89: the business stays upstairs but is marked "
     f"doubtful ({len(_doubt)} businesses at {len({r['address'] for r in _doubt})} addresses). That a shop front could be "
     "put into a house after 1889 is general knowledge, not checked; so is which business should come down.",
+    "- [ ] Storeys and floor levels are a rule of thumb (tools/buildings.py, docs/buildings.md; Gus's steer of 4 December). "
+    "Nearly every house is given four storeys, the middle of the 66 read on Goad's plan. Untested on the main streets "
+    "(Strand, Oxford street, High Holborn, New Oxford street): read about twenty houses there. The order in which upstairs "
+    "trades take the floors, photographers at the top, and the label for the other upper floors ('rooms let as lodgings, or "
+    "workrooms') are my judgement. The Survey of London chapters behind the figures were read through a summary.",
     "- [ ] Old Compton street was renumbered between 1889 and 1927 (the Swiss hotel is no. 21 on Goad's sheet, no. 53 in "
     "1927). Its two Goad readings are matched to 1927 numbers by counting houses from a corner: an inference.",
     "- [ ] Before a second district: the pack's folder (packs/wc2_1927) is written into eleven of the twelve tools, six "

@@ -47,6 +47,12 @@ def load_pack(folder: str | Path, store: Store) -> dict:
         note = spec[3] if len(spec) > 3 else ""
         store.set_const(key, value, grade, source, note=note)
 
+    # How tall each house was and which floor each place was on: a rule of thumb, written by tools/buildings.py.
+    buildings = {}
+    if (folder / "buildings.csv").exists():
+        with open(folder / "buildings.csv", newline="") as f:
+            buildings = {(r["type"], r["name"], r["address"]): r for r in csv.DictReader(f, delimiter="|")}
+
     seen: set[str] = set()
 
     # Where each door stood: worked out by tools/place_premises.py, with its method.
@@ -106,6 +112,12 @@ def load_pack(folder: str | Path, store: Store) -> dict:
             attrs["floor_goad_1888"] = fl["goad_1888"] + (f" ({fl['goad_check']})" if fl["goad_check"] else "")
         if fl and fl.get("doubt"):
             attrs["floor_doubt"] = fl["doubt"]      # Goad's plan fails the rule here: kept upstairs, but marked
+        b = buildings.get((ptype, name, address))
+        if b:
+            attrs["storeys"] = b["storeys"]
+            attrs["storeys_basis"], attrs["storeys_grade"], attrs["storeys_source"] = b["storeys_basis"], b["storeys_grade"], b["storeys_source"]
+            attrs["floor_level"] = int(b["level"])
+            attrs["floors_above"], attrs["floors_above_grade"], attrs["floors_above_source"] = b["above"], b["above_grade"], b["above_source"]
         attrs.update(extra or {})
         store.add_node(pid, "premises", name, grade, source, attrs, valid_from=meta.get("start"))
 

@@ -194,6 +194,7 @@ td.amt { text-align: right; white-space: nowrap; padding-left: 8px; }
     broadcaster: "Broadcaster", press: "Printing works", shop: "Shop", small_shop: "Shop or trade", dining_rooms: "Eating place", museum: "Gallery", gateway: "Way out of the district" };
   var GRADE_NAME = { documented: "From a period record", unverified: "Not yet checked", synthetic: "Placeholder",
     approximate: "Estimated", testimony: "Testimony", lore: "Lore" };
+  var FLOOR_NAME = ["Street level", "First floor", "Second floor", "Third floor", "Fourth floor", "Fifth floor", "Sixth floor"];
   var POSITION_NAME = {
     "same place today": "The same place stands here today (modern map)",
     "same site today": "Its site, now another building (modern map)",
@@ -467,8 +468,10 @@ td.amt { text-align: right; white-space: nowrap; padding-left: 8px; }
       html += "<h3>" + esc(pl.n) + '</h3><span class="pill ' + pl.g + '">' + (GRADE_NAME[pl.g] || pl.g) + "</span>";
       html += '<dl class="kv"><dt>Kind</dt><dd>' + (TYPE_NAME[pl.t] || pl.t) + (pl.tr ? ": " + esc(pl.tr) : "") + "</dd>" +
         (pl.a ? "<dt>Address</dt><dd>" + esc(pl.a) + "</dd>" : "") +
-        (pl.fl ? "<dt>Floor</dt><dd>Upstairs (a rule of thumb, not a record)" +
+        (pl.fl ? "<dt>Floor</dt><dd>" + (pl.lv ? FLOOR_NAME[pl.lv] || "Upstairs" : "Upstairs") + " (a rule of thumb, not a record)" +
                  (pl.fd ? ". Doubtful: " + esc(pl.fd) + "." : "") + "</dd>" : "") +
+        (pl.st ? "<dt>Building</dt><dd>" + esc(pl.st) + " storeys (" + esc(pl.sb) + "). Other upper floors: " + esc(pl.ab) +
+                 " (a rule of thumb).</dd>" : "") +
         "<dt>Source</dt><dd>" + esc(pl.s) + "</dd><dt>Position</dt><dd>" + (POSITION_NAME[pl.pm] || "Estimated") + "</dd>" +
         "<dt>Inside now</dt><dd>" + inside.length + "</dd></dl>";
       if (inside.length) {

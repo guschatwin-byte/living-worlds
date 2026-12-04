@@ -110,6 +110,12 @@ def main() -> int:
     line("  sent back to street level because Goad shows too few floors", sum(1 for r in floors if r["rule"].startswith("put upstairs by the rule of thumb, but")))
     line("  left upstairs but marked doubtful (no shop at street level in 1888-89)", sum(1 for r in floors if r.get("doubt")))
     line("Houses read on Goad's plan of 1888-89 (goad_1888.csv)", len(rows("goad_1888.csv")))
+    bld = rows("buildings.csv") if (PACK / "buildings.csv").exists() else []
+    line("Shops, eating places and pubs given storeys (tools/buildings.py)", len(bld))
+    line("  storeys read on Goad's plan", sum(1 for r in bld if r["storeys_basis"].startswith("read on Goad")))
+    line("  storeys by rule", sum(1 for r in bld if r["storeys_basis"].startswith("rule")))
+    line("  at four storeys", sum(1 for r in bld if r["storeys"] == "4"))
+    line("  upstairs places given a floor", sum(1 for r in bld if int(r["level"]) > 0))
     same = sum(1 for r in renames if r["old"].lower() == r["new"].lower())
     line("Streets renamed since 1927 (assumed)", len(renames) - same)
     line("Streets that keep their name but not their 1927 numbers", same)
