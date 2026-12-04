@@ -211,7 +211,7 @@ td.amt { text-align: right; white-space: nowrap; padding-left: 8px; }
   var $ = function (id) { return document.getElementById(id); };
   var canvas = $("map"), ctx = canvas.getContext("2d");
   var meta, places = [], people = [], J = [], PXY = [];
-  var day = null, minute = 1185, playing = false, lastTs = 0, residents = 0;
+  var day = null, dayIdx = 0, minute = 1185, playing = false, lastTs = 0, residents = 0;
   var sel = null;                       // {kind: "person"|"place", i: index}
   var view = { s: 1, ox: 0, oy: 0, w: 0, h: 0 };
   var col = {}, cur = [], screen = [], codeNow = [];
@@ -529,7 +529,7 @@ td.amt { text-align: right; white-space: nowrap; padding-left: 8px; }
 
   // ---- controls ----
   function setDay(k) {
-    day = meta.days[k]; day.key = String(day.day); cur = [];
+    day = meta.days[k]; day.key = String(day.day); dayIdx = k; cur = [];
     $("time").min = day.from || 0;                       // the first day holds only the hours from the start of the run
     if (minute < (day.from || 0)) { minute = day.from || 0; }
     $("time").value = Math.floor(minute);
@@ -543,7 +543,11 @@ td.amt { text-align: right; white-space: nowrap; padding-left: 8px; }
     if (!playing) return;
     if (lastTs) {
       minute += (ts - lastTs) / 1000 * Number($("speed").value);
-      if (minute >= 1439) { minute = 1439; setPlaying(false); }
+      if (minute >= 1439) {
+        var next = meta.days[dayIdx + 1];
+        if (next && next.day === day.day + 1) { minute = 0; setDay(dayIdx + 1); }   // midnight: play on into the next day
+        else { minute = 1439; setPlaying(false); }
+      }
       $("time").value = Math.floor(minute);
     }
     lastTs = ts; draw();

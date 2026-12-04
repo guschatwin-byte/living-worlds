@@ -47,12 +47,13 @@ world first, minds later.
   Keeping it up is now standing rule 9.
 - **A page to watch it:** [WC2, January 1927](https://claude.ai/artifact/VNNZ3uTqRZVeaJS21YpUCV).
   Three days are loaded: the evening of Friday 31 December 1926 (from six o'clock), Saturday 1 January and
-  Friday 7 January (payday), on the surveyed street map. It opens at ten to midnight on New Year's Eve.
+  Friday 7 January (payday), on the surveyed street map. It opens at ten to midnight on New Year's Eve, and
+  Play runs on past midnight into 1 January.
 
 ## The bars it cleared
 
 Thirty simulated days and the evening before them, 4,325 people and 1,700 visitors, 1,187,372 events,
-292,512 payments, 41 seconds to run.
+292,512 payments, about 40 seconds to run.
 
 | Bar | Result |
 |---|---|
@@ -171,7 +172,10 @@ are a different list and do not govern these chats.) Tested on 1 December:
 Map data (c) OpenStreetMap contributors, under the Open Database Licence. The
 downloaded tiles and the saved directory pages are kept outside the repo.
 
-Still not possible from here: seeing the viewer page rendered.
+Seeing the viewer page rendered: **possible since 4 December**, in a copy of the page viewer that runs inside the
+workspace. Looked at that night: the page at ten to midnight on 31 December, after changing day and back, and after
+Play. The lettering there is not what Gus sees (fonts from the web do not load in the workspace), and it is my check,
+not proof of what his browser shows.
 
 ## What I need from you
 

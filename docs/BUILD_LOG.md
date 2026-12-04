@@ -359,7 +359,7 @@ one); every figure in `docs/buildings.md` against the tool's output or the searc
 checked:** the Survey of London pages themselves (read through a summary); any main street; whether a house of 1889
 stood in 1927. Lesson for the playbook (step 9): sample each kind of street before trusting a rule built from the sample.
 
-**4 December, 00:48 to 01:25.** The second job of Gus's "run them": the night of 31 December. The run now begins at
+**4 December, 00:48 to 01:30.** The second job of Gus's "run them": the night of 31 December. The run now begins at
 six that evening (`sim.start`); occasions are graded lines in the pack (`occasion.nye1926.` hotel parties, street
 crowds, St Paul's, watch-night services); 1,700 invented visitors; two squares and a way off the map by Fleet
 Street; hotel staff kept on; a mind is told what is going on where it stands; the page shows the evening as a day
@@ -368,9 +368,11 @@ of its own and marks visitors. New source `new-year-reports`; nine modelling fig
 same seed same history, also across separate runs of the program); who is where at twelve hours of the night; the
 first evening's meals and bedtimes against an ordinary Friday; every figure in `docs/new_year_1927.md` section 3 and
 in the status page against a run; each note in the pack against the research page (one failed: trap 27, then
-sourced by a search); the page's script run against the new data in a stub. **Not checked:** any of the numbers of
+sourced by a search); the page's script run against the new data in a stub, and the page itself looked at in a copy of the viewer inside
+the workspace (ten to midnight on 31 December, a change of day and back, Play), which had not been possible before.
+After that look, Play was made to run on past midnight into the next day (saved at 01:30). **Not checked:** any of the numbers of
 people, chances or clock times against a source, because none was found; whether Piccadilly Circus and Trafalgar
 Square filled on that night; whether the six churches held a service; the London papers themselves (the 1936 report
-is an excerpt, the 1926 one a summary line, the 1925 one a page that names no source); the page as drawn in a
-browser. **Not built:** police beats, cabs, late transport, coffee-stall trade, restaurants and clubs. Lessons for
+is an excerpt, the 1926 one a summary line, the 1925 one a page that names no source); the page in Gus's own
+browser; the cards for a person and a place by eye (only in the stub). **Not built:** police beats, cabs, late transport, coffee-stall trade, restaurants and clubs. Lessons for
 the playbook: step 12 and traps 26 to 28.
