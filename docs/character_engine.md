@@ -6,9 +6,56 @@ Likelihood is that people would be hungover for example. I want you to really th
 character engine. Dont just go with the first thing you come up with, this is a key part of the project so it's
 vital we get it right. Give me some options and we'll decide"
 
-**Nothing on this page is decided or built.** It sets out what a person is in the engine today, what agency would
-need, the options, what I would choose and why, and what Gus has to decide. Where a line is my judgement and not
-something measured or read, it says so.
+This page sets out what a person was in the engine on the morning of 4 December, what agency would need, the
+options, what I would choose and why, and what Gus had to decide. Where a line is my judgement and not something
+measured or read, it says so. **Section 0 says what Gus decided and what has been built since.**
+
+## 0. Decisions, and what is built
+
+**Gus, 4 December, 20:16**, answering the five questions of section 8: "1. Go with the staged route you suggested
+2. Cast and author 3. Yes 4. Agree 5. Yes bring forwards". **And at 20:29:** "When stage one is saved, carry
+straight on. Give everyone traits and competing wants, then households, then plans and promises they try to keep.
+Test and save after each."
+
+So: the staged route; a language model for a cast, and as author; the real people the directory names get an
+invented character like anyone else; the bar "nobody is late" is retired for the bars of section 6; households come
+forward. **One reading of mine:** I have taken "author" as the middle course of option F (dice draw the skeleton
+from graded proportions, the model writes the words around it for people who need them). If Gus meant the model to
+write every person outright, that is a different build; neither is started.
+
+**The order of work** (Gus's, 20:29): (1) bodies that fail; (2) traits and competing wants; (3) households;
+(4) plans and promises; then the first mind and the author.
+
+| Stage | Standing |
+|---|---|
+| 1. Bodies that fail | **Built and saved 4 December** (below). |
+| 2. Traits and competing wants | Next. |
+| 3. Households | After that. |
+| 4. Plans and promises | After that. |
+
+### Stage one as built
+
+- **Drink tells and wears off.** Each pint counts once it is drunk and wears off at 0.4 of a pint an hour.
+- **A morning can go wrong.** When a person means to get up, the referee throws seeded dice once. The chance of
+  sleeping through is 1 in 200 for someone rested and sober, and rises with each pint still telling and with each
+  point of tiredness left. Most sleep on a short while (15 to 150 minutes, leaning short). With two and a half
+  pints still telling, a person may be too ill to get up for four to seven hours. The mind has no say in any of it.
+- **Every lateness has its cause.** A late arrival carries the morning that caused it: why, by how long, the drink
+  and the tiredness. A late arrival with no cause is an engine fault, and the thirty-day check fails on it.
+- **A person remembers.** The last twelve notable things that happened to them are kept in their own record, each
+  one an event the referee logged. A mind is told its own and nobody else's, and how the drink is telling on it.
+- **Thirteen figures, all in the pack** (`body.`, `record.`), all graded as modelling choices under a new source,
+  `character-engine`. None has a source: how often people overslept or stayed away in 1927 is not known.
+
+**What the run shows** (seed 1927, thirty days): 778 times someone sleeps through, 217 late arrivals, every one
+with its cause, nobody missing a whole shift. **On 1 January 95 people sleep through and 37 are late for work**,
+against 16 to 35 sleeping through and 0 to 16 late on other days. Of the 95, 71 are short of sleep after the night
+out, 3 have drink still telling, and 23 have no reason but chance.
+
+**What it does not yet show, plainly:** it is tiredness, not drink, that makes New Year's morning. Nobody in the
+engine drinks more than three or four pints, which is not a hangover. Heavy nights need people who are fond of
+drink and friends who say "one more", and that is stage two. Who is late is still luck: everyone wants the same
+things.
 
 ## 1. What a person is today (measured 4 December, seed 1927)
 

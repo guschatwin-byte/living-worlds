@@ -16,6 +16,7 @@ import json
 import random
 from collections import defaultdict
 
+from .record import NOTABLE
 from . import money
 from .agents import Agent
 from .brain import RoutineBrain
@@ -42,6 +43,8 @@ class Engine:
         self.t = self.t0
         self.lead_in: dict | None = None                     # the figures for the hours before 1 January, if any
         self.brain = RoutineBrain()
+        self._wears_off = world.number("body.drink.wears_off_per_hour", 0.0)     # drink: pints an hour
+        self._memory_keep = int(world.number("record.memory_keep", 0))
         self.bal: dict[str, int] = defaultdict(int)
         self._q: list[tuple] = []
         self._qseq = 0
@@ -185,9 +188,13 @@ class Engine:
                              place if place is not None else (a.loc if a else None),
                              json.dumps(data or {}, sort_keys=True)))
         self._day_counts[kind] += 1
+        if a is not None and kind in NOTABLE and self._memory_keep:      # the person remembers it (lw/record.py)
+            a.memory.append({"t": t, "kind": kind, "data": data or {}})
+            if len(a.memory) > self._memory_keep:
+                del a.memory[0]
 
     def _needs(self, a: Agent, t: int) -> None:
-        """Bring hunger and fatigue up to date for the time that has passed."""
+        """Bring hunger, fatigue and drink up to date for the time that has passed."""
         hours = (t - a.needs_t) / 60.0
         if hours <= 0:
             return
@@ -196,6 +203,8 @@ class Engine:
         a.hunger = min(100.0, a.hunger + hours * (HUNGER_ASLEEP if asleep else HUNGER_AWAKE))
         rate = FATIGUE_ASLEEP if asleep else (FATIGUE_WORK if kind == "work" else FATIGUE_AWAKE)
         a.fatigue = max(0.0, min(100.0, a.fatigue + hours * rate))
+        if a.drink:
+            a.drink = max(0.0, a.drink - hours * self._wears_off)
         a.needs_t = t
 
     def _begin(self, a: Agent, t: int, kind: str, place: str, until: int, **extra) -> None:
@@ -235,7 +244,11 @@ class Engine:
                 if began is not None and a.flags.get("shift_begun") != began:
                     a.flags["shift_begun"] = began
                     if t - began > 15 and began > self.t0:      # a shift already running when the run began is not late
-                        self.note(t, "late_for_work", a, {"minutes": t - began})
+                        # The cause is the morning that went wrong for this very shift, if there was one. A late
+                        # arrival with no cause is an engine fault: the soak fails on it.
+                        cause = a.woke if a.woke and a.woke.get("for_shift") == began else None
+                        self.note(t, "late_for_work", a, {"minutes": t - began, "cause": (
+                            {k: cause[k] for k in ("why", "minutes", "pints", "tiredness")} if cause else None)})
             self._begin(a, t, "work", a.loc, intent["until"], casual=casual)
             return True
 
@@ -243,6 +256,7 @@ class Engine:
             if a.loc != a.home:
                 return False
             self.note(t, "sleep", a, {"until": intent["until"]})
+            a.woke = None                             # a new night: the last getting-up is done with
             self._begin(a, t, "sleep", a.loc, intent["until"])
             return True
 
@@ -288,7 +302,7 @@ class Engine:
             self.transfer(t, a.id, f"biz:{place}", pints * pint, f"{pints} pint(s) of mild")
             a.flags["pub"] = True
             self.note(t, "pub_visit", a, {"pints": pints, "spent": pints * pint})
-            self._begin(a, t, "drink", place, t + minutes)
+            self._begin(a, t, "drink", place, t + minutes, pints=pints)
             return True
 
         if do == "attend":
@@ -354,6 +368,10 @@ class Engine:
             pay = w.amount("wage.casual_day")
             self.transfer(t, f"biz:{a.loc}", a.id, pay, "casual day's pay")
             self.note(t, "casual_pay", a, {"pay": pay})
+        elif act["kind"] == "drink":
+            a.drink += act.get("pints", 0)          # what they have had now tells on them, and wears off by the hour
+        elif act["kind"] == "sleep" and not act.get("on") and self._getting_up(a, t):
+            return                                  # the body had its say: they sleep on
         a.act = {}
         if leaving_district:
             self._begin(a, t, "idle", a.loc, t + int(w.number("travel.away_minutes")), why="travelling home")
@@ -375,6 +393,46 @@ class Engine:
                 return
         self.note(t, "stuck", a, {})
         self._begin(a, t, "idle", a.loc, t + 30, why="could not decide")
+
+    def _getting_up(self, a: Agent, t: int) -> bool:
+        """The body's say in getting up. True if the person sleeps on instead.
+
+        Stage one of the character engine (docs/character_engine.md). A person means to get up at t. The
+        referee throws seeded dice once: the chance of sleeping through rises with the drink still telling on
+        them and with how short of sleep they are; someone with a great deal of drink still on them may be too
+        ill to get up at all. The mind has no say in it. Every figure is the pack's (`body.`), and what
+        happened is logged with its cause, so that a late arrival at work can say why."""
+        w = self.world
+        if "body.oversleep.base_chance" not in w.c:
+            return False
+        r = self._rng(a, salt=4409)
+        tired = max(0.0, a.fatigue - w.number("body.rested_below"))
+        if a.drink >= w.number("body.laid_up.pints_left") and r.random() < w.number("body.laid_up.chance"):
+            lo, hi = w.number("body.laid_up.hours_least"), w.number("body.laid_up.hours_most")
+            why, minutes = "laid up", int(60 * (lo + (hi - lo) * r.random()))
+        else:
+            chance = min(w.number("body.oversleep.most_chance"),
+                         w.number("body.oversleep.base_chance") + w.number("body.oversleep.per_pint_left") * a.drink
+                         + w.number("body.oversleep.per_point_tired") * tired)
+            if r.random() >= chance:
+                return False
+            lo, hi = w.number("body.oversleep.minutes_least"), w.number("body.oversleep.minutes_most")
+            why, minutes = "slept through", int(r.triangular(lo, hi, lo))      # most sleep on a little, few for long
+        shift = None                                 # the shift they were getting up for, if any
+        if a.employed and a.shift:
+            shift = w.shifts.opened_at(a.shift, t)
+            if shift is None:
+                shift = w.shifts.next_opening(a.shift, t)
+        a.woke = {"why": why, "minutes": minutes, "pints": round(a.drink, 1), "tiredness": round(a.fatigue),
+                  "meant": t, "for_shift": shift}
+        cause = {k: a.woke[k] for k in ("why", "minutes", "pints", "tiredness")}
+        self.note(t, "laid_up" if why == "laid up" else "overslept", a, cause)
+        if shift is not None:                        # will they miss the whole of it?
+            ends = w.shifts.closes_at(a.shift, max(shift, t))
+            if ends is not None and t + minutes + self.trip_minutes(a, a.home, a.employer) >= ends:
+                self.note(t, "stayed_away", a, {"shift_began": shift, "cause": cause})
+        self._begin(a, t, "sleep", a.loc, t + minutes, on=True)
+        return True
 
     def submit(self, agent_id: str, intents: list[dict]) -> None:
         """Hand in an external mind's decision for a waiting agent."""
@@ -465,6 +523,8 @@ class Engine:
             "very_hungry": sum(1 for a in persons if a.hunger >= 90),
             "in_arrears": sum(1 for a in persons if a.arrears > 0),
             "late_for_work": self._day_counts.get("late_for_work", 0),
+            "slept_through": self._day_counts.get("overslept", 0),
+            "stayed_away": self._day_counts.get("stayed_away", 0),
             "sleep_hours_per_person": round(self._day_minutes.get("sleep", 0) / 60 / max(1, len(persons)), 2),
             "work_hours_per_worker": round(self._day_minutes.get("work", 0) / 60 / max(1, sum(1 for a in persons if a.employed)), 2),
         }

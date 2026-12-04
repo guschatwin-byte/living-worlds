@@ -50,7 +50,7 @@ def cmd_run(args) -> int:
         ev = s["events"]
         print(f"  day {s['day']:>2}: meals {ev.get('meal', 0):>5}  pub visits {ev.get('pub_visit', 0):>4}  "
               f"went without {ev.get('went_without', 0):>3}  median purse {money.fmt(s['median_cash']):>10}  "
-              f"broke {s['broke']:>3}  in arrears {s['in_arrears']:>3}  late for work {s['late_for_work']:>3}")
+              f"broke {s['broke']:>3}  in arrears {s['in_arrears']:>3}  slept through {s.get('slept_through', 0):>3}  late for work {s['late_for_work']:>3}")
     return 1 if eng.violations else 0
 
 
@@ -92,6 +92,14 @@ def cmd_soak(args) -> int:
     differs = s2.log_hash() != s4.log_hash()
     days_and_lead_in = eng.daily + ([eng.lead_in] if eng.lead_in else [])       # the evening before 1 January counts too
     stuck = sum(s["events"].get("stuck", 0) for s in days_and_lead_in)
+    # The bar "nobody is late" was retired on 4 December 2026 (docs/character_engine.md). In its place: every
+    # late arrival and every missed shift has a cause in the log, and lateness holds steady over the run.
+    late_rows = [json.loads(r[0]) for r in store.db.execute(
+        "SELECT data FROM event WHERE kind IN ('late_for_work', 'stayed_away')").fetchall()]
+    no_cause = sum(1 for d in late_rows if not d.get("cause"))
+    late_by_day = [d["late_for_work"] + d.get("stayed_away", 0) for d in eng.daily]
+    early, late_on = sum(late_by_day[2:9]), sum(late_by_day[-7:])        # two whole weeks, clear of New Year's Day
+    steady = len(late_by_day) < 16 or late_on <= 2 * early + 10
     report = {
         "days": args.days, "seed": args.seed, "people": len(eng.residents), "visitors_for_an_occasion": len(eng.agents) - len(eng.residents), "premises": len(world.premises),
         "events": events, "payments": payments, "seconds": round(secs, 1),
@@ -107,6 +115,11 @@ def cmd_soak(args) -> int:
             "pub_visits_per_day": round(sum(d["events"].get("pub_visit", 0) for d in eng.daily) / len(eng.daily), 1),
             "times_someone_went_without_a_meal_per_day": round(sum(d["events"].get("went_without", 0) for d in eng.daily) / len(eng.daily), 1),
             "late_arrivals_at_work": sum(d["late_for_work"] for d in days_and_lead_in),
+            "late_arrivals_on_1_january": eng.daily[0]["late_for_work"] if eng.daily else 0,
+            "times_someone_slept_through": sum(d.get("slept_through", 0) for d in days_and_lead_in),
+            "shifts_missed_altogether": sum(d.get("stayed_away", 0) for d in days_and_lead_in),
+            "late_or_absent_with_no_cause_in_the_log": no_cause,
+            "late_or_absent_days_2_to_8": early, "late_or_absent_last_7_days": late_on, "lateness_holds_steady": steady,
         },
         "the_evening_before_1_january": eng.lead_in or {},
         "last_day": eng.daily[-1] if eng.daily else {},
@@ -116,7 +129,7 @@ def cmd_soak(args) -> int:
         with open(args.out, "w") as f:
             json.dump(report, f, indent=2, ensure_ascii=False)
     ok = (not eng.violations and same and differs and report["books_balance"] and stuck == 0
-          and report["averages_over_the_run"]["late_arrivals_at_work"] == 0)
+          and no_cause == 0 and steady)
     print("SOAK PASSED" if ok else "SOAK FAILED")
     return 0 if ok else 1
 

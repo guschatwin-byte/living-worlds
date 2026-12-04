@@ -6,10 +6,12 @@ is written up or embellished here.
 """
 from __future__ import annotations
 
+import json
 from collections import defaultdict
 
 from . import money
 from .clock import DAY, fmt, sun_times, to_datetime
+from .record import NOTABLE, in_words
 from .store import GRADES
 
 CODES = {"sleep": 0, "work": 1, "walk": 2, "eat": 3, "drink": 4, "idle": 5, "attend": 6}
@@ -81,6 +83,13 @@ def export_days(store, world, engine, days: list[int]) -> dict:
                 spend[id_to_idx[payer]].append([t, -amount, reason, p_index.get(where, -1)])
             if payee in id_to_idx:
                 spend[id_to_idx[payee]].append([t, amount, reason, -1])
+        notes = defaultdict(list)                  # what happened to each person that day, in the log's own words
+        marks = ",".join("?" * len(NOTABLE))
+        for t, kind, actor, data in store.db.execute(
+                f"SELECT t,kind,actor,data FROM event WHERE kind IN ({marks}) AND t>=? AND t<? ORDER BY seq",
+                (*sorted(NOTABLE), t0, t1)):
+            if actor in id_to_idx and kind != "attend":       # outings already show in the day's list
+                notes[id_to_idx[actor]].append([t, in_words({"t": t, "kind": kind, "data": json.loads(data)})])
         date = to_datetime(t0).date()
         rise, sett = sun_times(date, lat0, lon0)
         stats = next((s for s in engine.daily if s["day"] == d), {})
@@ -88,7 +97,8 @@ def export_days(store, world, engine, days: list[int]) -> dict:
             stats = engine.lead_in
         begins = engine.t0 - t0 if t0 < engine.t0 < t1 else 0      # the run begins part-way through this day
         out_days.append({"day": d, "label": fmt(t0)[:-6], "t0": t0, "from": begins, "sunrise": rise, "sunset": sett,
-                         "segs": segs, "money": {str(k): v for k, v in spend.items()}, "stats": stats})
+                         "segs": segs, "money": {str(k): v for k, v in spend.items()},
+                         "notes": {str(k): v for k, v in notes.items()}, "stats": stats})
 
     grade_counts = defaultdict(int)
     for p in world.premises.values():
@@ -122,7 +132,8 @@ def write_viewer_file(data: dict, store, engine, path: str) -> None:
     for p in data["premises"]:
         lines.append(json.dumps({"k": "place", **p}, separators=(",", ":"), ensure_ascii=False))
     for i, person in enumerate(data["people"]):
-        per_day = {str(d["day"]): {"s": d["segs"][i], "m": d["money"].get(str(i), [])} for d in data["days"]}
+        per_day = {str(d["day"]): {"s": d["segs"][i], "m": d["money"].get(str(i), []),
+                                   **({"n": d["notes"][str(i)]} if str(i) in d["notes"] else {})} for d in data["days"]}
         lines.append(json.dumps({"k": "person", **person, "d": per_day}, separators=(",", ":"), ensure_ascii=False))
     with open(path, "w") as f:
         f.write("[\n" + ",\n".join(lines) + "\n]\n")

@@ -4,7 +4,7 @@ Generated from the world database by `tools/queue.py`. Do not edit by hand.
 
 Premises: 1448. Documented 1378, not yet checked 52, placeholder 18.
 
-Rule constants: 190. Documented 8, not yet checked 158, stand-in 22.
+Rule constants: 203. Documented 8, not yet checked 158, stand-in 35.
 
 ## Premises to check: did it exist at this address in January 1927?
 
@@ -236,10 +236,23 @@ Rule constants: 190. Documented 8, not yet checked 158, stand-in 22.
 
 ## Stand-ins to retire once the real thing is modelled
 
+- [ ] `body.drink.wears_off_per_hour`  (How fast drink stops telling on a person, in pints an hour. Three pints are gone in seven and a half hours. A guess; how strong a pint of mild was in 1927 is not checked.)
+- [ ] `body.laid_up.chance`  (The chance that they then stay in bed. A guess.)
+- [ ] `body.laid_up.hours_least`  (The shortest they stay in bed. A guess.)
+- [ ] `body.laid_up.hours_most`  (The longest. A guess.)
+- [ ] `body.laid_up.pints_left`  (With this many pints still telling at getting-up time a person may be too ill to get up. With today's drinking (nobody has more than three or four pints) it has happened to nobody yet. A guess.)
+- [ ] `body.oversleep.base_chance`  (The chance that a rested, sober person sleeps through their getting-up time: one waking in 200. A guess.)
+- [ ] `body.oversleep.minutes_least`  (The shortest a person sleeps on. A guess.)
+- [ ] `body.oversleep.minutes_most`  (The longest. Most sleep on for a short while and few for long (the dice lean to the short end). A guess.)
+- [ ] `body.oversleep.most_chance`  (The chance never goes above this. A guess.)
+- [ ] `body.oversleep.per_pint_left`  (Added to that chance for each pint still telling on them at getting-up time. A guess.)
+- [ ] `body.oversleep.per_point_tired`  (Added for each point of tiredness above 'rested' at getting-up time: someone woken after three hours' sleep is about 40 points short. A guess.)
+- [ ] `body.rested_below`  (Tiredness on waking (0 fresh, 100 dropping) below which a person has had sleep enough. A guess.)
 - [ ] `hours.always`
 - [ ] `outing.decide_hours_before`  (A person makes up their mind about an occasion the first time they are free to think of it in the six hours before it.)
 - [ ] `outing.rest_before_work_hours`  (Nobody goes out for an occasion who would have under four hours between leaving it and their next shift.)
 - [ ] `pop.unemployed_residents`  (Men without regular work living in the district. To be replaced by census figures.)
+- [ ] `record.memory_keep`  (How many notable things a person carries in mind, newest kept. A modelling choice.)
 - [ ] `share.household_live_in`  (Lives in at work with board. Share of wages sent home or put by.)
 - [ ] `share.household_renter`  (Rents in the district. Share of wages left after own rent and food.)
 - [ ] `share.keep_commuter`  (Lives outside the district. Share of wages left after fares; covers rent, family and meals at home.)
@@ -420,6 +433,7 @@ Gus's decision of 1 December 2026: a pub located within the current map goes in,
 - [ ] Goad's plan of 1888-89 has been read at 30 of the 71 addresses with someone upstairs (docs/floors.md). 30 had room above the ground floor for everyone the rule puts there. 5 had no shop, eating house or pub at street level in 1888-89 (13 Macclesfield street; 153 Wardour street; 189 Wardour street; 19 Gerrard street; 23 Gerrard street): either the house was given a shop front later or the rule is wrong there. The other 41 are not read. Goad is 38 years before 1927: a pass says the rule is possible, not that it is right. The 1923-57 set (The London Archives, LCC/VA/GOAD) is not online.
 - [ ] A failed check against Goad now acts (Gus, 3 December). Too few floors: the likeliest shop front comes back to street level (0 so far). No shop at street level in 1888-89: the business stays upstairs but is marked doubtful (6 businesses at 5 addresses). That a shop front could be put into a house after 1889 is general knowledge, not checked; so is which business should come down.
 - [ ] Storeys and floor levels are a rule of thumb (tools/buildings.py, docs/buildings.md; Gus's steer of 4 December). Nearly every house is given four storeys, the middle of the 66 read on Goad's plan. Untested on the main streets (Strand, Oxford street, High Holborn, New Oxford street): read about twenty houses there. The order in which upstairs trades take the floors, photographers at the top, and the label for the other upper floors ('rooms let as lodgings, or workrooms') are my judgement. The Survey of London chapters behind the figures were read through a summary.
+- [ ] The character engine, stage one (docs/character_engine.md, section 0; built 4 December). Thirteen figures for the body are chosen, not found: drink wears off at 0.4 of a pint an hour; a rested, sober person sleeps through one waking in 200; each pint still telling adds 8 in 100 and each point of tiredness 1.2 in 100; sleeping on lasts 15 to 150 minutes; two and a half pints still telling may keep someone in bed four to seven hours. Wanted: any source for how often people were late or absent in 1927, what it cost them, and how strong a pint of mild was. The rates at which hunger and tiredness build are still in the code, not the pack.
 - [ ] New Year's Eve, 31 December 1926 (docs/new_year_1927.md; built 4 December on Gus's 'run them'). Every number is a guess, because no report gives one: 150 guests at each of four hotels, 400 visitors in each of Trafalgar Square and Piccadilly Circus, 300 passing through to St Paul's, 15 in 100 of the district's own people to the squares, 5 in 100 to St Paul's, half of resident churchgoers to a watch-night service, and every clock time. To check in the London papers of 1 and 3 January 1927: whether Piccadilly Circus and Trafalgar Square filled that night (reported for 1929 and 1936, not for 1926); which hotels had late leave (the Hotel Victoria is my addition; the Piccadilly Hotel is left out); whether any ordinary pub had extra time; whether each of the six churches held a watch-night service; the weather.
 - [ ] The 1,700 visitors for New Year's Eve are invented people with no money, no home in the pack and no life beyond the one outing. That the hotels' waiters and late kitchen and hall staff stayed until 2.15 is an inference, and their extra hours are unpaid here.
 - [ ] The run begins at six in the evening of 31 December 1926 (sim.start), with everyone moderately hungry and tired (45 on a scale of 100): modelling choices. Friday 31 December was a payday; the cash people start with stands for it. Two reports found on 4 December are known only at second hand and want reading in full: the Evening Post (New Zealand) of 2 January 1937 on Papers Past, and the article behind the Trove summary of 31 December 1926.

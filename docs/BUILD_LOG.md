@@ -388,3 +388,13 @@ the existence of the New Survey's leisure volume, by search. **Not checked:** ho
 models; my estimates of how long each option takes to build. Lesson for the playbook, if B is chosen: decide what
 a person is before deciding how they choose.
 
+**4 December, 20:22 to 20:45.** Gus decided the character engine (staged route; cast and author; real people get
+invented characters; "nobody is late" retired; households forward) and then set the order: bodies, traits and
+wants, households, plans and promises, saving after each. Stage one built: drink tells and wears off, a morning can
+go wrong by seeded dice, every lateness carries its cause, a person remembers. New source `character-engine`,
+thirteen figures under `body.` and `record.`, new file `lw/record.py`, five tests (66). The soak's condition "no
+late arrivals" became "none without a cause, and lateness holds steady". **Checked:** thirty days by hand before
+the tests were written (who sleeps through, why, and how many are late each day); tiredness on waking at three
+rates of recovery, to choose one; tests and soak. **Not checked:** any figure against a source (none found); the
+too-ill-to-get-up path on a real night, since nobody drinks enough yet (a forced case tests it). Lesson for the
+playbook: when a bar is retired, write its replacement into the soak in the same save, or nothing guards the gap.

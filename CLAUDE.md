@@ -61,6 +61,9 @@ plainly what is verified, what is your inference, and what you are unsure of.
   graded lines under `occasion.` in `consts.yaml`; `docs/new_year_1927.md` says what each rests on. The people who come
   in for one are visitors (`Agent.visit`): invented, without money, and never counted with the district's people
   (`Engine.residents`).
+- The character engine is built in stages; `docs/character_engine.md` section 0 says what Gus decided and what is
+  built. People are meant to be late now: the soak fails if a late arrival has no cause in the log, not if anyone is
+  late. Its figures are in the pack under `body.` and `record.`; what a person remembers is in `lw/record.py`.
 - A door placed from memory must say so: do not grade a hand estimate as survey.
 - The 1927 directory PDF has text-copying locked by its publisher. Do not unlock it or extract
   its text layer. Read pages as images (`pdftoppm`), re-read numbers and names at 300 dpi before

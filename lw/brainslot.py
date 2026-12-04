@@ -12,6 +12,7 @@ then decides what actually happens.
 """
 from __future__ import annotations
 
+from .record import lately
 from . import money
 from .clock import fmt, is_dark
 
@@ -66,6 +67,9 @@ def build_request(eng, a, t: int) -> dict:
         "you": {
             "hunger": _word(a.hunger, ["full", "comfortable", "peckish", "hungry", "famished"]),
             "tiredness": _word(a.fatigue, ["fresh", "fine", "flagging", "tired", "dead on your feet"]),
+            "drink": _word(min(99.0, a.drink * 25), ["clear-headed", "feeling the drink a little", "feeling the drink",
+                                                      "the worse for drink"]),
+            "lately": lately(a.memory),              # their own notable days, from the log: nobody else's
             "purse": money.fmt(eng.balance(a.id)),
             "home": a.home, "employer": a.employer, "job": a.job,
         },

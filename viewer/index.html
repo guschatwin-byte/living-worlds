@@ -151,6 +151,7 @@ td.amt { text-align: right; white-space: nowrap; padding-left: 8px; }
       <h2>Now in the district</h2>
       <div class="rows" id="now"></div>
       <p class="note" id="away"></p>
+      <p class="note" id="mornings"></p>
     </section>
     <section>
       <h2>Find a person or a place</h2>
@@ -470,6 +471,13 @@ td.amt { text-align: right; white-space: nowrap; padding-left: 8px; }
         html += '<tr><td class="t">' + hhmm(Math.max(s[0], day.t0) - day.t0) + "</td><td>" + (live ? "<strong>" : "") + esc(label) + (live ? "</strong>" : "") + "</td></tr>";
       });
       html += "</table>";
+      if (d.n && d.n.length) {            // what the day did to them, from the event log (the cause is the log's own)
+        html += '<h2 style="margin-top:12px">What happened today</h2><table>';
+        d.n.forEach(function (n) {
+          html += '<tr><td class="t">' + hhmm(n[0] - day.t0) + "</td><td>" + esc(cap(n[1])) + "</td></tr>";
+        });
+        html += '</table><p class="note">Invented, like everything a person does here: the dice decide who sleeps through, weighted by drink and short sleep.</p>';
+      }
       if (d.m.length) {
         html += '<h2 style="margin-top:12px">Money today</h2><table>';
         d.m.forEach(function (m) {
@@ -530,6 +538,11 @@ td.amt { text-align: right; white-space: nowrap; padding-left: 8px; }
   // ---- controls ----
   function setDay(k) {
     day = meta.days[k]; day.key = String(day.day); dayIdx = k; cur = [];
+    var st = day.stats || {};
+    $("mornings").textContent = st.slept_through === undefined ? "" :
+      "This day " + st.slept_through + " people slept through their getting-up time and " + st.late_for_work +
+      " were late for work" + (st.stayed_away ? "; " + st.stayed_away + " missed a shift altogether" : "") +
+      ". Each has its cause on the person's card. How often this happened in 1927 is not known: the chances are guesses.";
     $("time").min = day.from || 0;                       // the first day holds only the hours from the start of the run
     if (minute < (day.from || 0)) { minute = day.from || 0; }
     $("time").value = Math.floor(minute);

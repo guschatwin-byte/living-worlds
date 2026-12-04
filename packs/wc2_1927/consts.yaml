@@ -215,6 +215,23 @@ start.evening_fatigue:   [45, synthetic, popsynth, "How tired they are then. A m
 type.square:             [{hours: always, staff: []}, unverified, general-knowledge, "An open public place: nobody keeps it and it does not shut."]
 type.beyond:             [{hours: always, staff: []}, synthetic, popsynth, "A way out of the map that people take for an occasion and come back by."]
 
+# ---- The body: what a night leaves behind. Stage one of the character engine (docs/character_engine.md),
+# built 4 December 2026 on Gus's decision to take the staged route. Every figure here is a modelling choice:
+# no source was found for how often people overslept or stayed away from work in 1927.
+body.drink.wears_off_per_hour:   [0.4, synthetic, character-engine, "How fast drink stops telling on a person, in pints an hour. Three pints are gone in seven and a half hours. A guess; how strong a pint of mild was in 1927 is not checked."]
+body.rested_below:               [15, synthetic, character-engine, "Tiredness on waking (0 fresh, 100 dropping) below which a person has had sleep enough. A guess."]
+body.oversleep.base_chance:      [0.005, synthetic, character-engine, "The chance that a rested, sober person sleeps through their getting-up time: one waking in 200. A guess."]
+body.oversleep.per_pint_left:    [0.08, synthetic, character-engine, "Added to that chance for each pint still telling on them at getting-up time. A guess."]
+body.oversleep.per_point_tired:  [0.012, synthetic, character-engine, "Added for each point of tiredness above 'rested' at getting-up time: someone woken after three hours' sleep is about 40 points short. A guess."]
+body.oversleep.most_chance:      [0.6, synthetic, character-engine, "The chance never goes above this. A guess."]
+body.oversleep.minutes_least:    [15, synthetic, character-engine, "The shortest a person sleeps on. A guess."]
+body.oversleep.minutes_most:     [150, synthetic, character-engine, "The longest. Most sleep on for a short while and few for long (the dice lean to the short end). A guess."]
+body.laid_up.pints_left:         [2.5, synthetic, character-engine, "With this many pints still telling at getting-up time a person may be too ill to get up. With today's drinking (nobody has more than three or four pints) it has happened to nobody yet. A guess."]
+body.laid_up.chance:             [0.5, synthetic, character-engine, "The chance that they then stay in bed. A guess."]
+body.laid_up.hours_least:        [4, synthetic, character-engine, "The shortest they stay in bed. A guess."]
+body.laid_up.hours_most:         [7, synthetic, character-engine, "The longest. A guess."]
+record.memory_keep:              [12, synthetic, character-engine, "How many notable things a person carries in mind, newest kept. A modelling choice."]
+
 # ---- How people treat an occasion, and who the visitors are. All modelling choices.
 outing.decide_hours_before:    [6, synthetic, popsynth, "A person makes up their mind about an occasion the first time they are free to think of it in the six hours before it."]
 outing.rest_before_work_hours: [4, synthetic, popsynth, "Nobody goes out for an occasion who would have under four hours between leaving it and their next shift."]

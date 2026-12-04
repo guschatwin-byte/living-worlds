@@ -38,6 +38,9 @@ class Agent:
     decisions: int = 0            # how many decisions made so far (feeds the dice)
     flags: dict = field(default_factory=dict)   # per-day notes such as 'pub', 'church', 'sought_work'
     named_in: str | None = None   # the source that names this real person; None for an invented one
+    drink: float = 0.0            # pints still telling on them; it wears off by the hour (the pack says how fast)
+    woke: dict | None = None      # how the last getting-up went wrong, if it did: why, by how long, and for which shift
+    memory: list = field(default_factory=list)    # notable things that have happened to them, newest last (from the event log)
     visit: dict | None = None     # a visitor for an occasion: where, what and when; None for everyone who lives or works here
     outing: dict | None = None    # what this person decided to do for an occasion; {} once they have decided to stay in
 

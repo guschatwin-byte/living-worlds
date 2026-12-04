@@ -213,6 +213,12 @@ made_lines = [
     "(Strand, Oxford street, High Holborn, New Oxford street): read about twenty houses there. The order in which upstairs "
     "trades take the floors, photographers at the top, and the label for the other upper floors ('rooms let as lodgings, or "
     "workrooms') are my judgement. The Survey of London chapters behind the figures were read through a summary.",
+    "- [ ] The character engine, stage one (docs/character_engine.md, section 0; built 4 December). Thirteen figures "
+    "for the body are chosen, not found: drink wears off at 0.4 of a pint an hour; a rested, sober person sleeps "
+    "through one waking in 200; each pint still telling adds 8 in 100 and each point of tiredness 1.2 in 100; "
+    "sleeping on lasts 15 to 150 minutes; two and a half pints still telling may keep someone in bed four to seven "
+    "hours. Wanted: any source for how often people were late or absent in 1927, what it cost them, and how strong "
+    "a pint of mild was. The rates at which hunger and tiredness build are still in the code, not the pack.",
     "- [ ] New Year's Eve, 31 December 1926 (docs/new_year_1927.md; built 4 December on Gus's 'run them'). Every number "
     "is a guess, because no report gives one: 150 guests at each of four hotels, 400 visitors in each of Trafalgar Square "
     "and Piccadilly Circus, 300 passing through to St Paul's, 15 in 100 of the district's own people to the squares, 5 in "

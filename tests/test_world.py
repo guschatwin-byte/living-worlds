@@ -167,7 +167,9 @@ def test_a_week_runs_clean(week):
     assert all(eng.bal[a.id] >= 0 for a in eng.agents.values())
     kinds = dict(store.db.execute("SELECT kind, COUNT(*) FROM event GROUP BY kind").fetchall())
     assert kinds.get("stuck", 0) == 0
-    assert kinds.get("late_for_work", 0) == 0
+    # 'nobody is late' was retired on 4 December 2026: people are late now, and each lateness has its cause
+    late = [json.loads(r[0]) for r in store.db.execute("SELECT data FROM event WHERE kind='late_for_work'").fetchall()]
+    assert late and all(d["cause"] and d["cause"]["why"] in ("slept through", "laid up") for d in late)
     assert kinds["meal"] > 2.0 * len(eng.residents) * 7                # people eat
     assert kinds["sleep"] > 0.9 * len(eng.residents) * 7               # and sleep
     assert kinds["pub_visit"] > 100
@@ -586,8 +588,8 @@ def test_people_are_out_at_midnight_on_new_years_eve(new_year):
     assert not any(kind == "attend" for _, kind, _ in seen["20:00"].values())
     assert not any(kind in ("attend", "walk") and eng.agents[i].visit for i, (_, kind, _) in seen["03:00"].items())
     assert not any(kind == "attend" for _, kind, _ in seen["03:00"].values())
-    # and nobody was late for work after it
-    assert eng.lead_in["late_for_work"] == 0 and all(d["late_for_work"] == 0 for d in eng.daily)
+    # nobody is late on the evening itself; the morning after is another matter (see the tests of the body)
+    assert eng.lead_in["late_for_work"] == 0
 
 
 def test_visitors_are_invented_marked_and_kept_out_of_the_figures(new_year):
@@ -665,3 +667,92 @@ def test_a_mind_is_told_what_is_going_on_where_it_stands_and_nothing_to_come():
     for req in (early, late, after):            # never the pack's figures: chances, numbers of visitors, hours to come
         text = json.dumps(req)
         assert "visitors" not in text and "resident_chance" not in text and "occasion" not in text
+
+
+# ------------------------------------------------- the character engine, stage one: bodies that fail
+def test_drink_tells_on_a_person_and_wears_off():
+    store, world, eng = build()
+    eng.start()
+    a = next(x for x in eng.residents if x.local_pub and world.premises[x.home].type != "gateway")
+    t = tmin(1927, 1, 3, 20)
+    eng.run_until(t)
+    a.act, a.loc, a.drink, a.needs_t = {}, a.local_pub, 0.0, t
+    eng.transfer(t, "EXTERNAL", a.id, money.lsd(shillings=5), "test float")
+    assert eng._apply(a, {"do": "drink", "at": a.local_pub, "minutes": 105}, t)
+    pints = a.act["pints"]
+    assert pints == 3 and a.drink == 0.0                 # it tells once it is drunk, not when it is ordered
+    eng.run_until(t + 105)
+    assert a.drink >= pints - 0.01
+    before = a.drink
+    eng._needs(a, eng.t + 150)                           # two and a half hours on: a pint has worn off
+    assert abs((before - a.drink) - 2.5 * world.number("body.drink.wears_off_per_hour")) < 0.01
+    eng._needs(a, eng.t + 3000)
+    assert a.drink == 0.0                                # and it never goes below nought
+
+
+def test_every_late_arrival_has_its_cause_and_the_morning_after_new_year_is_the_worst(new_year):
+    """Gus, 4 December 2026: 'the fact no-one is late for work on New Years day is not realistic'. The bar
+    'nobody is late' is retired; in its place every lateness has a cause in the log."""
+    store, world, eng, seen = new_year
+    rows = store.db.execute("SELECT t, actor, data FROM event WHERE kind='late_for_work' ORDER BY seq").fetchall()
+    assert rows
+    for t, actor, data in rows:
+        d = json.loads(data)
+        assert d["cause"] and d["cause"]["why"] in ("slept through", "laid up"), (actor, t)
+        # the cause is that person's own morning: an oversleeping logged for them earlier the same day
+        earlier = store.db.execute("SELECT COUNT(*) FROM event WHERE actor=? AND kind IN ('overslept','laid_up') "
+                                   "AND t<? AND t>?", (actor, t, t - 12 * 60)).fetchone()[0]
+        assert earlier == 1, (actor, t)
+    # more people sleep through on 1 January than on the Sunday after, and most of them are short of sleep
+    over = [json.loads(r[0]) for r in store.db.execute(
+        "SELECT data FROM event WHERE kind='overslept' AND t>=0 AND t<?", (DAY,)).fetchall()]
+    assert eng.daily[0]["slept_through"] == len(over) > 2 * eng.daily[1]["slept_through"]
+    assert sum(1 for d in over if d["tiredness"] > world.number("body.rested_below")) > len(over) / 2
+    assert eng.daily[0]["late_for_work"] > 10
+    assert not eng.violations
+
+
+def test_someone_with_a_great_deal_of_drink_on_them_may_not_get_up_at_all():
+    """No one in the run drinks enough for this yet, so the case is forced: it waits for heavier nights."""
+    store, world, eng = build()
+    world.c["body.laid_up.chance"] = 1.0
+    eng.start()
+    a = next(x for x in eng.residents if x.shift == "shop" and world.premises[x.home].type != "gateway")
+    t = tmin(1927, 1, 4, 1)                               # one in the morning, Tuesday
+    eng.run_until(t)
+    a.act, a.loc, a.plan, a.fatigue, a.needs_t = {}, a.home, [], 60.0, t
+    wake = world.shifts.next_opening(a.shift, t) - 90
+    assert eng._apply(a, {"do": "sleep", "until": wake}, t)
+    a.drink = 6.0                                        # six pints still telling at one in the morning
+    eng.run_until(wake + 10 * 60)
+    kinds = [m["kind"] for m in a.memory]
+    assert "laid_up" in kinds and ("late_for_work" in kinds or "stayed_away" in kinds)
+    bad = next(m for m in a.memory if m["kind"] in ("late_for_work", "stayed_away"))
+    assert bad["data"]["cause"]["why"] == "laid up" and bad["data"]["cause"]["pints"] >= world.number("body.laid_up.pints_left")
+
+
+def test_a_person_remembers_their_own_bad_morning_and_a_mind_is_told_only_its_own(new_year):
+    from lw.brainslot import build_request
+    from lw.record import in_words
+    store, world, eng, seen = new_year
+    late = next(a for a in eng.residents if any(m["kind"] == "late_for_work" for m in a.memory))
+    other = next(a for a in eng.residents if not a.memory)
+    told = build_request(eng, late, eng.t)["you"]
+    assert any("late for work" in line for line in told["lately"]) and told["drink"] == "clear-headed"
+    assert build_request(eng, other, eng.t)["you"]["lately"] == []
+    assert late.name not in json.dumps(build_request(eng, other, eng.t)["you"])
+    assert len(late.memory) <= world.number("record.memory_keep")
+    # every remembered thing is an event the referee logged, word for word
+    for m in late.memory:
+        row = store.db.execute("SELECT data FROM event WHERE actor=? AND t=? AND kind=?", (late.id, m["t"], m["kind"])).fetchone()
+        assert row and json.loads(row[0]) == m["data"] and in_words(m)
+
+
+def test_the_figures_for_the_body_are_all_marked_as_choices_and_real_people_are_not_spared(new_year):
+    store, world, eng, seen = new_year
+    rows = store.db.execute("SELECT key, grade, source_id FROM const WHERE key LIKE 'body.%' OR key LIKE 'record.%'").fetchall()
+    assert len(rows) == 13 and all((g, s) == ("synthetic", "character-engine") for _, g, s in rows)
+    # Gus, 4 December: the real people the directory names get an invented character like anyone else
+    real = {a.id for a in eng.residents if a.named_in}
+    hit = {r[0] for r in store.db.execute("SELECT DISTINCT actor FROM event WHERE kind='overslept'").fetchall()}
+    assert real & hit
