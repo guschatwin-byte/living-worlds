@@ -38,6 +38,8 @@ class Agent:
     decisions: int = 0            # how many decisions made so far (feeds the dice)
     flags: dict = field(default_factory=dict)   # per-day notes such as 'pub', 'church', 'sought_work'
     named_in: str | None = None   # the source that names this real person; None for an invented one
+    visit: dict | None = None     # a visitor for an occasion: where, what and when; None for everyone who lives or works here
+    outing: dict | None = None    # what this person decided to do for an occasion; {} once they have decided to stay in
 
     @property
     def employed(self) -> bool:
@@ -49,5 +51,6 @@ class Agent:
                 "job": self.job, "employer": self.employer, "home": self.home,
                 "wage": self.wage, "rent": self.rent, "local_pub": self.local_pub,
                 "mind": self.mind,
+                **({"visitor_for": self.visit["what"], "invented": "this person and everything they do"} if self.visit else {}),
                 **({"named_in": self.named_in,
                     "invented": "age, wage, home and everything this person does"} if self.named_in else {})}

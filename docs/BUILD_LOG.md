@@ -188,6 +188,26 @@ between 1889 and 1927 (the Swiss hotel, no. 21 on the sheet, no. 53 in 1927), wh
 Macclesfield streets and King street agree. To find a street's sheet, look at the volume's key plan first; reading a
 building took one enlarged piece at about twice full size.
 
+### 12. Occasions: what made a night different
+
+Added 4 December with New Year's Eve (`docs/new_year_1927.md`). The order that worked:
+
+1. **Research first, on a page of its own**, one line per report: what it says, which night it is about, where it
+   comes from (and whether the report itself was read or only a summary of it), and whether the place is inside the
+   map. Reports of other years are evidence of the custom, not of the night; say which is which.
+2. **Then the pack, never the code.** Each part of the occasion is one graded line under `occasion.<name>.<part>` in
+   `consts.yaml`: what it is, where, from when until when, the chance that one of the district's own people goes,
+   how many visitors come, and whether the staff stay on. If no report gives a number, the number is a guess: grade
+   it `unverified`, say "guess" in its note, and put it in the queue.
+3. **Visitors are invented people of their own kind** (`Agent.visit`): made after everyone else with dice of their
+   own, so adding them changes nobody who lives or works in the district; no money; left out of every daily figure
+   (`Engine.residents`).
+4. **Begin the run before the occasion** (`sim.start`), or everyone starts it in bed.
+5. **A mind is told only what is going on where it stands, while it is going on** (`World.going_on`), never what is
+   to come (standing rule 4).
+6. **Look at the first hours before saving:** who is where at each hour, meals, bedtimes, lateness next morning.
+   That is how trap 26 was found.
+
 ---
 
 ## Part 2. The traps: what went wrong on WC2 and the rule it left
@@ -219,6 +239,9 @@ building took one enlarged piece at about twice full size.
 | 23 | The floors tool read '2 to 18' on Wardour street as every number from 2 to 18, so a draper on the east side was put in houses across the road and two hairdressers there were sent upstairs. | Reading Goad's sheet for those houses. | Trap 6 again: on a street with odd and even sides, a range between two even or two odd numbers is that side only. Any new tool that expands a range must use the street's `parity`. |
 | 24 | Old Compton street does not carry its 1889 numbers in 1927. | The Swiss hotel: no. 21 on Goad, no. 53 in the directory. | Check a fixed house before using an old sheet's numbers (step 11). |
 | 25 | This chat's copy of the repo was a save behind: another chat had built the floors rule that morning in a workspace of its own, and this one did not have it. | Gus asked whether this chat knew of it; the project's pages and a fetch showed it. | Two chats work on one repo. After any pause, fetch `origin/main` and read the project's pages before answering or changing anything. |
+| 26 | The run was made to begin at six on 31 December, so minutes before 1 January are below nought; the code used -1 and 0 to mean "before everything". Nobody ate on the first evening, and lateness that evening would have gone uncounted. | The first evening's figures: 6 meals among 4,325 people. | Never use a fixed number to mean "long ago": use the present minute. Look at the first hours of a run after moving its start. A test watches the first evening's meals. The page's code had the same fault (a remainder of a number below nought). |
+| 27 | A note in the pack cited a report (watch-night services, 1936) that the research page did not hold: written from memory. | Checking each note against the research page before saving. | A note that names a report must match a line of the research page. Check the notes against it before a save; if the report cannot be found, the note says "general knowledge". |
+| 28 | The two squares and the way to St Paul's were counted as doors by three tools and the page, and the 1,700 visitors as people of the district in six places. | The counts changed (1,441 places for 1,438 doors) and a test of meals per head failed. | A new kind of place or person is counted by every tool unless told otherwise: search the tools for `gateway` and for counts of people, and decide for each. |
 
 ---
 
@@ -336,3 +359,18 @@ one); every figure in `docs/buildings.md` against the tool's output or the searc
 checked:** the Survey of London pages themselves (read through a summary); any main street; whether a house of 1889
 stood in 1927. Lesson for the playbook (step 9): sample each kind of street before trusting a rule built from the sample.
 
+**4 December, 00:48 to 01:25.** The second job of Gus's "run them": the night of 31 December. The run now begins at
+six that evening (`sim.start`); occasions are graded lines in the pack (`occasion.nye1926.` hotel parties, street
+crowds, St Paul's, watch-night services); 1,700 invented visitors; two squares and a way off the map by Fleet
+Street; hotel staff kept on; a mind is told what is going on where it stands; the page shows the evening as a day
+of its own and marks visitors. New source `new-year-reports`; nine modelling figures (`sim.start`, `start.evening_`,
+`outing.`, `visitor.`); seven tests (61). **Checked:** tests and the thirty-day soak (no rule broken, nobody late,
+same seed same history, also across separate runs of the program); who is where at twelve hours of the night; the
+first evening's meals and bedtimes against an ordinary Friday; every figure in `docs/new_year_1927.md` section 3 and
+in the status page against a run; each note in the pack against the research page (one failed: trap 27, then
+sourced by a search); the page's script run against the new data in a stub. **Not checked:** any of the numbers of
+people, chances or clock times against a source, because none was found; whether Piccadilly Circus and Trafalgar
+Square filled on that night; whether the six churches held a service; the London papers themselves (the 1936 report
+is an excerpt, the 1926 one a summary line, the 1925 one a page that names no source); the page as drawn in a
+browser. **Not built:** police beats, cabs, late transport, coffee-stall trade, restaurants and clubs. Lessons for
+the playbook: step 12 and traps 26 to 28.

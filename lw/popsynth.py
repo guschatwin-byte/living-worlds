@@ -162,6 +162,27 @@ def populate(store: Store, world: World, seed: int = 1927) -> tuple[list[Agent],
     for key in sorted(by_pub):
         link(by_pub[key], 2)
 
+    # ---- visitors: people who neither live nor work here and come in for an occasion (the pack's `occasion.` figures)
+    vr = random.Random(seed * 53 + 11)                 # their own dice, so that adding them changes nobody else
+    for occasion in sorted(world.occasions):
+        for part in world.occasions[occasion]:
+            for place in part["places"]:
+                for _ in range(part["visitors"]):
+                    sex = "m" if vr.random() < world.number("visitor.share_men") else "f"
+                    for _try in range(50):
+                        name = f"{vr.choice(names['male' if sex == 'm' else 'female'])} {vr.choice(names['surname'])}"
+                        if name not in used_names:
+                            break
+                    used_names.add(name)
+                    n = len(agents)
+                    agents.append(Agent(
+                        id=f"v{n:05d}", idx=n, name=name, sex=sex,
+                        age=vr.randrange(int(world.number("visitor.age_min")), int(world.number("visitor.age_max")) + 1),
+                        home=vr.choice(part["come_by"] or gateways),
+                        visit={"occasion": occasion, "at": place, "what": part["what"],
+                               "arrive": part["from"] + vr.randrange(0, part["arrive_over"] + 1),
+                               "until": part["until"] - vr.randrange(0, part["leave_over"] + 1)}))
+
     # ---- write them into the world database
     for a in agents:
         if a.named_in:      # a real person: the name is from the source, the rest of the card is invented

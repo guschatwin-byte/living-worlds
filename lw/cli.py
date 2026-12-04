@@ -27,9 +27,10 @@ def cmd_info(args) -> int:
     print(f"premises {len(world.premises)}: " + ", ".join(f"{k} {v}" for k, v in sorted(kinds.items())))
     print("premises by evidence grade:", dict(Counter(p.grade for p in world.premises.values())))
     print("rule constants by grade:", store.grade_counts("const"))
-    jobs = Counter(a.job or "no regular work" for a in eng.agents.values())
-    print(f"people {len(eng.agents)}; living in the district "
-          f"{sum(1 for a in eng.agents.values() if world.premises[a.home].type != 'gateway')}")
+    jobs = Counter(a.job or "no regular work" for a in eng.residents)
+    print(f"people {len(eng.residents)}; living in the district "
+          f"{sum(1 for a in eng.residents if world.premises[a.home].type != 'gateway')}; "
+          f"visitors for an occasion {len(eng.agents) - len(eng.residents)}")
     print("largest occupations:", ", ".join(f"{j} {n}" for j, n in jobs.most_common(8)))
     return 0
 
@@ -61,11 +62,12 @@ def cmd_diary(args) -> int:
     print(f"{a.name}, {a.age}, {(a.job or 'no regular work').replace('_', ' ')}"
           + (f" at {world.premises[a.employer].name}" if a.employer else "") + f"; lives: {home}")
     t0, t1 = args.day * DAY, (args.day + 1) * DAY
-    for (s0, s1, kind, p_from, p_to) in eng.timeline[a.id]:
+    for (s0, s1, kind, p_from, p_to, what) in eng.timeline[a.id]:
         if s1 <= t0 or s0 >= t1:
             continue
         where = world.premises[p_to].name
-        text = f"walks from {world.premises[p_from].name} to {where}" if kind == "walk" else f"{kind} at {where}"
+        text = (f"walks from {world.premises[p_from].name} to {where}" if kind == "walk"
+                else f"{kind} at {where}" + (f" ({what})" if what else ""))
         print(f"  {fmt(s0)[-5:]}-{fmt(s1)[-5:]}  {text}")
     rows = store.db.execute("SELECT t,payer,payee,amount,reason FROM ledger WHERE t>=? AND t<? AND (payer=? OR payee=?) ORDER BY seq",
                             (t0, t1, a.id, a.id))
@@ -88,9 +90,10 @@ def cmd_soak(args) -> int:
     s4, _, e4, _, _ = _run(check_days, args.seed + 1)
     same = s2.log_hash() == s3.log_hash()
     differs = s2.log_hash() != s4.log_hash()
-    stuck = sum(s["events"].get("stuck", 0) for s in eng.daily)
+    days_and_lead_in = eng.daily + ([eng.lead_in] if eng.lead_in else [])       # the evening before 1 January counts too
+    stuck = sum(s["events"].get("stuck", 0) for s in days_and_lead_in)
     report = {
-        "days": args.days, "seed": args.seed, "people": len(eng.agents), "premises": len(world.premises),
+        "days": args.days, "seed": args.seed, "people": len(eng.residents), "visitors_for_an_occasion": len(eng.agents) - len(eng.residents), "premises": len(world.premises),
         "events": events, "payments": payments, "seconds": round(secs, 1),
         "rule_violations": len(eng.violations), "first_violations": eng.violations[:10],
         "times_someone_could_not_decide": stuck,
@@ -100,11 +103,12 @@ def cmd_soak(args) -> int:
         "averages_over_the_run": {
             "sleep_hours_per_person_per_day": round(sum(d["sleep_hours_per_person"] for d in eng.daily) / len(eng.daily), 2),
             "work_hours_per_worker_per_week": round(7 * sum(d["work_hours_per_worker"] for d in eng.daily) / len(eng.daily), 1),
-            "meals_per_person_per_day": round(sum(d["events"].get("meal", 0) for d in eng.daily) / len(eng.daily) / len(eng.agents), 2),
+            "meals_per_person_per_day": round(sum(d["events"].get("meal", 0) for d in eng.daily) / len(eng.daily) / len(eng.residents), 2),
             "pub_visits_per_day": round(sum(d["events"].get("pub_visit", 0) for d in eng.daily) / len(eng.daily), 1),
             "times_someone_went_without_a_meal_per_day": round(sum(d["events"].get("went_without", 0) for d in eng.daily) / len(eng.daily), 1),
-            "late_arrivals_at_work": sum(d["late_for_work"] for d in eng.daily),
+            "late_arrivals_at_work": sum(d["late_for_work"] for d in days_and_lead_in),
         },
+        "the_evening_before_1_january": eng.lead_in or {},
         "last_day": eng.daily[-1] if eng.daily else {},
     }
     print(json.dumps(report, indent=2, ensure_ascii=False))
@@ -139,8 +143,8 @@ def main(argv=None) -> int:
     s = sub.add_parser("soak"); s.add_argument("--days", type=int, default=30)
     s.add_argument("--out", default=""); s.set_defaults(fn=cmd_soak)
     d = sub.add_parser("diary"); d.add_argument("--person", type=int, default=0)
-    d.add_argument("--day", type=int, default=0); d.set_defaults(fn=cmd_diary)
-    e = sub.add_parser("export"); e.add_argument("--days", type=int, nargs="+", default=[0])
+    d.add_argument("--day", type=int, default=0, help="0 is 1 January 1927; -1 is the evening before"); d.set_defaults(fn=cmd_diary)
+    e = sub.add_parser("export"); e.add_argument("--days", type=int, nargs="+", default=[0], help="0 is 1 January 1927; -1 is the evening of 31 December 1926")
     e.add_argument("--out", default="viewer/data.json"); e.set_defaults(fn=cmd_export)
     args = ap.parse_args(argv)
     return args.fn(args)

@@ -135,3 +135,9 @@
 - [Home beyond the district via Waterloo Bridge, gateway, "", synthetic, popsynth]
 - [Home beyond the district via Tottenham Court Road, gateway, "", synthetic, popsynth]
 - [Home beyond the district via Piccadilly Circus, gateway, "", synthetic, popsynth]
+
+# ---- Open places where people gathered on an occasion (added 4 December 2026 for New Year's Eve).
+- [Trafalgar Square, square, "Trafalgar Square", unverified, general-knowledge, {note: "The open square itself, as a place people gather. Reported full on New Year's Eve 1929 (docs/new_year_1927.md); not established for 1926."}]
+- [Piccadilly Circus, square, "Piccadilly Circus", unverified, general-knowledge, {note: "The open circus itself, as a place people gather. Reported full on New Year's Eve 1929 (docs/new_year_1927.md); not established for 1926."}]
+- ["Fleet Street, the way to St Paul's", beyond, "Fleet Street", synthetic, popsynth, {note: "A modelling device, like the ways out: where the Strand leaves the map on the east. People bound for the midnight crowd at St Paul's go out by it and come back by it."}]
+

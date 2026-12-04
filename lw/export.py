@@ -16,7 +16,8 @@ CODES = {"sleep": 0, "work": 1, "walk": 2, "eat": 3, "drink": 4, "idle": 5, "att
 
 
 def export_days(store, world, engine, days: list[int]) -> dict:
-    """A compact record of the chosen days (0 = 1 January 1927)."""
+    """A compact record of the chosen days (0 = 1 January 1927; -1 = the evening of 31 December 1926,
+    which holds only the hours from the minute the run begins)."""
     assert engine.timeline is not None, "build the engine with record_timeline=True"
     meta = store.meta("pack")
     lat0, lon0 = meta["centre"]["lat"], meta["centre"]["lon"]
@@ -45,7 +46,9 @@ def export_days(store, world, engine, days: list[int]) -> dict:
     agents = sorted(engine.agents.values(), key=lambda a: a.idx)
     people = []
     for a in agents:
-        people.append({"n": a.name, "x": a.sex, "a": a.age, "j": (a.job or "no regular work").replace("_", " "),
+        people.append({"n": a.name, "x": a.sex, "a": a.age,
+                       "j": "visitor for the night" if a.visit else (a.job or "no regular work").replace("_", " "),
+                       **({"v": a.visit["what"]} if a.visit else {}),
                        "e": p_index[a.employer] if a.employer else -1, "h": p_index[a.home],
                        "w": money.fmt(a.wage) if a.wage else "", "r": money.fmt(a.rent) if a.rent else "",
                        "p": p_index[a.local_pub] if a.local_pub else -1,
@@ -57,12 +60,14 @@ def export_days(store, world, engine, days: list[int]) -> dict:
         segs = []
         for a in agents:
             mine = []
-            for (s0, s1, kind, p_from, p_to) in engine.timeline[a.id]:
+            for (s0, s1, kind, p_from, p_to, what) in engine.timeline[a.id]:
                 if s1 <= t0 or s0 >= t1:
                     continue
                 if kind == "walk":
                     path = world.street.route(world.premises[p_from].junction, world.premises[p_to].junction)
                     mine.append([s0, s1, 2, p_index[p_from], p_index[p_to], [j_index[j] for j in path]])
+                elif kind == "attend" and what not in ("", "church", "show"):
+                    mine.append([s0, s1, CODES[kind], p_index[p_to], what])     # an occasion: say which
                 else:
                     mine.append([s0, s1, CODES[kind], p_index[p_to]])
             segs.append(mine)
@@ -79,7 +84,10 @@ def export_days(store, world, engine, days: list[int]) -> dict:
         date = to_datetime(t0).date()
         rise, sett = sun_times(date, lat0, lon0)
         stats = next((s for s in engine.daily if s["day"] == d), {})
-        out_days.append({"day": d, "label": fmt(t0)[:-6], "t0": t0, "sunrise": rise, "sunset": sett,
+        if d < 0 and engine.lead_in and engine.lead_in["day"] == d:
+            stats = engine.lead_in
+        begins = engine.t0 - t0 if t0 < engine.t0 < t1 else 0      # the run begins part-way through this day
+        out_days.append({"day": d, "label": fmt(t0)[:-6], "t0": t0, "from": begins, "sunrise": rise, "sunset": sett,
                          "segs": segs, "money": {str(k): v for k, v in spend.items()}, "stats": stats})
 
     grade_counts = defaultdict(int)
@@ -108,7 +116,8 @@ def write_viewer_file(data: dict, store, engine, path: str) -> None:
                                       if p.type == "pub" and p.attrs.get("seen_in_print")),
             "rule_violations": len(engine.violations),
             "books_balance": sum(engine.bal.values()) == 0,
-            "days": [{k: d[k] for k in ("day", "label", "t0", "sunrise", "sunset", "stats")} for d in data["days"]]}
+            "residents": len(engine.residents), "visitors": len(engine.agents) - len(engine.residents),
+            "days": [{k: d[k] for k in ("day", "label", "t0", "from", "sunrise", "sunset", "stats")} for d in data["days"]]}
     lines = [json.dumps(meta, separators=(",", ":"), ensure_ascii=False)]
     for p in data["premises"]:
         lines.append(json.dumps({"k": "place", **p}, separators=(",", ":"), ensure_ascii=False))

@@ -207,3 +207,25 @@ building.above.older_streets:  ["rooms let as lodgings, or workrooms", unverifie
 building.above.pub:            ["the house's own rooms", unverified, general-knowledge, "A publican and staff living over the bar."]
 building.storeys.sample_min:   [3, unverified, building-rule-of-thumb, "How many houses must have been read on a street before the street's own middle value is used in place of the whole sample's. A chosen figure."]
 
+# ---- When the run begins. Gus's go-ahead of 4 December 2026: start the evening before, so that
+# midnight on New Year's Eve arrives with people where they would have been, not all in bed.
+sim.start:               ["1926-12-31 18:00", synthetic, popsynth, "A modelling choice. Friday 31 December 1926 was a payday; the cash people start with stands for that week's wages, so no wages are paid again that evening."]
+start.evening_hunger:    [45, synthetic, popsynth, "How hungry people are at six in the evening when the run begins (0 just eaten, 100 starving). A modelling choice."]
+start.evening_fatigue:   [45, synthetic, popsynth, "How tired they are then. A modelling choice."]
+type.square:             [{hours: always, staff: []}, unverified, general-knowledge, "An open public place: nobody keeps it and it does not shut."]
+type.beyond:             [{hours: always, staff: []}, synthetic, popsynth, "A way out of the map that people take for an occasion and come back by."]
+
+# ---- How people treat an occasion, and who the visitors are. All modelling choices.
+outing.decide_hours_before:    [6, synthetic, popsynth, "A person makes up their mind about an occasion the first time they are free to think of it in the six hours before it."]
+outing.rest_before_work_hours: [4, synthetic, popsynth, "Nobody goes out for an occasion who would have under four hours between leaving it and their next shift."]
+visitor.share_men:             [0.55, synthetic, popsynth, "The share of visitors for an occasion who are men. A guess."]
+visitor.age_min:               [18, synthetic, popsynth, "Youngest visitor. A guess."]
+visitor.age_max:               [60, synthetic, popsynth, "Oldest visitor. A guess."]
+
+# ---- New Year's Eve, 31 December 1926. What happened and where is from docs/new_year_1927.md; every
+# number of people, every chance and every clock time below is a guess, because no report gives one.
+occasion.nye1926.watch_night: [{order: 1, what: "watch-night service", at_type: church, opens: "1926-12-31 23:00", from: "1926-12-31 23:15", until: "1927-01-01 00:15", who: churchgoer, living_here: true, resident_chance: 0.5, arrive_over: 10, leave_over: 8}, unverified, new-year-reports, "Watch-night services in St Paul's Cathedral 'and many other churches' are reported for 31 December 1936 (Evening Post, New Zealand, 2 January 1937, seen only as a search-result excerpt). Not established for these churches in 1926. Half of the churchgoers who live in the district going is a guess; those who live beyond it are taken to have a church of their own."]
+occasion.nye1926.streets:     [{order: 2, what: "seeing the New Year in", places: ["Trafalgar Square", "Piccadilly Circus"], from: "1926-12-31 23:15", until: "1927-01-01 00:30", resident_chance: 0.15, visitors: 400, arrive_over: 40, leave_over: 20}, unverified, new-year-reports, "Crowds in both places are reported for 31 December 1929, in Piccadilly Circus for 1936, and street crowds in the West End for 1922. Not established for 1926. 400 visitors in each and 15 in 100 of the district's own people are guesses: no report gives a number."]
+occasion.nye1926.st_pauls:    [{order: 3, what: "gone on to St Paul's", places: ["Fleet Street, the way to St Paul's"], from: "1926-12-31 23:00", until: "1927-01-01 00:40", resident_chance: 0.05, visitors: 300, arrive_over: 40, leave_over: 20, visitors_come_by: ["Home beyond the district via Piccadilly Circus", "Home beyond the district via Leicester Square", "Home beyond the district via Charing Cross Station"]}, unverified, new-year-reports, "An enormous crowd outside St Paul's at midnight is reported for this very night. That people went to it from the West End along the Strand is my inference. 300 passing through and 5 in 100 of the district's own people are guesses."]
+occasion.nye1926.hotels:      [{order: 4, what: "New Year's Eve party", places: ["Savoy Hotel", "Hotel Cecil", "Hotel Metropole", "Hotel Victoria"], from: "1926-12-31 20:30", until: "1927-01-01 02:00", resident_chance: 0, visitors: 150, arrive_over: 60, leave_over: 30, staff_stay: {shifts: [restaurant, cater_late], until: "1927-01-01 02:15"}}, unverified, new-year-reports, "Parties at the Savoy and the Metropole with leave to stay open until 2 a.m. are reported for 31 December 1922, and late leave for the Savoy and the Cecil in 1912. The Hotel Victoria is my addition. Not established for 1926. 150 guests each is a guess; nothing is charged because no price was found. That the waiters and the late kitchen and hall staff stayed on until the guests had gone is my inference; no extra pay is modelled."]
+

@@ -31,7 +31,7 @@ def main() -> int:
     segs = [(at[s["a"]], at[s["b"]], s["street"]) for s in csv.DictReader(open(PACK / "segments.csv")) if s["street"]]
     names = {s[2] for s in segs}
     doors = [xy(float(r["lat"]), float(r["lon"])) for r in csv.DictReader(open(PACK / "positions.csv"), delimiter="|")
-             if r["type"] != "gateway"]
+             if r["type"] not in ("gateway", "beyond", "square")]      # doors only: not ways out or open places
     nearest = {min((dist(p, a, b), name) for a, b, name in segs)[1] for p in doors}
     beside = {name for a, b, name in segs if any(dist(p, a, b) <= 25 for p in doors)}
     print(f"places on the map: {len(doors)}; named streets: {len(names)}")

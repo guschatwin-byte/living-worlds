@@ -147,7 +147,7 @@ def main() -> int:
     strangers = [(rec, e) for rec, e in strangers if not is_beyond(rec, e)]
 
     # ---- other premises: is the name on the page?
-    premises = [r for r in yaml.safe_load((PACK / "premises.yaml").read_text()) if r[4] not in ("placeholder",) and r[1] != "gateway"]
+    premises = [r for r in yaml.safe_load((PACK / "premises.yaml").read_text()) if r[4] not in ("placeholder",) and r[1] not in ("gateway", "beyond", "square")]
     raise_these = []
     for row in premises:
         name, ptype, address, grade, source = row[:5]

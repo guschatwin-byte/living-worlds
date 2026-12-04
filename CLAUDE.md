@@ -56,6 +56,11 @@ plainly what is verified, what is your inference, and what you are unsure of.
   upstairs place a floor (`docs/buildings.md`); `confirm.py` checks the
   pack against the street pages read so far (`docs/directory_reading.md` says how those are read). Downloaded
   material (map tiles, directory pages) stays outside the repo. Never commit it.
+- The run begins at `sim.start` in the pack: six in the evening of 31 December 1926. Minutes before 1 January are
+  below nought, so never use 0 or -1 to mean "before everything". An occasion (New Year's Eve is the first) is a set of
+  graded lines under `occasion.` in `consts.yaml`; `docs/new_year_1927.md` says what each rests on. The people who come
+  in for one are visitors (`Agent.visit`): invented, without money, and never counted with the district's people
+  (`Engine.residents`).
 - A door placed from memory must say so: do not grade a hand estimate as survey.
 - The 1927 directory PDF has text-copying locked by its publisher. Do not unlock it or extract
   its text layer. Read pages as images (`pdftoppm`), re-read numbers and names at 300 dpi before

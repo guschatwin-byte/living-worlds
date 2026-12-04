@@ -23,7 +23,7 @@ INTENT_GUIDE = [
     {"do": "sleep", "until": "<minute>"},
     {"do": "idle", "until": "<minute>", "why": "<a few words>"},
     {"do": "seek_work", "at": "<market id you are in>"},
-    {"do": "attend", "at": "<premises id you are in>", "until": "<minute>", "what": "church | show"},
+    {"do": "attend", "at": "<premises id you are in>", "until": "<minute>", "what": "church | show | <what is going on here>"},
 ]
 
 
@@ -48,7 +48,7 @@ def build_request(eng, a, t: int) -> dict:
     people.sort(key=lambda p: (not p["known"], p["id"]))
     nearby = []
     for pid, p in w.premises.items():
-        if pid == a.loc or p.type == "gateway":
+        if pid == a.loc or p.type in ("gateway", "beyond"):        # ways off the map are devices, not places to see
             continue
         walk = w.walk_minutes(a.loc, pid)
         if walk <= 6:
@@ -57,6 +57,7 @@ def build_request(eng, a, t: int) -> dict:
                            **({"upstairs": True} if p.attrs.get("floor") == "upstairs" else {})})
     nearby.sort(key=lambda n: (n["walk_minutes"], n["id"]))
     centre_lat, centre_lon = here.lat, here.lon
+    going_on = w.going_on(here.id, t)          # only what is under way here and now: never what is to come
     return {
         "agent": a.id,
         "t": t,
@@ -69,7 +70,8 @@ def build_request(eng, a, t: int) -> dict:
             "home": a.home, "employer": a.employer, "job": a.job,
         },
         "here": {"id": here.id, "name": here.name, "type": here.type, "open": w.is_open(here.id, t),
-                 **({"upstairs": True} if here.attrs.get("floor") == "upstairs" else {})},
+                 **({"upstairs": True} if here.attrs.get("floor") == "upstairs" else {}),
+                 **({"going_on": going_on} if going_on else {})},
         "people_here": people[:12],
         "more_people_here": max(0, len(people) - 12),
         "nearby": nearby[:20],

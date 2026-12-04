@@ -34,7 +34,7 @@ for p in sorted(by.get("unverified", []), key=lambda p: (p.type, p.name)):
     out.append(f"- [ ] {p.name} ({p.type.replace('_', ' ')}), {p.address or 'address unknown'}")
 out += ["", "## Placeholders to replace with real premises from the street directory", ""]
 for p in sorted(by.get("synthetic", []), key=lambda p: (p.type, p.name)):
-    if p.type != "gateway":
+    if p.type not in ("gateway", "beyond"):
         out.append(f"- [ ] {p.name} ({p.type.replace('_', ' ')})")
 out += ["", "## Prices, wages and chances to check", ""]
 for r in cg.get("unverified", []):
@@ -135,7 +135,7 @@ out += ["- [ ] A transcription entry can also carry the wrong postal district: t
         "that occurs more than once in London is at risk; the only cure is the printed page.",
         "- [ ] Morley's Hotel was in the pack from memory. The 1927 page prints 'Union of South Africa' at the head of the "
         "east side of Trafalgar square and no hotel, so the pack now follows the page. When the hotel closed is not known here."]
-memory = sorted((p for p in prem if p.attrs.get("position_method", "").startswith("hand") and p.type != "gateway"),
+memory = sorted((p for p in prem if p.attrs.get("position_method", "").startswith("hand") and p.type not in ("gateway", "beyond", "square")),
                 key=lambda p: (p.type, p.name))
 _floors = list(csv.DictReader(open(PACK / "floors.csv"), delimiter="|")) if (PACK / "floors.csv").exists() else []
 _up = [r for r in _floors if r["floor"] == "upstairs"]
@@ -213,6 +213,21 @@ made_lines = [
     "(Strand, Oxford street, High Holborn, New Oxford street): read about twenty houses there. The order in which upstairs "
     "trades take the floors, photographers at the top, and the label for the other upper floors ('rooms let as lodgings, or "
     "workrooms') are my judgement. The Survey of London chapters behind the figures were read through a summary.",
+    "- [ ] New Year's Eve, 31 December 1926 (docs/new_year_1927.md; built 4 December on Gus's 'run them'). Every number "
+    "is a guess, because no report gives one: 150 guests at each of four hotels, 400 visitors in each of Trafalgar Square "
+    "and Piccadilly Circus, 300 passing through to St Paul's, 15 in 100 of the district's own people to the squares, 5 in "
+    "100 to St Paul's, half of resident churchgoers to a watch-night service, and every clock time. To check in the London "
+    "papers of 1 and 3 January 1927: whether Piccadilly Circus and Trafalgar Square filled that night (reported for 1929 "
+    "and 1936, not for 1926); which hotels had late leave (the Hotel Victoria is my addition; the Piccadilly Hotel is "
+    "left out); whether any ordinary pub had extra time; whether each of the six churches held a watch-night service; "
+    "the weather.",
+    "- [ ] The 1,700 visitors for New Year's Eve are invented people with no money, no home in the pack and no life "
+    "beyond the one outing. That the hotels' waiters and late kitchen and hall staff stayed until 2.15 is an inference, "
+    "and their extra hours are unpaid here.",
+    "- [ ] The run begins at six in the evening of 31 December 1926 (sim.start), with everyone moderately hungry and "
+    "tired (45 on a scale of 100): modelling choices. Friday 31 December was a payday; the cash people start with stands "
+    "for it. Two reports found on 4 December are known only at second hand and want reading in full: the Evening Post "
+    "(New Zealand) of 2 January 1937 on Papers Past, and the article behind the Trove summary of 31 December 1926.",
     "- [ ] Old Compton street was renumbered between 1889 and 1927 (the Swiss hotel is no. 21 on Goad's sheet, no. 53 in "
     "1927). Its two Goad readings are matched to 1927 numbers by counting houses from a corner: an inference.",
     "- [ ] Before a second district: the pack's folder (packs/wc2_1927) is written into eleven of the twelve tools, six "

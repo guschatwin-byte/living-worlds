@@ -26,7 +26,8 @@ def rows(name: str) -> list[dict]:
 def main() -> int:
     from lw import cli
     _store, _world, engine = cli.build()
-    people = list(engine.agents.values())
+    people = [a for a in engine.agents.values() if a.visit is None]      # those who live or work here
+    visitors = [a for a in engine.agents.values() if a.visit is not None]
     real = collections.Counter(a.job for a in people if a.named_in)
     real_from_page = sum(1 for a in people if a.named_in == "po-directory-1927-streets" and a.job == "publican")
     soak = json.loads((ROOT / "reports" / "soak_30_days.json").read_text())
@@ -61,6 +62,13 @@ def main() -> int:
 
     line("Premises", soak["premises"])
     line("People", soak["people"])
+    line("Visitors for an occasion (invented; New Year's Eve 1926)", len(visitors))
+    for what, n in sorted(collections.Counter(a.visit["what"] for a in visitors).items()):
+        line(f"  {what}", n)
+    lead = soak.get("the_evening_before_1_january") or {}
+    if lead:
+        line("The evening of 31 December: times someone went to an occasion", lead.get("events", {}).get("attend", 0))
+        line("The evening of 31 December: late for work", lead.get("late_for_work", 0))
     line("Real, named people", sum(real.values()))
     for job, n in sorted(real.items()):
         line(f"  of them: {job.replace('_', ' ')}", n)

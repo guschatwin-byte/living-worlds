@@ -8,6 +8,7 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass, field
 
+from .clock import parse as parse_time
 from . import money
 from .geo import StreetMap
 from .hours import Hours
@@ -55,6 +56,31 @@ class World:
             self._by_type.setdefault(p.type, []).append(p.id)
         self._walk: dict[tuple[str, str], int] = {}
 
+        # When the run begins, and the occasions that make a day different (the pack's `occasion.` figures).
+        self.start_minute = parse_time(self.c["sim.start"]) if "sim.start" in self.c else 0
+        by_name = {p.name: p.id for p in self.premises.values()}
+        self.special_open: dict[str, list[tuple[int, int]]] = {}
+        self.kept_on: dict[str, list[tuple[int, int, frozenset]]] = {}
+        self.occasions: dict[str, list[dict]] = {}
+        specs = sorted(((k, self.c[k]) for k in self.c if k.startswith("occasion.")), key=lambda kv: (kv[1].get("order", 99), kv[0]))
+        for key, spec in specs:
+            _, occasion, part = key.split(".", 2)
+            ids = sorted([by_name[n] for n in spec.get("places", [])] + self._by_type.get(spec.get("at_type", ""), []))
+            p = {"key": part, "what": spec["what"], "places": ids,
+                 "from": parse_time(spec["from"]), "until": parse_time(spec["until"]),
+                 "who": spec.get("who"), "living_here": bool(spec.get("living_here")), "resident_chance": float(spec.get("resident_chance", 0)),
+                 "visitors": int(spec.get("visitors", 0)), "arrive_over": int(spec.get("arrive_over", 30)),
+                 "leave_over": int(spec.get("leave_over", 20)),
+                 "come_by": sorted(by_name[n] for n in spec.get("visitors_come_by", []))}
+            if spec.get("opens"):              # a place that is usually shut at that hour opens for it
+                for pid in ids:
+                    self.special_open.setdefault(pid, []).append((parse_time(spec["opens"]), p["until"] + 15))
+            stay = spec.get("staff_stay")      # the people who serve it stay on past the end of their shift
+            if stay:
+                for pid in ids:
+                    self.kept_on.setdefault(pid, []).append((p["from"], parse_time(stay["until"]), frozenset(stay["shifts"])))
+            self.occasions.setdefault(occasion, []).append(p)
+
     # ---- money -------------------------------------------------------------
     def amount(self, key: str) -> int:
         """A price or wage from the database, in farthings."""
@@ -77,11 +103,37 @@ class World:
         p = self.premises[pid]
         return p.attrs.get("hours") or self.type_of(pid).get("hours", "always")
 
+    def _special(self, pid: str, t: int) -> int | None:
+        """If the place is open at t for an occasion, the minute that opening ends."""
+        for a, b in self.special_open.get(pid, ()):
+            if a <= t < b:
+                return b
+        return None
+
+    def kept_on_until(self, employer: str | None, shift: str | None, t: int) -> int | None:
+        """If the staff on this shift at this place are kept on at t for an occasion, the minute they are let go."""
+        for a, b, shifts in self.kept_on.get(employer or "", ()):
+            if a <= t < b and shift in shifts:
+                return b
+        return None
+
+    def going_on(self, pid: str, t: int) -> str | None:
+        """What is happening at this place at t, if an occasion is under way there: something anyone
+        standing there can see for themselves. Nothing is said before it begins or after it ends."""
+        for parts in self.occasions.values():
+            for p in parts:
+                if pid in p["places"] and p["from"] <= t < p["until"]:
+                    return p["what"]
+        return None
+
     def is_open(self, pid: str, t: int) -> bool:
-        return self.hours.is_open(self.hours_rule(pid), t)
+        return self._special(pid, t) is not None or self.hours.is_open(self.hours_rule(pid), t)
 
     def closes_at(self, pid: str, t: int) -> int | None:
-        return self.hours.closes_at(self.hours_rule(pid), t)
+        usual, special = self.hours.closes_at(self.hours_rule(pid), t), self._special(pid, t)
+        if usual is not None and special is not None:
+            return max(usual, special)
+        return usual if usual is not None else special
 
     def of_type(self, *types: str) -> list[str]:
         out: list[str] = []

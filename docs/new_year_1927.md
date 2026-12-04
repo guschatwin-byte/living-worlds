@@ -2,7 +2,9 @@
 
 4 December 2026. Gus pointed out that the simulation has nobody out of doors at midnight on New Year's
 morning, and asked whether it was accurate that New Year was not a big deal then. Two things were checked.
-**Nothing here is in the pack yet.** This page is the evidence for the "How people behave" loop.
+This page is the evidence for the "How people behave" loop. **Since the small hours of 4 December a first
+version of the night is built** (Gus: "run them"). Section 3 says what was built and what each part rests on;
+every number of people in it is a guess.
 
 ## 1. Was 1 January a holiday in London? No. (Verified)
 
@@ -28,12 +30,14 @@ morning, and asked whether it was accurate that New Year was not a big deal then
 | A complaint in the Commons that on New Year's Eve an extra hour was allowed to "fashionable places" such as the Savoy and the Hotel Cecil and refused to humbler ones | 31 December 1912 | [Hansard](https://api.parliament.uk/historic-hansard/commons/1912/dec/31/licensing-administration-london) | Both hotels are in the pack |
 | Extra hours for drink in West End hotels and restaurants were allowed only for special occasions | 1922 | [Hansard, 9 May 1922](https://api.parliament.uk/historic-hansard/commons/1922/may/09/sale-of-drink-hours) | |
 | The British Broadcasting Company's last day was 31 December 1926; the Corporation began on 1 January 1927. Big Ben's midnight strokes had been broadcast at New Year since 1923. | 31 December 1926 | [1926 in British radio](https://en.wikipedia.org/wiki/1926_in_British_radio) and [2LO](https://en.wikipedia.org/wiki/2LO) (Wikipedia) | The studios were at Savoy Hill, inside the map (general knowledge, not checked) |
+| Watch-night services in St Paul's Cathedral "and many other churches"; an immense throng in Piccadilly Circus; New Year's Day not kept as a holiday in the south of England as it is in Scotland | 31 December 1936 | Evening Post (New Zealand), 2 January 1937, on [Papers Past](https://paperspast.natlib.govt.nz/newspapers/EP19370102.2.72). **Seen only as a search-result excerpt** (found 4 December); the article itself was not read, because the site refused the reader that night. Ten years after our night. | Piccadilly Circus: yes. The churches are not named. |
+| Thousands in St Paul's Churchyard at midnight; people coming into the West End early in the evening by train, tube, tram and bus; several thousand dancers at the Albert Hall; London's celebrations "probably the gayest" since the war | 31 December 1925 (the year before ours) | A web page, [Brit Brief](https://britbrief.co.uk/entertainment/awards/how-manchester-and-london-welcomed-new-year-1926.html), that names no newspaper and reads as if rewritten by machine. **A weak lead only.** It may be drawn from the Manchester Guardian of 1 January 1926; that is my guess and is not checked. | No (St Paul's, Kensington). It does not mention Piccadilly Circus or Trafalgar Square. |
 | The Chelsea Arts Club Ball at the Albert Hall on New Year's Eve: up to 4,000 dancers in fancy dress | the 1920s in general | [Royal Albert Hall](https://www.royalalberthall.com/about-the-hall/our-history/explore-our-history/royal-albert-hall-stars/chelsea-arts-club-balls/) | No (Kensington) |
 
 Three of these rows rest on a blog's account of the newspapers, not on the newspapers themselves. Treat them as
 leads to be confirmed on the printed page, as the pub list was.
 
-## What it means for the simulation (my inference, not yet built)
+## What it means for the simulation (my inference; a first version was built on 4 December, section 3)
 
 - At midnight on 31 December a good many people should be awake and out: at the big hotels' parties, in
   restaurants, in the street at Piccadilly Circus and Trafalgar Square, and on the Strand going to or from St Paul's.
@@ -41,6 +45,41 @@ leads to be confirmed on the printed page, as the pub list was.
   houses got any extra time in 1926 is **not known**; the 1912 complaint suggests they did not.
 - By morning it is an ordinary Saturday: the market, shops and offices open as usual.
 - Most of the people in those crowds neither lived nor worked in the district. Without visitors the night stays empty.
+
+## 3. What the simulation now does (built 4 December 2026)
+
+The run now begins at six in the evening of Friday 31 December 1926, not at midnight, so that midnight arrives
+with people where they would have been. The figures are in the pack (`packs/wc2_1927/consts.yaml`, the lines
+beginning `sim.start`, `occasion.nye1926.`, `outing.` and `visitor.`), every one of them graded as a guess or a
+modelling choice, and all of them are in the verification queue.
+
+| Part | What happens in the simulation | What it rests on | What is a guess |
+|---|---|---|---|
+| Hotel parties | 150 guests arrive at each of the Savoy, the Hotel Cecil, the Hotel Metropole and the Hotel Victoria between 8.30 and 9.30, and leave between 1.30 and 2. The waiters and the late kitchen and hall staff stay on until a quarter past two. | Parties at the Savoy and the Metropole with leave until 2 a.m. (1922); late leave for the Savoy and the Cecil (1912). | That it was so in 1926. The Hotel Victoria (my addition, because it stands beside the Metropole). 150 guests. The times. That those staff stayed. Nothing is charged, because no price was found. The Piccadilly Hotel, named in 1922, is left out: its street has not been read. |
+| Crowds in the street | 400 visitors come to each of Trafalgar Square and Piccadilly Circus between 11.15 and 11.55 and leave between ten past and half past midnight. So do 15 in 100 of the district's own people who are free. | Crowds in both places (1929); Piccadilly Circus (1936); street crowds in "the West End" (1922). | That both filled on 31 December 1926: **not established.** Every number. The times. |
+| St Paul's | 300 visitors pass through the district and leave the map by Fleet Street between 11 and 11.40; 5 in 100 of the district's own people go too. They come back between twenty past and twenty to one. | An enormous crowd outside St Paul's at midnight **on this very night** (the Trove summary line). | That people went there from the West End along the Strand (my inference). Every number. St Paul's is outside the map, so they simply leave it and return. |
+| Watch-night services | The district's six churches open from 11 until half past midnight. Half of the churchgoers who live in the district go, from 11.15 until a little after midnight. | "Many other churches" besides St Paul's (1936, an excerpt only). | That these six held one in 1926: **not established** for any of them. The half. The times. |
+| Everyone else | Whoever is not out goes to bed as on any night. Pubs shut at their usual hour, eleven. | The 1912 complaint that humbler houses were refused extra time. | Whether any ordinary pub in the district had late leave in 1926 is not known. |
+
+**The visitors** (1,700 in all) are invented people who neither live nor work in the district. They come in by one
+of the ways out, do the one thing, and go home. They carry no money and buy nothing. They are marked as invented
+visitors on the viewer and are left out of every daily figure. Nobody in the district knows them.
+
+**How a person of the district decides.** Once, the first time they are free in the six hours before: a seeded
+throw of the dice against the chance in the pack. Nobody goes who is at work, or who would have under four hours
+between leaving and their next shift. Someone who comes off work late (a barman at a quarter past eleven) can still
+join while people are still arriving. Because the dice decide, **some of the real people the directory names are
+among those who go out** (139 of the 778 in the run of 4 December). Like everything those people do here, that is
+invented and is shown as invented.
+
+**What it looks like** (seed 1927, measured 4 December). At midnight: 832 people in Piccadilly Circus, 573 in
+Trafalgar Square, 461 gone by Fleet Street, 600 at the four hotels, 136 in the six churches; 902 of all those are
+the district's own people. At half past midnight 3,202 of the 4,325 are asleep, where before the change it was
+4,272. By half past two the streets are almost empty again (seven people walking) until the market porters come in after three.
+
+**Not built:** police on their beats, cabs, late buses and trains, coffee-stall trade, the restaurants and night
+clubs, street sellers, drink, noise, the weather, anyone being hurt. Nothing tells the crowd apart from any other
+gathering: people stand in the square and go home.
 
 ## Not known, and where it would come from
 

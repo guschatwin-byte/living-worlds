@@ -21,6 +21,12 @@ def tmin(year: int, month: int, day: int, hour: int = 0, minute: int = 0) -> int
     return int((datetime(year, month, day, hour, minute) - EPOCH).total_seconds() // 60)
 
 
+def parse(text: str) -> int:
+    """Minutes since the epoch for 'YYYY-MM-DD HH:MM'. A time before 1 January 1927 gives a negative number:
+    the run may begin on the evening of 31 December 1926."""
+    return int((datetime.strptime(text, "%Y-%m-%d %H:%M") - EPOCH).total_seconds() // 60)
+
+
 def to_datetime(t: int) -> datetime:
     return EPOCH + timedelta(minutes=t)
 

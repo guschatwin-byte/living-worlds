@@ -182,7 +182,7 @@ td.amt { text-align: right; white-space: nowrap; padding-left: 8px; }
     { key: "eat", label: "Eating", v: "--c-eat" },
     { key: "drink", label: "In a pub", v: "--c-drink" },
     { key: "rest", label: "At rest", v: "--c-rest" },
-    { key: "attend", label: "At church or a show", v: "--c-attend" }
+    { key: "attend", label: "At church, a show or a gathering", v: "--c-attend" }
   ];
   var GROUP = { pub: "pub", theatre: "show", restaurant: "eat", corner_house: "eat", cafe: "eat", dining_rooms: "eat",
     coffee_stall: "eat", hotel: "stay", lodging_house: "stay", dwelling: "stay", rooms: "stay", shelter: "stay" };
@@ -191,7 +191,8 @@ td.amt { text-align: right; white-space: nowrap; padding-left: 8px; }
     dwelling: "Block dwellings", rooms: "Rooms", shelter: "Night shelter", market: "Market",
     police_station: "Police station", court: "Court", hospital: "Hospital", church: "Church",
     station: "Railway station", tube_station: "Underground station", office: "Offices",
-    broadcaster: "Broadcaster", press: "Printing works", shop: "Shop", small_shop: "Shop or trade", dining_rooms: "Eating place", museum: "Gallery", gateway: "Way out of the district" };
+    broadcaster: "Broadcaster", press: "Printing works", shop: "Shop", small_shop: "Shop or trade", dining_rooms: "Eating place", museum: "Gallery", gateway: "Way out of the district",
+    square: "Open public place", beyond: "Way out of the map, for the night" };
   var GRADE_NAME = { documented: "From a period record", unverified: "Not yet checked", synthetic: "Placeholder",
     approximate: "Estimated", testimony: "Testimony", lore: "Lore" };
   var FLOOR_NAME = ["Street level", "First floor", "Second floor", "Third floor", "Fourth floor", "Fifth floor", "Sixth floor"];
@@ -210,7 +211,7 @@ td.amt { text-align: right; white-space: nowrap; padding-left: 8px; }
   var $ = function (id) { return document.getElementById(id); };
   var canvas = $("map"), ctx = canvas.getContext("2d");
   var meta, places = [], people = [], J = [], PXY = [];
-  var day = null, minute = 1185, playing = false, lastTs = 0;
+  var day = null, minute = 1185, playing = false, lastTs = 0, residents = 0;
   var sel = null;                       // {kind: "person"|"place", i: index}
   var view = { s: 1, ox: 0, oy: 0, w: 0, h: 0 };
   var col = {}, cur = [], screen = [], codeNow = [];
@@ -293,7 +294,8 @@ td.amt { text-align: right; white-space: nowrap; padding-left: 8px; }
     }
     var pl = places[seg[3]];
     if (pl.t === "gateway") return [PXY[seg[3]][0], PXY[seg[3]][1], -1];
-    var a = hash(i) * 6.283, r = 3 + hash(i * 7 + 3) * 11;
+    if (pl.t === "beyond") return [PXY[seg[3]][0], PXY[seg[3]][1], -2];
+    var a = hash(i) * 6.283, r = 3 + hash(i * 7 + 3) * (pl.t === "square" ? 34 : 11);
     return [PXY[seg[3]][0] + Math.cos(a) * r, PXY[seg[3]][1] + Math.sin(a) * r, seg[2] === 5 ? 5 : seg[2]];
   }
 
@@ -317,7 +319,7 @@ td.amt { text-align: right; white-space: nowrap; padding-left: 8px; }
     if (picked && grade === "documented") { ctx.strokeStyle = col["--ink"]; ctx.stroke(); }
   }
   function darkness(T) {
-    var m = T % 1440, r = day.sunrise, s = day.sunset, tw = 35;
+    var m = ((T % 1440) + 1440) % 1440, r = day.sunrise, s = day.sunset, tw = 35;
     if (m >= r && m <= s) return 0;
     var d = m < r ? r - m : m - s;
     return Math.min(1, d / tw);
@@ -365,10 +367,14 @@ td.amt { text-align: right; white-space: nowrap; padding-left: 8px; }
     var dk = darkness(T);
     if (dk > 0) { ctx.fillStyle = "rgba(" + col["--night"] + "," + (0.22 * dk) + ")"; ctx.fillRect(0, 0, view.w, view.h); }
     // people
-    var counts = [0, 0, 0, 0, 0, 0, 0], away = 0;
+    var counts = [0, 0, 0, 0, 0, 0, 0], away = 0, gone = 0, visiting = 0;
     for (i = 0; i < people.length; i++) {
       p = whereIs(i, T); codeNow[i] = p[2];
-      if (p[2] < 0) { away++; screen[i] = null; continue; }
+      if (p[2] < 0) {
+        if (p[2] === -2) gone++; else if (!people[i].v) away++;
+        screen[i] = null; continue;
+      }
+      if (people[i].v) visiting++;
       counts[p[2]]++;
       var x = sx(p), y = sy(p); screen[i] = [x, y];
       ctx.fillStyle = col[ACT[p[2]].key];
@@ -386,13 +392,13 @@ td.amt { text-align: right; white-space: nowrap; padding-left: 8px; }
     ctx.moveTo(bx, by - 4); ctx.lineTo(bx, by); ctx.lineTo(bx + 200 * view.s, by); ctx.lineTo(bx + 200 * view.s, by - 4); ctx.stroke();
     ctx.fillStyle = col["--ink"]; ctx.textAlign = "center"; ctx.textBaseline = "bottom";
     ctx.fillText("200 metres", bx + 100 * view.s, by - 5);
-    panelNow(counts, away);
+    panelNow(counts, away, gone, visiting);
     $("clock").textContent = hhmm(minute);
   }
 
   // ---- side panel ----
   var lastPanel = 0;
-  function panelNow(counts, away) {
+  function panelNow(counts, away, gone, visiting) {
     var now = performance.now();
     if (playing && now - lastPanel < 180) return;
     lastPanel = now;
@@ -403,7 +409,9 @@ td.amt { text-align: right; white-space: nowrap; padding-left: 8px; }
         "%;background:" + col[a.key] + '"></i></div></div>';
     });
     $("now").innerHTML = html;
-    $("away").textContent = away + " of " + people.length + " people are at home beyond the district.";
+    $("away").textContent = away + " of the " + residents + " people who live or work here are at home beyond the district." +
+      (visiting ? " " + visiting + " visitors are in the district for the night (their number is a guess)." : "") +
+      (gone ? " " + gone + " people have gone out of the map by Fleet Street, towards St Paul's." : "");
     if (sel) card();
   }
   function placeName(i) { return places[i].t === "gateway" ? "home, beyond the district" : places[i].n; }
@@ -414,7 +422,15 @@ td.amt { text-align: right; white-space: nowrap; padding-left: 8px; }
       return "Walks to " + (seg[4] === p.h ? "home" : places[seg[4]].n);
     }
     var pl = places[seg[3]], home = seg[3] === p.h;
-    if (pl.t === "gateway") return c === 0 ? "Asleep at home, beyond the district" : "At home, beyond the district";
+    if (pl.t === "gateway") {
+      if (p.v) {                       // a visitor: before the night out, or after it
+        var all = p.d[day.key].s, been = !day.from;
+        for (var k = 0; k < all.length; k++) { if (all[k][2] === 6 && all[k][1] <= seg[0]) been = true; }
+        return been ? "Gone home, beyond the district" : "Not yet come into the district";
+      }
+      return c === 0 ? "Asleep at home, beyond the district" : "At home, beyond the district";
+    }
+    if (c === 6 && seg[4]) return cap(seg[4]) + (pl.t === "beyond" ? ", beyond the map by Fleet Street" : ", " + pl.n);
     if (c === 0) return "Asleep" + (home ? " at home" : " at " + pl.n);
     if (c === 1) return "At work, " + pl.n;
     if (c === 3) return "Eats " + (home ? "at home" : "at " + pl.n);
@@ -422,6 +438,7 @@ td.amt { text-align: right; white-space: nowrap; padding-left: 8px; }
     if (c === 6) return (pl.t === "church" ? "At church, " : "At the theatre, ") + pl.n;
     return home ? "At home" : "Waits at " + pl.n;
   }
+  function cap(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
   function pick(kind, i) { sel = { kind: kind, i: i }; card(); draw(); }
   window.__pick = pick;
   function card() {
@@ -435,7 +452,9 @@ td.amt { text-align: right; white-space: nowrap; padding-left: 8px; }
       html += "<h3>" + esc(p.n) + "</h3>" + (p.rn
         ? '<span class="pill documented">Real person, named in the 1927 directory</span>' +
           '<p class="note">Only the name and the house come from the directory. Age, wage, home and everything this person does here are invented.</p>'
-        : '<span class="pill synthetic">Invented person</span>');
+        : (p.v ? '<span class="pill synthetic">Invented visitor</span>' +
+            '<p class="note">Comes into the district for one night: ' + esc(p.v) + '. No report gives a number of people, so how many visitors there are is a guess.</p>'
+          : '<span class="pill synthetic">Invented person</span>'));
       html += '<dl class="kv"><dt>Age</dt><dd>' + p.a + "</dd><dt>Work</dt><dd>" + esc(p.j) +
         (p.e >= 0 ? ', <button class="linkish" data-pick="place:' + p.e + '">' + esc(places[p.e].n) + "</button>" : "") +
         "</dd><dt>Home</dt><dd>" + (places[p.h].t === "gateway" ? "Beyond the district" :
@@ -473,13 +492,13 @@ td.amt { text-align: right; white-space: nowrap; padding-left: 8px; }
         (pl.st ? "<dt>Building</dt><dd>" + esc(pl.st) + " storeys (" + esc(pl.sb) + "). Other upper floors: " + esc(pl.ab) +
                  " (a rule of thumb).</dd>" : "") +
         "<dt>Source</dt><dd>" + esc(pl.s) + "</dd><dt>Position</dt><dd>" + (POSITION_NAME[pl.pm] || "Estimated") + "</dd>" +
-        "<dt>Inside now</dt><dd>" + inside.length + "</dd></dl>";
+        "<dt>" + (pl.t === "square" ? "Here now" : pl.t === "beyond" ? "Gone this way" : "Inside now") + "</dt><dd>" + inside.length + "</dd></dl>";
       if (inside.length) {
         html += "<table>";
         inside.slice(0, 40).forEach(function (i) {
           var c = codeNow[i] < 0 ? 5 : codeNow[i];
           html += '<tr><td><button class="linkish" data-pick="person:' + i + '">' + esc(people[i].n) + "</button>, " +
-            esc(people[i].j) + '</td><td class="amt">' + ACT[c].label.toLowerCase() + "</td></tr>";
+            esc(people[i].j) + '</td><td class="amt">' + (codeNow[i] === -2 ? "gone on" : ACT[c].label.toLowerCase()) + "</td></tr>";
         });
         html += "</table>";
         if (inside.length > 40) html += '<p class="note">and ' + (inside.length - 40) + " more</p>";
@@ -490,14 +509,15 @@ td.amt { text-align: right; white-space: nowrap; padding-left: 8px; }
   function realPanel() {
     var g = meta.premises_by_grade, c = meta.consts_by_grade, pubs = places.filter(function (p) { return p.t === "pub"; }).length;
     var realPeople = people.filter(function (q) { return q.rn; }).length;
-    var fromMemory = places.filter(function (q) { return (q.pm || "").indexOf("hand") === 0 && q.t !== "gateway"; }).length;
+    var fromMemory = places.filter(function (q) { return (q.pm || "").indexOf("hand") === 0 && q.t !== "gateway" && q.t !== "beyond" && q.t !== "square"; }).length;
     var fromMap = places.filter(function (q) { return q.pm && q.pm.indexOf("hand") !== 0; }).length;
     var items = [
       "<strong>" + pubs + " pubs</strong> are named and addressed from the 1927 Post Office Directory, nearly all through a transcription. <strong>" + (meta.pubs_seen_in_print || 0) + "</strong> have so far been found on the printed street pages; the rest wait for their street to be read.",
       "<strong>" + ((g.documented || 0) - pubs) + " other places</strong> rest on a checked source.",
       "<strong>" + (g.unverified || 0) + " places</strong> are here on general knowledge and wait to be checked.",
       "<strong>" + (g.synthetic || 0) + " places</strong> are placeholders, mostly cheap dining rooms and rooms to let.",
-      "<strong>" + realPeople + " publicans, shopkeepers and dining-room keepers</strong> are the people the 1927 directory names. Only their names, trades and addresses are real; their lives here are invented. <strong>The other " + (people.length - realPeople) + " people</strong> are invented outright.",
+      "<strong>" + realPeople + " publicans, shopkeepers and dining-room keepers</strong> are the people the 1927 directory names. Only their names, trades and addresses are real; their lives here are invented. <strong>The other " + (residents - realPeople) + " people</strong> who live or work here are invented outright.",
+      "<strong>" + (people.length - residents) + " visitors</strong> come in for New Year's Eve: hotel guests, and crowds in Trafalgar Square, Piccadilly Circus and on the way to St Paul's. Reports of other years describe such crowds; the one report of this night speaks of St Paul's. Every number of people and every clock time is a guess.",
       "<strong>The streets</strong> come from a modern survey, not yet reconciled with a 1927 map.",
       "<strong>" + fromMap + " doors</strong> are placed from the modern map or the printed 1927 directory. <strong>" + fromMemory + "</strong> are still placed from memory and can be 50 to 150 metres out.",
       "<strong>Prices, wages and hours:</strong> " + (c.documented || 0) + " checked against a source, " + (c.unverified || 0) + " not yet checked, " + (c.synthetic || 0) + " stand-ins."
@@ -510,6 +530,9 @@ td.amt { text-align: right; white-space: nowrap; padding-left: 8px; }
   // ---- controls ----
   function setDay(k) {
     day = meta.days[k]; day.key = String(day.day); cur = [];
+    $("time").min = day.from || 0;                       // the first day holds only the hours from the start of the run
+    if (minute < (day.from || 0)) { minute = day.from || 0; }
+    $("time").value = Math.floor(minute);
     $("daylabel").textContent = day.label;
     $("sun").textContent = "Sunrise " + hhmm(day.sunrise) + ", sunset " + hhmm(day.sunset) + " (calculated)";
     Array.prototype.forEach.call($("days").children, function (b, i) { b.setAttribute("aria-pressed", String(i === k)); });
@@ -526,7 +549,7 @@ td.amt { text-align: right; white-space: nowrap; padding-left: 8px; }
     lastTs = ts; draw();
     if (playing) requestAnimationFrame(tick);
   }
-  $("play").addEventListener("click", function () { if (!playing && minute >= 1439) minute = 0; setPlaying(!playing); });
+  $("play").addEventListener("click", function () { if (!playing && minute >= 1439) minute = day.from || 0; setPlaying(!playing); });
   $("time").addEventListener("input", function () { minute = Number(this.value); cur = []; draw(); });
   document.addEventListener("keydown", function (e) {
     if (e.target && /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
@@ -585,9 +608,13 @@ td.amt { text-align: right; white-space: nowrap; padding-left: 8px; }
       b.addEventListener("click", function () { setDay(k); });
       $("days").appendChild(b);
     });
-    readColours(); fit(); realPanel(); setDay(0);
-    for (var i = 0; i < people.length; i++) {          // open on someone who is out for the evening
-      if (whereIs(i, day.t0 + minute)[2] === 4) { sel = { kind: "person", i: i }; break; }
+    residents = people.filter(function (q) { return !q.v; }).length;
+    readColours(); fit(); realPanel();
+    if (meta.days[0].from) minute = 1430;              // a run that begins on New Year's Eve opens just before midnight
+    setDay(0);
+    var want = meta.days[0].from ? 6 : 4;              // open on someone who is out: seeing the New Year in, or in a pub
+    for (var i = 0; i < people.length; i++) {
+      if (!people[i].v && whereIs(i, day.t0 + minute)[2] === want) { sel = { kind: "person", i: i }; break; }
     }
     card(); draw();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);

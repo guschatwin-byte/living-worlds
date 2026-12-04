@@ -38,7 +38,9 @@ class Engine:
         self.world = world
         self.agents: dict[str, Agent] = {a.id: a for a in agents}
         self.seed = seed
-        self.t = 0
+        self.t0 = int(getattr(world, "start_minute", 0))      # when the run begins; 0 is midnight on 1 January 1927
+        self.t = self.t0
+        self.lead_in: dict | None = None                     # the figures for the hours before 1 January, if any
         self.brain = RoutineBrain()
         self.bal: dict[str, int] = defaultdict(int)
         self._q: list[tuple] = []
@@ -55,49 +57,72 @@ class Engine:
         self.violations: list[str] = []
         self._started = False
 
+    @property
+    def residents(self) -> list[Agent]:
+        """Everyone who lives or works in the district: all but the visitors who come in for an occasion."""
+        return [a for a in self.agents.values() if a.visit is None]
+
     # ------------------------------------------------------------------ setup
     def start(self) -> None:
-        """Put everyone where they belong at midnight on day one and prime the queue."""
+        """Put everyone where they belong when the run begins and prime the queue.
+
+        The run begins at world.start_minute. At midnight people are in bed or on the night shift. On an
+        evening (the pack starts the run at six on 31 December, so that the New Year arrives with people where
+        they would have been) they are at work if their shift is on, and otherwise at home and awake."""
         if self._started:
             return
         self._started = True
-        w = self.world
+        w, t0 = self.world, self.t0
+        evening = minute_of_day(t0) != 0
         for a in self.agents.values():
             a.loc = a.home
-            a.needs_t = 0
+            a.needs_t = t0
+            if evening:
+                a.hunger, a.fatigue = w.number("start.evening_hunger"), w.number("start.evening_fatigue")
             r = self._rng(a, salt=99)
-            if a.wage:                               # day one is the morning after payday
+            if a.visit is not None:                  # a visitor for an occasion has not come yet; visitors
+                self._begin(a, t0, "idle", a.home, t0 + 1 + r.randrange(0, 10), why="not yet come")   # carry no money here
+                continue
+            if a.wage:                               # the run opens just after payday
                 lo, hi = w.number("start.cash_weeks_min"), w.number("start.cash_weeks_max")
                 kept = a.wage - self.housekeeping_due(a)      # what is theirs after housekeeping
                 start_cash = int(kept * (lo + (hi - lo) * r.random()))
             else:
                 start_cash = r.randrange(0, w.amount("start.cash_unwaged") + 1)
             if start_cash:
-                self.transfer(0, EXTERNAL, a.id, start_cash, "cash in hand at the start")
-            wake = a.wake_default
-            nxt = w.shifts.next_opening(a.shift, 0) if a.employed and a.shift else None
-            if nxt is not None:
-                wake = max(1, min(wake, nxt - self.trip_minutes(a, a.home, a.employer) - 45))
-            on_now = a.employed and a.shift and w.shifts.is_open(a.shift, 0)
-            if on_now:                               # night workers are already at work
+                self.transfer(t0, EXTERNAL, a.id, start_cash, "cash in hand at the start")
+            on_now = a.employed and a.shift and w.shifts.is_open(a.shift, t0)
+            if on_now:                               # whoever is on shift is already at work
                 a.loc = a.employer
-                self._begin(a, 0, "work", a.employer, w.shifts.closes_at(a.shift, 0))
+                self._begin(a, t0, "work", a.employer, w.shifts.closes_at(a.shift, t0))
+            elif evening:
+                self._begin(a, t0, "idle", a.home, t0 + 1 + r.randrange(0, 15), why="at home")
             else:
-                self._begin(a, 0, "sleep", a.home, wake)
-        self._schedule_system(0)
+                wake = t0 + a.wake_default
+                nxt = w.shifts.next_opening(a.shift, t0) if a.employed and a.shift else None
+                if nxt is not None:
+                    wake = max(t0 + 1, min(wake, nxt - self.trip_minutes(a, a.home, a.employer) - 45))
+                self._begin(a, t0, "sleep", a.home, wake)
+        self._schedule_system(t0 - minute_of_day(t0), after=t0)
 
-    def _schedule_system(self, day0: int) -> None:
-        """Queue the clockwork that is not a person: paydays, rent, audits."""
-        self._push(day0 + DAY, "sys", "midnight")
+    def _schedule_system(self, day0: int, after: int | None = None) -> None:
+        """Queue the clockwork that is not a person: paydays, rent, audits. On the day the run begins only
+        what falls later than the start is queued (so wages are not paid again at six on the first evening:
+        the cash people start with stands for them)."""
+        def push(t: int, ref: str) -> None:
+            if after is None or t > after:
+                self._push(t, "sys", ref)
+
+        push(day0 + DAY, "midnight")
         for hour in (3, 9, 13, 16, 20, 22):
-            self._push(day0 + hour * 60 + 7, "sys", "audit")
+            push(day0 + hour * 60 + 7, "audit")
         wd = weekday(day0)
         if wd == 4:
-            self._push(day0 + 18 * 60, "sys", "payday")
+            push(day0 + 18 * 60, "payday")
         if wd == 0:
-            self._push(day0 + 8 * 60, "sys", "rent")
+            push(day0 + 8 * 60, "rent")
         if wd == 6:
-            self._push(day0 + 23 * 60 + 55, "sys", "settle")
+            push(day0 + 23 * 60 + 55, "settle")
 
     # ------------------------------------------------------------- primitives
     def _push(self, t: int, kind: str, ref: str) -> None:
@@ -178,7 +203,7 @@ class Engine:
         a.act = {"kind": kind, "t0": t, "t1": until, "place": place, **extra}
         self._day_minutes[kind] += until - t
         if self.timeline is not None:
-            self.timeline[a.id].append((t, until, kind, extra.get("from", place), place))
+            self.timeline[a.id].append((t, until, kind, extra.get("from", place), place, extra.get("what", "")))
         self._push(until, "agent", a.id)
 
     # ----------------------------------------------------------------- referee
@@ -209,7 +234,7 @@ class Engine:
                 began = w.shifts.opened_at(a.shift, t)
                 if began is not None and a.flags.get("shift_begun") != began:
                     a.flags["shift_begun"] = began
-                    if t - began > 15 and began > 0:
+                    if t - began > 15 and began > self.t0:      # a shift already running when the run began is not late
                         self.note(t, "late_for_work", a, {"minutes": t - began})
             self._begin(a, t, "work", a.loc, intent["until"], casual=casual)
             return True
@@ -284,7 +309,8 @@ class Engine:
                 if closes is None:
                     return False
                 until = min(until, closes)
-                a.flags["church"] = True
+                if what in ("", "church"):
+                    a.flags["church"] = True
             if until <= t + 5:
                 return False
             self.note(t, "attend", a, {"what": what})
@@ -428,7 +454,7 @@ class Engine:
             self._schedule_system(t)
 
     def _close_day(self, t: int) -> None:
-        persons = list(self.agents.values())
+        persons = [a for a in self.agents.values() if a.visit is None]      # visitors for an occasion are not counted
         cash = sorted(self.bal[a.id] for a in persons)
         stats = {
             "day": day_index(t) - 1,
@@ -442,7 +468,10 @@ class Engine:
             "sleep_hours_per_person": round(self._day_minutes.get("sleep", 0) / 60 / max(1, len(persons)), 2),
             "work_hours_per_worker": round(self._day_minutes.get("work", 0) / 60 / max(1, sum(1 for a in persons if a.employed)), 2),
         }
-        self.daily.append(stats)
+        if stats["day"] < 0:
+            self.lead_in = stats          # the hours before 1 January are not a whole day: kept apart from the daily figures
+        else:
+            self.daily.append(stats)
         self._day_counts = defaultdict(int)
         self._day_minutes = defaultdict(int)
         self.flush()

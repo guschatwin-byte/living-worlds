@@ -27,11 +27,16 @@ def next_time_of_day(t: int, mod: int) -> int:
 class RoutineBrain:
     def next_intents(self, a, eng, t: int, rng: random.Random) -> list[dict]:
         w = eng.world
+        if a.visit is not None:
+            return self._visitor(a, eng, t)
         mod, wd = minute_of_day(t), weekday(t)
         purse = eng.balance(a.id)
         at_home = a.loc == a.home
 
         on_until = w.shifts.closes_at(a.shift, t) if a.employed and a.shift else None
+        kept = w.kept_on_until(a.employer, a.shift, t) if a.employed and a.shift else None
+        if kept is not None and (on_until is None or kept > on_until):
+            on_until = kept                             # an occasion at their place of work keeps them on
         nxt = w.shifts.next_opening(a.shift, t + 1) if a.employed and a.shift else None
         travel = eng.trip_minutes(a, a.home, a.employer) if a.employed else 0
 
@@ -40,9 +45,11 @@ class RoutineBrain:
             if a.loc != a.employer:
                 return [{"do": "move", "to": a.employer}]
             left = on_until - t
-            began = w.shifts.opened_at(a.shift, t) or t
+            began = w.shifts.opened_at(a.shift, t)
+            if began is None:
+                began = t
             if (a.hunger >= 55 and left > 75 and t - began >= 60
-                    and a.flags.get("break_at", -DAY) <= t - 180):
+                    and a.flags.get("break_at", t - DAY) <= t - 180):
                 a.flags["break_at"] = t
                 meal = self._meal_plan(a, eng, t, purse, free=left - 30, back_to=a.employer, allow_home=False)
                 if meal:
@@ -59,6 +66,16 @@ class RoutineBrain:
                 return [{"do": "move", "to": a.employer}]
             return [{"do": "idle", "until": nxt, "why": "waiting to start work"}]
 
+        # ---- an occasion: someone who means to see the New Year in stays up for it ----
+        out = self._outing(a, eng, t, nxt)
+        if out:
+            leave = out["arrive"] - eng.trip_minutes(a, a.loc, out["at"])
+            if t >= leave - 2:
+                out["going"] = True
+                return [{"do": "move", "to": out["at"]},
+                        {"do": "attend", "at": out["at"], "until": out["until"], "what": out["what"]}]
+            free = min(free, leave - t)                 # whatever they do first, they must be away in time
+
         # ---- 3. sleep ------------------------------------------------------
         # They must be up in time to get ready and get to work: never sleep past that.
         must_be_up = (nxt - travel - 40) if nxt is not None else FOREVER
@@ -67,13 +84,13 @@ class RoutineBrain:
         night = mod >= 21 * 60 or mod < 5 * 60
         tired = a.fatigue >= 75 or (to_wake <= 9 * 60 and (night or a.fatigue >= 50))
         home_and_back = eng.trip_minutes(a, a.loc, a.home) + travel
-        if tired and to_wake >= 90 and (at_home or home_and_back + 120 <= free):
+        if tired and not out and to_wake >= 90 and (at_home or home_and_back + 120 <= free):
             if not at_home:
                 return [{"do": "move", "to": a.home}, {"do": "sleep", "until": wake_at}]
             return [{"do": "sleep", "until": wake_at}]
 
         # ---- 4. eat --------------------------------------------------------
-        if a.hunger >= 50 and a.flags.get("no_food_until", -1) <= t:
+        if a.hunger >= 50 and a.flags.get("no_food_until", t) <= t:        # (the run may begin before minute 0)
             meal = self._meal_plan(a, eng, t, purse, free=free - 10, back_to=a.employer if nxt else None,
                                    allow_home=True, returning=False)
             if meal:
@@ -86,6 +103,8 @@ class RoutineBrain:
         horizon = t + 90 + rng.randrange(0, 61)
         if nxt is not None:
             horizon = min(horizon, max(t + 5, nxt - to_work - 10))
+        if out:
+            horizon = min(horizon, max(t + 2, leave - 2))
 
         if (not a.employed and wd <= 5 and 3 * 60 + 30 <= mod < 6 * 60
                 and not a.flags.get("sought_work")):
@@ -119,10 +138,59 @@ class RoutineBrain:
                 return [{"do": "move", "to": th},
                         {"do": "attend", "at": th, "until": t - mod + 22 * 60 + 45, "what": "show"}]
 
-        if not at_home and home_and_back + 45 <= free:
+        if not at_home and home_and_back + 45 <= free and not (out and eng.lives_outside(a)):
             at_home_until = horizon if nxt is None else min(horizon, nxt - travel - 10)
             return [{"do": "move", "to": a.home}, {"do": "idle", "until": at_home_until, "why": "at home"}]
         return [{"do": "idle", "until": horizon, "why": "at home" if at_home else "passing the time"}]
+
+    # ---- occasions ---------------------------------------------------------
+    def _outing(self, a, eng, t: int, nxt: int | None) -> dict | None:
+        """What this person means to do for an occasion that is coming, if anything.
+
+        Each person decides once, the first time they are free to think about it in the hours before it
+        (the pack says how many): a seeded throw against the pack's chance for each part of the occasion,
+        in the pack's order. Nobody goes who would be at work, or who would have too little rest before
+        their next shift (again the pack's figure)."""
+        if a.outing is None:
+            w = eng.world
+            for parts in w.occasions.values():
+                first = min(p["from"] for p in parts)
+                last = max(p["from"] + p["arrive_over"] for p in parts)      # people are still arriving until then
+                if not (first - 60 * w.number("outing.decide_hours_before") <= t <= last):
+                    continue
+                r = eng._rng(a, salt=3101)
+                a.outing = {}
+                for p in parts:
+                    if not p["places"] or t > p["from"] + p["arrive_over"] or (p["who"] == "churchgoer" and not a.churchgoer):
+                        continue                                 # (someone who comes off work late can still join)
+                    if p["living_here"] and eng.lives_outside(a):
+                        continue                                 # they have a church of their own at home
+                    if r.random() >= p["resident_chance"]:
+                        continue
+                    place = w.nearest(a.loc, p["places"])[0]
+                    until = p["until"] - r.randrange(0, p["leave_over"] + 1)
+                    if nxt is not None and nxt < until + 60 * w.number("outing.rest_before_work_hours"):
+                        break                                    # work comes first
+                    a.outing = {"at": place, "what": p["what"], "until": until,
+                                "arrive": max(t, p["from"] + r.randrange(0, p["arrive_over"] + 1))}
+                    break
+        out = a.outing
+        if not out or out.get("going") or t >= out["until"] - 10:
+            return None
+        return out
+
+    def _visitor(self, a, eng, t: int) -> list[dict]:
+        """Someone who neither lives nor works here and has come for an occasion: in, there, and home again."""
+        v = a.visit
+        if v.get("done"):
+            if a.loc != a.home:
+                return [{"do": "move", "to": a.home}]
+            return [{"do": "idle", "until": t + 400 * DAY, "why": "gone home"}]
+        leave = v["arrive"] - eng.trip_minutes(a, a.loc, v["at"])
+        if t < leave - 1:
+            return [{"do": "idle", "until": leave, "why": "not yet come"}]
+        v["done"] = True
+        return [{"do": "move", "to": v["at"]}, {"do": "attend", "at": v["at"], "until": v["until"], "what": v["what"]}]
 
     # ---- helpers -----------------------------------------------------------
     def _meal_plan(self, a, eng, t: int, purse: int, free: int, back_to: str | None,

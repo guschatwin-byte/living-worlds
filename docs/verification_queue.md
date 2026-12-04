@@ -2,9 +2,9 @@
 
 Generated from the world database by `tools/queue.py`. Do not edit by hand.
 
-Premises: 1445. Documented 1378, not yet checked 50, placeholder 17.
+Premises: 1448. Documented 1378, not yet checked 52, placeholder 18.
 
-Rule constants: 176. Documented 8, not yet checked 153, stand-in 13.
+Rule constants: 190. Documented 8, not yet checked 158, stand-in 22.
 
 ## Premises to check: did it exist at this address in January 1927?
 
@@ -32,6 +32,8 @@ Rule constants: 176. Documented 8, not yet checked 153, stand-in 13.
 - [ ] The Ivy (restaurant), West Street
 - [ ] Trocadero Restaurant (restaurant), Shaftesbury Avenue
 - [ ] St Martin-in-the-Fields crypt shelter (shelter), Trafalgar Square
+- [ ] Piccadilly Circus (square), Piccadilly Circus
+- [ ] Trafalgar Square (square), Trafalgar Square
 - [ ] Charing Cross Station (station), Strand
 - [ ] Adelphi Theatre (theatre), Strand
 - [ ] Aldwych Theatre (theatre), Aldwych
@@ -227,6 +229,7 @@ Rule constants: 176. Documented 8, not yet checked 153, stand-in 13.
 - [ ] `type.shelter`
 - [ ] `type.shop`
 - [ ] `type.small_shop`  (A shop or street trade named in the 1927 street directory. That it had a keeper and one assistant is a guess.)
+- [ ] `type.square`  (An open public place: nobody keeps it and it does not shut.)
 - [ ] `type.station`
 - [ ] `type.theatre`  (Staff numbers are placeholders.)
 - [ ] `type.tube_station`
@@ -234,18 +237,27 @@ Rule constants: 176. Documented 8, not yet checked 153, stand-in 13.
 ## Stand-ins to retire once the real thing is modelled
 
 - [ ] `hours.always`
+- [ ] `outing.decide_hours_before`  (A person makes up their mind about an occasion the first time they are free to think of it in the six hours before it.)
+- [ ] `outing.rest_before_work_hours`  (Nobody goes out for an occasion who would have under four hours between leaving it and their next shift.)
 - [ ] `pop.unemployed_residents`  (Men without regular work living in the district. To be replaced by census figures.)
 - [ ] `share.household_live_in`  (Lives in at work with board. Share of wages sent home or put by.)
 - [ ] `share.household_renter`  (Rents in the district. Share of wages left after own rent and food.)
 - [ ] `share.keep_commuter`  (Lives outside the district. Share of wages left after fares; covers rent, family and meals at home.)
+- [ ] `sim.start`  (A modelling choice. Friday 31 December 1926 was a payday; the cash people start with stands for that week's wages, so no wages are paid again that evening.)
 - [ ] `start.cash_unwaged`  (People without work start with up to this much.)
 - [ ] `start.cash_weeks_max`  (and this many weeks of what is left of their wage after housekeeping.)
 - [ ] `start.cash_weeks_min`  (The run opens on a Saturday, the morning after payday. People hold between this many)
+- [ ] `start.evening_fatigue`  (How tired they are then. A modelling choice.)
+- [ ] `start.evening_hunger`  (How hungry people are at six in the evening when the run begins (0 just eaten, 100 starving). A modelling choice.)
 - [ ] `travel.away_minutes`  (Stand-in for the journey between the edge of the district and a home outside it.)
+- [ ] `type.beyond`  (A way out of the map that people take for an occasion and come back by.)
 - [ ] `type.cafe`
 - [ ] `type.coffee_stall`
 - [ ] `type.gateway`  (A way out of the district: where commuters go home to.)
 - [ ] `type.rooms`
+- [ ] `visitor.age_max`  (Oldest visitor. A guess.)
+- [ ] `visitor.age_min`  (Youngest visitor. A guess.)
+- [ ] `visitor.share_men`  (The share of visitors for an occasion who are men. A guess.)
 
 ## The 1927 pub list after the audit of 1 December 2026
 
@@ -386,7 +398,7 @@ Gus's decision of 1 December 2026: a pub located within the current map goes in,
 ## The 1927 street directory
 
 - [ ] Second reading at high zoom of the 101 streets read so far (Bateman street, Bear street, Bedford street, Bedfordbury, Berwick street, Bow street, Brewer street, Broad street, Buckingham street, Bull inn court, Burleigh street, Carey street, Catherine street, Chancery lane, Chandos street, Charing Cross road, Covent garden, Coventry street, Cranbourn street, Craven passage, D'Arblay street, Dean street, Denman place, Denman street, Denmark place, Denmark street, Drury lane, Duke street, Duncannon street, Endell street, Essex street, Floral street, Frith street, Garrick street, Gate street, George court, Gerrard street, Great Queen street, Great Russell street, Great St Andrew street, Great Windmill street, Greek street, Gresse street, Haymarket, High Holborn, High street, Houghton street, Ingestre place, James street, King William street, King street, Leicester street, Lisle street, Little Earl street, Little Essex street, Little Newport street, Little St Andrew street, Long acre, Macclesfield street, Maiden lane, Mercer street, Milford lane, Museum street, Neal street, New Oxford street, New street, Newman street, Newton street, Northumberland avenue, Northumberland street, Old Compton street, Oxford street, Panton street, Parker street, Percy street, Portugal street, Rathbone place, Rose street, Rupert street, Russell street, Savoy court, Savoy hill, Savoy street, Shaftesbury avenue, Soho street, Southampton buildings, St Martin's court, St Martin's lane, St Martin's place, St Martin's street, Strand, Tottenham court road, Tower street, Trafalgar square, Twining street, Upper St Martin's lane, Villiers street, Wardour street, Wellington street, Whetstone park, Whitcomb street). They were read once at low zoom, and a zoomed check of one line found two slips in it.
-- [ ] Streets with premises in the pack still to read: 56.
+- [ ] Streets with premises in the pack still to read: 57.
 - [ ] The publicans are now the licensees the transcribed pub list names, where it names a person. Their names are as transcribed, slips included (one reads 'Mary Eklizh'); check each against the printed page.
 - [ ] A person named at more than one house is taken to be one person if first name and surname match (William H. and William Henry Hislop). That is an assumption.
 - [x] 1113 shops, trades and eating places read at high zoom are now premises on the map (`python tools/directory_premises.py`); 647 are kept by the person the page names.
@@ -408,6 +420,9 @@ Gus's decision of 1 December 2026: a pub located within the current map goes in,
 - [ ] Goad's plan of 1888-89 has been read at 30 of the 71 addresses with someone upstairs (docs/floors.md). 30 had room above the ground floor for everyone the rule puts there. 5 had no shop, eating house or pub at street level in 1888-89 (13 Macclesfield street; 153 Wardour street; 189 Wardour street; 19 Gerrard street; 23 Gerrard street): either the house was given a shop front later or the rule is wrong there. The other 41 are not read. Goad is 38 years before 1927: a pass says the rule is possible, not that it is right. The 1923-57 set (The London Archives, LCC/VA/GOAD) is not online.
 - [ ] A failed check against Goad now acts (Gus, 3 December). Too few floors: the likeliest shop front comes back to street level (0 so far). No shop at street level in 1888-89: the business stays upstairs but is marked doubtful (6 businesses at 5 addresses). That a shop front could be put into a house after 1889 is general knowledge, not checked; so is which business should come down.
 - [ ] Storeys and floor levels are a rule of thumb (tools/buildings.py, docs/buildings.md; Gus's steer of 4 December). Nearly every house is given four storeys, the middle of the 66 read on Goad's plan. Untested on the main streets (Strand, Oxford street, High Holborn, New Oxford street): read about twenty houses there. The order in which upstairs trades take the floors, photographers at the top, and the label for the other upper floors ('rooms let as lodgings, or workrooms') are my judgement. The Survey of London chapters behind the figures were read through a summary.
+- [ ] New Year's Eve, 31 December 1926 (docs/new_year_1927.md; built 4 December on Gus's 'run them'). Every number is a guess, because no report gives one: 150 guests at each of four hotels, 400 visitors in each of Trafalgar Square and Piccadilly Circus, 300 passing through to St Paul's, 15 in 100 of the district's own people to the squares, 5 in 100 to St Paul's, half of resident churchgoers to a watch-night service, and every clock time. To check in the London papers of 1 and 3 January 1927: whether Piccadilly Circus and Trafalgar Square filled that night (reported for 1929 and 1936, not for 1926); which hotels had late leave (the Hotel Victoria is my addition; the Piccadilly Hotel is left out); whether any ordinary pub had extra time; whether each of the six churches held a watch-night service; the weather.
+- [ ] The 1,700 visitors for New Year's Eve are invented people with no money, no home in the pack and no life beyond the one outing. That the hotels' waiters and late kitchen and hall staff stayed until 2.15 is an inference, and their extra hours are unpaid here.
+- [ ] The run begins at six in the evening of 31 December 1926 (sim.start), with everyone moderately hungry and tired (45 on a scale of 100): modelling choices. Friday 31 December was a payday; the cash people start with stands for it. Two reports found on 4 December are known only at second hand and want reading in full: the Evening Post (New Zealand) of 2 January 1937 on Papers Past, and the article behind the Trove summary of 31 December 1926.
 - [ ] Old Compton street was renumbered between 1889 and 1927 (the Swiss hotel is no. 21 on Goad's sheet, no. 53 in 1927). Its two Goad readings are matched to 1927 numbers by counting houses from a corner: an inference.
 - [ ] Before a second district: the pack's folder (packs/wc2_1927) is written into eleven of the twelve tools, six helpers, the engine's default and the tests, and must become a setting. See docs/BUILD_LOG.md.
 - [ ] Five hotels are printed the way the page prints licensed houses but are not in the transcribed pub list, so none is counted as a pub: Swiss hotel (53 Old Compton street), Crown hotel (51 New Oxford street), Horse Shoe hotel (264 to 267 Tottenham Court road), Bedford Head hotel (235 & 236 Tottenham Court road), Stone's hotel (32 to 34 Panton street). Whether each held a licence in 1927 wants a source; Gus confirmed on 3 December that they stay hotels until one is found.

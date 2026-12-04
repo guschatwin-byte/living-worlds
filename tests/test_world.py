@@ -168,8 +168,8 @@ def test_a_week_runs_clean(week):
     kinds = dict(store.db.execute("SELECT kind, COUNT(*) FROM event GROUP BY kind").fetchall())
     assert kinds.get("stuck", 0) == 0
     assert kinds.get("late_for_work", 0) == 0
-    assert kinds["meal"] > 2.0 * len(eng.agents) * 7                   # people eat
-    assert kinds["sleep"] > 0.9 * len(eng.agents) * 7                  # and sleep
+    assert kinds["meal"] > 2.0 * len(eng.residents) * 7                # people eat
+    assert kinds["sleep"] > 0.9 * len(eng.residents) * 7               # and sleep
     assert kinds["pub_visit"] > 100
 
 
@@ -534,3 +534,134 @@ def test_the_storeys_rule_is_tested_against_the_houses_read():
     read = rule.storeys("King street", "6")
     assert read[0] == 4 and read[2] == "approximate"                   # the Essex Serpent's house, as Goad drew it
     assert rule.storeys("King street", "6", without_reading=True)[2] == "unverified"
+
+
+# ------------------------------------------------- the night of 31 December
+@pytest.fixture(scope="module")
+def new_year():
+    """The world run from its start, six in the evening of 31 December 1926, to the end of 2 January,
+    with a note of where everybody was at the start, at eight, at midnight, at one and at three."""
+    store, world, eng = build()
+    eng.start()
+    seen = {"start": {a.id: (a.loc, a.act.get("kind"), a.act.get("what", "")) for a in eng.agents.values()}}
+    for label, t in (("20:00", tmin(1926, 12, 31, 20)), ("midnight", 0), ("01:00", 60), ("03:00", 180)):
+        eng.run_until(t)
+        seen[label] = {a.id: (a.loc, a.act.get("kind"), a.act.get("what", "")) for a in eng.agents.values()}
+    eng.run_until(2 * DAY)
+    eng.flush()
+    return store, world, eng, seen
+
+
+def test_the_run_begins_on_the_evening_of_31_december(new_year):
+    """Gus, 4 December 2026 ('run them'): begin the evening before, so that midnight arrives with people
+    where they would have been and not all in bed."""
+    store, world, eng, seen = new_year
+    assert eng.t0 == tmin(1926, 12, 31, 18) == -360
+    kinds = [kind for _, kind, _ in seen["start"].values()]
+    assert kinds.count("sleep") == 0 and kinds.count("work") > 1000        # six o'clock: at work or at home, awake
+    # the hours before 1 January are kept apart; the daily figures still begin with 1 January
+    assert eng.lead_in["day"] == -1 and [d["day"] for d in eng.daily] == [0, 1]
+    # Friday 31 December was a payday: the cash people start with stands for it, so nobody is paid twice
+    assert store.db.execute("SELECT COUNT(*) FROM ledger WHERE t < 0 AND reason = ?", ("week's wages",)).fetchone()[0] == 0
+    assert store.db.execute("SELECT MIN(t) FROM ledger").fetchone()[0] == eng.t0
+    # people eat that evening (a mistake found on 4 December: a rule that assumed the clock never read below nought)
+    assert eng.lead_in["events"]["meal"] > 1500
+    assert not eng.violations
+
+
+def test_people_are_out_at_midnight_on_new_years_eve(new_year):
+    """Gus, 3 December 2026: 'there is no one outside at midnight or the following few hours, even though
+    its new years day, that is not realistic at all.' Before this, 4,272 of 4,325 were asleep at half past twelve."""
+    store, world, eng, seen = new_year
+    from collections import Counter
+    out = [(i, loc, what) for i, (loc, kind, what) in seen["midnight"].items() if kind == "attend"]
+    by_what = Counter(what for _, _, what in out)
+    assert by_what["seeing the New Year in"] > 800           # Trafalgar Square and Piccadilly Circus
+    assert by_what["gone on to St Paul's"] > 300
+    assert by_what["New Year's Eve party"] == 600             # four hotels
+    assert by_what["watch-night service"] > 20               # nobody leaves a watch-night service before midnight
+    assert sum(1 for i, _, _ in out if eng.agents[i].visit is None) > 400     # the district's own people too
+    assert {world.premises[loc].type for _, loc, _ in out} == {"square", "hotel", "church", "beyond"}
+    # nothing has begun at eight (the hotel parties begin at half past), and by three everyone has gone home
+    assert not any(kind == "attend" for _, kind, _ in seen["20:00"].values())
+    assert not any(kind in ("attend", "walk") and eng.agents[i].visit for i, (_, kind, _) in seen["03:00"].items())
+    assert not any(kind == "attend" for _, kind, _ in seen["03:00"].values())
+    # and nobody was late for work after it
+    assert eng.lead_in["late_for_work"] == 0 and all(d["late_for_work"] == 0 for d in eng.daily)
+
+
+def test_visitors_are_invented_marked_and_kept_out_of_the_figures(new_year):
+    store, world, eng, seen = new_year
+    visitors = [a for a in eng.agents.values() if a.visit]
+    expected = sum(p["visitors"] * len(p["places"]) for parts in world.occasions.values() for p in parts)
+    assert len(visitors) == expected == 1700
+    for a in visitors[::97]:
+        attrs, grade, source = store.db.execute("SELECT attrs, grade, source_id FROM node WHERE id=?", (a.id,)).fetchone()
+        assert (grade, source) == ("synthetic", "popsynth") and json.loads(attrs)["visitor_for"] == a.visit["what"]
+    assert all(not a.named_in and not a.employer for a in visitors)
+    # they are not counted among the district's people, carry no money and buy nothing
+    assert len(eng.residents) == len(eng.agents) - len(visitors)
+    assert all(d["people"] == len(eng.residents) for d in [eng.lead_in] + eng.daily)
+    assert store.db.execute("SELECT COUNT(*) FROM ledger WHERE payer LIKE 'v%' OR payee LIKE 'v%'").fetchone()[0] == 0
+    # nobody here knows them, and once home they stay home
+    assert not any(a.id in eng.knows or any(a.id in k for k in eng.knows.values()) for a in visitors[::97])
+    assert all(a.loc == a.home and a.act.get("kind") == "idle" for a in visitors)
+    # adding them did not change who lives and works here: the residents are numbered first
+    assert all(a.idx < len(eng.residents) for a in eng.residents)
+
+
+def test_every_new_year_figure_is_marked_as_a_guess(built):
+    """No report gives a number of people for any place inside the map (docs/new_year_1927.md)."""
+    store, world, eng = built
+    rows = store.db.execute("SELECT key, grade, source_id, note FROM const WHERE key LIKE 'occasion.%'").fetchall()
+    assert len(rows) == 4
+    for key, grade, source, note in rows:
+        assert (grade, source) == ("unverified", "new-year-reports"), key
+        assert "guess" in note or "inference" in note, key
+    for key in ("sim.start", "outing.decide_hours_before", "outing.rest_before_work_hours", "visitor.share_men"):
+        assert store.db.execute("SELECT grade FROM const WHERE key=?", (key,)).fetchone()[0] == "synthetic"
+    squares = [world.premises[p] for p in world.of_type("square")]
+    assert {p.name for p in squares} == {"Trafalgar Square", "Piccadilly Circus"} and all(p.grade == "unverified" for p in squares)
+    assert [world.premises[p].grade for p in world.of_type("beyond")] == ["synthetic"]
+    # the way to St Paul's is not one of the ways home: nobody is given it to live at
+    assert not any(a.home in world.of_type("beyond", "square") for a in eng.agents.values())
+
+
+def test_a_church_opens_late_only_for_the_watch_night_service(built):
+    store, world, eng = built
+    church = world.of_type("church")[0]
+    assert not world.is_open(church, tmin(1926, 12, 31, 22, 30))
+    assert world.is_open(church, tmin(1926, 12, 31, 23, 30))
+    assert world.closes_at(church, tmin(1926, 12, 31, 23, 30)) == tmin(1927, 1, 1, 0, 30)
+    assert not world.is_open(church, tmin(1927, 1, 1, 23, 30))             # an ordinary night
+
+
+def test_hotel_staff_stay_on_until_the_party_is_over(new_year):
+    store, world, eng, seen = new_year
+    by_name = {p.name: p.id for p in world.premises.values()}
+    savoy, waldorf = by_name["Savoy Hotel"], by_name["Waldorf Hotel"]
+    kept = [a for a in eng.residents if a.employer == savoy and a.shift in ("restaurant", "cater_late")]
+    assert len(kept) > 10 and all(seen["01:00"][a.id][:2] == (savoy, "work") for a in kept)
+    assert not any(seen["03:00"][a.id][1] == "work" for a in kept)          # let go at a quarter past two
+    # a hotel with no party reported keeps its usual hours
+    assert not any(seen["01:00"][a.id][1] == "work" for a in eng.residents if a.employer == waldorf)
+
+
+def test_a_mind_is_told_what_is_going_on_where_it_stands_and_nothing_to_come():
+    """Standing rule 4. Someone standing in Trafalgar Square can see a crowd seeing the New Year in.
+    They cannot see, at eight in the evening, that there will be one."""
+    from lw.brainslot import build_request
+    store, world, eng = build()
+    eng.start()
+    square = next(p.id for p in world.premises.values() if p.name == "Trafalgar Square")
+    walker = next(a for a in eng.residents if a.job == "clerk" and world.premises[a.home].type != "gateway")
+    walker.mind, walker.loc = "external", square
+    early = build_request(eng, walker, tmin(1926, 12, 31, 20))
+    assert "going_on" not in early["here"] and "New Year" not in json.dumps(early)
+    late = build_request(eng, walker, tmin(1926, 12, 31, 23, 40))
+    assert late["here"]["going_on"] == "seeing the New Year in"
+    after = build_request(eng, walker, tmin(1927, 1, 1, 1))
+    assert "going_on" not in after["here"]
+    for req in (early, late, after):            # never the pack's figures: chances, numbers of visitors, hours to come
+        text = json.dumps(req)
+        assert "visitors" not in text and "resident_chance" not in text and "occasion" not in text
