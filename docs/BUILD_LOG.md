@@ -421,3 +421,16 @@ eat drew on savings eight times running (the same count caught it); an apostroph
 stub caught it). Lesson for the playbook: after adding any choice that can be made again at once, look at the
 "could not decide" count before anything else.
 
+**4 December, 21:10 to 21:30.** Stage three of the character engine: households (`lw/household.py`). New source
+`census-1921`: Tables 23, 39, 70 and 71 of the 1921 census, found by search and read through a page reader on A
+Vision of Britain (the site the workspace itself cannot reach). Marriage by age and sex, and children by the
+parent's age, are from it; ten figures about money are guesses. "Mrs" and "Miss" are kept where the directory
+prints them. **What it lets go wrong:** housekeeping short of the family's need; pocket money kept while it is.
+**What it lets go right:** families kept in full; pocket money given up to make the housekeeping up; someone at
+home to get a person up; an evening at home. Four tests (77). **Checked:** the dice against the census rows (men
+of 35 to 44: 84 in 100 married against the census's 83; 2.06 children against 2.05); two census figures that
+appear in more than one table agree as read; each cell of the rule 10 table against a thirty-day run; tests and
+soak. **Not checked:** the census tables by eye; whether England and Wales in 1921 is a fair stand-in for people
+who work in WC2 in 1927; any figure about money. Lesson for the playbook: a table the workspace cannot fetch may
+still be readable through search and a page reader; say so in the source's note, and grade it for that.
+

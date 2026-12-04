@@ -445,7 +445,11 @@ td.amt { text-align: right; white-space: nowrap; padding-left: 8px; }
     if (!p.le) return "";
     var bits = [];
     for (var k = 0; k < LEANING.length; k++) bits.push(LEANING[k] + " " + LEVEL[+p.le.charAt(k)]);
-    return '<h2 style="margin-top:12px">Character</h2><p>' + esc(bits.join("; ")) +
+    var house = p.hh ? '<h2 style="margin-top:12px">Household</h2><p>' + esc(cap(p.hh)) + '.</p><p class="note">' +
+      (p.hp ? "The directory prints \u201c" + esc(p.hp) + "\u201d before the name; the rest is invented."
+            : "Invented: drawn by dice from the proportions of the 1921 census, not a fact about this person.") +
+      " The others in the household are counted, not simulated.</p>" : "";
+    return house + '<h2 style="margin-top:12px">Character</h2><p>' + esc(bits.join("; ")) +
       '.</p><p class="note">Invented: drawn by dice, not a fact about this person. It decides how they weigh an evening out against staying in, and how well they get up.</p>';
   }
   function pick(kind, i) { sel = { kind: kind, i: i }; card(); draw(); }

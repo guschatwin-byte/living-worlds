@@ -751,7 +751,7 @@ def test_a_person_remembers_their_own_bad_morning_and_a_mind_is_told_only_its_ow
 def test_the_figures_for_the_body_are_all_marked_as_choices_and_real_people_are_not_spared(new_year):
     store, world, eng, seen = new_year
     rows = store.db.execute("SELECT key, grade, source_id FROM const WHERE key LIKE 'body.%' OR key LIKE 'record.%'").fetchall()
-    assert len(rows) == 14 and all((g, s) == ("synthetic", "character-engine") for _, g, s in rows)
+    assert len(rows) == 15 and all((g, s) == ("synthetic", "character-engine") for _, g, s in rows)
     # Gus, 4 December: the real people the directory names get an invented character like anyone else
     real = {a.id for a in eng.residents if a.named_in}
     hit = {r[0] for r in store.db.execute("SELECT DISTINCT actor FROM event WHERE kind='overslept'").fetchall()}
@@ -899,3 +899,82 @@ def test_a_run_of_good_weeks_can_earn_a_rise_and_a_late_week_cannot():
     assert good.wage > was[0] and (good.wage - was[0]) % 4 == 0 and good.good_weeks == 0
     assert late.wage == was[1] and late.good_weeks == 0
     assert any(m["kind"] == "rise" for m in good.memory) and not any(m["kind"] == "rise" for m in late.memory)
+
+
+# ------------------------------------------------- the character engine, stage three: households
+def test_households_follow_the_census_and_are_marked_as_invented(fortnight):
+    from lw.household import in_words
+    store, world, eng = fortnight
+    res = eng.residents
+    assert all(a.household for a in res) and not any(a.household for a in eng.agents.values() if a.visit)
+    def share(lo, hi):
+        grp = [a for a in res if a.sex == "m" and lo <= a.age <= hi]
+        return sum(a.household["status"] == "married" for a in grp) / len(grp)
+    assert abs(share(30, 34) - 0.756) < 0.06 and abs(share(35, 44) - 0.827) < 0.05          # Table 39, as the pack holds it
+    fathers = [a.household["children"] for a in res if a.sex == "m" and 35 <= a.age <= 44 and a.household["status"] == "married"]
+    assert abs(sum(fathers) / len(fathers) - 2.05) < 0.3                                    # Table 71
+    # what the directory prints before a real person's name is kept; the rest is invented and says so
+    for a in res:
+        if a.household["printed"] == "Miss":
+            assert a.household["status"] == "single"
+        if a.household["printed"] == "Mrs":
+            assert a.household["status"] in ("married", "widowed")
+    mrs = next(a for a in res if a.household["printed"] == "Mrs")
+    plain = next(a for a in res if a.named_in and not a.household["printed"])
+    card = lambda a: json.loads(store.db.execute("SELECT attrs FROM node WHERE id=?", (a.id,)).fetchone()[0])
+    assert card(mrs)["household"] == in_words(mrs) and "directory prints 'Mrs'" in card(mrs)["household_is"]
+    assert card(plain)["household_is"].startswith("invented")
+    grades = dict((k, (g, s)) for k, g, s in store.db.execute("SELECT key, grade, source_id FROM const WHERE key LIKE 'household.%'"))
+    assert grades["household.married_men"] == grades["household.children_mean"] == ("approximate", "census-1921")
+    assert grades["household.married_working_women"] == ("unverified", "census-1921")
+    assert all(v == ("synthetic", "character-engine") for k, v in grades.items()
+               if k not in ("household.married_men", "household.children_mean", "household.married_working_women"))
+    assert "census-1921" in store._sources
+
+
+def test_family_first_and_families_that_go_short(fortnight):
+    """Standing rule 10: at home, character works both ways. The home-loving give up pocket money so that the
+    family has what it needs; those who are not keep theirs, and the family goes short."""
+    from lw.household import hand_over, keeps_others
+    store, world, eng = fortnight
+    made = [(eng.agents[i], json.loads(d)) for i, d in store.db.execute("SELECT actor, data FROM event WHERE kind='made_up'")]
+    short = [(eng.agents[i], json.loads(d)) for i, d in store.db.execute("SELECT actor, data FROM event WHERE kind='family_short'")]
+    assert made and short
+    assert all(a.leanings["home"] >= 0.5 and keeps_others(a) and d["gave_up"] > 0 for a, d in made)
+    def short_weeks_per_head(level):
+        grp = [a for a in eng.residents if keeps_others(a) and a.leanings["home"] == level]
+        return sum(1 for a, _ in short if a.leanings["home"] == level) / len(grp)
+    assert short_weeks_per_head(0.0) > 2 * short_weeks_per_head(1.0)
+    payday = tmin(1927, 1, 7, 18)                        # what left the purse is what the household rule says
+    for a in [a for a in eng.residents if keeps_others(a) and a.wage and not any(m["kind"] in ("rise", "docked") for m in a.memory)][:60]:
+        paid = store.db.execute("SELECT amount FROM ledger WHERE payer=? AND payee='pool:household' AND t=?", (a.id, payday)).fetchone()
+        assert paid and paid[0] == hand_over(a, eng)["handed"]
+    # most families are kept in full, most weeks: on most days nothing much happens
+    kept = sum(d["events"].get("families_kept_in_full", 0) for d in eng.daily)
+    assert kept > 5 * sum(d["events"].get("families_short", 0) for d in eng.daily)
+    assert sum(eng.bal.values()) == 0
+
+
+def test_someone_at_home_gets_a_person_up_and_is_something_to_go_home_to(fortnight):
+    from lw.measures import pub_nights
+    store, world, eng = fortnight
+    over = dict(store.db.execute("SELECT actor, COUNT(*) FROM event WHERE kind='overslept' GROUP BY actor").fetchall())
+    def per_head(group):
+        return sum(over.get(a.id, 0) for a in group) / len(group)
+    res = eng.residents
+    assert per_head([a for a in res if not a.household["someone_at_home"]]) > 1.3 * per_head([a for a in res if a.household["someone_at_home"]])
+    nights = pub_nights(store, 2, 15)
+    def evenings(group):
+        return sum(nights[a.id] for a in group) / len(group)
+    men = [a for a in res if a.sex == "m" and a.local_pub]
+    family_men = [a for a in men if a.household["kind"] == "family"]
+    assert evenings([a for a in family_men if a.leanings["home"] == 1.0]) < evenings([a for a in family_men if a.leanings["home"] == 0.0])
+    assert evenings(family_men) < evenings([a for a in men if a.household["kind"] == "lodger"])
+
+
+def test_a_mind_is_told_its_own_household(fortnight):
+    from lw.brainslot import build_request
+    from lw.household import in_words
+    store, world, eng = fortnight
+    a = next(x for x in eng.residents if x.household["kind"] == "family" and x.sex == "m")
+    assert build_request(eng, a, eng.t)["you"]["household"] == in_words(a) and "at home" in in_words(a)

@@ -14,6 +14,7 @@ import random
 from collections import defaultdict
 
 from .character import draw_leanings
+from .household import draw_households
 from .agents import Agent
 from .store import Store
 from .world import World
@@ -187,6 +188,8 @@ def populate(store: Store, world: World, seed: int = 1927) -> tuple[list[Agent],
     # ---- character: lasting leanings, drawn with dice of their own (lw/character.py)
     if "leaning.shares" in world.c:
         draw_leanings(agents, world, seed)
+    if "household.married_men" in world.c:           # households, again with dice of their own (lw/household.py)
+        draw_households(agents, world, seed)
 
     # ---- write them into the world database
     for a in agents:

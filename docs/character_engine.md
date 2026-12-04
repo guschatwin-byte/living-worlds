@@ -30,7 +30,7 @@ write every person outright, that is a different build; neither is started.
 |---|---|
 | 1. Bodies that fail | **Built and saved 4 December** (below). |
 | 2. Traits and competing wants | **Built and saved 4 December** (below), with both sides of standing rule 10. |
-| 3. Households | After that. |
+| 3. Households | **Built and saved 4 December** (below). The others in a household are counted, not simulated. |
 | 4. Plans and promises | After that. |
 
 ### Stage one as built
@@ -83,7 +83,7 @@ and what it lets go right:
 
 On most days nothing much happens to most people: 870 mornings go wrong in thirty days among 4,325 people.
 
-**What the run shows** (seed 1927, thirty days). About 550 people are in a pub on an average evening (about 950 on
+**What the run showed when stage two was saved** (seed 1927, thirty days; households have since changed the figures). About 550 people are in a pub on an average evening (about 950 on
 a Friday, 370 on a Monday); it was about 630 before character, and the weights were set to land near that, which
 was itself a guess. Men who are neither sociable nor fond of drink spend 0.4 evenings a week in a pub; men who are
 both, 1.8. Women, 0.45 against men's 1.2. The least steady men are late 12 times per 100 in the month, the
@@ -102,6 +102,44 @@ someone who knows the borrower and could spare it, and paid back).
 **Not built, and queued:** nobody is sacked, however often late; nobody turns up early or works harder than
 another (getting on is only the absence of lateness); the unemployed cannot save, having no payday; a loan is
 always paid back when money comes (whether a person keeps their word belongs to stage four).
+
+### Stage three as built: households
+
+- **Everyone has a household**, drawn by seeded dice of its own. Whether a person is single, married or widowed
+  follows their age and sex by the 1921 census of England and Wales (Table 39); the number of children at home
+  follows the parent's age (Table 71). For working women the census gives all women, so the shares are weighted by
+  my guess at how many of each kind worked. The single live in at work, with their parents, or in lodgings.
+  1,883 men are married; 386 women are married and 126 widowed; 1,697 people have children at home.
+- **Where the directory prints "Mrs" or "Miss"** before a real person's name it is kept: 22 are single, and 92 are
+  married or widowed, the dice choosing which, since the directory does not say. Everything else about a real
+  person's household is invented, like their character, and the page says so.
+- **The others are counted, not simulated.** A wife at home, the children and the parents do not walk the streets,
+  shop or speak. What the household changes is the person.
+- **Payday.** The old stand-in (a flat share of every wage leaving the purse) is gone. Someone with others to keep
+  hands over a share of what is spare, more if home-loving, and it is set against what the household needs (10s
+  for a wife, 4s 6d a child, and for those beyond the district 12s rent and 5s for their own food: guesses). The
+  single pay board to their mother or their lodgings, or send something home.
+- **Getting up.** Someone with a wife, a mother or the household of the house to get them up sleeps through less.
+- **Evenings.** A family is something to go home to, more for the home-loving; someone alone in lodgings has less
+  to stay in for.
+
+**Standing rule 10: what households let go wrong and what they let go right.**
+
+| | Can go wrong | Can go right |
+|---|---|---|
+| At home | The housekeeping falls short of what the family needs: 228 households of 2,338 every payday, the low-paid with children. Those who are not home-loving keep their pocket money while it does (452 short weeks among 481 such family men in four paydays). | 2,110 households are kept in full every payday. **Family first:** 174 people a week give up pocket money to make the housekeeping up to what the family needs. All of them are middling or high in home-lovingness; the least home-loving never do. |
+| At work | Someone on their own sleeps through 21 times per 100 in the month. | Someone with a wife, a mother or the house to get them up, 11 times. Lateness in the district fell from 289 to 223 in the month. |
+| Among friends | Single men in lodgings spend 1.6 evenings a week in a pub and have the money for it. | Family men spend 1.0; the most home-loving of them 0.5, at home. |
+
+**How rule 10 was checked:** each cell counted from the thirty-day run, and tests of both sides (who makes the
+housekeeping up and who lets it fall short; who sleeps through; who spends evenings in the pub).
+
+**What is not built, and queued:** wives, children and parents as people (so shops still have no customers and
+nobody is at home when the wage-earner is out); anything happening to a family (a birth, an illness, a death); a
+real budget (the need is four guessed figures; the Households and welfare loop was to check a family's budget
+against a real one of 1926); marriages between people who are both in the simulation; kin who live apart. The
+single keep far more of their wage than they did under the stand-in and have little to spend it on, so their
+purses grow: that is a gap in what there is to buy, not a finding.
 
 ## 1. What a person is today (measured 4 December, seed 1927)
 

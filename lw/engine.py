@@ -16,6 +16,7 @@ import json
 import random
 from collections import defaultdict
 
+from .household import hand_over, keeps_others
 from .character import WANTS, WANT_LEANING, lean, steady_now
 from .record import NOTABLE
 from . import money
@@ -167,6 +168,8 @@ class Engine:
         """The stand-in for a household that is not modelled yet: a share of
         what is left of the week's wage after the person's own keep."""
         w = self.world
+        if a.household:                              # a household of their own (lw/household.py), no longer a stand-in
+            return hand_over(a, self)["handed"]
         if a.home == a.employer:
             return int(a.wage * w.number("share.household_live_in"))
         if w.premises[a.home].type == "gateway":
@@ -176,8 +179,20 @@ class Engine:
         return int(max(0, spare) * w.number("share.household_renter"))
 
     def _housekeeping(self, a: Agent, t: int) -> None:
-        amount = min(self.housekeeping_due(a), max(0, self.bal[a.id]))
-        self.transfer(t, a.id, "pool:household", amount, "housekeeping")
+        if not a.household:
+            amount = min(self.housekeeping_due(a), max(0, self.bal[a.id]))
+            self.transfer(t, a.id, "pool:household", amount, "housekeeping")
+            return
+        due = hand_over(a, self)
+        amount = min(due["handed"], max(0, self.bal[a.id]))
+        self.transfer(t, a.id, "pool:household", amount, due["what"])
+        if keeps_others(a):                          # was it enough? Both answers are logged, and remembered
+            short = max(0, due["need"] - amount)
+            if due["made_up"] and amount == due["handed"]:
+                self.note(t, "made_up", a, {"gave_up": due["made_up"], "short": short})
+            if short:
+                self.note(t, "family_short", a, {"short_by": short, "kept": max(0, self.bal[a.id])})
+            self._day_counts["families_kept_in_full" if not short else "families_short"] += 1
 
     def transfer(self, t: int, payer: str, payee: str, amount: int, reason: str) -> None:
         if amount <= 0:
@@ -526,6 +541,8 @@ class Engine:
                       + w.number("body.oversleep.per_point_tired") * tired)
             if a.leanings:                               # the steady have their ways of getting up; the easy-going less so
                 chance *= 1.0 + w.number("body.oversleep.steady_scale", 0.0) * (0.5 - steady_now(a, t))
+            if a.household.get("someone_at_home"):       # and a wife, a mother or the household of the house gets a person up
+                chance *= w.number("body.oversleep.someone_at_home", 1.0)
             chance = min(w.number("body.oversleep.most_chance"), chance)
             if r.random() >= chance:
                 return False

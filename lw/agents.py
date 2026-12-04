@@ -9,6 +9,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 
 from .character import in_words as character_words
+from .household import in_words as household_words
 
 
 @dataclass
@@ -43,6 +44,7 @@ class Agent:
     leanings: dict = field(default_factory=dict)  # lasting character, 0 low to 1 high: steady, sociable, drink, thrift, devout, home
     wants: dict = field(default_factory=dict)     # what they are wanting now, 0 to 100: company, amusement, drink
     asked: dict | None = None     # a friend has asked them along: by whom, where, and until when it stands
+    household: dict = field(default_factory=dict)  # who they live with and who depends on them (lw/household.py)
     docked: int = 0               # pay lost this week for lateness, farthings; taken off on payday
     late_this_week: bool = False  # late or absent since the last payday
     good_weeks: int = 0           # weeks running without being late or absent: what a rise is earned by
@@ -66,6 +68,10 @@ class Agent:
                 "mind": self.mind,
                 **({"leanings": character_words(self), "leanings_are": "invented: drawn by dice, not a fact about this person"}
                    if self.leanings else {}),
+                **({"household": household_words(self),
+                    "household_is": ("invented, except that the directory prints '" + self.household["printed"] + "'")
+                    if self.household.get("printed") else "invented: drawn by dice from census proportions, not a fact about this person"}
+                   if self.household else {}),
                 **({"visitor_for": self.visit["what"], "invented": "this person and everything they do"} if self.visit else {}),
                 **({"named_in": self.named_in,
                     "invented": "age, wage, home and everything this person does"} if self.named_in else {})}

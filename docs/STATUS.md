@@ -42,20 +42,24 @@ world first, minds later.
   Fleet Street, and the churches hold watch-night services. At midnight 2,602 people are at one of these: all 1,700
   visitors and 902 of the district's own people. **What happened is from reports of other years and one line about
   this night; every number of people is my guess**, because no report gives one. `docs/new_year_1927.md`, section 3.
-- **The character engine, stages one and two of four.** Gus's decision of 4 December (20:16) to give people
+- **The character engine, stages one to three of four.** Gus's decision of 4 December (20:16) to give people
   agency in stages, and his standing rule 10 of the same evening: realism covers both sides.
   *Stage one, bodies that fail:* drink tells on a person and wears off; someone short of sleep or with drink still
   on them may sleep through, by seeded dice; every late arrival carries its cause; a person remembers what happened
   to them. *Stage two, traits and competing wants:* everyone has seven lasting leanings (steady, sociable, fond of
   drink, careful with money, devout, home-loving, neighbourly), drawn by dice and marked invented, and three wants
   that build and ease. An evening out is weighed against staying in; friends ask friends along; one more is weighed
-  at the bottom of each glass. **Going wrong:** 289 late arrivals in thirty days, each with its cause and each
-  docked; on 1 January 100 people sleep through and 49 are late, 25 of them with drink still telling and 9 too ill
-  to get up. **Going right:** 40 people earn a rise on 28 January after four weeks without lateness; the careful
-  put money by every payday; a person short of a meal was lent the price of one by someone they know 95 times, and
-  repaid it 90 times. Men who are sociable and fond of drink spend 1.8 evenings a week in a pub, men who are
-  neither 0.4. **Every figure behind this is a guess** (57 stand-ins): no source was found for how often people
-  were late, saved, lent or got on in 1927. `docs/character_engine.md`, section 0.
+  at the bottom of each glass. *Stage three, households:* everyone is single, married or widowed, with children
+  at home or none, by the proportions of the 1921 census; the others in the household are counted, not simulated.
+  **Going wrong:** 223 late arrivals in thirty days, each with its cause and each docked; on 1 January 74 people
+  sleep through and 38 are late; 228 households go short every payday, and the least home-loving keep their
+  pocket money while they do. **Going right:** 42 people earn a rise on 28 January after four weeks without
+  lateness; the careful put money by every payday; a person short of a meal was lent the price of one by someone
+  they know 117 times, and repaid it 112 times; 2,110 households are kept in full every payday, and 174 people a
+  week give up pocket money to make the housekeeping up; someone with a wife or mother to get them up sleeps
+  through half as often as someone alone. **Every figure about behaviour and money is a guess** (67 stand-ins);
+  only who is married and how many children they have rests on a source, and that at one remove.
+  `docs/character_engine.md`, section 0.
 - **A build log and playbook:** `docs/BUILD_LOG.md`, begun on 3 December at Gus's request so that the next
   district is quicker: what to do in order, each mistake made on WC2 and the rule it left, and a dated log.
   Keeping it up is now standing rule 9.
@@ -66,8 +70,8 @@ world first, minds later.
 
 ## The bars it cleared
 
-Thirty simulated days and the evening before them, 4,325 people and 1,700 visitors, 1,193,338 events,
-306,676 payments, about a minute to run.
+Thirty simulated days and the evening before them, 4,325 people and 1,700 visitors, 1,192,097 events,
+305,055 payments, about a minute to run.
 
 | Bar | Result |
 |---|---|
@@ -75,15 +79,15 @@ Thirty simulated days and the evening before them, 4,325 people and 1,700 visito
 | Nobody spends money they do not have | Held |
 | Everyone in exactly one place, doing one thing | Held |
 | Nobody a customer in a place that is shut | Held |
-| Every late arrival and missed shift has a cause in the log | Held: 289 late arrivals in 30 days, none without a cause; no shift missed altogether. **This replaces "nobody is late", retired on 4 December by Gus's decision.** |
-| Lateness holds steady over the month | Held: 63 in days 2 to 8, 51 in the last seven days |
-| A person's weeks are more like their own than a stranger's | Held: evenings in a pub differ by 0.43 from one week to the next for the same person, 0.65 against someone else of the same job and sex |
-| People differ for reasons that are theirs | Held: men who are sociable and fond of drink spend 1.74 evenings a week in a pub, men who are neither 0.42 |
+| Every late arrival and missed shift has a cause in the log | Held: 223 late arrivals in 30 days, none without a cause; no shift missed altogether. **This replaces "nobody is late", retired on 4 December by Gus's decision.** |
+| Lateness holds steady over the month | Held: 50 in days 2 to 8, 35 in the last seven days |
+| A person's weeks are more like their own than a stranger's | Held: evenings in a pub differ by 0.42 from one week to the next for the same person, 0.70 against someone else of the same job and sex |
+| People differ for reasons that are theirs | Held: men who are sociable and fond of drink spend 1.73 evenings a week in a pub, men who are neither 0.33 |
 | Society holds over the month | Held: pub visits, meals gone without, people too ill to get up and people without the price of a meal are each much the same in the last week as in the first |
 | Same seed gives the same history | Yes |
 | A different seed gives a different history | Yes |
 | Rule violations in 30 days | 0 |
-| Automated tests | 73 of 73 pass |
+| Automated tests | 77 of 77 pass |
 | Pub list audit: two independent readings of the transcription agree on every WC2 pub taken from it | Yes, all 113 (re-run 3 December). The 106 pubs of other districts are outside this audit: 104 read once from the transcription, 2 from the printed page. 78 of the 106 have been found on the printed street pages; the other 28 came in on 3 December with the wider map, on streets not yet read. |
 | Pubs on the streets read so far: sign and number agree with the printed page | 189 of the 192 found so far (one is printed under its owner's name, not its sign; two have no number in the pack or on the page). The other 28 pubs in the pack came in on 3 December with the wider map and are on streets not yet read. |
 | Door positions: a sample of 30, each within 25 metres of its true door, or inside its outline for a building over 50 metres across | **Not met: 25 of 30** in a second blind check on 3 December, with a fresh sample of 30 drawn from all 1,384 places, most of them now shops (`docs/position_check.md`). The first, on 1 December, had 23 of 30. Of the 23 doors in the new sample that were placed from the printed page, 18 were within 25 metres. One of the five misses (the Bath House, 96 Dean street, 412 metres) I believe to be the reference's mistake, not the pack's: Google Places puts it at the wrong end of Dean street, against both the printed page and today's map. The other four are at rebuilt places: Centre Point, the north end of Charing Cross road, and modern blocks on Long acre and High Holborn. |
@@ -111,6 +115,7 @@ every day, which exposed four separate mistakes in how routines handled time. Un
 | Placeholder premises (dining rooms, rooms to let, coffee stalls) | 10 | Invented so people can eat and sleep. Three invented dining rooms (Drury Lane, Seven Dials, Covent Garden) were retired on 1 December because real eating places now stand on those streets. A fourth (St Giles) was retired on the night of 2 December for the same reason, once High street, St Giles, was read. Four dining rooms, two coffee stalls and four rooms-to-let remain. |
 | Ways out of the district | 7 | A modelling device for people who live elsewhere |
 | Open places, and a way off the map for the night | 3 | Added 4 December for New Year's Eve. Trafalgar Square and Piccadilly Circus as places where people gather: from general knowledge, not yet checked, and placed from memory on their streets. "Fleet Street, the way to St Paul's" is a modelling device at the map's east edge: St Paul's is outside the map, so people bound for it leave by it and come back by it. |
+| Households | 4,325, one for each person | **Counted, not simulated.** 1,883 married men, 386 married and 126 widowed women, 114 widowers; 1,697 people with children at home; of the single, 632 live with their parents, 967 are in lodgings and 345 live in at work. Who is married and how many children they have follow the 1921 census of England and Wales (graded approximate: six years early, the whole country, and read through a page reader); for working women the shares rest partly on my guess of how many married women worked. "Mrs" and "Miss" are kept where the directory prints them (114 people). Everything about money in a household is a guess. Wives, children and parents are not people in the simulation. |
 | People | 4,325 | **778 are real**, by Gus's decision of 1 December to use the people the sources name: 159 publicans (the licensees the pub list names, 14 of them corrected or added from the printed page), 466 shopkeepers and 153 keepers of eating places (the occupiers the printed street pages name). Only the name, trade and address are from the source; age, wage, home and behaviour are invented and marked so. A place held by a firm, or by someone already keeping another place, has an invented keeper. Everyone else is invented. |
 | Visitors | 1,700 | **Invented, and their number is a guess.** People who neither live nor work here and come in for New Year's Eve only: 150 guests at each of four hotels (600), 400 in each of the two squares (800), and 300 passing through to St Paul's. No report found gives a number of people for any place inside the map. They carry no money, buy nothing, know nobody, and are left out of every daily figure. Marked as invented visitors on the page. |
 | Street network | 2,825 points, 84 km, 502 named streets | Surveyed centre-lines from OpenStreetMap. A modern survey: not yet reconciled with a 1927 map. Until 3 December it was 2,031 points, 60 km and 385 named streets; the strip out to Regent Street added the rest, and nothing inside the old map moved. |
@@ -120,16 +125,16 @@ every day, which exposed four separate mistakes in how routines handled time. Un
 | Streets read from the printed directory | 101; about 90 in WC2 (the Soho, Bloomsbury and Holborn streets the map also covers are not yet counted) | The first nine at low zoom (Strand, Charing Cross road to no. 77 on its west side, Chandos, Whitcomb, St Martin's and Savoy streets, Savoy court and hill, Whetstone park). Read on the night of 1 December with names and numbers zoomed where each entry says so: Long acre, Drury lane, Bedford street, Bedfordbury, Bow street, St Martin's lane, place and court, Trafalgar square, Tower street, Cranbourn street, Craven passage, Villiers street, Great Queen street, Great and Little St Andrew streets, Little Earl street, Little Newport street, Little Essex street, Broad street, Upper St Martin's lane, the rest of Charing Cross road, James street, Bear street, Maiden lane, Catherine street, Wellington street, Lisle street, Leicester street, Russell street, Rupert street, Old Compton street; and at low zoom: Coventry street, Covent garden, Shaftesbury avenue. Read on 2 December, zoomed: in Soho, Dean street, Frith street, Greek street, Great Windmill street, Gerrard street, Wardour street, Macclesfield street, Bateman street, Denman street and Denman place, D'Arblay street, Berwick street and Brewer street (the last three only as far as the old west edge reached; the rest of each is now inside the map and is owed); in WC2, Denmark street and Denmark place, Floral street, Garrick street, Gate street and Endell street; and that night Essex street, Houghton street, King street, King William street, New street, Mercer street, Milford lane, Rose street, Neal street, Newton street, Northumberland street and Northumberland avenue, Portugal street, Buckingham street, Duke street (Adelphi), Bull inn court, Duncannon street, Burleigh street, George court, Southampton buildings, Carey street, Chancery lane (the stretches round its two public houses only), Twining street, Parker street, High street (St Giles), High Holborn, New Oxford street, Museum street, Great Russell street, the parts of Oxford street and Tottenham Court road that lie inside the map, Rathbone place, Percy street, Gresse street, the stretch of Newman street round its public house, Soho street, Ingestre place, Panton street and Haymarket. 1,830 entries recorded, 1,272 with a named occupier: the fruit and potato salesmen of James street, the florists of Wellington street, the butchers, bakers and dining-room keepers of Seven Dials, the Italian and French café and restaurant keepers of Soho, the costumiers of Wardour street, the drapers and silk merchants of Berwick street. 637 of these occupiers now keep their shops and eating places in the simulation. |
 | Assumptions behind the positions | 74 | 10 street renamings, 3 renumberings, 24 matches to a place's present name, and 37 corner streets the 1927 page names that are matched to a street on today's map (Church street as Romilly Street, Little Pulteney street as Brewer Street, Edward street and Broad street, Golden square, as Broadwick Street, Upper Rupert street as Winnett Street). Mostly from general knowledge, some from inference, and all in the verification queue. **One was wrong and is corrected:** Wilson street was matched to Shelton Street on 1 December; reading Endell street showed it must be today's Dryden Street (today's Marlborough Head stands at that corner, and the houses the page prints either side fit), and Castle street is Shelton Street. No door in the pack moved because of it (nothing placed from the page stands at 21 to 35 Drury lane yet), but the corner is now in the right place for whatever is read there next. The commit message of that change says doors on Drury lane moved; that was wrong, and this line is the correction. The corner names were in use before but were missing from the queue until 2 December. More inferences are written into the street records themselves: the sides of six streets where the page prints none (Macclesfield, Floral, Gate, Essex, Houghton and King William streets), and one restaurant printed at both 30 Wardour street and 26 Gerrard street, taken to be one corner house. |
 | Prices and wages checked against a source | 8 | Pint of mild and bitter, the 4-lb loaf, four wage rates, the Corner House's hours |
-| Prices, wages, hours and templates not yet checked | 159 | In the verification queue. Three of them are figures of the buildings rule added on 4 December. Two more of its figures are graded approximate, from the Survey of London. Five came in with New Year's Eve the same night: its four parts (hotel parties, street crowds, St Paul's, watch-night services), each holding its numbers of people, chances and clock times, and the template for an open place. |
-| Stand-ins | 57 | Twenty-two are the figures of character, added late on 4 December with stage two (how common each leaning is, how fast each want builds, what pulls a person to the pub and what holds them back, what lateness costs, what earns a rise, how much the careful put by, when a neighbour lends): all chosen, none from a source. Thirteen more are the figures of the body, added on the evening of 4 December with stage one of the character engine (how fast drink wears off, the chances of sleeping through, how long for, when someone is too ill to get up, how much a person remembers): all chosen, none from a source. For things not yet modelled, such as households. Nine were added on 4 December and are modelling choices: when the run begins, how hungry and how tired people are at that hour, the template for a way off the map, two figures for how a person decides on an outing, and three for who the visitors are. |
+| Prices, wages, hours and templates not yet checked | 160 | In the verification queue. Three of them are figures of the buildings rule added on 4 December. Two more of its figures are graded approximate, from the Survey of London. Five came in with New Year's Eve the same night: its four parts (hotel parties, street crowds, St Paul's, watch-night services), each holding its numbers of people, chances and clock times, and the template for an open place. |
+| Stand-ins | 67 | Ten are the figures of households, added on the night of 4 December with stage three (what a household needs, what is handed over and by whom, what the single pay for board): all guesses. Twenty-two are the figures of character, added late on 4 December with stage two (how common each leaning is, how fast each want builds, what pulls a person to the pub and what holds them back, what lateness costs, what earns a rise, how much the careful put by, when a neighbour lends): all chosen, none from a source. Thirteen more are the figures of the body, added on the evening of 4 December with stage one of the character engine (how fast drink wears off, the chances of sleeping through, how long for, when someone is too ill to get up, how much a person remembers): all chosen, none from a source. For things not yet modelled, such as households. Nine were added on 4 December and are modelling choices: when the run begins, how hungry and how tired people are at that hour, the template for a way off the map, two figures for how a person decides on an outing, and three for who the visitors are. |
 
-The full work list is `docs/verification_queue.md` (560 lines).
+The full work list is `docs/verification_queue.md` (571 lines).
 
 ## What the run shows, and what it does not
 
 Averages over the 30 days: people sleep 8.1 hours a night, those in work put in
-54 hours a week, and eat 2.24 meals a day. About 550 people are in a pub on an average evening
-(it was about 630 before people had characters). About 48 times a day someone goes without a meal they wanted,
+54 hours a week, and eat 2.24 meals a day. About 530 people are in a pub on an average evening
+(it was about 630 before people had characters). About 46 times a day someone goes without a meal they wanted,
 mostly the 60 men with no regular work who depend on casual mornings at the market.
 
 **None of this has been checked against a period statistic.** The figures show
@@ -137,8 +142,10 @@ the machine is coherent. They do not yet show it is 1927.
 
 ## What is simplified or missing
 
-- **No households.** No wives at home, children or dependants. A share of each
-  wage leaves the purse on payday as a stand-in.
+- **Households are counted, not simulated** (since 4 December). Everyone has one, and it changes what they hand
+  over, how they get up and what they go home to. But wives at home, children and parents are not people: they do
+  not shop, walk or speak, so the shops still have no customers. Nothing happens to a family, and its budget is
+  four guessed figures.
 - **No welfare or credit.** No dole, poor relief, pawnshop, casual ward or tick
   at the shop. Your research doc has checked facts on several of these, ready to build.
 - **People still do very little.** On an ordinary day a person can only sleep, work, eat, drink, go to church or a
@@ -334,6 +341,12 @@ All of the above is a reading of the terms, not legal advice.
   wrong and what can go right is in `docs/character_engine.md`. Stage two was saved at 21:10. Choices of mine in
   it, for Gus to overrule: a seventh leaning, neighbourly, was added so that helping has something to come from;
   savings are a tin at home, not a bank; and getting on at work is so far only the absence of lateness.
+
+- **Households built** (saved 21:30), Gus's third stage, brought forward by his answer of 20:16. Choices of mine,
+  for Gus to overrule: the others in a household are counted, not made into people, because several thousand wives
+  and children with days of their own is a build of its own; marriage and children follow the 1921 census of
+  England and Wales, read through a page reader, for want of anything nearer; and the single now keep much more
+  of their wage than under the old stand-in, which shows up as purses that grow because there is little to buy.
 
 **Why the map looked empty, and what has changed** (Gus asked on 1 December). Only pubs and landmarks
 were on it: 277 places. On 1 December 204 shops and eating places read from the directory went on, and

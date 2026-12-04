@@ -4,70 +4,70 @@
   "people": 4325,
   "visitors_for_an_occasion": 1700,
   "premises": 1448,
-  "events": 1193338,
-  "payments": 306676,
-  "seconds": 67.6,
+  "events": 1192097,
+  "payments": 305055,
+  "seconds": 67.5,
   "rule_violations": 0,
   "first_violations": [],
   "times_someone_could_not_decide": 0,
   "books_balance": true,
   "same_seed_same_history": true,
   "different_seed_different_history": true,
-  "log_fingerprint": "c0c35f0337d7ee67",
+  "log_fingerprint": "619709f0ec253db7",
   "averages_over_the_run": {
     "sleep_hours_per_person_per_day": 8.13,
     "work_hours_per_worker_per_week": 54.4,
     "meals_per_person_per_day": 2.24,
-    "pub_visits_per_day": 743.7,
-    "times_someone_went_without_a_meal_per_day": 47.5,
-    "late_arrivals_at_work": 289,
-    "late_arrivals_on_1_january": 49,
-    "times_someone_slept_through": 870,
+    "pub_visits_per_day": 729.7,
+    "times_someone_went_without_a_meal_per_day": 45.9,
+    "late_arrivals_at_work": 223,
+    "late_arrivals_on_1_january": 38,
+    "times_someone_slept_through": 599,
     "shifts_missed_altogether": 0,
     "late_or_absent_with_no_cause_in_the_log": 0,
-    "late_or_absent_days_2_to_8": 63,
-    "late_or_absent_last_7_days": 51,
+    "late_or_absent_days_2_to_8": 50,
+    "late_or_absent_last_7_days": 35,
     "lateness_holds_steady": true
   },
   "character": {
-    "own_week_to_week_gap": 0.432,
-    "stranger_week_to_week_gap": 0.651,
+    "own_week_to_week_gap": 0.419,
+    "stranger_week_to_week_gap": 0.702,
     "sameness": true,
-    "pub_evenings_a_week_men_sociable_and_fond_of_drink": 1.74,
-    "pub_evenings_a_week_men_neither": 0.42,
+    "pub_evenings_a_week_men_sociable_and_fond_of_drink": 1.73,
+    "pub_evenings_a_week_men_neither": 0.33,
     "difference": true
   },
   "society": {
     "holds": true,
     "pub_visits_first_and_last_week": [
-      5166,
-      5419
+      5041,
+      5372
     ],
     "meals_gone_without": [
       394,
-      308
+      293
     ],
     "too_ill_to_get_up": [
-      8,
-      5
+      12,
+      8
     ],
     "without_the_price_of_a_meal_person_days": [
-      414,
-      400
+      388,
+      448
     ]
   },
   "the_evening_before_1_january": {
     "day": -1,
     "events": {
-      "arrive": 7509,
+      "arrive": 7372,
       "attend": 2598,
-      "depart": 7762,
-      "meal": 2589,
-      "pub_visit": 1207,
-      "sleep": 2770,
+      "depart": 7625,
+      "meal": 2587,
+      "pub_visit": 1042,
+      "sleep": 2759,
       "went_without": 1
     },
-    "median_cash": 425,
+    "median_cash": 669,
     "broke": 6,
     "people": 4325,
     "very_hungry": 0,
@@ -75,34 +75,34 @@
     "late_for_work": 0,
     "slept_through": 0,
     "stayed_away": 0,
-    "sleep_hours_per_person": 4.91,
+    "sleep_hours_per_person": 4.9,
     "work_hours_per_worker": 2.07
   },
   "last_day": {
     "day": 29,
     "events": {
-      "arrive": 1905,
-      "attend": 213,
-      "depart": 1707,
+      "arrive": 1896,
+      "attend": 230,
+      "depart": 1696,
       "helped": 1,
       "laid_up": 2,
-      "meal": 11388,
-      "overslept": 26,
-      "pub_visit": 566,
+      "meal": 11394,
+      "overslept": 20,
+      "pub_visit": 526,
       "settle": 1,
-      "sleep": 4422,
+      "sleep": 4434,
       "was_helped": 1,
-      "went_without": 17
+      "went_without": 13
     },
-    "median_cash": 707,
-    "broke": 6,
+    "median_cash": 1356,
+    "broke": 8,
     "people": 4325,
-    "very_hungry": 4,
-    "in_arrears": 46,
+    "very_hungry": 3,
+    "in_arrears": 47,
     "late_for_work": 0,
-    "slept_through": 26,
+    "slept_through": 20,
     "stayed_away": 0,
-    "sleep_hours_per_person": 8.14,
+    "sleep_hours_per_person": 8.16,
     "work_hours_per_worker": 1.18
   }
 }

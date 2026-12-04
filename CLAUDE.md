@@ -74,9 +74,10 @@ plainly what is verified, what is your inference, and what you are unsure of.
   (`Engine.residents`).
 - The character engine is built in stages; `docs/character_engine.md` section 0 says what Gus decided and what is
   built. People are meant to be late now: the soak fails if a late arrival has no cause in the log, not if anyone is
-  late. Its figures are in the pack under `body.`, `record.`, `leaning.`, `want.`, `choice.`, `work.`, `save.` and `help.`, all
+  late. Its figures are in the pack under `body.`, `record.`, `leaning.`, `want.`, `choice.`, `work.`, `save.`, `help.` and `household.`, all
   graded as guesses; what a person remembers is in `lw/record.py`, their character and how they choose in
-  `lw/character.py`, and the measures behind the bars in `lw/measures.py`.
+  `lw/character.py`, their household in `lw/household.py` (the others in it are counted, not simulated), and the
+  measures behind the bars in `lw/measures.py`.
 - A door placed from memory must say so: do not grade a hand estimate as survey.
 - The 1927 directory PDF has text-copying locked by its publisher. Do not unlock it or extract
   its text layer. Read pages as images (`pdftoppm`), re-read numbers and names at 300 dpi before

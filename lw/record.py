@@ -15,6 +15,7 @@ from .clock import fmt
 
 # The kinds of logged event a person would remember.
 NOTABLE = {"overslept", "laid_up", "late_for_work", "stayed_away", "docked", "went_without", "rent_arrears",
+           "made_up", "family_short",
            "rise", "put_by", "drew_savings", "helped", "was_helped", "repaid",
            "casual_work_none", "casual_work_found", "attend"}
 
@@ -59,6 +60,11 @@ def in_words(item: dict) -> str:
         return f"was lent {money.fmt(d.get('amount', 0))} for a meal by {d.get('by')}"
     if kind == "repaid":
         return f"paid back {money.fmt(d.get('amount', 0))} to {d.get('to')}"
+    if kind == "made_up":
+        return (f"gave up {money.fmt(d.get('gave_up', 0))} of pocket money so that the family had what it needs"
+                + (f" (still {money.fmt(d['short'])} short)" if d.get("short") else ""))
+    if kind == "family_short":
+        return f"the housekeeping was {money.fmt(d.get('short_by', 0))} short of what the family needs ({money.fmt(d.get('kept', 0))} kept in the purse)"
     if kind == "went_without":
         return "went without a meal"
     if kind == "rent_arrears":

@@ -228,6 +228,13 @@ made_lines = [
     "of London Life and Labour, volume 9 (1935), for how people spent their evenings and how often; any source for "
     "saving, lending between neighbours, wage rises and the treatment of lateness. Not built: the sack; turning up "
     "early or working harder; saving by those without a payday.",
+    "- [ ] Households (docs/character_engine.md, section 0; built 4 December). Marriage and children follow the 1921 "
+    "census of England and Wales, Tables 39 and 71, read through a page reader on A Vision of Britain: to be read by "
+    "eye, and replaced by figures for London or for these trades if any can be had. The share of working women who "
+    "were married rests on my guess of how many married women worked (9 in 100). Ten figures about money are "
+    "guesses: a household's need (10s a wife, 4s 6d a child, 12s rent and 5s food beyond the district), the share "
+    "handed over and how home-lovingness moves it, board at six-tenths of what is spare. Wanted: a real family "
+    "budget of 1926. Not built: wives, children and parents as people; births, illness and death; kin.",
     "- [ ] New Year's Eve, 31 December 1926 (docs/new_year_1927.md; built 4 December on Gus's 'run them'). Every number "
     "is a guess, because no report gives one: 150 guests at each of four hotels, 400 visitors in each of Trafalgar Square "
     "and Piccadilly Circus, 300 passing through to St Paul's, 15 in 100 of the district's own people to the squares, 5 in "

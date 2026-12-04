@@ -165,3 +165,16 @@
     found: no source was found for how often people overslept, were late or stayed away in 1927. Each is
     a stand-in until one is.
 
+- id: census-1921
+  title: "Census of England and Wales, 1921: General Report with Appendices, Tables 23, 39, 70 and 71"
+  kind: official statistics, read at second hand
+  url: https://test.visionofbritain.org.uk/census/table/EW1921GEN_M39
+  note: >-
+    Read on 4 December 2026 on A Vision of Britain through Time, through a page reader, not by eye: Table 39
+    (age, sex and marital condition), Table 71 (families by age of parent, with the average number of
+    children) and Table 23 (size of private families: London 3.79 persons, England and Wales 4.14). Two
+    figures agree across tables as read (7,475 thousand married men; 1.27 children on average), which is
+    some check on the reading. The figures are for England and Wales in June 1921, not for the people who
+    work in WC2 in January 1927: graded approximate for that reason. The 1921 household schedules themselves
+    (Findmypast) are on hold by Gus's decision of 2 December.
+

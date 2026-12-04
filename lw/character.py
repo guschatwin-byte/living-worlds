@@ -92,6 +92,11 @@ def pub_pull(a, eng, t: int, wd: int, must_be_up: int, asked: dict | None) -> tu
             + c["early_start"] * (0.5 + steady_now(a, t)) * soon(t, must_be_up)
             + c["devout"] * L["devout"] + (c["women"] if a.sex == "f" else 0.0))
     stay_in = h["base"] + h["home"] * L["home"] + h["tired"] * a.fatigue
+    kind = a.household.get("kind")
+    if kind in ("family", "couple"):                 # someone to go home to: more so for the home-loving
+        stay_in += h.get("family", 0.0) * lean(a, "home")
+    elif kind == "lodger":                           # and nothing much to stay in for, alone in lodgings
+        stay_in -= h.get("lodgings", 0.0)
     why = [k for k, v in sorted(terms.items(), key=lambda kv: (-kv[1], kv[0]))[:2] if v > 0]
     return sum(terms.values()) - drag - stay_in, why
 
