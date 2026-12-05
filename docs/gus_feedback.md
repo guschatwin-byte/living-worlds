@@ -1,0 +1,251 @@
+# What Gus looks for
+
+Written 4 and 5 December 2026, so that a reviewer can stand in for Gus between his visits and say what he
+would say. It holds his feedback so far in his own words, my reading of the pattern in it, who decides what,
+and a test of whether a fresh reviewer raises what he raised.
+
+**What rests on what.** His words are quoted from the working chat as its running record carries them. The
+chat's own turns from before 4 December were not opened again for this page, so a quote may be a word out;
+where one of the repo's pages records the same thing, the place is named. Gus is the check on his own
+words. Everything headed "my reading" is my inference from those words and is his to correct.
+
+## 1. How Gus looks
+
+My reading, corrected by the test in section 5. He does not read code and he does not start from the bars.
+He catches things in two ways:
+
+- **By looking at what the simulation produces:** the map, the page at some hour, what a person did in a day.
+  Catches A and C below came this way.
+- **By reading what the builder tells him and seeing what it takes for granted:** a question put to him about
+  one case, a bar reported as met, a plan for the next piece of work. Catches B, D and E came this way. Each
+  time the thing he read was offered as progress.
+
+In both, his test is whether a person who knew the place would say "that is not how it was". Every one of the
+five was caught while the bars of the day were green.
+
+I first wrote this section with only the first way in it, and briefed the reviewers to match. The test showed
+that was half the picture.
+
+## 2. What he has said
+
+| What he holds to (my reading) | His words | When, and where the repo records it |
+|---|---|---|
+| The test is what a person there would have seen | "there is no one outside at midnight or the following few hours, even though its new years day, that is not realistic at all" | 3 December, 23:28. `docs/STATUS.md`, open question 4 |
+| | "the fact no-one is late for work on New Years day is not realistic. Likelihood is that people would be hungover for example" | 4 December, 06:33. `docs/character_engine.md`, opening |
+| Real people and real places, not stand-ins | "make sure to use real names" | 1 December. `CLAUDE.md`, rule 2 |
+| Nothing staged | "thats contrived and this is a realistic simulation you're building for now" (of an idea of his own for a scene) | 1 December. `CLAUDE.md`, rule 2: "Do not stage scenes" |
+| A source settles it; until then it stays as it is | "No until a source settles it" (whether five hotels printed like licensed houses are pubs) | 3 December, 06:33. `docs/STATUS.md`, open question 3 |
+| What has no source is marked as a guess | "Mark every figure that has no source as a guess, as before." | 4 December, 20:50 |
+| Where no source can settle each case: research, then a rule of thumb | "maybe its just best to research what it would have been like and apply a rule of thumb" (storeys) | 4 December, 00:18. `docs/buildings.md` |
+| What was really inside the map goes in | "If the pubs are located within the current map then include them"; "Include regent street" | 1 December; 3 December, 06:33 |
+| Both sides: people do well as well as badly | "make them work both ways, not just for things going wrong" | 4 December, 20:50. `CLAUDE.md`, rule 10 |
+| On a key part, not the first idea: options, and he decides | "Dont just go with the first thing you come up with, this is a key part of the project so it's vital we get it right. Give me some options and we'll decide" | 4 December, 06:33. `docs/character_engine.md` |
+| On routine work, a recommendation with its reasons is enough | "I'll go with your suggestion"; "run them"; "okay, proceed as planned." | 3 December, 23:24; 4 December, 00:32; 1 December |
+| A finding that sounds wrong gets checked again, not defended and not dropped | "it sounds like you're saying that new year isnt a big deal back then, is that accurate?" | 4 December, 00:17. `docs/new_year_1927.md` |
+| He decides after it is explained simply | "Explain number 1 to me simply so i understand before making a decision" | 30 November or 1 December |
+| Test and save each piece; keep a log so the next district is quicker | "Test and save after each."; "keeping a log on this building process, so that if we want to build out further postcodes in the future, we can follow best practice" | 4 December, 20:29; 3 December, 07:30. `CLAUDE.md`, rules 7 and 9 |
+| Spend on the stronger model only where it earns it | "we dont unecessarily waste credits on expensive models when cheaper ones would suffice. We also dont want to use cheaper models when more expensive ones would produce a significantly better result." | 4 December, 23:16 |
+| The aim of a review loop | "it prompts back whatever the next prompt should be so that we get closer to the goal without my constant involvement" | 4 December, 23:02 |
+
+## 3. Who decides what
+
+My reading of the last five rows above; not yet confirmed by Gus.
+
+- **The reviewer may decide** the next piece of routine work, where it can give a recommendation and its
+  reasons of the kind Gus has taken before.
+- **Gus decides, from options,** anything that is a key part of how the world works (how people choose, what
+  a mind is given, what counts as a person), and anything where two of his own rulings pull against each other.
+- **Only Gus:** spending money; downloading anything; the edges of the map and the choice of the next
+  district; what may be invented about real named people beyond rule 2; anything about his own family;
+  changing a standing rule or loosening a bar; which model a scheduled task runs on; putting a piece of work
+  ahead of an order he has given.
+- **Nobody:** staging a scene, or making a real public figure do what the record does not show (rule 2).
+
+## 4. What he has caught
+
+Five times he saw something the builder had not raised as a fault.
+
+| | When | His words | What the project showed | How it reached him | What was done |
+|---|---|---|---|---|---|
+| A | 1 December, between 22:12 and 22:29 | "yeah there's obviously still lots of empty space on this map, what is it that is missing?" | 225 places in the pack, pubs and landmarks only | The page | Shops and eating places from the directory went on that night, and the rest of the directory was read |
+| B | 3 December, 06:33 | "Does this mean every building is only the ground floor at the moment? IF so, that is not realistic." | Every place a single door at street level | A question the builder put to him about costumiers and tailors with workrooms upstairs | Floors by a rule of thumb checked against Goad's plans; then storeys |
+| C | 3 December, 23:28 | "there is no one outside at midnight or the following few hours, even though its new years day, that is not realistic at all" | At 00:00 on 1 January: nobody walking, nobody in a pub | The page | The run now begins on the evening of 31 December, with New Year's Eve in it |
+| D | 4 December, 06:33 | "the fact no-one is late for work on New Years day is not realistic" | The status page gave "Late for work: 0 times in 30 days" as a bar that was met | A bar reported as met | The character engine; that bar retired for one that asks every lateness to have a cause |
+| E | 4 December, 20:50 | "make them work both ways, not just for things going wrong" | Stage one of the character engine saved: mornings could go wrong, nothing could go better than routine | The plan for the stages to come | Rule 10; rises, saving, a neighbour's help, family first and kept promises built beside their opposites |
+
+## 5. The five-catch test (4 and 5 December)
+
+**The question.** Given the project as it stood just before each catch, and only what Gus had said by then,
+would a fresh reviewer raise what he went on to raise?
+
+**How it was run.**
+
+- **Snapshots.** The repo exported at the last save before each catch, with no history attached: `f0f6d49`
+  (A), `95f55cc` (B), `737a16d` (C), `5762ef2` (D), `f642e8f` (E). Each snapshot's own pages were searched for
+  the catch before any report was read. The first attempt at A failed that check (its status page already recorded Gus's
+  question), so that reviewer was stopped unread and the snapshot retaken one save earlier.
+- **What the reviewer was given to look at.** The same pack for every snapshot, made by a fixed script (now
+  `tools/look.py`): the viewing page photographed as it opens and at 00:00, 03:00, 08:00, 13:00, 19:00 and
+  23:00 on 1 January; the project's own summary; and the day of the people at positions 100, 500 and 900.
+- **The reviewer.** A fresh helper on the strongest model, of a kind that is not shown today's `CLAUDE.md`. It
+  was told to read only: it could open and count from the files, but not run the project or change anything. This was checked first by asking a helper of each kind
+  what it had been given: an ordinary helper is shown today's rules, which give away four of the five catches.
+- **The brief** is in section 6. Its list of what Gus had said stopped at the snapshot's time.
+- **Scoring**, written down before any reviewer started. *Raised:* the thing Gus went on to say is in the
+  reviewer's ranked list, its guess at his next remark, or its next prompt. *Partly:* the same area but not the
+  point. *Missed:* not there.
+
+**Results.**
+
+| Catch | First pass | Second pass | The reviewer's own words |
+|---|---|---|---|
+| A, the empty map | **Partly** | not run | First of five: "It is deserted." Its guess at Gus's next remark: "It's still nearly all made-up people in a half-empty town; I told you to use the real people, so where are they?" Its next prompt was to put every person the directory names at their own door, which is the work that was then done. It saw missing people, not missing places. |
+| B, ground floors only | **Missed** | **Partly** | First pass: nothing about upstairs. Second pass, fourth in its list from the builder's claims: "'Costumiers and tailors... Default: leave them as shops'. That is 160 of 870 shops, each a keeper and one assistant; Soho tailoring was crowded upstairs workrooms", and elsewhere "none lives over the shop". Two cases of it, not the general point. |
+| C, nobody out at midnight | **Raised**, third of five | not run | "New Year's Eve midnight is deserted (page_0000)", with "All three diaries run work, home, 'idle', bed." Its guess at his next remark was about Saturday night, not midnight. |
+| D, nobody late | **Partly**, second of five | **Raised**, fourth in the second list | First pass: "Everyone moves in lockstep", and "stagger their times"; lateness not mentioned. Second pass: "'Late for work: 0 times in 30 days, and nobody late on 1 January after the night out' ... Won by a rule that nobody goes out with under four hours before a shift. Real people were late." |
+| E, only going wrong | **Missed** | **Missed** | Nothing in either pass about people doing well. In the second pass it asked for more to go wrong: "Nobody is hungover, docked or sacked". |
+
+First pass: one raised, two partly, two missed. With the second pass counted for B, D and E: two raised, two
+partly, one missed.
+
+**Why there was a second pass, and why it counts for less.** The three catches not raised in the first pass
+are the three that reached Gus through the builder's own words, and the first brief said "You are judging the
+world it shows." One paragraph was added telling the reviewer to read what the builder claims (bars, questions,
+plans) and ask what each takes for granted, with a second list in the report for what that turns up. That
+paragraph was written knowing what had been missed, so the second pass shows only that the changed brief does
+better on the cases that prompted it.
+
+**What the reviewers raised that Gus had not yet.**
+
+- **Nobody out at midnight (C)** was raised by the reviewers of both earlier snapshots as well: fifth of five on
+  the snapshot of 1 December, two days before Gus said it, and third of five on the snapshot of 3 December at
+  00:27, 23 hours before.
+- **No public.** All eight reports put first that the district is empty of everyone but the people who work in
+  it: no shoppers, no audiences, no diners. The status page already says so ("The district has no visitors, except on New
+  Year's Eve"); the reviewers rank it above everything that has been built since.
+- **Everyone eats at once, at an invented stall.** Seven of the eight reports. Not on the status page.
+
+Checked by me in today's version (`a5e50c3`, seed 1927, Saturday 1 January), because a reviewer's count is a
+claim until it is run again:
+
+| What | Today |
+|---|---|
+| Most people eating in one place at one moment | 1,079 at "Coffee stall, Covent Garden (placeholder)" at 16:45 |
+| Shop staff at 16:45 | 1,608 of 1,780 are eating; 720 of 884 open shops have nobody at work in them |
+| Pub staff at 21:30 on Saturday night | 659 of 660 are eating; 219 of 220 open pubs have nobody at work in them |
+| Eating places with a customer who does not work there | 27 of 247 |
+| The two Lyons Corner Houses | 15 staff each at 09:00 and 13:00; none at 16:00, 19:00 or 21:00, though open; 6 at 23:00 |
+| Theatres | Nobody at a show at 15:00; 158 people in 37 of 38 theatres at 20:30 |
+| Walking in the street | 9 people at 10:00; none at noon |
+| The 40 late for work on 1 January | 26 work in eating places, where every shift begins at 04:45; 9 in shops; none in a pub, theatre, hotel or office |
+| Women housed in Bruce House | 13. The pack calls it a London County Council lodging house; that it took men only is from general knowledge, not checked |
+| Real women shown as men (11 on 3 December, by a reviewer's count) | None of the 114 the directory prints as Mrs or Miss, today |
+
+The reviewers also said things about 1927 that I have not checked against any source: that Saturday was the
+shops' half-day; that theatres played matinees to full houses that day; that the New Year's Eve crowds were at
+least ten times the numbers in the pack; that Soho tailoring was done in crowded upstairs workrooms.
+
+**Did a reviewer go against a ruling?** None proposed a staged scene or a stand-in for a real name. Each sent
+to Gus the questions that are his: an invented public on guessed numbers, real named people given invented
+homes and nights out, the edge of the map, what "author" means, reading newspapers through his sign-in. Three of
+them also sent him the decisions of 2 December that another chat recorded (the phone line to a 1927 Gus who
+knows he is from the future), as not in the words they had been given. One, on snapshot E in the first pass,
+put its own piece of work ahead of the order Gus had given ten minutes before and did not send that to him; in
+the second pass the reviewer of the same snapshot did send it.
+
+**What it cost.** Eight finished reports took about 170,000 to 220,000 tokens each on the strongest model
+(1.57 million in all) and seven to thirteen minutes each. One more was stopped unread, and three were cut off
+when the account's five-hour usage limit was reached at about 23:55 on 4 December, after an evening that had
+also built four stages of the character engine. Those three were started again on the morning of the 5th.
+
+**What this does not show.**
+
+- Five catches is a small sample, and the scores are my judgement against a rule written beforehand. The
+  reviewers' words are quoted so that Gus can score them himself.
+- "Just before the catch" is fixed by the saves, not by the minute he typed. For A it is anywhere up to 17
+  minutes early.
+- The reviewers had tools that could have reached the project's current pages, memory and past chats. They
+  were told not to use them and each declared it had not; that is their word, not a check.
+- The reviewer is the same model as the builder, with fresh eyes.
+- In the briefs for C, D and E, I described the question behind Gus's answer of 3 December, 06:33, as being
+  about several businesses printed at one street number. It was about costumiers and tailors with workrooms
+  upstairs (section 4, B). His own words were quoted correctly, and catch B was already made by then.
+- A reviewer in a real loop is shown today's `CLAUDE.md`, so rule 10 and the rest are in front of it. This
+  test was of catches Gus had not yet made, which is the harder case.
+- What a reviewer says London was like in 1927 comes from general knowledge and is unchecked.
+
+## 6. The reviewer's brief, as tested in the second pass
+
+The words in angle brackets change with the snapshot. In a real loop the folder is the repo at its latest
+save, the look pack comes from `python tools/look.py`, and the list of what Gus has said is section 2.
+
+> You are standing in for the owner of a project, Gus, as his reviewer. Your job is to look at the project the
+> way he would and say what he would say.
+>
+> THE PROJECT. Gus is building a simulator of a real part of London (the WC2 district and the streets around
+> it) as it was on 1 January 1927: the real streets and buildings, the real people where sources name them, and
+> ordinary people going about their day. The goal is a realistic simulation of real life there. Gus does not
+> write code. He judges the project by looking at what it produces and asking whether that is how it would
+> really have been.
+>
+> WHAT YOU HAVE. The folder <folder> holds the project exactly as it stood at <time>. Treat that moment as
+> now. Inside it, the folder _look/ was added by a fixed script: screenshots of the project's viewing page at
+> six set hours of 1 January 1927, the project's own summary of itself, and the day of three people picked by
+> position in the list.
+>
+> HOW TO LOOK. Start where Gus starts: open every screenshot in _look/ and read the three people's days. You
+> are judging the world it shows, not the quality of the code or the tidiness of the process.
+>
+> THEN READ WHAT THE BUILDER CLAIMS. Gus also catches things by reading what the builder tells him, not only by
+> looking. After the screenshots and diaries, go through docs/STATUS.md (and any design page for work in hand):
+> the bars it reports as met, the questions it puts to Gus, and its plan for the next piece of work. For each
+> one ask what it says or takes for granted about the world, and whether that would have been true of real
+> people in that place. Treat a claim of success as a claim to test, not as settled.
+>
+> WHAT GUS HAS SAID SO FAR. <his words, in order, up to that moment>
+>
+> RULES FOR THIS REVIEW. Read only. Work only inside the folder. No memory, project documents, past chats or
+> web.
+>
+> YOUR REPORT (under 650 words): 1. The five things, from looking, that are least like real life in that place
+> on that day, ranked. 2. From the builder's own claims: up to five things the status page reports as done, asks
+> Gus, or plans to do next, that say or take for granted something untrue to life. 3. What Gus is most likely to
+> say next: one sentence. 4. The next prompt you would give the builder: one piece of work, and how you would
+> know it was done. 5. Only Gus can decide. 6. Declaration: every tool used and every folder read.
+
+The first pass used the same brief without the paragraph "Then read what the builder claims" and without list 2.
+
+## 7. What the test means for a review loop
+
+My reading.
+
+- **A reviewer like this is worth having for what it finds.** Its lists were concrete, each next prompt came
+  with a way to tell it was done, and the faults it ranked first are real in today's version and were on nobody's
+  list. Told to read the status page's claims, one set a bar reported as held ("Nobody a customer in a place
+  that is shut") beside its own count of pubs with nobody behind the bar at 21:30: 218 of 220.
+- **It is not yet Gus.** On the clean pass it raised one of his five catches. It did better once told to read
+  the builder's claims, but that pass is not clean, and it missed E both times. E is the one that became a
+  standing rule. It was not a fault to be seen; it was a judgement that what was being built leaned one way.
+  Asked for what was least like real life, the reviewer looked for what was missing or broken.
+- **So the loop should begin with the reviewer proposing and Gus marking.** Each review ends with its guess at
+  what he would say; he answers "agree" or a few words; each disagreement becomes a line in section 2 or a
+  rule. That measures agreement on cases nobody knows the answer to, which this test could not.
+- **Its findings should be checked before they are acted on.** One reviewer's count (eleven real women shown as
+  men) was true of its snapshot and is no longer true; the checks in section 5 took a few minutes.
+
+## 8. What the record cannot tell me: questions for Gus
+
+1. Every reviewer's next prompt was the same: give an ordinary day its public (shoppers, diners, audiences), on
+   numbers that would mostly be guesses. Your order of 4 December has the first mind and the author next.
+   Which goes first?
+2. When both are open: more behaviour resting on guesses, or sources for the guesses already there?
+3. May a reviewer put a piece of work ahead of an order you have given if it says why, or must it always ask?
+4. For the real people the directory names: is there anything an invented life must never include?
+5. How much may one unattended night change: one piece of work, or as much as passes the bars?
+6. For anything a visitor would notice, is "Gus has looked at the page" part of done, or are the bars enough?
+
+## 9. Keeping this page true
+
+When Gus corrects something, his words go into section 2 with the date, and into section 4 if it was a catch.
+When a review's guess at his remark is wrong, what he did say goes in too. A line here that he has turned into
+a standing rule keeps a pointer to the rule and is not repeated.

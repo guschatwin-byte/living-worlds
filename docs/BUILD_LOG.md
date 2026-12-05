@@ -208,6 +208,23 @@ Added 4 December with New Year's Eve (`docs/new_year_1927.md`). The order that w
 6. **Look at the first hours before saving:** who is where at each hour, meals, bedtimes, lateness next morning.
    That is how trap 26 was found.
 
+### 13. A reviewer between Gus's visits
+
+Tested once on WC2 (4 and 5 December; `docs/gus_feedback.md`). Not yet run on a schedule.
+
+1. **Make the look pack with `python tools/look.py`.** The page photographed as it opens and at six set hours of
+   1 January, the project's own summary, and three people's days. The hours and the three positions are fixed; do
+   not change them for one review, or the builder is choosing what the reviewer sees.
+2. **Start a fresh reviewer that has not seen the work being done,** with the brief in `docs/gus_feedback.md`,
+   section 6, and Gus's words from section 2. It looks first, then reads the status page's bars, questions and
+   plans and asks what each takes for granted about the world.
+3. **A reviewer's count is a claim until it is run again.** Check each one in the current run before it goes on
+   the status page or into a prompt (one of eight reports had a count that was true of its snapshot and no longer
+   true).
+4. **It proposes; Gus marks.** Each review ends with its guess at what Gus will say. Where he says otherwise, his
+   words go into `docs/gus_feedback.md`, and into a standing rule if he makes it one.
+5. **What one review costs:** about 200,000 tokens on the strongest model and about ten minutes.
+
 ---
 
 ## Part 2. The traps: what went wrong on WC2 and the rule it left
@@ -243,6 +260,10 @@ Added 4 December with New Year's Eve (`docs/new_year_1927.md`). The order that w
 | 27 | A note in the pack cited a report (watch-night services, 1936) that the research page did not hold: written from memory. | Checking each note against the research page before saving. | A note that names a report must match a line of the research page. Check the notes against it before a save; if the report cannot be found, the note says "general knowledge". |
 | 28 | The two squares and the way to St Paul's were counted as doors by three tools and the page, and the 1,700 visitors as people of the district in six places. | The counts changed (1,441 places for 1,438 doors) and a test of meals per head failed. | A new kind of place or person is counted by every tool unless told otherwise: search the tools for `gateway` and for counts of people, and decide for each. |
 | 29 | The character engine was asked for and planned through one example of things going wrong (hungover lateness). Stage one lets only mornings go wrong, and the stages after it had no stated aim for people doing well: getting on at work, saving, helping, keeping their word. | Gus, 4 December, 20:51: realism must cover both sides. | Standing rule 10: every change to behaviour lists what it lets go wrong and what it lets go right; the missing side is built in the same piece of work, from the pack's graded figures, never staged. |
+| 30 | A new tool, run from `tools/`, printed the whole verification queue and stopped. `tools/queue.py` has the name of a standard-library module, Python looks in a script's own folder first, and the browser driver asks for the library's `queue`. | Running `tools/look.py` for the first time. | A script in `tools/` that loads the browser driver takes its own folder off the search path before importing anything, as `look.py` does. Do not name a tool after a library module. |
+| 31 | A test of whether a reviewer would find what Gus found nearly had the answers in it twice over. The first snapshot's status page already recorded his question; and a helper started in the ordinary way is shown today's `CLAUDE.md`, which states four of the five. | Searching each snapshot for the catch before use; asking a helper of each kind what it had been given. | Before testing whether a reviewer will find something, check that neither the folder nor the reviewer's own starting context holds it. |
+| 32 | I wrote down how Gus looks from his two most striking catches (both seen on the page) and briefed the reviewers to match. Three of his five catches had come from reading my own reports. | The test: the three the reviewers did not raise were those three. | Before writing down how someone judges, list every case and where each came from. |
+| 33 | Three helpers started late in a heavy evening were cut off when the account's five-hour usage limit was reached. They could not be resumed next morning, and what they had used was lost. | The morning after. | Late in a heavy session, start helpers on the strongest model one at a time, or leave them for the morning. |
 
 ---
 
@@ -449,3 +470,24 @@ name broke a test's lookup (17 names are borne by two people). Lesson for the pl
 has a cause" also catches new ways of being late that nobody meant to add; when it fails, decide whether the new
 cause is real before logging it as one.
 
+**4 December, 23:02 to 23:55, and 5 December, 06:51 to 07:20.** A reviewer to stand in for Gus between his visits
+(his question of 23:02, three steers at 23:16, go-ahead at 23:24). `docs/gus_feedback.md`: his feedback in his own
+words, who decides what, and a test of whether a fresh reviewer raises what he raised. New tool `tools/look.py`,
+which makes the look pack a reviewer starts from. The save `a5e50c3` is kept as the branch
+`checkpoint/2026-12-04-human-in-the-loop`. Nothing is scheduled. The engine did not change, so rule 10 has nothing
+to weigh. **The test:** five snapshots, one from just before each of his catches; a fresh read-only helper on the
+strongest model for each; the scoring rule written first. Clean pass: one raised, two partly, two missed. A second
+pass on the three not raised, with a paragraph added to the brief: one raised, one partly, one missed; not a clean
+test, because the paragraph was written knowing what was missed. **Checked:** what a helper of each kind is shown
+when it starts, by asking one; each snapshot's own pages for the catch; every score against the reviewer's own
+report; ten of the reviewers' counts in today's run, by a script of my own (the table in section 5 of the page);
+tests and soak before saving. **Not checked:** Gus's words against the chat's original turns from before
+4 December (they are quoted from its running record); that the reviewers opened nothing outside their folders
+(their word); anything a reviewer said about London in 1927; whether a scheduled run can reach the repo and save;
+whether a cheaper model reviews as well. **Mistakes found:** traps 30 to 33; and the first snapshot for catch A
+was taken one save too late and retaken. **What the reviewers found in the simulation itself,** now on the status
+page under 'What is simplified or missing': everyone at a workplace eats at the same minute, over a thousand of
+them at one invented stall; shops and pubs stand open with nobody in them meanwhile; the Corner Houses have no
+staff on Saturday evening; and most of New Year's morning's lateness is the eating places' 04:45 start. None of
+these is mended: they wait on Gus's answer to the first question in section 8 of the page. Lesson for the
+playbook: step 13.

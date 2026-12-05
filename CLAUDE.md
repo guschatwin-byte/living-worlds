@@ -79,6 +79,11 @@ plainly what is verified, what is your inference, and what you are unsure of.
   `lw/character.py`, their household in `lw/household.py` (the others in it are counted, not simulated), what they have promised in
   `lw/promises.py` (work comes before a promise), and the
   measures behind the bars in `lw/measures.py`.
+- `docs/gus_feedback.md` what Gus looks for, in his own words, who decides what, and the brief for a reviewer
+  standing in for him. `tools/look.py` makes the look pack such a reviewer starts from (the page at set hours and
+  three people's days) into `_look/`, which is generated and never committed. A script in `tools/` that loads a
+  browser must take `tools/` off Python's search path first, as `look.py` does: `queue.py` there has the name of a
+  standard-library module (trap 30).
 - A door placed from memory must say so: do not grade a hand estimate as survey.
 - The 1927 directory PDF has text-copying locked by its publisher. Do not unlock it or extract
   its text layer. Read pages as images (`pdftoppm`), re-read numbers and names at 300 dpi before
