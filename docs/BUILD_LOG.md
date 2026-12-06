@@ -128,6 +128,9 @@ python tools/counts.py > docs/counts.md
 python tools/coverage.py
 ```
 
+After any change to who people are, where they live or how they behave, run the three
+`tools/helpers/measure_*.py` before and after it and correct every figure on the status page that moved (trap 35).
+
 Then bring `docs/STATUS.md` up to date (with `tools/helpers/status_edit.py`), commit with the two
 attribution lines, push, and write the status page to the project (read the project's copy first:
 another chat may have added to it, and anything it has that the repo lacks is carried in word for word).
@@ -270,6 +273,8 @@ Tested once on WC2 (4 and 5 December; `docs/gus_feedback.md`). Not yet run on a 
 | 31 | A test of whether a reviewer would find what Gus found nearly had the answers in it twice over. The first snapshot's status page already recorded his question; and a helper started in the ordinary way is shown today's `CLAUDE.md`, which states four of the five. | Searching each snapshot for the catch before use; asking a helper of each kind what it had been given. | Before testing whether a reviewer will find something, check that neither the folder nor the reviewer's own starting context holds it. |
 | 32 | I wrote down how Gus looks from his two most striking catches (both seen on the page) and briefed the reviewers to match. Three of his five catches had come from reading my own reports. | The test: the three the reviewers did not raise were those three. | Before writing down how someone judges, list every case and where each came from. |
 | 33 | Three helpers started late in a heavy evening were cut off when the account's five-hour usage limit was reached. They could not be resumed next morning, and what they had used was lost. | The morning after. | Late in a heavy session, start helpers on the strongest model one at a time, or leave them for the morning. |
+| 34 | A lodging house put in the pack from general knowledge had 13 women living in it: the people-maker drew homes without asking whom a house took. | A reviewer of the agent map, 6 December, who found the house's licence in the borough's health report. | A home that took only some people says so in the pack (`lodgers: men`), from a source, and the people-maker keeps to it by having people change places, never by throwing new dice. For a new district, look up its common lodging houses in the borough's health report first: each is listed with what it was licensed for. |
+| 35 | Two figures quoted in the status page's prose (the midnight crowd, and how many are asleep at half past midnight) had been wrong since 4 December: measured once by hand, and not again when people were given characters. The scripts that measure the other figures lived outside the repo. | Measuring before and after the Bruce House change. | A figure quoted in prose is measured by a script in the repo (`tools/helpers/measure_*.py`); run them before and after any change to people and read the differences. Trap 12 again. |
 
 ---
 
@@ -509,3 +514,23 @@ that chat read it (`65d822d`, with no `.claude` or `.github` folder); tests and 
 chat's conversation, where the rulings were first given; the period facts on the agent map, which that page
 itself marks as leads. Lesson for the playbook: a ruling given in another chat is not in force for a builder
 until it is written into the repo, in Gus's words, with where it came from (step 9).
+
+**6 December, 15:25 to 16:05.** Bruce House, from the same handover (finding 10 of the map review). New source
+`westminster-moh-1926`. The house is graded documented from it, with `lodgers: men` and `licensed_for: 715`;
+`keep_to_licences` in `lw/popsynth.py` has anyone drawn for such a house who is not of the sex it took, or who
+has family at home, change places with someone on their own housed elsewhere in the district; the queue gained a
+section for what is still owed on a place a source confirms; one test (81); and the three scripts that measure
+the status page's figures came into the repo. Rule 10: no behaviour, trait, want or event was added (only who
+sleeps where), so there is no wrong and right to set down. **Checked:** the report's line, by fetching the page
+again through a page reader (the wording the other chat found); who changed places (44 pairs, nobody sent beyond
+the district, no real named person among them); that as many live in the district as before (1,210) and that
+every count of marriage and children is unchanged; every figure on the status page, by running the measuring
+scripts before and after and reading the differences; tests and soak. **Not checked:** the report's page by eye;
+that Bruce House stood in Kemble street (general knowledge; that street is not read); who really lodged there
+(the same table gives the house 42 deaths in 1926, which suggests older and poorer men than the district's
+workers); whether the other 655 beds belong in the district's population. **Mistakes found before saving:** my
+first fix changed how a household is drawn, so that everyone in the house was "alone", and left 39 of the 60
+lodgers as married men living apart, an invention with nothing behind it; changing places invents nothing about
+anyone. My first rule for who moves in would have put one real named keeper into the lodging house; a real
+person is now taken last. Two stale figures on the status page (trap 35). Lesson for the playbook: step 7, and
+traps 34 and 35.

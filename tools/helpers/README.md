@@ -49,3 +49,16 @@ Run the ones that load the pack from the repo root (`python tools/helpers/lay.py
 | Script | What it does |
 |---|---|
 | `status_edit.py EDITS.py` | Replaces whole lines or exact phrases of `docs/STATUS.md`, and refuses if a phrase is not found exactly once. Safer than editing a 50 KB page by hand. |
+
+## Measuring a run (the figures the status page quotes)
+
+Brought into the repo on 6 December 2026: until then they lived in one chat's workspace, and two figures on the
+status page had gone stale unnoticed. They need nothing but the repo. Each prints plain lines; run them before
+and after any change to who people are, where they live or how they behave, and read the differences.
+
+| Script | What it measures |
+|---|---|
+| `measure_character.py` | Thirty days: pub evenings by leaning and by day, lateness and its causes, rises, savings, loans, households kept or short, who sleeps through. |
+| `measure_promises.py` | Thirty days: standing evenings, arrangements made, kept and broken and why, by steadiness; regard. |
+| `measure_day_one.py` | Saturday 1 January: the most eating in one place at once, open shops and pubs with nobody at work, theatre audiences, who is late and where they work, households by kind, and who lodges in a house licensed for one sex. |
+

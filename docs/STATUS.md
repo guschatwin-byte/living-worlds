@@ -1,6 +1,6 @@
 # Living Worlds: where the build stands
 
-Updated 5 December 2026 (morning), after a test of whether a fresh reviewer raises what Gus raises (`docs/gus_feedback.md`): on the clean pass it raised one of his five catches, and it found faults in today's run that nobody had listed (now under 'What is simplified or missing'). Before that it was updated on 4 December (evening), after Gus chose how people are to be given agency and the four stages he ordered were built: mornings can go wrong, people have characters, households and promises, and every lateness has a cause (below, and `docs/character_engine.md`). Before that it was updated in the small hours of 4 December, after every shop and pub was given its storeys and the run was made to begin on the evening of 31 December 1926 with New Year's Eve in it (Gus, 00:32: "run them"; both below). Before that it was updated on 3 December (morning), after the map's west edge was moved to take in Regent Street (Gus's decision that morning) and 101 streets had been read from the printed directory (fifty-eight of them on 2 December and the night that followed, High Holborn the longest), the pack was checked against them, the pubs inside the map but outside WC2 were added, and the shops and eating places read from the directory were put on the map with the people who kept them; and, later that morning, after every shop and eating place was given a floor by a rule of thumb and the rule was checked against Goad's plan of 1888-89 at 29 addresses (`docs/floors.md`); and, that night, after a failed check against Goad was made to act and Gus asked for people to behave more like people (both below). This file is the
+Updated 6 December 2026 (afternoon), after Gus's rulings of that day were recorded (`docs/gus_feedback.md`, section 2) and Bruce House was made a house for men only, from a source (Decisions of 6 December, below). Before that it was updated on 5 December (morning), after a test of whether a fresh reviewer raises what Gus raises (`docs/gus_feedback.md`): on the clean pass it raised one of his five catches, and it found faults in today's run that nobody had listed (now under 'What is simplified or missing'). Before that it was updated on 4 December (evening), after Gus chose how people are to be given agency and the four stages he ordered were built: mornings can go wrong, people have characters, households and promises, and every lateness has a cause (below, and `docs/character_engine.md`). Before that it was updated in the small hours of 4 December, after every shop and pub was given its storeys and the run was made to begin on the evening of 31 December 1926 with New Year's Eve in it (Gus, 00:32: "run them"; both below). Before that it was updated on 3 December (morning), after the map's west edge was moved to take in Regent Street (Gus's decision that morning) and 101 streets had been read from the printed directory (fifty-eight of them on 2 December and the night that followed, High Holborn the longest), the pack was checked against them, the pubs inside the map but outside WC2 were added, and the shops and eating places read from the directory were put on the map with the people who kept them; and, later that morning, after every shop and eating place was given a floor by a rule of thumb and the rule was checked against Goad's plan of 1888-89 at 29 addresses (`docs/floors.md`); and, that night, after a failed check against Goad was made to act and Gus asked for people to behave more like people (both below). This file is the
 current state in plain English. The numbers below come from
 `reports/soak_30_days.json` and `python -m lw.cli info`. Every count is also listed in
 `docs/counts.md`, which `python tools/counts.py` regenerates at each save.
@@ -39,8 +39,8 @@ world first, minds later.
 - **The night of 31 December:** built in the small hours of 4 December on Gus's go-ahead ("run them"). The run
   now begins at six in the evening of Friday 31 December 1926, not at midnight with everyone in bed. Four hotels
   hold parties until two, crowds gather in Trafalgar Square and Piccadilly Circus, people go on to St Paul's by
-  Fleet Street, and the churches hold watch-night services. At midnight 2,602 people are at one of these: all 1,700
-  visitors and 902 of the district's own people. **What happened is from reports of other years and one line about
+  Fleet Street, and the churches hold watch-night services. At midnight 2,598 people are at one of these: all 1,700
+  visitors and 898 of the district's own people. **What happened is from reports of other years and one line about
   this night; every number of people is my guess**, because no report gives one. `docs/new_year_1927.md`, section 3.
 - **The character engine: all four stages Gus ordered on 4 December are built.** People are given agency in
   stages (his decision of 20:16), and by his standing rule 10 of the same evening every stage works both ways.
@@ -53,14 +53,14 @@ world first, minds later.
   a household are counted, not simulated. *Four, plans and promises:* one person in seven has a weekly evening
   with a friend; friends fix other evenings over a glass; a person tries to keep their word, and what one person
   thinks of another rises and falls with it.
-  **Going wrong in thirty days:** 255 late arrivals, each with its cause and each docked; on 1 January 75 people
-  sleep through, 9 are too ill to get up and 40 are late; 228 households go short every payday; a word is broken
-  346 times and a friend left waiting 317 times; a loan is put off 34 times.
-  **Going right:** 54 people earn a rise after four weeks without lateness; the careful put money by every payday;
-  someone short of a meal is lent the price of one 139 times, and it is paid back 118 times; 2,110 households are
+  **Going wrong in thirty days:** 254 late arrivals, each with its cause and each docked, and one shift missed
+  altogether; on 1 January 72 people sleep through, 8 are too ill to get up and 36 are late; 229 households go
+  short every payday; a word is broken 358 times and a friend left waiting 320 times; a loan is put off 35 times.
+  **Going right:** 55 people earn a rise after four weeks without lateness; the careful put money by every payday;
+  someone short of a meal is lent the price of one 142 times, and it is paid back 129 times; 2,109 households are
   kept in full every payday and 174 people a week give up pocket money to make the housekeeping up; someone with
-  a wife or mother to get them up sleeps through half as often as someone alone; a person turns up as promised
-  3,821 times.
+  a wife or mother to get them up sleeps through 13.5 times in a hundred over the month, against 23.1 for someone
+  alone; a person turns up as promised 3,790 times.
   **Every figure about behaviour and money is a guess** (77 stand-ins); only who is married and how many children
   they have rests on a source, and that at one remove. Not built: minds, the author, wives and children as
   people, the sack, longer aims. `docs/character_engine.md`, section 0.
@@ -74,8 +74,8 @@ world first, minds later.
 
 ## The bars it cleared
 
-Thirty simulated days and the evening before them, 4,325 people and 1,700 visitors, 1,206,299 events,
-307,737 payments, a little over a minute to run.
+Thirty simulated days and the evening before them, 4,325 people and 1,700 visitors, 1,206,250 events,
+307,670 payments, a little over a minute to run.
 
 | Bar | Result |
 |---|---|
@@ -83,16 +83,16 @@ Thirty simulated days and the evening before them, 4,325 people and 1,700 visito
 | Nobody spends money they do not have | Held |
 | Everyone in exactly one place, doing one thing | Held |
 | Nobody a customer in a place that is shut | Held |
-| Every late arrival and missed shift has a cause in the log | Held: 255 late arrivals in 30 days, none without a cause; no shift missed altogether. **This replaces "nobody is late", retired on 4 December by Gus's decision.** |
-| Lateness holds steady over the month | Held: 64 in days 2 to 8, 50 in the last seven days |
-| A person's weeks are more like their own than a stranger's | Held: evenings in a pub differ by 0.43 from one week to the next for the same person, 0.76 against someone else of the same job and sex |
+| Every late arrival and missed shift has a cause in the log | Held: 254 late arrivals in 30 days and one shift missed altogether, none without a cause. **This replaces "nobody is late", retired on 4 December by Gus's decision.** |
+| Lateness holds steady over the month | Held: 66 in days 2 to 8, 50 in the last seven days |
+| A person's weeks are more like their own than a stranger's | Held: evenings in a pub differ by 0.424 from one week to the next for the same person, 0.754 against someone else of the same job and sex |
 | People differ for reasons that are theirs | Held: men who are sociable and fond of drink spend 1.83 evenings a week in a pub, men who are neither 0.44 |
-| Every promise is accounted for, and the steadiest keep more of theirs | Held: none lost; the steadiest keep 96 in 100, the least steady 83 |
+| Every promise is accounted for, and the steadiest keep more of theirs | Held: none lost; the steadiest keep 96 in 100, the least steady 81 |
 | Society holds over the month | Held: pub visits, meals gone without, people too ill to get up and people without the price of a meal are each much the same in the last week as in the first |
 | Same seed gives the same history | Yes |
 | A different seed gives a different history | Yes |
 | Rule violations in 30 days | 0 |
-| Automated tests | 80 of 80 pass |
+| Automated tests | 81 of 81 pass |
 | Pub list audit: two independent readings of the transcription agree on every WC2 pub taken from it | Yes, all 113 (re-run 3 December). The 106 pubs of other districts are outside this audit: 104 read once from the transcription, 2 from the printed page. 78 of the 106 have been found on the printed street pages; the other 28 came in on 3 December with the wider map, on streets not yet read. |
 | Pubs on the streets read so far: sign and number agree with the printed page | 189 of the 192 found so far (one is printed under its owner's name, not its sign; two have no number in the pack or on the page). The other 28 pubs in the pack came in on 3 December with the wider map and are on streets not yet read. |
 | Door positions: a sample of 30, each within 25 metres of its true door, or inside its outline for a building over 50 metres across | **Not met: 25 of 30** in a second blind check on 3 December, with a fresh sample of 30 drawn from all 1,384 places, most of them now shops (`docs/position_check.md`). The first, on 1 December, had 23 of 30. Of the 23 doors in the new sample that were placed from the printed page, 18 were within 25 metres. One of the five misses (the Bath House, 96 Dean street, 412 metres) I believe to be the reference's mistake, not the pack's: Google Places puts it at the wrong end of Dean street, against both the printed page and today's map. The other four are at rebuilt places: Centre Point, the north end of Charing Cross road, and modern blocks on Long acre and High Holborn. |
@@ -120,7 +120,7 @@ every day, which exposed four separate mistakes in how routines handled time. Un
 | Placeholder premises (dining rooms, rooms to let, coffee stalls) | 10 | Invented so people can eat and sleep. Three invented dining rooms (Drury Lane, Seven Dials, Covent Garden) were retired on 1 December because real eating places now stand on those streets. A fourth (St Giles) was retired on the night of 2 December for the same reason, once High street, St Giles, was read. Four dining rooms, two coffee stalls and four rooms-to-let remain. |
 | Ways out of the district | 7 | A modelling device for people who live elsewhere |
 | Open places, and a way off the map for the night | 3 | Added 4 December for New Year's Eve. Trafalgar Square and Piccadilly Circus as places where people gather: from general knowledge, not yet checked, and placed from memory on their streets. "Fleet Street, the way to St Paul's" is a modelling device at the map's east edge: St Paul's is outside the map, so people bound for it leave by it and come back by it. |
-| Households | 4,325, one for each person | **Counted, not simulated.** 1,883 married men, 386 married and 126 widowed women, 114 widowers; 1,697 people with children at home; of the single, 632 live with their parents, 967 are in lodgings and 345 live in at work. Who is married and how many children they have follow the 1921 census of England and Wales (graded approximate: six years early, the whole country, and read through a page reader); for working women the shares rest partly on my guess of how many married women worked. "Mrs" and "Miss" are kept where the directory prints them (114 people). Everything about money in a household is a guess. Wives, children and parents are not people in the simulation. |
+| Households | 4,325, one for each person | **Counted, not simulated.** 1,883 married men, 386 married and 126 widowed women, 114 widowers; 1,697 people with children at home and 684 couples without; 632 single people live with their parents, 967 people are on their own in lodgings (854 single, the rest widowed) and 345 live in at work. (Until 6 December this row said "of the single" for all three, which was wrong for the last two.) Who is married and how many children they have follow the 1921 census of England and Wales (graded approximate: six years early, the whole country, and read through a page reader); for working women the shares rest partly on my guess of how many married women worked. "Mrs" and "Miss" are kept where the directory prints them (114 people). Everything about money in a household is a guess. Wives, children and parents are not people in the simulation. |
 | People | 4,325 | **778 are real**, by Gus's decision of 1 December to use the people the sources name: 159 publicans (the licensees the pub list names, 14 of them corrected or added from the printed page), 466 shopkeepers and 153 keepers of eating places (the occupiers the printed street pages name). Only the name, trade and address are from the source; age, wage, home and behaviour are invented and marked so. A place held by a firm, or by someone already keeping another place, has an invented keeper. Everyone else is invented. |
 | Visitors | 1,700 | **Invented, and their number is a guess.** People who neither live nor work here and come in for New Year's Eve only: 150 guests at each of four hotels (600), 400 in each of the two squares (800), and 300 passing through to St Paul's. No report found gives a number of people for any place inside the map. They carry no money, buy nothing, know nobody, and are left out of every daily figure. Marked as invented visitors on the page. |
 | Street network | 2,825 points, 84 km, 502 named streets | Surveyed centre-lines from OpenStreetMap. A modern survey: not yet reconciled with a 1927 map. Until 3 December it was 2,031 points, 60 km and 385 named streets; the strip out to Regent Street added the rest, and nothing inside the old map moved. |
@@ -133,13 +133,13 @@ every day, which exposed four separate mistakes in how routines handled time. Un
 | Prices, wages, hours and templates not yet checked | 160 | In the verification queue. Three of them are figures of the buildings rule added on 4 December. Two more of its figures are graded approximate, from the Survey of London. Five came in with New Year's Eve the same night: its four parts (hotel parties, street crowds, St Paul's, watch-night services), each holding its numbers of people, chances and clock times, and the template for an open place. |
 | Stand-ins | 77 | Ten are the figures of promises, added on the night of 4 December with stage four (how many have a weekly evening, how readily friends agree, what holds a person to their word, what a kept and a broken word do to regard, who pays a loan back): all guesses. Ten are the figures of households, added on the night of 4 December with stage three (what a household needs, what is handed over and by whom, what the single pay for board): all guesses. Twenty-two are the figures of character, added late on 4 December with stage two (how common each leaning is, how fast each want builds, what pulls a person to the pub and what holds them back, what lateness costs, what earns a rise, how much the careful put by, when a neighbour lends): all chosen, none from a source. Thirteen more are the figures of the body, added on the evening of 4 December with stage one of the character engine (how fast drink wears off, the chances of sleeping through, how long for, when someone is too ill to get up, how much a person remembers): all chosen, none from a source. For things not yet modelled, such as households. Nine were added on 4 December and are modelling choices: when the run begins, how hungry and how tired people are at that hour, the template for a way off the map, two figures for how a person decides on an outing, and three for who the visitors are. |
 
-The full work list is `docs/verification_queue.md` (582 lines).
+The full work list is `docs/verification_queue.md` (585 lines).
 
 ## What the run shows, and what it does not
 
 Averages over the 30 days: people sleep 8.1 hours a night, those in work put in
-54 hours a week, and eat 2.24 meals a day. About 590 people are in a pub on an average evening
-(it was about 630 before people had characters). About 49 times a day someone goes without a meal they wanted,
+54 hours a week, and eat 2.23 meals a day. About 590 people are in a pub on an average evening
+(it was about 630 before people had characters). About 51 times a day someone goes without a meal they wanted,
 mostly the 60 men with no regular work who depend on casual mornings at the market.
 
 **None of this has been checked against a period statistic.** The figures show
@@ -155,7 +155,7 @@ the machine is coherent. They do not yet show it is 1927.
   at the shop. Your research doc has checked facts on several of these, ready to build.
 - **People still do very little.** On an ordinary day a person can only sleep, work, eat, drink, go to church or a
   show, and look for work. New Year's Eve is the one occasion built so far (4 December). Before it, at half past
-  midnight on 1 January, 4,272 of the 4,325 were asleep and nobody was in the street; now 3,202 are. On every other
+  midnight on 1 January, 4,272 of the 4,325 were asleep and nobody was in the street; now 3,207 are. On every other
   night the streets are still empty from closing time until the market porters walk in after three: there are no
   police on their beats, no cabs, no late buses, no coffee-stall trade, nobody coming out of a restaurant or a
   club. Even on New Year's Eve the crowd only stands in the square and goes home. (Next loops: How people behave.)
@@ -172,13 +172,14 @@ the machine is coherent. They do not yet show it is 1927.
   that is shut" does not see this, and no bar does.
 - **The two Lyons Corner Houses have no staff on Saturday afternoon and evening:** 15 each at 09:00 and 13:00,
   none at 16:00, 19:00 or 21:00 though they are open, 6 at 23:00.
-- **The theatres have no matinee audience** (nobody at a show at 15:00 on 1 January) and 158 people between 37
+- **The theatres have no matinee audience** (nobody at a show at 15:00 on 1 January) and 159 people between 37
   of the 38 at 20:30. At 10:00 nine people are walking in the street; at noon, none.
-- **Most of New Year's morning's lateness is one trade's early start.** Of the 40 late for work on 1 January,
-  26 work in the directory's eating places, where every shift begins at 04:45; 9 work in shops; nobody in a pub,
+- **Most of New Year's morning's lateness is one trade's early start.** Of the 36 late for work on 1 January,
+  24 work in the directory's dining rooms, where every shift begins at 04:45; 9 work in shops; nobody in a pub,
   a theatre, a hotel or an office is late.
-- **Thirteen women have Bruce House as their home.** The pack calls it a London County Council lodging house;
-  that it took men only is from general knowledge and is not checked.
+- **Bruce House holds 60 of the 715 men it was licensed for.** Since 6 December its lodgers are men only, each
+  on his own (the Decisions of 6 December, below). The 60 is a stand-in, as every home's number of beds is: who
+  the other 655 were, and whether they belong among the district's people, is not settled.
 - **People who live outside vanish at the edge** for a fixed 35 minutes each way.
 - **Staff numbers are placeholders.** The Savoy has 48 staff here.
 - **Pub hours are from memory** of the 1921 Licensing Act. The market pubs'
@@ -405,6 +406,24 @@ this chat at 15:14. His words are in `docs/gus_feedback.md`, section 2.
   judge on its own schedule); the sixteen agents after go-live. Proposed to Gus on 6 December; nothing built or
   scheduled.
 - **Green on the agent map** now means: runs, meets its bars, and this page lists no known fault.
+- **Bruce House mended** (from the handover). The pack had 13 women lodging there. Westminster's health report
+  for 1926 lists it as "Bruce House (L.C.C.) (licensed for 715 men)" (Table XXI, page 19; read through a page
+  reader, by two chats, not by eye). The house is now graded documented from that report and takes men only.
+  No new dice are thrown for it: anyone drawn for the house who is a woman, or who has a wife or children at
+  home, changes places with a man on his own housed elsewhere in the district. 44 pairs changed places: the 13
+  women and 31 men with families went to the homes of 44 men on their own, 14 of them men without regular work.
+  Its 60 lodgers are now 54 single men and 6 widowers, 17 of them without regular work. As many people live in
+  the district as before (1,210), and nobody's name, job, marriage or children changed. A test holds it (81
+  tests now). **Choices of mine, for Gus to overrule:** a man with family at home does not lodge there (the
+  licence says men, and in this simulation a wife "at home" is under the same roof); men without regular work
+  move in first; a real person the directory names is moved in only if nobody invented is left (none was); and
+  the simulation still fills 60 beds, not 715. Still from general knowledge: its street, and its door is a hand
+  estimate (both in the queue).
+- **Two figures on this page were already out of date** before that change, and are corrected: at midnight on
+  New Year's Eve 2,598 people are at an occasion (898 of the district's own), not 2,602 and 902; and at half
+  past midnight 3,207 are asleep, not 3,202. Both moved when people were given characters on 4 December and
+  were not measured again then. The scripts that measure the page's figures are now in the repo
+  (`tools/helpers/measure_*.py`), where a fresh session can run them.
 
 **Why the map looked empty, and what has changed** (Gus asked on 1 December). Only pubs and landmarks
 were on it: 277 places. On 1 December 204 shops and eating places read from the directory went on, and

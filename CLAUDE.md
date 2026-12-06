@@ -84,6 +84,10 @@ plainly what is verified, what is your inference, and what you are unsure of.
   three people's days) into `_look/`, which is generated and never committed. A script in `tools/` that loads a
   browser must take `tools/` off Python's search path first, as `look.py` does: `queue.py` there has the name of a
   standard-library module (trap 30).
+- A home that took only men, or only women, says so in the pack from a source (`lodgers: men`; Bruce House is the
+  first), and the people-maker keeps to it by having people change places, with no new dice (`keep_to_licences` in
+  `lw/popsynth.py`). The scripts that measure the figures the status page quotes are `tools/helpers/measure_*.py`:
+  run them before and after any change to people and correct the page (trap 35).
 - A door placed from memory must say so: do not grade a hand estimate as survey.
 - The 1927 directory PDF has text-copying locked by its publisher. Do not unlock it or extract
   its text layer. Read pages as images (`pdftoppm`), re-read numbers and names at 300 dpi before

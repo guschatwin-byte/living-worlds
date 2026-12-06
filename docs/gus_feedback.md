@@ -72,7 +72,7 @@ rule 2 stays as it is until he says yes. Nothing of this is built.
 
 ## 3. Who decides what
 
-My reading of the last five rows above; not yet confirmed by Gus.
+My reading of the last five rows of the first table in section 2; not yet confirmed by Gus.
 
 - **The reviewer may decide** the next piece of routine work, where it can give a recommendation and its
   reasons of the kind Gus has taken before.
@@ -163,7 +163,7 @@ claim until it is run again:
 | Theatres | Nobody at a show at 15:00; 158 people in 37 of 38 theatres at 20:30 |
 | Walking in the street | 9 people at 10:00; none at noon |
 | The 40 late for work on 1 January | 26 work in eating places, where every shift begins at 04:45; 9 in shops; none in a pub, theatre, hotel or office |
-| Women housed in Bruce House | 13. The pack calls it a London County Council lodging house; that it took men only is from general knowledge, not checked |
+| Women housed in Bruce House | 13. The pack calls it a London County Council lodging house; that it took men only is from general knowledge, not checked **Mended on 6 December:** Westminster's health report for 1926 has it "licensed for 715 men", and its lodgers are now men only |
 | Real women shown as men (11 on 3 December, by a reviewer's count) | None of the 114 the directory prints as Mrs or Miss, today |
 
 The reviewers also said things about 1927 that I have not checked against any source: that Saturday was the

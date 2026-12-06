@@ -23,6 +23,50 @@ from .world import World
 HOME_TYPES = ("dwelling", "rooms", "lodging_house")
 
 
+def keep_to_licences(agents: list[Agent], world: World, rent_for, gateways: list[str]) -> list[tuple[str, str | None]]:
+    """A common lodging house was licensed for men, or for women. Where the pack says which, from a source
+    (`lodgers: men`), the house takes nobody else as a lodger, and nobody with a wife, husband or children under
+    the same roof. Homes are drawn without regard to either, so anyone drawn for such a house who cannot lodge
+    there changes places with someone who can and who is housed elsewhere in the district: first someone without
+    regular work, then whoever works nearest the house, and a real person a source names only when nobody
+    invented is left (their home is invented either way; this keeps the invention as small as it can be). No
+    dice are thrown, and the two exchange home, rent and (where both have one) local, so nobody else's draw is
+    moved by it. Staff who live in at the house are not lodgers and stay. Returns the pairs, for whoever wants
+    to count them."""
+    homes = set(world.of_type(*HOME_TYPES))
+    takes = {pid: {"men": "m", "women": "f"}[world.premises[pid].attrs["lodgers"]]
+             for pid in homes if world.premises[pid].attrs.get("lodgers")}
+
+    def on_their_own(p: Agent) -> bool:
+        return not p.household or p.household["kind"] == "lodger"
+
+    moved: list[tuple[str, str | None]] = []
+    done: set[str] = set()
+    for a in agents:
+        house = a.home
+        if house not in takes or house == a.employer or (a.sex == takes[house] and on_their_own(a)):
+            continue
+        others = [b for b in agents
+                  if b.sex == takes[house] and on_their_own(b) and b.id not in done
+                  and b.home in homes and b.home != house and b.home != b.employer
+                  and takes.get(b.home, a.sex) == a.sex]
+        if not others:                                   # no bed to change into: home is beyond the district
+            a.home = min(gateways, key=lambda g: (world.walk_minutes(a.employer or house, g), g))
+            a.rent = rent_for(a.home)
+            moved.append((a.id, None))
+            continue
+        b = min(others, key=lambda b: (bool(b.named_in), b.employer is not None,
+                                       world.walk_minutes(b.employer, house) if b.employer else 0, b.idx))
+        a.home, b.home = b.home, house
+        a.rent = 0 if a.home == a.employer else rent_for(a.home)
+        b.rent = 0 if b.home == b.employer else rent_for(b.home)
+        if a.local_pub and b.local_pub:
+            a.local_pub, b.local_pub = b.local_pub, a.local_pub
+        done.update((a.id, b.id))
+        moved.append((a.id, b.id))
+    return moved
+
+
 def populate(store: Store, world: World, seed: int = 1927) -> tuple[list[Agent], dict[str, set[str]]]:
     rng = random.Random(seed * 31 + 5)
     names = store.meta("names")
@@ -137,6 +181,13 @@ def populate(store: Store, world: World, seed: int = 1927) -> tuple[list[Agent],
                 if real:
                     # Where the printed street section corrected the transcribed pub list, the name is from the page.
                     a.named_in = "po-directory-1927-streets" if p.attrs.get("licensee_transcribed") else p.source
+
+    # ---- a house licensed for men only, or for women only, takes nobody else, and nobody's family.
+    # Households are drawn here for a first look at who has family at home; they are drawn again below, with the
+    # same dice in the same order, and changing places inside the district alters none of them.
+    if "household.married_men" in world.c:
+        draw_households(agents, world, seed)
+    keep_to_licences(agents, world, rent_for, gateways)
 
     # ---- who knows whom
     knows: dict[str, set[str]] = defaultdict(set)

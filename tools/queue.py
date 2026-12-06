@@ -32,6 +32,11 @@ out += [f"Rule constants: {len(consts)}. Documented {len(cg.get('documented', []
 out += ["## Premises to check: did it exist at this address in January 1927?", ""]
 for p in sorted(by.get("unverified", []), key=lambda p: (p.type, p.name)):
     out.append(f"- [ ] {p.name} ({p.type.replace('_', ' ')}), {p.address or 'address unknown'}")
+owed = sorted((p for p in world.premises.values() if p.attrs.get("owed")), key=lambda p: (p.type, p.name))
+if owed:
+    out += ["", "## Places a source confirms, with something about them still owed", ""]
+    for p in owed:
+        out.append(f"- [ ] {p.name} ({p.type.replace('_', ' ')}): {p.attrs['owed']}")
 out += ["", "## Placeholders to replace with real premises from the street directory", ""]
 for p in sorted(by.get("synthetic", []), key=lambda p: (p.type, p.name)):
     if p.type not in ("gateway", "beyond"):

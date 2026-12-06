@@ -1051,3 +1051,23 @@ def test_a_loan_that_could_be_paid_and_is_put_off_costs_regard():
     eng.run_until(payday + 1)
     assert debtor.owes and debtor.owes[0].get("put_off") and eng.regard(lender.id, debtor.id) < 50
     assert any(m["kind"] == "put_off" for m in debtor.memory)
+
+
+def test_a_house_licensed_for_men_takes_only_men_and_nobody_with_family_under_its_roof(built):
+    """Bruce House: 'licensed for 715 men' in Westminster's health report for 1926. Its lodgers are men, none
+    has a wife or children at home, and making it so changed who sleeps where and nothing else."""
+    store, world, eng = built
+    house = next(pid for pid, p in world.premises.items() if p.name.startswith("Bruce House"))
+    p = world.premises[house]
+    assert (p.grade, p.source, p.attrs["lodgers"], p.attrs["licensed_for"]) == ("documented", "westminster-moh-1926", "men", 715)
+    inside = [a for a in eng.residents if a.home == house]
+    lodgers = [a for a in inside if a.employer != house]
+    assert len(lodgers) == p.attrs["capacity"] and all(a.sex == "m" for a in inside)      # every bed still filled, by a man
+    assert all(a.household["kind"] == "lodger" and not a.household["someone_at_home"] for a in lodgers)
+    # the rule is general: no house that says who it is licensed for has anyone else as a lodger
+    takes = {pid: {"men": "m", "women": "f"}[q.attrs["lodgers"]] for pid, q in world.premises.items() if q.attrs.get("lodgers")}
+    assert not [a for a in eng.residents if a.home in takes and a.home != a.employer
+                and (a.sex != takes[a.home] or a.household["kind"] != "lodger")]
+    # those who changed places are housed in the district still: as many live here as before, and as many are married
+    assert sum(1 for a in eng.residents if world.premises[a.home].type != "gateway") == 1210
+    assert sum(1 for a in eng.residents if a.sex == "m" and a.household["status"] == "married") == 1883

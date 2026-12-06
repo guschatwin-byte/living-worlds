@@ -113,7 +113,7 @@
 - ["Peabody Buildings, Wild Street", dwelling, "Wild Street", unverified, general-knowledge, {capacity: 70}]
 - ["Peabody Buildings, Bedfordbury", dwelling, "Bedfordbury", unverified, general-knowledge, {capacity: 40}]
 - ["Sandringham Buildings", dwelling, "Charing Cross Road", unverified, general-knowledge, {capacity: 50}]
-- ["Bruce House (London County Council lodging house)", lodging_house, "Kemble Street", unverified, general-knowledge, {capacity: 60}]
+- ["Bruce House (London County Council lodging house)", lodging_house, "Kemble Street", documented, westminster-moh-1926, {capacity: 60, lodgers: men, licensed_for: 715, note: "Westminster's health report for 1926 lists it among the common lodging houses as 'Bruce House (L.C.C.) (licensed for 715 men)' (Table XXI, p.19, read through a page reader). The simulation fills 60 of those beds: capacity is a stand-in, like every other home's.", owed: "Its street is not in the health report: Kemble street is from general knowledge, and its door is a hand estimate. Read Kemble street in the 1927 directory."}]
 - ["Rooms over shops, Drury Lane (placeholder)", rooms, "Drury Lane", synthetic, placeholder, {capacity: 70}]
 - ["Rooms, Seven Dials (placeholder)", rooms, "Seven Dials", synthetic, placeholder, {capacity: 70}]
 - ["Rooms, Old Compton Street (placeholder)", rooms, "Old Compton Street", synthetic, placeholder, {capacity: 60}]

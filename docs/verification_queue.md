@@ -2,7 +2,7 @@
 
 Generated from the world database by `tools/queue.py`. Do not edit by hand.
 
-Premises: 1448. Documented 1378, not yet checked 52, placeholder 18.
+Premises: 1448. Documented 1379, not yet checked 51, placeholder 18.
 
 Rule constants: 249. Documented 8, not yet checked 160, stand-in 77.
 
@@ -20,7 +20,6 @@ Rule constants: 249. Documented 8, not yet checked 160, stand-in 77.
 - [ ] Hotel Cecil (hotel), Strand
 - [ ] Savoy Hotel (hotel), Strand
 - [ ] Waldorf Hotel (hotel), Aldwych
-- [ ] Bruce House (London County Council lodging house) (lodging house), Kemble Street
 - [ ] Covent Garden Market (market), Covent Garden
 - [ ] Australia House (office), Strand
 - [ ] Bush House (office), Aldwych
@@ -60,6 +59,10 @@ Rule constants: 249. Documented 8, not yet checked 160, stand-in 77.
 - [ ] Charing Cross Underground Station (tube station), Victoria Embankment
 - [ ] Covent Garden Underground Station (tube station), Long Acre
 - [ ] Trafalgar Square Underground Station (tube station), Trafalgar Square
+
+## Places a source confirms, with something about them still owed
+
+- [ ] Bruce House (London County Council lodging house) (lodging house): Its street is not in the health report: Kemble street is from general knowledge, and its door is a hand estimate. Read Kemble street in the 1927 directory.
 
 ## Placeholders to replace with real premises from the street directory
 
