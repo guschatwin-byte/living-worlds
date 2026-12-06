@@ -65,6 +65,27 @@ and still open"), `claude/living-worlds-agent-map.md` ("Open questions put to Gu
 | What green means on the agent map | On the agent map, green now means: runs, meets its bars, and the status page lists no known fault. |
 | The order for the build team | For the build team: the small version first; the sixteen after go-live. |
 
+### Answers of 6 December to eight questions
+
+Put to Gus by this chat between about 16:07 and 16:16, each with options. **The options were written by the builder;
+the choice is his.** They answer the eight questions of section 8.
+
+| Question | The option he chose |
+|---|---|
+| Which job is next? | "Faults, then the mind": mend the two faults the reviewers found (everyone at a workplace eating at the same minute; shops and pubs open with nobody serving), then the first mind and the author, as he ordered on 4 December |
+| What may be invented about a real person: the 778 the directory names, and the later notables? | "Anything life held": whatever the dice bring, crime and scandal included, all marked as invented. Put to him with this note from the builder: "Whichever you choose, for anyone alive today I would keep to events from the dice and write no words or thoughts for them." |
+| Does the steering of later notables hold against 1927 Gus? | "Yes, it holds": he can change their days but not who they become; the world steers round him and notes each time it had to |
+| Where do the private source files live for a scheduled run? | "A private GitHub repo": a second, private repo that a scheduled task can attach. The option said he would first need to be satisfied that the seller's terms allow keeping a copy there |
+| New behaviour on guesses, or sources for the guesses already there? | "Sources first" |
+| May a reviewer put a piece of work ahead of an order he has given? | "Yes, if it says why": with its reason written on the page of what waits for him |
+| How much may one unattended night change? | "Whatever passes the bars": as many jobs as it can finish, each saved only if the bars pass |
+| For anything a visitor would notice, when is a piece of work done? | "Bars, plus a list": done when the bars pass; the page of what waits for him lists what he has not yet looked at |
+
+**A limit of the builder's own, told to Gus the same afternoon.** For anyone alive today the builder will not have
+the simulation attach crime, cruelty, scandal or sexual matters to their name, and will write no words or thoughts
+for them, whatever the dice bring. For the people of 1927 his answer stands as he gave it. Nothing that could do
+either is built yet: the simulation has no crime, and no later notable is in it.
+
 **What these touch that is not yet changed.** Standing rule 2 says "Do not stage scenes" and that a real public
 figure may "only do what the historical record says". Steering a later notable to their first recorded day is an
 exception to both, and only Gus changes a standing rule. The words proposed for it were put to him on 6 December;
@@ -76,12 +97,13 @@ My reading of the last five rows of the first table in section 2; not yet confir
 
 - **The reviewer may decide** the next piece of routine work, where it can give a recommendation and its
   reasons of the kind Gus has taken before.
+  By his answer of 6 December it may also put a piece of work ahead of an order he has given, if it says
+  why on the page of what waits for him.
 - **Gus decides, from options,** anything that is a key part of how the world works (how people choose, what
   a mind is given, what counts as a person), and anything where two of his own rulings pull against each other.
 - **Only Gus:** spending money; downloading anything; the edges of the map and the choice of the next
   district; what may be invented about real named people beyond rule 2; anything about his own family;
-  changing a standing rule or loosening a bar; which model a scheduled task runs on; putting a piece of work
-  ahead of an order he has given.
+  changing a standing rule or loosening a bar; which model a scheduled task runs on.
 - **Nobody:** staging a scene, or making a real public figure do what the record does not show (rule 2).
   Since 6 December Gus has ruled one exception, for people who became notable later (section 2, rulings of
   6 December); the wording of rule 2 waits on his yes.
@@ -259,6 +281,9 @@ My reading.
   men) was true of its snapshot and is no longer true; the checks in section 5 took a few minutes.
 
 ## 8. What the record cannot tell me: questions for Gus
+
+**All eight were answered on 6 December** (section 2, "Answers of 6 December to eight questions"). They are kept
+here as they were asked.
 
 1. Every reviewer's next prompt was the same: give an ordinary day its public (shoppers, diners, audiences), on
    numbers that would mostly be guesses. Your order of 4 December has the first mind and the author next.

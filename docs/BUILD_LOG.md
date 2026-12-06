@@ -534,3 +534,16 @@ lodgers as married men living apart, an invention with nothing behind it; changi
 anyone. My first rule for who moves in would have put one real named keeper into the lodging house; a real
 person is now taken last. Two stale figures on the status page (trap 35). Lesson for the playbook: step 7, and
 traps 34 and 35.
+
+**6 December, 16:05 to 16:25.** The questions the handover said to ask were put to Gus with options, eight in all,
+and he answered each; they are recorded in `docs/gus_feedback.md`, section 2, with a limit of this chat's own on
+what is invented for anyone alive today. The small version of the build team (a job ledger, a save script with a
+check GitHub runs, one page of what waits for Gus, a judge on its own schedule, and an empty job as the first
+test) was proposed to him in chat with what each costs and needs. **Nothing of it is built and nothing is
+scheduled.** Nothing in the engine changed. **Checked:** each recorded answer against what the question card
+returned; for the proposal, Claude's documentation on scheduled tasks and cloud environments as fetched that
+afternoon, and GitHub's own page on what its checks cost a public repo. **Not checked:** anything in practice:
+whether a scheduled run gets the repo, can save, can start a browser, or what it costs (the empty job is for
+that); the seller's terms for keeping the directory's pages in a private repo (a search did not find their
+wording). Lesson for the playbook: put the questions that block work to Gus as choices he can tap, and write
+his choices into the repo the same hour, with a note of who wrote the options.
