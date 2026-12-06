@@ -10,6 +10,7 @@ intents); the engine's referee decides what actually happens.
 from __future__ import annotations
 
 import random
+import zlib
 
 from .character import favoured, lean, pub_pull, round_pull, soon, steady_now, tight
 from .promises import todays
@@ -45,18 +46,64 @@ class RoutineBrain:
         # ---- 1. on shift ---------------------------------------------------
         if on_until:
             if a.loc != a.employer:
+                # Out for a meal and turned away this minute (the place was full, or nobody was serving):
+                # on to the next place, if they can still be back in the time a meal out is given.
+                if a.flags.get("turned_away") == t and "meal.back_within" in w.c:
+                    spare = int(w.number("meal.back_within")) - (t - a.flags.get("break_at", t))
+                    meal = self._meal_plan(a, eng, t, purse, free=min(spare, on_until - t - 30), back_to=a.employer, allow_home=False)
+                    if meal:
+                        return meal
                 return [{"do": "move", "to": a.employer}]
             left = on_until - t
             began = w.shifts.opened_at(a.shift, t)
             if began is None:
                 began = t
-            if (a.hunger >= 55 and left > 75 and t - began >= 60
-                    and a.flags.get("break_at", t - DAY) <= t - 180):
+            if "meal.break_hunger" not in w.c:          # a pack without the meal figures: the old flat rule
+                if (a.hunger >= 55 and left > 75 and t - began >= 60
+                        and a.flags.get("break_at", t - DAY) <= t - 180):
+                    a.flags["break_at"] = t
+                    meal = self._meal_plan(a, eng, t, purse, free=left - 30, back_to=a.employer, allow_home=False)
+                    if meal:
+                        return meal
+                return [{"do": "work", "until": on_until if left <= 300 else t + 240}]
+            # When they stop for a meal is their own: by how hungry they let themselves get, which differs from
+            # person to person and day to day, or, where the law fixes dinner hours for their trade, at a time
+            # of their own inside those hours. So a workplace does not all stop at the same minute.
+            if a.flags.get("break_shift") != began:
+                a.flags["break_shift"] = began
+                dice = random.Random(eng.seed * 1_000_003 + a.idx * 7919 + began)
+                lo, hi = w.c["meal.break_hunger"]
+                a.flags["break_trig"] = lo + dice.random() * (hi - lo)
+                day0 = began - minute_of_day(began)
+                for key, flag in (("meal.dinner_hours", "dinner_at"), ("meal.tea_hours", "tea_at")):
+                    hours = w.c.get(key)
+                    a.flags.pop(flag, None)
+                    if hours and a.shift in hours["shifts"] and began <= day0 + hours["from"] and on_until >= day0 + hours["until"]:
+                        room = hours["until"] - hours["from"] - hours["end_by"]
+                        a.flags[flag] = day0 + hours["from"] + int(dice.random() * max(1, room))
+            trig, last = a.flags["break_trig"], a.flags.get("break_at", t - DAY)
+            dinner_at = a.flags.get("dinner_at") if a.flags.get("dined") != began else None
+            tea_at = a.flags.get("tea_at") if a.flags.get("had_tea") != began else None
+            if dinner_at is not None:                   # dinner first, inside the dinner hours
+                what, due, may = "dinner", dinner_at, left > 75 and t - began >= 60 and last <= t - 180
+            elif tea_at is not None:                    # then tea, on the premises
+                what, due, may = "tea", tea_at, left > 25 and last <= t - 90
+            else:                                       # otherwise by how hungry they are
+                what, due = "hunger", (None if a.hunger >= trig else eng.hungry_at(a, t, trig))
+                may = left > 75 and t - began >= 60 and last <= t - 180
+            if may and (due is None or t >= due):
+                cover = eng.cover(a, t)
+                if cover == "wait":                     # the others are at their own meal: mind the place till one is back
+                    return [{"do": "work", "until": t + int(w.number("meal.wait_for_cover")), "waiting": True}]
                 a.flags["break_at"] = t
-                meal = self._meal_plan(a, eng, t, purse, free=left - 30, back_to=a.employer, allow_home=False)
+                a.flags["had_tea" if what == "tea" else "dined"] = began
+                meal = self._meal_at_work(a, eng, t, rng, purse, left, alone=cover == "alone", tea=what == "tea")
                 if meal:
                     return meal
-            return [{"do": "work", "until": on_until if left <= 300 else t + 240}]
+            until = on_until if left <= 300 else t + 240
+            if due is not None and t < due < until:     # work on, but only until the meal falls due
+                until = due
+            return [{"do": "work", "until": until}]
 
         # How long until they must be back at work, and how long the trip there takes from here.
         to_work = eng.trip_minutes(a, a.loc, a.employer) if a.employed else 0
@@ -105,6 +152,14 @@ class RoutineBrain:
 
         # ---- 4. eat --------------------------------------------------------
         if a.hunger >= 50 and a.flags.get("no_food_until", t) <= t:        # (the run may begin before minute 0)
+            # Someone whose evening is their own goes home to eat, where the meal is already paid for or
+            # costs least, unless they are too hungry to wait for it.
+            homeward = w.c.get("meal.home_to_eat")
+            if (homeward and not at_home and a.hunger < homeward["below_hunger"]
+                    and (nxt is None or free >= homeward["free_minutes"])
+                    and purse >= eng.home_meal_price(a)
+                    and eng.trip_minutes(a, a.loc, a.home) + 40 <= free):
+                return [{"do": "move", "to": a.home}, {"do": "eat", "at": a.home, "meal": "price.meal_home"}]
             meal = self._meal_plan(a, eng, t, purse, free=free - 10, back_to=a.employer if nxt else None,
                                    allow_home=True, returning=False)
             if meal:
@@ -334,6 +389,32 @@ class RoutineBrain:
         v["done"] = True
         return [{"do": "move", "to": v["at"]}, {"do": "attend", "at": v["at"], "until": v["until"], "what": v["what"]}]
 
+    # ---- a meal in working hours ---------------------------------------------
+    def _meal_at_work(self, a, eng, t: int, rng, purse: int, left: int, alone: bool, tea: bool = False) -> list[dict] | None:
+        """Where someone on a shift eats. If they are the only one there to serve, at their post. Otherwise the
+        staff meal where the house gives one; or what they carried from home; or out, and back. Tea is taken
+        on the premises."""
+        w = eng.world
+        e = a.employer
+        staff_meal = bool(w.type_of(e).get("staff_meal"))
+        if alone:
+            key = "price.staff_meal" if staff_meal else "price.meal_home"
+            cost = w.amount(key) if staff_meal else eng.home_meal_price(a)
+            return [{"do": "eat", "at": e, "meal": key, "at_post": True, "tea": tea}] if purse >= cost else None
+        if tea and not staff_meal:
+            return ([{"do": "eat", "at": e, "meal": "price.meal_home", "carried": True, "tea": True}]
+                    if purse >= eng.home_meal_price(a) else None)
+        if staff_meal or e == a.home:                   # fed by the house, or living in: the old way serves
+            return self._meal_plan(a, eng, t, purse, free=left - 30, back_to=e, allow_home=e == a.home)
+        carry = w.c.get("meal.carried")
+        if carry and a.leanings:
+            chance = carry["careful"][int(round(a.leanings["thrift"] * 2))]
+            if a.household.get("someone_at_home"):
+                chance += carry["someone_at_home"]
+            if rng.random() < chance and purse >= eng.home_meal_price(a):
+                return [{"do": "eat", "at": e, "meal": "price.meal_home", "carried": True}]
+        return self._meal_plan(a, eng, t, purse, free=left - 30, back_to=e, allow_home=False)
+
     # ---- helpers -----------------------------------------------------------
     def _meal_plan(self, a, eng, t: int, purse: int, free: int, back_to: str | None,
                    allow_home: bool, returning: bool = True) -> list[dict] | None:
@@ -358,21 +439,58 @@ class RoutineBrain:
                 return [{"do": "eat", "at": a.home, "meal": "price.meal_home"}]
             if 0 < trip <= 12 and fits(trip, a.home):
                 return [{"do": "move", "to": a.home}, {"do": "eat", "at": a.home, "meal": "price.meal_home"}]
-        for kind in EATERY_ORDER:
-            meal_key = w.types.get(kind, {}).get("meal")
-            if not meal_key or purse < w.amount(meal_key):
-                continue
-            for pid in w.nearest(a.loc, w.of_type(kind))[:6]:
-                if w.walk_minutes(a.loc, pid) > 15:
+        weigh = w.c.get("meal.choice")
+        if weigh is None:                               # a pack without the meal figures: the old fixed order
+            for kind in EATERY_ORDER:
+                meal_key = w.types.get(kind, {}).get("meal")
+                if not meal_key or purse < w.amount(meal_key):
+                    continue
+                for pid in w.nearest(a.loc, w.of_type(kind))[:6]:
+                    if w.walk_minutes(a.loc, pid) > 15:
+                        continue
+                    walk = eng.trip_minutes(a, a.loc, pid)
+                    if not fits(walk, pid):
+                        continue
+                    if w.is_open(pid, t + walk) and (w.closes_at(pid, t + walk) or 0) >= t + walk + 35:
+                        plan = [{"do": "move", "to": pid}, {"do": "eat", "at": pid, "meal": meal_key}]
+                        if back_to and returning:
+                            plan.append({"do": "move", "to": back_to})
+                        return plan
+        else:
+            # Each person weighs the walk, the price, their own liking for the place (which does not change from
+            # day to day, so they have a usual place) and whether someone they know is eating there now.
+            put_off = a.flags.get("full") or {}
+            friends_at = set()
+            if a.leanings:
+                for b_id in getattr(eng, "knows", {}).get(a.id, ()):
+                    b = eng.agents[b_id]
+                    if b.act.get("kind") == "eat" and b.loc != b.home and b.loc != b.employer:
+                        friends_at.add(b.loc)
+            best = None
+            most_off = weigh["friend"] * 1.5                # the most a friend's being there can take off a score
+            for walk_m, pid, meal_key, price in eng.eateries_near(a.loc):      # nearest first
+                if best is not None and walk_m * weigh["minute"] - most_off > best[0][0]:
+                    break                                   # nothing further off can beat the best so far
+                if purse < price or put_off.get(pid, t) > t or not eng.someone_serving(pid):
+                    continue
+                liking = (zlib.crc32(f"{eng.seed}:{a.idx}:{pid}".encode()) % 1000) / 1000.0
+                score = walk_m * weigh["minute"] + price / 4.0 * weigh["penny"] + liking * weigh["liking"]
+                if pid in friends_at:
+                    score -= weigh["friend"] * (0.5 + a.leanings["sociable"])
+                if best is not None and (score, pid) >= best[0]:
                     continue
                 walk = eng.trip_minutes(a, a.loc, pid)
                 if not fits(walk, pid):
                     continue
-                if w.is_open(pid, t + walk) and (w.closes_at(pid, t + walk) or 0) >= t + walk + 35:
-                    plan = [{"do": "move", "to": pid}, {"do": "eat", "at": pid, "meal": meal_key}]
-                    if back_to and returning:
-                        plan.append({"do": "move", "to": back_to})
-                    return plan
+                if not (w.is_open(pid, t + walk) and (w.closes_at(pid, t + walk) or 0) >= t + walk + 35):
+                    continue
+                best = ((score, pid), meal_key)
+            if best is not None:
+                pid, meal_key = best[0][1], best[1]
+                plan = [{"do": "move", "to": pid}, {"do": "eat", "at": pid, "meal": meal_key}]
+                if back_to and returning:
+                    plan.append({"do": "move", "to": back_to})
+                return plan
         if allow_home and purse >= home_cost and a.loc != a.home:
             if fits(eng.trip_minutes(a, a.loc, a.home), a.home):
                 return [{"do": "move", "to": a.home}, {"do": "eat", "at": a.home, "meal": "price.meal_home"}]

@@ -128,8 +128,9 @@ python tools/counts.py > docs/counts.md
 python tools/coverage.py
 ```
 
-After any change to who people are, where they live or how they behave, run the three
-`tools/helpers/measure_*.py` before and after it and correct every figure on the status page that moved (trap 35).
+After any change to who people are, where they live or how they behave, run the
+`tools/helpers/measure_*.py` scripts (four since 6 December; `measure_serving.py` is the one for meals, breaks
+and shifts) before and after it and correct every figure on the status page that moved (trap 35).
 
 Then bring `docs/STATUS.md` and the job's row in `docs/LEDGER.md` up to date, save with
 `python tools/save.py -F message.txt` (from 6 December the only way a job is saved: it runs the bars, regenerates
@@ -236,6 +237,19 @@ Tested once on WC2 (4 and 5 December; `docs/gus_feedback.md`). Not yet run on a 
    words go into `docs/gus_feedback.md`, and into a standing rule if he makes it one.
 5. **What one review costs:** about 200,000 tokens on the strongest model and about ten minutes.
 
+### 14. Who serves, and when people eat
+
+Added 6 December with the first job in the ledger (`docs/serving.md`).
+
+1. **Before the first run of a new district, check that every opening hour has someone due.** WC2 ran for six
+   days with dining rooms open until eight and their keepers gone at two, and nobody saw it until the engine
+   counted who was serving. The soak's `serving` report lists every kind of place open with nobody due.
+2. **A new kind of place needs three things in the pack:** hours, a rota that covers them with days off taken in
+   turn, and, if people eat there, how many it seats (`meal.seats`).
+3. **Look for a law before guessing a custom.** The dinner and tea hours came from the Shops Act in one search.
+   Read the statute itself where it can be reached; say so where it was read at second hand.
+4. **After changing when something happens in a person's day, measure the hours after it too** (traps 38 and 39).
+
 ---
 
 ## Part 2. The traps: what went wrong on WC2 and the rule it left
@@ -279,6 +293,9 @@ Tested once on WC2 (4 and 5 December; `docs/gus_feedback.md`). Not yet run on a 
 | 35 | Two figures quoted in the status page's prose (the midnight crowd, and how many are asleep at half past midnight) had been wrong since 4 December: measured once by hand, and not again when people were given characters. The scripts that measure the other figures lived outside the repo. | Measuring before and after the Bruce House change. | A figure quoted in prose is measured by a script in the repo (`tools/helpers/measure_*.py`); run them before and after any change to people and read the differences. Trap 12 again. |
 | 36 | The counts page carries how many seconds the soak took. A check on any other machine would have called the page out of date on every save. | Writing GitHub's check, before it had run once: the first scripted save "regenerated" the counts page over a change from 70 seconds to 66. | A check compares a generated page without its clock lines (`BY_THE_CLOCK` in `tools/save.py`). Keep a machine's own figures out of any page a check compares. |
 | 37 | Three time stamps in the new ledger were written a quarter of an hour ahead of the clock: I wrote the time I expected the save to finish. The same slip was made on 5 December. | Reading the clock after the save. | Read the clock (`date -u`; London is on the same time in winter) at the moment a time is written down. Never write a time for something that has not happened yet. |
+| 38 | Moving dinner to midday left shop people hungry at seven, and they bought a second meal out every evening before going home: 5,257 pub suppers at a shilling in one week. | Reading where meals were eaten after the first version (`measure_serving.py`), before any test was written. | After changing when something happens in a person's day, measure the hours that follow it, and where the money goes. Here it took two more rules: tea in the shops, and going home to eat when the evening is free. |
+| 39 | Giving eating places a number of seats turned 8,885 people away on the first evening of the run: everyone starts equally hungry at six. | Counting `found_full` by day. | When a place is given a limit, look at the first hours of the run, where everyone is alike (trap 26 again). |
+| 40 | The opening hours and the rotas never agreed: dining rooms open till eight with their keepers gone at two and nobody due on a Sunday; the late shift's day off is Saturday for everyone at once. It had been so since each kind of place was added. | The engine began counting who is serving, for another fault. | Playbook step 14: check that every opening hour has someone due before the first run. A check that counts one fault often shows the next. |
 
 ---
 
@@ -575,3 +592,34 @@ workspace, and whether the check passes on GitHub's machine, which is also the f
 history" on a second machine. The versions of GitHub's two standard steps (`checkout` and `setup-python`, both
 v7) were read from their tags; their release notes were not read. The result is written into the ledger and the
 status page once it is known.
+
+**6 December, 18:55 to 19:40.** Job 1 of the ledger, at Gus's word of 18:34: the two faults the reviewers found,
+a bar that sees an open shop or pub with nobody serving, both ways as rule 10 asks (`docs/serving.md`). **First,
+what was left unsaid in the last entry:** GitHub accepted the check, and its first run, on `9b62f89`, ended green
+in seven minutes with the same counts as here (read from GitHub's public record of the run). **Built:** the
+engine counts who is serving at every place with staff of its own and writes each spell an open place has nobody
+serving to the log, with why; the referee keeps the last one serving at their post; nobody is served where nobody
+is serving, or seated where every seat is taken; people in shops have dinner and tea at times of their own inside
+the Shops Act's hours (new source `shops-act-meal-times`, graded approximate), and everyone else stops by hunger
+that differs from person to person; a dinner carried from home, a usual place to eat out, a meal in company;
+going home to eat when the evening is free. Eleven lines under `meal.` in the pack, nine of them guesses. Six
+tests (87). A fourth measuring script, `measure_serving.py`. **Rule 10.** *Wrong:* a dinner that waits on a
+workmate (14,652 times in thirty days), a place found full (5,124), a counter kept alone and dinner eaten at it
+(181), a dinner bought out because nobody put one up. *Right:* an open shop or pub never left (none in thirty
+days); a dinner carried from home (34,223), oftener by the careful; a meal where a friend is eating (5,568); the
+directory's own eating places with customers (192 to 207 of 247 on a weekday, where 5 to 27 had). Each cell
+was counted from a run, and a test holds both lists. **Checked:** a week before and after with all four
+measuring scripts, on an untouched copy of the last save and on this one; the thirty-day soak with the new bar;
+that the bar fails when two people are made to stand idle in an open shop; one real shop's Monday read by eye
+(A. J. Van Raalte, tobacconist, 59 St Martin's lane); that making the choice of eating place quicker left the
+history unchanged (the same fingerprint before and after); the page's own script against the new data, in a
+stub. **Not checked:** any figure but the Act's hours against a source; the Act of 1912 itself (three search
+excerpts agree; the statute was not opened); whether small shops kept its hours; the page by eye. **Mistakes
+found before saving:** traps 38 and 39; reading that one shop's Monday showed its keeper turned away from a full
+stall and walking back with no dinner, so someone turned away now goes on to the next place; my first test
+looked for a dining room with nobody serving at noon and there is none then. **Found and not mended:** rotas that
+do not cover opening hours (trap 40), now a job on the ledger for Gus to place. **Two figures to know about:**
+the status page said 3,207 people asleep at half past midnight on 1 January; the script now in the repo gives
+3,206 for that version, one out, and I cannot say why. And rises fell from 55 to 36 with the chance unchanged:
+people make more decisions in a day now, so the dice fall differently. The soak takes about 75 seconds here,
+where it took about 60. Lesson for the playbook: step 14.

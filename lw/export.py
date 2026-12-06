@@ -14,7 +14,7 @@ from .clock import DAY, fmt, sun_times, to_datetime
 from .character import LEANINGS
 from .household import in_words as household_words
 from .promises import standing_words
-from .record import NOTABLE, in_words
+from .record import NOTABLE, in_words, SEEN_IN_A_DAY
 from .store import GRADES
 
 CODES = {"sleep": 0, "work": 1, "walk": 2, "eat": 3, "drink": 4, "idle": 5, "attend": 6}
@@ -91,7 +91,7 @@ def export_days(store, world, engine, days: list[int]) -> dict:
             if payee in id_to_idx:
                 spend[id_to_idx[payee]].append([t, amount, reason, -1])
         notes = defaultdict(list)                  # what happened to each person that day, in the log's own words
-        kinds = sorted(NOTABLE | {"pub_visit"})
+        kinds = sorted(NOTABLE | SEEN_IN_A_DAY)
         marks = ",".join("?" * len(kinds))
         for t, kind, actor, data in store.db.execute(
                 f"SELECT t,kind,actor,data FROM event WHERE kind IN ({marks}) AND t>=? AND t<? ORDER BY seq",

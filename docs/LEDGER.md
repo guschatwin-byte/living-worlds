@@ -32,18 +32,19 @@ The states: **waiting** (not started), **in hand** (someone is on it), **with Gu
 
 | # | Job | State | Who has it | Since | Spent | Notes |
 |---|---|---|---|---|---|---|
-| 1 | Mend the two faults the reviewers found: everyone at a workplace eats at the same minute, mostly at invented stalls; shops and pubs stand open with nobody serving. Add a bar that sees an open shop or pub with nobody serving. Both ways, as rule 10 asks. | in hand | the build chat (claude.ai/code/session_017gDuXwGuTgJTQS9cAe3aFC) | 6 Dec, 18:45 | | Gus, 6 December, 18:34: "start on the two faults as the first job in the ledger" |
-| 2 | The first mind for a cast, and the author | waiting | | | | Gus's order of 4 December; his answer of 6 December puts it after job 1. "Author" read as: dice draw each person's skeleton and the model writes the words. Not yet confirmed by him. |
+| 2 | The first mind for a cast, and the author | with Gus | | 6 Dec, 19:40 | | Next in Gus's order (4 and 6 December). It cannot start until he has answered three things on `docs/FOR_GUS.md`: what "author" means, which model a mind runs on and how it is paid for, and who is in the first cast. |
 | 3 | The empty job: one agent file and one scheduled run that writes a dated line under "Hand-overs" | with Gus | | 6 Dec, 18:34 | | Waits on his yes to the model proposed on `docs/FOR_GUS.md`. Nothing is scheduled. |
 | 4 | The judge on its own schedule | waiting | | | | Gus, 6 December, 18:34: "Leave the judge until the two faults are mended." Needs his word, its model and its hour. |
 | 5 | Standing rule 2: the exception for people who became notable later | with Gus | | 6 Dec, 18:36 | | Final words shown to him; saved only on his yes. |
 | 6 | A private repo for the source pictures | with Gus | | 6 Dec, 18:34 | | Gus: "Hold the private repo until I have checked the seller's terms. If it goes ahead, store the page pictures, not the 316 MB file." |
+| 7 | Rotas: every kind of place has someone due to serve whenever it is open, with days off taken in turn | with Gus | | 6 Dec, 19:40 | | Found by the new bar while job 1 was done: dining rooms stand open with nobody due for 43 in 100 of their hours, and nobody is due anywhere on a Sunday. Not in his order yet: where it goes is asked on `docs/FOR_GUS.md`. |
 
 ## Saved
 
 | Job | Saved | Save | Spent |
 |---|---|---|---|
-| The save script's two other stops tried, and GitHub's own run of the bars | 6 December, 18:55 | the save after `3f88ab3` | 18:45 to 18:55; tokens not measured |
+| Job 1: the two faults mended (a workplace eating at one minute, mostly at invented stalls; open shops and pubs with nobody serving), with a bar that sees an open shop or pub with nobody serving, both ways as rule 10 asks. `docs/serving.md` | 6 December, 19:40 | the save after `9b62f89` | 18:55 to 19:40; tokens not measured |
+| The save script's two other stops tried, and GitHub's own run of the bars | 6 December, 18:52 | `9b62f89` | 18:45 to 18:55; tokens not measured |
 | The ledger, the page of what waits for Gus, standing rule 11 and the save script | 6 December, 18:45 | `3f88ab3` | 18:35 to 18:45; tokens not measured |
 | Gus's eight answers recorded; the small version proposed | 6 December, 16:25 | `507fcec` | 16:05 to 16:25 |
 | Bruce House takes men only | 6 December, 16:05 | `2b50206` | 15:25 to 16:05 |
@@ -57,3 +58,5 @@ Newest last. One line each: London time, who, what.
 
 - 2026-12-06 18:45, the build chat: ledger begun and saved (`3f88ab3`). Job 1 taken. Jobs 3, 5 and 6 are with Gus.
 - 2026-12-06 18:55, the build chat: GitHub's check added. Job 1 still in hand, not yet started on.
+- 2026-12-06 19:00, the build chat: GitHub's first run of the bars, on `9b62f89`, ended green after seven minutes (run 47687950230).
+- 2026-12-06 19:40, the build chat: job 1 saved. Nothing is in hand. Jobs 2, 3, 5, 6 and 7 are with Gus; job 4 waits on his word, its model and its hour.

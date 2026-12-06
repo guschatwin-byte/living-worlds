@@ -57,6 +57,7 @@ class Agent:
     memory: list = field(default_factory=list)    # notable things that have happened to them, newest last (from the event log)
     visit: dict | None = None     # a visitor for an occasion: where, what and when; None for everyone who lives or works here
     outing: dict | None = None    # what this person decided to do for an occasion; {} once they have decided to stay in
+    post: str | None = None       # the place of work they are serving at this minute, if any (kept by the engine)
 
     @property
     def employed(self) -> bool:

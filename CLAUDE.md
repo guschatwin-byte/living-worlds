@@ -96,6 +96,11 @@ plainly what is verified, what is your inference, and what you are unsure of.
   first), and the people-maker keeps to it by having people change places, with no new dice (`keep_to_licences` in
   `lw/popsynth.py`). The scripts that measure the figures the status page quotes are `tools/helpers/measure_*.py`:
   run them before and after any change to people and correct the page (trap 35).
+- Who is serving: `docs/serving.md`. The engine counts who is serving at every place with staff of its own and
+  writes each spell an open place has nobody serving to the log (`unattended`), with why. The last one serving may
+  only work on or eat at their post; the referee refuses anything else. The soak fails if a shop or pub is left
+  (`serving_bar` in `lw/measures.py`); other kinds of place are reported. Meal figures are in the pack under
+  `meal.`; only the dinner and tea hours have a source. A new kind of place needs a rota that covers its hours.
 - A door placed from memory must say so: do not grade a hand estimate as survey.
 - The 1927 directory PDF has text-copying locked by its publisher. Do not unlock it or extract
   its text layer. Read pages as images (`pdftoppm`), re-read numbers and names at 300 dpi before

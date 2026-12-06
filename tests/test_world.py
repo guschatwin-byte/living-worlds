@@ -1071,3 +1071,155 @@ def test_a_house_licensed_for_men_takes_only_men_and_nobody_with_family_under_it
     # those who changed places are housed in the district still: as many live here as before, and as many are married
     assert sum(1 for a in eng.residents if world.premises[a.home].type != "gateway") == 1210
     assert sum(1 for a in eng.residents if a.sex == "m" and a.household["status"] == "married") == 1883
+
+
+# ---- who is serving, and meals in working hours (docs/serving.md, 6 December 2026) ----
+
+def test_an_open_shop_or_pub_always_has_someone_serving(week):
+    """Gus, 6 December 2026: a bar that sees an open shop or pub with nobody serving. The engine writes every
+    such spell to the log with its reason. The only reason allowed is that its people were late or absent."""
+    from lw.measures import serving_bar
+    store, world, eng, status = week
+    bar = serving_bar(store)
+    assert bar["holds"] and bar["shops_and_pubs_left_with_nobody_serving"] == 0, bar
+    assert bar["times_the_last_one_serving_was_refused_leave"] == 0      # the routine never asks to walk out
+    # the count the engine keeps agrees with where people are: at the end of the run, and for every place
+    for pid in world.premises:
+        there = sum(1 for a in eng.residents if a.employer == pid and a.loc == pid and a.post == pid)
+        assert eng._serving[pid] == there, pid
+    # other kinds of place are seen too, and reported (their rotas are not mended yet)
+    assert bar["other_kinds_of_place_open_with_nobody_serving_times_and_hours"].get("dining_rooms")
+
+
+def test_the_bar_sees_a_counter_left_empty():
+    """A bar that cannot fail is no bar. Two people are made to stand idle in their open shop, which the
+    routine never does: the log says the shop was left, for how long, and the bar does not hold."""
+    from lw.measures import serving_bar
+    store, world, eng = build()
+    eng.run_until(2 * DAY + 10 * 60)                       # ten on Monday 3 January: the shops are open
+    t = eng.t
+    shop = next(pid for pid in world.of_type("small_shop") if eng._serving[pid] == 2)
+    for a in eng._staff[shop]:
+        eng._begin(a, t, "idle", shop, t + 40, why="made to stand idle by the test")
+    eng.run_until(2 * DAY + 12 * 60)
+    eng.flush()
+    rows = [json.loads(d) for (d,) in store.db.execute("SELECT data FROM event WHERE kind='unattended' AND place=?", (shop,))]
+    assert rows == [{"from": t, "minutes": 40, "why": "left their post", "kind": "small_shop"}]
+    bar = serving_bar(store)
+    assert not bar["holds"] and bar["shops_and_pubs_left_with_nobody_serving"] == 1
+
+
+def test_the_last_one_serving_stays_and_eats_at_their_post():
+    """The referee's rule, whatever mind asks: the last one serving at an open place may work on or eat at
+    their post, and nothing else. And nobody is served where nobody is serving."""
+    store, world, eng = build()
+    eng.run_until(2 * DAY + 12 * 60)
+    t = eng.t
+    shop = next(pid for pid in world.of_type("small_shop") if eng._serving[pid] == 2)
+    keeper, other = eng._staff[shop]
+    other.loc = other.home                                 # the workmate is away, and not at a meal
+    eng._begin(other, t, "idle", other.home, t + 300, why="kept away by the test")
+    other.flags["break_at"] = t - 600
+    keeper.act = {}
+    eng._post(keeper, None, t)
+    assert eng.last_one(keeper, t) and eng.cover(keeper, t) == "alone"
+    assert not eng._apply(keeper, {"do": "move", "to": other.home}, t)
+    assert not eng._apply(keeper, {"do": "eat", "at": shop, "meal": "price.meal_home", "carried": True}, t)
+    assert eng._apply(keeper, {"do": "eat", "at": shop, "meal": "price.meal_home", "at_post": True}, t)
+    assert keeper.post == shop and eng._serving[shop] == 1 and keeper.act["kind"] == "eat"
+    # what the routine itself does when it is the only one there and dinner is due: it eats at the post
+    keeper.act = {}
+    eng._post(keeper, None, t + 20)
+    keeper.flags["break_at"] = t - 600
+    keeper.flags["dined"] = None
+    keeper.flags["dinner_at"] = t
+    plan = eng.brain.next_intents(keeper, eng, t + 20, eng._rng(keeper))
+    assert plan[0]["do"] == "eat" and plan[0]["at_post"] and plan[0]["at"] == shop
+    # a workmate out at their own dinner is waited for
+    other.flags["break_at"] = t
+    assert eng.cover(keeper, t + 20) == "wait"
+    # a customer where nobody is serving is not served
+    rooms = next(pid for pid in world.of_type("dining_rooms") if world.is_open(pid, t) and eng._serving[pid])
+    for s_ in eng._staff[rooms]:
+        if s_.post == rooms:
+            eng._begin(s_, t, "idle", rooms, t + 30, why="made to stand idle by the test")
+    assert not eng.someone_serving(rooms)
+    guest = next(a for a in eng.residents if a.employer != rooms and a.home != rooms and a.act.get("kind") == "idle"
+                 and eng.balance(a.id) >= world.amount("price.cafe_meal"))
+    guest.act = {}
+    guest.loc = rooms
+    assert not eng._apply(guest, {"do": "eat", "at": rooms, "meal": "price.cafe_meal"}, t)
+    eng.flush()
+    kinds = dict(store.db.execute("SELECT kind, COUNT(*) FROM event WHERE t>=? GROUP BY kind", (t,)).fetchall())
+    assert kinds["kept_at_post"] == 2 and kinds["ate_at_post"] == 1 and kinds["nobody_serving"] == 1
+
+
+def test_shop_people_dine_and_take_tea_at_times_of_their_own_inside_the_hours_the_act_gives(week):
+    """The Shops Act's hours (11.30 to 2.30 for dinner, 4 to 7 for tea) are the one sourced thing here. Each
+    person in a shop has a time of their own inside them, so a shop does not all stop at once."""
+    store, world, eng, status = week
+    shops = set(world.of_type("small_shop", "shop"))
+    staff = {a.id for a in eng.residents if a.employer in shops}
+    dinners, teas, other, starts = 0, 0, 0, set()
+    for t, actor in store.db.execute("SELECT t, actor FROM event WHERE kind='meal' AND t>=? AND t<?", (2 * DAY, 7 * DAY)):
+        mod = t % DAY
+        if actor not in staff or not 510 <= mod < 1140:                 # Monday to Friday, in shop hours
+            continue
+        if 690 <= mod < 885:
+            dinners += 1
+            starts.add(mod // 15)
+        elif 960 <= mod < 1140:
+            teas += 1
+        else:
+            other += 1
+    days = 5 * len(staff)
+    assert dinners > 0.9 * days and teas > 0.85 * days, (dinners, teas, days)
+    assert other < 0.03 * days, other
+    assert len(starts) >= 10                                            # spread over the hours, not one minute
+    # and when dinner is: a rule read from the Act, graded as read at second hand
+    row = store.db.execute("SELECT grade, source_id FROM const WHERE key='meal.dinner_hours'").fetchone()
+    assert tuple(row) == ("approximate", "shops-act-meal-times")
+
+
+def test_meals_in_working_hours_go_both_ways(week):
+    """Standing rule 10. Wrong: a dinner that waits on a workmate, a place found full, a counter kept alone.
+    Right: a dinner put up at home, a meal in company, custom for the real eating places, a shop never left."""
+    store, world, eng, status = week
+    kinds = dict(store.db.execute("SELECT kind, COUNT(*) FROM event GROUP BY kind").fetchall())
+    for wrong in ("waited_for_cover", "found_full", "ate_at_post"):
+        assert kinds.get(wrong, 0) > 0, wrong
+    for right in ("carried_dinner", "tea_at_work", "ate_with"):
+        assert kinds.get(right, 0) > 0, right
+    # at home: the careful carry their dinner oftener than the careless, and it costs them less than eating out
+    people = {a.id: a for a in eng.residents}
+    carried = {}
+    for (actor,) in store.db.execute("SELECT actor FROM event WHERE kind='carried_dinner'"):
+        carried[actor] = carried.get(actor, 0) + 1
+    def rate(level):
+        grp = [a for a in people.values() if a.leanings and a.leanings["thrift"] == level
+               and a.employer and world.premises[a.employer].type == "small_shop"]
+        return sum(carried.get(a.id, 0) for a in grp) / len(grp)
+    assert rate(1.0) > 1.5 * rate(0.0) > 0
+    assert world.amount("price.meal_home") < world.amount("price.cafe_meal")
+    # among friends and for the keepers: the directory's own dining rooms have customers now
+    real = set(world.of_type("dining_rooms"))
+    served = {place for place, actor in store.db.execute("SELECT place, actor FROM event WHERE kind='meal' AND t>=0")
+              if place in real and people.get(actor) and people[actor].employer != place}
+    assert len(served) > 100, len(served)
+    # and the two invented stalls no longer feed the district: no place has more eating than it has room for
+    seats = world.c["meal.seats"]
+    assert all(eng._seated[pid] <= seats.get(world.premises[pid].type, 10 ** 9) for pid in world.premises)
+    stall_meals = sum(1 for (place,) in store.db.execute("SELECT place FROM event WHERE kind='meal' AND t>=0")
+                      if world.premises[place].type == "coffee_stall")
+    assert stall_meals < 0.05 * kinds["meal"]
+
+
+def test_the_meal_figures_are_graded_and_only_the_hours_rest_on_a_source(built):
+    store, world, eng = built
+    rows = store.db.execute("SELECT key, grade, source_id, note FROM const WHERE key LIKE 'meal.%'").fetchall()
+    assert len(rows) == 11
+    for key, grade, source, note in rows:
+        if key in ("meal.dinner_hours", "meal.tea_hours"):
+            assert (grade, source) == ("approximate", "shops-act-meal-times"), key
+        else:
+            assert (grade, source) == ("synthetic", "character-engine") and "guess" in note.lower(), key

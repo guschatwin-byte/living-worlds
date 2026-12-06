@@ -33,6 +33,8 @@ FATIGUE_AWAKE, FATIGUE_WORK, FATIGUE_ASLEEP = 4.4, 5.2, -12.5
 MEAL_RELIEF = 48.0
 
 CUSTOMER_ACTS = {"eat", "drink", "attend"}
+# What a person carries past midnight of their day's notes: the rest are wiped when the day turns.
+KEPT_OVERNIGHT = ("break_at", "no_food_until", "shift_begun", "break_shift", "break_trig", "dinner_at", "tea_at", "dined", "had_tea", "waited", "full")
 
 
 class Engine:
@@ -67,6 +69,18 @@ class Engine:
         self._day_minutes: dict[str, int] = defaultdict(int)
         self.violations: list[str] = []
         self._started = False
+        # Who is serving where (docs/serving.md). A place with staff of its own is watched while it is open:
+        # if nobody of its staff is there and at work, that is written to the log with the reason.
+        self._staff: dict[str, list[Agent]] = defaultdict(list)
+        for a in agents:
+            if a.employer and a.visit is None:
+                self._staff[a.employer].append(a)
+        self._watched = {pid for pid in world.premises if world.type_of(pid).get("staff")}
+        self._serving: dict[str, int] = defaultdict(int)     # how many of a place's own people are serving there now
+        self._empty: dict[str, tuple[int, int, str]] = {}    # open with nobody serving: since when, until when at most, and why
+        self._seated: dict[str, int] = defaultdict(int)      # customers eating in each eating place now
+        self._seats: dict = dict(world.c["meal.seats"]) if "meal.seats" in world.c else {}
+        self._near: dict[str, list] = {}                     # eating places near each place, worked out once
 
     @property
     def residents(self) -> list[Agent]:
@@ -105,6 +119,7 @@ class Engine:
             on_now = a.employed and a.shift and w.shifts.is_open(a.shift, t0)
             if on_now:                               # whoever is on shift is already at work
                 a.loc = a.employer
+                a.flags["shift_begun"] = w.shifts.opened_at(a.shift, t0)
                 self._begin(a, t0, "work", a.employer, w.shifts.closes_at(a.shift, t0))
             elif evening:
                 self._begin(a, t0, "idle", a.home, t0 + 1 + r.randrange(0, 15), why="at home")
@@ -114,6 +129,9 @@ class Engine:
                 if nxt is not None:
                     wake = max(t0 + 1, min(wake, nxt - self.trip_minutes(a, a.home, a.employer) - 45))
                 self._begin(a, t0, "sleep", a.home, wake)
+        for pid in sorted(self._watched):
+            if not self._serving[pid]:
+                self._now_empty(pid, t0)
         self._schedule_system(t0 - minute_of_day(t0), after=t0)
 
     def _schedule_system(self, day0: int, after: int | None = None) -> None:
@@ -125,6 +143,15 @@ class Engine:
                 self._push(t, "sys", ref)
 
         push(day0 + DAY, "midnight")
+        w, wd0 = self.world, weekday(day0)
+        for pid in sorted(self._watched):                   # each place's opening: is anyone there to serve?
+            if w.hours.rules[w.hours_rule(pid)] is None:    # never shuts: looked at when the day turns
+                continue
+            for a_, _b in w.hours.spans_on(w.hours_rule(pid), wd0):
+                push(day0 + a_, "opens:" + pid)
+            for a_, _b in w.special_open.get(pid, ()):
+                if day0 <= a_ < day0 + DAY:
+                    push(a_, "opens:" + pid)
         for hour in (3, 9, 13, 16, 20, 22):
             push(day0 + hour * 60 + 7, "audit")
         wd = weekday(day0)
@@ -239,16 +266,126 @@ class Engine:
     def _begin(self, a: Agent, t: int, kind: str, place: str, until: int, **extra) -> None:
         until = max(int(until), t + 1)
         a.act = {"kind": kind, "t0": t, "t1": until, "place": place, **extra}
+        serving = (place == a.employer and a.visit is None
+                   and ((kind == "work" and not extra.get("casual")) or (kind == "eat" and extra.get("at_post"))))
+        self._post(a, place if serving else None, t)
         self._day_minutes[kind] += until - t
         if self.timeline is not None:
             self.timeline[a.id].append((t, until, kind, extra.get("from", place), place, extra.get("what", "")))
         self._push(until, "agent", a.id)
+
+    # ------------------------------------------------------- who is serving
+    def _post(self, a: Agent, place: str | None, t: int) -> None:
+        """Keep count of who is serving where. A place of work that is open with none of its own people
+        serving is unattended; the spell is written to the log when it ends, with the reason."""
+        old = a.post
+        if old == place:
+            return
+        a.post = place
+        if old:
+            self._serving[old] -= 1
+            if self._serving[old] == 0:
+                self._now_empty(old, t)
+        if place:
+            self._serving[place] += 1
+            if self._serving[place] == 1 and place in self._empty:
+                self._end_empty(place, t)
+
+    def _now_empty(self, place: str, t: int) -> None:
+        if place not in self._watched or place in self._empty:
+            return
+        until = self.world.closes_at(place, t)
+        if until is not None and until > t:
+            self._empty[place] = (t, until, self._why_empty(place, t))
+
+    def _why_empty(self, place: str, t: int) -> str:
+        """Why nobody is serving at an open place. 'left their post': someone had begun the shift and is not
+        serving. 'late or absent': those due have not come in (each has its own cause in the log, which the
+        lateness bar holds them to). 'nobody due': none of the staff has a shift at this hour."""
+        w, why = self.world, "nobody due"
+        for s in self._staff.get(place, ()):
+            began = w.shifts.opened_at(s.shift, t) if s.shift else None
+            if began is None:
+                continue
+            if s.flags.get("shift_begun") == began:
+                return "left their post"
+            why = "late or absent"
+        return why
+
+    def _end_empty(self, place: str, t: int) -> None:
+        since, until, why = self._empty.pop(place)
+        end = min(t, until)
+        if end > since:
+            self.note(t, "unattended", None, {"from": since, "minutes": end - since, "why": why,
+                                              "kind": self.world.premises[place].type}, place=place)
+
+    def on_duty(self, a: Agent, t: int) -> bool:
+        """Is this person's shift on, or are they kept on for an occasion?"""
+        w = self.world
+        return bool(a.employed and a.shift and (w.shifts.is_open(a.shift, t)
+                                                or w.kept_on_until(a.employer, a.shift, t) is not None))
+
+    def last_one(self, a: Agent, t: int) -> bool:
+        """Is this person, on duty at their own place of work while it is open, the only one there to serve?
+        (Asked when they are between one thing and the next, so they are not themselves counted.)"""
+        e = a.employer
+        return bool(e and a.loc == e and e in self._watched and not self._serving[e]
+                    and self.on_duty(a, t) and self.world.is_open(e, t))
+
+    def cover(self, a: Agent, t: int) -> str:
+        """For someone on duty who wants to stop for a meal. 'free': the place is shut, or another of its
+        people is serving. 'wait': the others are out at their own meal and will be back. 'alone': there
+        is nobody else to serve. Anyone standing in the place can see which it is."""
+        if not self.last_one(a, t):
+            return "free"
+        w = self.world
+        back_within = int(w.number("meal.back_within", 75))
+        for s in self._staff.get(a.employer, ()):
+            began = w.shifts.opened_at(s.shift, t) if s.shift else None
+            if s is not a and began is not None and s.flags.get("shift_begun") == began \
+                    and t - s.flags.get("break_at", t - DAY) <= back_within:
+                return "wait"
+        return "alone"
+
+    def someone_serving(self, place: str) -> bool:
+        """True unless this is a place with staff of its own and none of them is serving now."""
+        return place not in self._watched or self._serving[place] > 0
+
+    def hungry_at(self, a: Agent, t: int, level: float) -> int:
+        """The minute at which this person, awake, will be as hungry as that."""
+        return t + max(1, int((level - a.hunger) / HUNGER_AWAKE * 60) + 1)
+
+    def eateries_near(self, loc: str) -> list[tuple[int, str, str, int]]:
+        """The eating places within a quarter of an hour's walk: minutes, place, the price it charges by,
+        and that price in farthings. Nearest first."""
+        near = self._near.get(loc)
+        if near is None:
+            w, near = self.world, []
+            for kind, tmpl in sorted(w.types.items()):
+                key = tmpl.get("meal")
+                if not key:
+                    continue
+                for pid in w.of_type(kind):
+                    walk = w.walk_minutes(loc, pid)
+                    if walk <= 15:
+                        near.append((walk, pid, key, w.amount(key)))
+            near.sort()
+            self._near[loc] = near
+        return near
 
     # ----------------------------------------------------------------- referee
     def _apply(self, a: Agent, intent: dict, t: int) -> bool:
         """Try to carry out one intent. True if it started (or needed nothing)."""
         w = self.world
         do = intent["do"]
+
+        # The last one serving at an open place does not walk away from it or sit down in the back: they may
+        # work on, or eat at their post. (Walking out is not modelled: nobody can yet be sacked for it.)
+        if do in ("move", "eat", "drink", "attend", "idle") and self.last_one(a, t) \
+                and not (do == "eat" and intent.get("at_post") and intent.get("at") == a.employer) \
+                and not (do == "move" and intent.get("to") == a.loc):
+            self.note(t, "kept_at_post", a, {"wanted": do})
+            return False
 
         if do == "move":
             dest = intent["to"]
@@ -280,6 +417,9 @@ class Engine:
                             {k: cause[k] for k in ("why", "minutes", "pints", "tiredness")} if cause else None)})
                         a.late_this_week = True
                         self._dock(a, t, t - began)
+            if intent.get("waiting") and a.flags.get("waited") != a.flags.get("shift_begun"):
+                a.flags["waited"] = a.flags.get("shift_begun")      # once a shift: their dinner waits on a workmate's
+                self.note(t, "waited_for_cover", a, {})
             self._begin(a, t, "work", a.loc, intent["until"], casual=casual)
             return True
 
@@ -346,21 +486,55 @@ class Engine:
             if a.loc != place:
                 return False
             at_home = place == a.home
-            price = self.home_meal_price(a) if (at_home and key == "price.meal_home") else w.amount(key)
-            staff = key == "price.staff_meal" and place == a.employer
-            if not (at_home or staff):
+            at_work = place == a.employer
+            at_post = bool(intent.get("at_post")) and at_work
+            # Their own food: a meal at home, or one carried to work or sent out for and eaten there.
+            own_food = key == "price.meal_home" and (at_home or (at_work and (at_post or intent.get("carried"))))
+            price = self.home_meal_price(a) if own_food else w.amount(key)
+            staff = key == "price.staff_meal" and at_work
+            customer = not (own_food or staff)
+            if customer:
                 closes = w.closes_at(place, t)
                 if closes is None or closes < t + 30:
                     self.note(t, "found_closed", a, {"wanted": "a meal"})
                     return False
+                if not self.someone_serving(place):
+                    a.flags.setdefault("full", {})[place] = t + DAY
+                    a.flags["turned_away"] = t
+                    self.note(t, "nobody_serving", a, {"wanted": "a meal"})
+                    return False
+                seats = self._seats.get(w.premises[place].type)
+                if seats is not None and self._seated[place] >= seats:
+                    a.flags.setdefault("full", {})[place] = t + int(w.number("meal.full_puts_off_days", 1) * DAY)
+                    a.flags["turned_away"] = t
+                    self.note(t, "found_full", a, {"wanted": "a meal"})
+                    return False
             if self.balance(a.id) < price:
                 self.note(t, "could_not_pay", a, {"wanted": "a meal", "price": price})
                 return False
-            payee = "pool:provisions" if at_home else f"biz:{place}"
-            self.transfer(t, a.id, payee, price, "food for a meal at home" if at_home else "meal")
+            payee = "pool:provisions" if own_food else f"biz:{place}"
+            self.transfer(t, a.id, payee, price, "food for a meal at home" if at_home
+                          else ("food carried to work or sent out for" if own_food else "meal"))
             a.hunger = max(0.0, min(a.hunger - MEAL_RELIEF, 15.0))    # a proper meal fills you
-            self.note(t, "meal", a, {"price": price, "where": "home" if at_home else "out"})
-            self._begin(a, t, "eat", place, t + (20 if staff else 30))
+            self.note(t, "meal", a, {"price": price, "where": "home" if at_home else ("work" if (own_food or staff) else "out")})
+            extra = {}
+            if at_post:
+                extra = {"at_post": True, "what": "at their post"}
+                self.note(t, "ate_at_post", a, {})
+            elif own_food and at_work and not at_home:
+                self.note(t, "tea_at_work" if intent.get("tea") else "carried_dinner", a, {})
+            if customer:
+                extra["seat"] = True
+                self._seated[place] += 1
+                ease = w.number("meal.company_ease", 0)
+                if ease and a.wants:                      # someone they know is eating here too: a meal in company
+                    for b_id in sorted(getattr(self, "knows", {}).get(a.id, ())):
+                        b = self.agents[b_id]
+                        if b.loc == place and b.act.get("kind") == "eat":
+                            a.wants["company"] = max(0.0, a.wants["company"] - ease)
+                            self.note(t, "ate_with", a, {"whom": b.name})
+                            break
+            self._begin(a, t, "eat", place, t + (30 if (customer or at_home) else 20), **extra)
             return True
 
         if do == "drink":
@@ -369,6 +543,10 @@ class Engine:
             if closes is None:
                 if a.loc == place:
                     self.note(t, "found_closed", a, {"wanted": "a drink"})
+                return False
+            if not self.someone_serving(place):
+                a.flags["pub"] = True                     # nobody behind the bar: no drink there tonight
+                self.note(t, "nobody_serving", a, {"wanted": "a drink"})
                 return False
             pint = w.amount("price.pint_mild")
             minutes = min(int(intent["minutes"]), closes - t)
@@ -464,7 +642,10 @@ class Engine:
                 self._promise_end(a, act["promise"], t)
         elif act["kind"] == "sleep" and not act.get("on") and self._getting_up(a, t):
             return                                  # the body had its say: they sleep on
+        if act["kind"] == "eat" and act.get("seat"):
+            self._seated[act["place"]] -= 1
         a.act = {}
+        self._post(a, None, t)
         if leaving_district:
             self._begin(a, t, "idle", a.loc, t + int(w.number("travel.away_minutes")), why="travelling home")
             return
@@ -651,7 +832,10 @@ class Engine:
                 a.plan = []
             if a.act:
                 return
-        self._begin(a, t, "idle", a.loc, t + 15, why="intent not possible")
+        if self.last_one(a, t):
+            self._begin(a, t, "work", a.loc, t + 15)
+        else:
+            self._begin(a, t, "idle", a.loc, t + 15, why="intent not possible")
 
     def run_until(self, t_end: int) -> str:
         """Advance the world to t_end. Returns 'done', or 'waiting' if an
@@ -675,7 +859,13 @@ class Engine:
     # --------------------------------------------------------- the clockwork
     def _system(self, what: str, t: int) -> None:
         w = self.world
-        if what == "audit":
+        if what.startswith("opens:"):
+            pid = what[6:]
+            if pid in self._empty:                    # nobody came all through the last opening
+                self._end_empty(pid, t)
+            if not self._serving[pid]:
+                self._now_empty(pid, t)
+        elif what == "audit":
             from .invariants import check_all
             self.violations.extend(check_all(self, t))
         elif what == "payday":
@@ -712,9 +902,13 @@ class Engine:
         elif what == "midnight":
             from .invariants import check_all
             self.violations.extend(check_all(self, t))
+            for pid in sorted(self._empty):           # spells with nobody serving are written up day by day
+                self._end_empty(pid, t)
+                if not self._serving[pid]:
+                    self._now_empty(pid, t)
             self._close_day(t)
             for a in self.agents.values():
-                a.flags = {k: v for k, v in a.flags.items() if k in ("break_at", "no_food_until", "shift_begun")}
+                a.flags = {k: v for k, v in a.flags.items() if k in KEPT_OVERNIGHT}
             self._schedule_system(t)
 
     def _close_day(self, t: int) -> None:

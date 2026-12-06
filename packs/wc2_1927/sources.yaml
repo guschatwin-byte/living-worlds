@@ -190,3 +190,23 @@
     Strutton Ground for 201 men, and a Church Army house licensed for 57 women and 2 children; none of those is
     in the pack. The table does not give Bruce House's street. It is the report for the year 1926, so it stands
     for the house as the world begins on 1 January 1927.
+
+- id: shops-act-meal-times
+  title: "Shops Act 1912, intervals for meals: as debated in the Commons on 8 December 1911, as a London borough's health report states it, and as the Shops Act 1950 carries it forward"
+  kind: statute, read at second hand
+  url: https://api.parliament.uk/historic-hansard/commons/1911/dec/08/interval-for-meals
+  note: >-
+    Found by a web search on 6 December 2026 and read only as the search's excerpts of three pages: the Act of
+    1912 itself was not opened. (1) Hansard, Commons, 8 December 1911, "Interval for meals": the clause under
+    debate gives dinner of not less than three-quarters of an hour between 11.30 a.m. and 2.30 p.m. where the
+    period of employment takes in those hours; an amendment to shorten it was being moved, and the excerpt does
+    not show how it ended. (2) A health report on the Wellcome Library's pages
+    (https://wellcomelibrary.org/moh/report/b1988171x/25; which borough and year was not read) states the rule
+    as in force: three-quarters of an hour for dinner within 11.30 to 2.30 if taken on the premises, a full hour
+    if off the premises; half an hour for tea between 4 and 7. (3) The Shops Act 1950, Third Schedule
+    (legislation.gov.uk), a consolidating Act, has the same figures, adds that nobody is to work more than six
+    hours without twenty minutes' interval, and lets those selling refreshments or intoxicating liquor take the
+    dinner interval so that it ends not before 11.30 or begins not after 2.30. Three readings agreeing is why
+    this is graded approximate and not unverified. Not known from these: whether the rule was kept in small
+    shops in 1927, and a shop where only the keeper's family served was outside it (a Commons answer of
+    6 May 1912 is listed on that question; its text was not read).

@@ -4,7 +4,7 @@ Generated from the world database by `tools/queue.py`. Do not edit by hand.
 
 Premises: 1448. Documented 1379, not yet checked 51, placeholder 18.
 
-Rule constants: 249. Documented 8, not yet checked 160, stand-in 77.
+Rule constants: 260. Documented 8, not yet checked 160, stand-in 86.
 
 ## Premises to check: did it exist at this address in January 1927?
 
@@ -273,6 +273,15 @@ Rule constants: 249. Documented 8, not yet checked 160, stand-in 77.
 - [ ] `household.single_with_parents`  (The share of single people living beyond the district who live with their parents, by age; the rest are in lodgings. A guess.)
 - [ ] `leaning.devout`  (The same shares for devoutness, for those who go to church and those who do not. A guess.)
 - [ ] `leaning.shares`  (The share of people who are low, middling and high in each leaning. The same for men and women, young and old, and every trade: a guess with nothing behind it yet.)
+- [ ] `meal.back_within`  (A workmate who went for a meal less than this many minutes ago is taken to be coming back; after that the one left eats at their post. A guess.)
+- [ ] `meal.break_hunger`  (How hungry (0 just eaten, 100 starving) a person at work lets themselves get before stopping for a meal: somewhere between these, different for each person and each shift, so that a workplace does not all stop at once. It was 55 for everyone, in the code. A guess.)
+- [ ] `meal.carried`  (The chance that someone whose work gives no meal eats what they brought from home, by low, middling or high carefulness with money; more where there is someone at home to put it up. It costs what a meal at home costs. A guess: no source found for how many carried their dinner.)
+- [ ] `meal.choice`  (How a person choosing where to eat out weighs things, in minutes of walking: each minute of the walk; each penny of the price (a meal fivepence dearer is worth ten minutes' walk to avoid); their own liking for the place, which does not change from day to day, so a person has a usual place; and someone they know eating there now, more for the sociable. A guess.)
+- [ ] `meal.company_ease`  (How far a meal eaten where someone they know is eating eases the want of company (0 to 100). A guess.)
+- [ ] `meal.full_puts_off_days`  (Someone who finds a place full gives it a miss for this many days. A guess.)
+- [ ] `meal.home_to_eat`  (Someone hungry and away from home, with at least this many minutes before they are next due at work, goes home to eat (where the meal is paid for already, or costs least) unless they are hungrier than this. Before, they ate at the nearest stall first. A guess.)
+- [ ] `meal.seats`  (How many customers can eat at once in each kind of place. All guesses: no plan or licence read for any of them. (A Corner House sat thousands by general knowledge; the figure is a stand-in.))
+- [ ] `meal.wait_for_cover`  (Minutes a person works on before looking again, when the only others who could mind the place are out at their own meal. A guess.)
 - [ ] `outing.decide_hours_before`  (A person makes up their mind about an occasion the first time they are free to think of it in the six hours before it.)
 - [ ] `outing.rest_before_work_hours`  (Nobody goes out for an occasion who would have under four hours between leaving it and their next shift.)
 - [ ] `pop.unemployed_residents`  (Men without regular work living in the district. To be replaced by census figures.)

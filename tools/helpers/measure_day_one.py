@@ -52,6 +52,9 @@ th = [pid for pid, p in P.items() if p.type == "theatre"]
 for t in (900, 1230):
     aud = Counter(pl for aid, (k, pl) in at(t).items() if k == "attend" and pl in th)
     print(f"at a show at {hm(t)}: {sum(aud.values())} people in {len(aud)} of {len(th)} theatres")
+crowd = [aid for aid, (k, pl) in at(0).items() if k == "attend"]
+print(f"at an occasion at midnight on New Year's Eve: {len(crowd)}, of whom the district's own people: {sum(1 for aid in crowd if A[aid].visit is None)}")
+print(f"asleep at 00:30: {sum(1 for aid, (k, pl) in at(30).items() if k == 'sleep' and A[aid].visit is None)} of {len(eng.residents)}")
 for t in (600, 720):
     print(f"walking at {hm(t)}: {sum(1 for (k, pl) in at(t).values() if k in ('walk', 'move'))}")
 rows = store.db.execute("SELECT actor FROM event WHERE kind='late_for_work' AND t>=0 AND t<1440").fetchall()

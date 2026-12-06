@@ -91,3 +91,45 @@ def promise_bars(store, eng) -> dict:
             "kept_in_100_least_steady": round(100 * share(0.0)), "kept_in_100_steadiest": round(100 * share(1.0)),
             "accounted": lost == 0, "kept_by_character": share(1.0) > share(0.0)}
 
+
+COUNTERS = ("shop", "small_shop", "pub")     # the kinds of place the bar of 6 December 2026 holds to
+
+
+def serving_bar(store) -> dict:
+    """Gus, 6 December 2026: a bar that sees an open shop or pub with nobody serving. The engine writes every
+    spell in which a place with staff of its own stood open with none of them serving ('unattended'), with the
+    reason. HOLDS: no shop or pub was left by people who had come in to work, and none was open at an hour when
+    none of its people was due. A shop or pub that opened late because its people were late or absent is
+    counted, not failed: each of them has a cause in the log, which the lateness bar holds them to. Other
+    kinds of place are counted and not yet held to it (docs/serving.md)."""
+    import json
+    left = opened_late = late_minutes = 0
+    examples = []
+    others: dict[str, list[int]] = {}
+    for place, data in store.db.execute("SELECT place, data FROM event WHERE kind='unattended' ORDER BY seq"):
+        d = json.loads(data)
+        if d["kind"] in COUNTERS:
+            if d["why"] == "late or absent":
+                opened_late += 1
+                late_minutes += d["minutes"]
+            else:
+                left += 1
+                if len(examples) < 5:
+                    examples.append({"place": place, **d})
+        else:
+            n = others.setdefault(d["kind"], [0, 0])
+            n[0] += 1
+            n[1] += d["minutes"]
+    count = lambda k: store.db.execute("SELECT COUNT(*) FROM event WHERE kind=?", (k,)).fetchone()[0]
+    return {"holds": left == 0,
+            "shops_and_pubs_left_with_nobody_serving": left, "first_of_them": examples,
+            "shops_and_pubs_opened_late_because_their_people_were_late_or_absent": opened_late,
+            "minutes_they_stood_shut_for_that": late_minutes,
+            "other_kinds_of_place_open_with_nobody_serving_times_and_hours":
+                {k: [v[0], round(v[1] / 60)] for k, v in sorted(others.items())},
+            "times_the_last_one_serving_was_refused_leave": count("kept_at_post"),
+            "meals_eaten_at_the_post": count("ate_at_post"), "dinners_that_waited_on_a_workmate": count("waited_for_cover"),
+            "dinners_carried_from_home": count("carried_dinner"), "teas_taken_at_work": count("tea_at_work"),
+            "found_a_place_full": count("found_full"), "found_nobody_serving": count("nobody_serving"),
+            "meals_in_company": count("ate_with")}
+

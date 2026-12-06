@@ -17,7 +17,10 @@ from .clock import fmt
 NOTABLE = {"overslept", "laid_up", "late_for_work", "stayed_away", "docked", "went_without", "rent_arrears",
            "made_up", "family_short", "arranged", "kept_word", "broke_word", "let_down", "put_off",
            "rise", "put_by", "drew_savings", "helped", "was_helped", "repaid",
-           "casual_work_none", "casual_work_found", "attend"}
+           "casual_work_none", "casual_work_found", "attend",
+           "ate_at_post", "kept_at_post", "found_full", "nobody_serving", "ate_with"}
+# Everyday things a person would not carry in mind for long, but which belong in the account of their day.
+SEEN_IN_A_DAY = {"pub_visit", "waited_for_cover", "carried_dinner", "tea_at_work"}
 
 
 def _why(cause: dict | None) -> str:
@@ -86,6 +89,22 @@ def in_words(item: dict) -> str:
     if kind == "pub_visit":
         why = "; ".join(d.get("why") or [])
         return ("stayed for another" if d.get("round") else "went for a drink") + (f": {why}" if why else "")
+    if kind == "ate_at_post":
+        return "ate at their post: there was nobody else to serve"
+    if kind == "kept_at_post":
+        return "could not leave: there was nobody else to serve"
+    if kind == "waited_for_cover":
+        return "worked on until a workmate was back before stopping to eat"
+    if kind == "carried_dinner":
+        return "ate the dinner brought from home"
+    if kind == "tea_at_work":
+        return "had tea at work"
+    if kind == "found_full":
+        return f"found the place full when wanting {d.get('wanted', 'a meal')}"
+    if kind == "nobody_serving":
+        return f"found nobody serving when wanting {d.get('wanted', 'a meal')}"
+    if kind == "ate_with":
+        return f"ate where {d.get('whom')} was eating"
     if kind == "attend":
         what = d.get("what") or "church"
         return {"church": "went to church", "show": "went to a show"}.get(what, f"an occasion: {what}")

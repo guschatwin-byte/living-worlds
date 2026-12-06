@@ -15,7 +15,7 @@ from collections import Counter
 
 from . import money
 from .build import build
-from .measures import character_bars, promise_bars, society_holds
+from .measures import character_bars, promise_bars, society_holds, serving_bar
 from .clock import DAY, fmt
 
 
@@ -104,6 +104,7 @@ def cmd_soak(args) -> int:
     character = character_bars(store, eng) if args.days >= 16 and any(a.leanings for a in eng.residents) else None
     society = society_holds(eng)
     promises = promise_bars(store, eng) if character and "promise.keep" in world.c else None
+    serving = serving_bar(store)
     report = {
         "days": args.days, "seed": args.seed, "people": len(eng.residents), "visitors_for_an_occasion": len(eng.agents) - len(eng.residents), "premises": len(world.premises),
         "events": events, "payments": payments, "seconds": round(secs, 1),
@@ -128,6 +129,7 @@ def cmd_soak(args) -> int:
         "character": character or "not measured: needs sixteen days and people with leanings",
         "society": society,
         "promises": promises or "not measured",
+        "serving": serving,
         "the_evening_before_1_january": eng.lead_in or {},
         "last_day": eng.daily[-1] if eng.daily else {},
     }
@@ -138,7 +140,8 @@ def cmd_soak(args) -> int:
     ok = (not eng.violations and same and differs and report["books_balance"] and stuck == 0
           and no_cause == 0 and steady and society["holds"]
           and (character is None or (character["sameness"] and character["difference"]))
-          and (promises is None or (promises["accounted"] and promises["kept_by_character"])))
+          and (promises is None or (promises["accounted"] and promises["kept_by_character"]))
+          and serving["holds"])
     print("SOAK PASSED" if ok else "SOAK FAILED")
     return 0 if ok else 1
 
