@@ -390,6 +390,22 @@ All of the above is a reading of the terms, not legal advice.
   On the model: a scheduled task's own model can be changed only at Gus's word, so a reviewer would name the model
   beside each prompt and the builder would hand the work to a helper on it. That route is not yet tried.
 
+**Decisions of 6 December.** Given by Gus in another chat, which drew a map of every agent a living London
+needs and a design for the Claude agents that would build it (both in the project, not the repo), and handed to
+this chat at 15:14. His words are in `docs/gus_feedback.md`, section 2.
+
+- **No search for records that name the poor.** The one exception is people who went on to be notable: those
+  too young to be listed in 1927, those born later, and those alive in 1927 with no record until the first thing
+  they are known for. Each lives like anyone else, with a character matched to what is known, until that first
+  point, and follows the record from it. People alive today are included. This holds for every district built.
+- **What keeps such a life on course:** the simulation steers it, and in the world that looks like chance.
+  **Not built, and standing rule 2 is not yet changed:** steering is an exception to "Do not stage scenes", so
+  the words for it were put to Gus and wait on his yes.
+- **The build team:** the small version first (a job ledger, a save script, one page of what waits for Gus, a
+  judge on its own schedule); the sixteen agents after go-live. Proposed to Gus on 6 December; nothing built or
+  scheduled.
+- **Green on the agent map** now means: runs, meets its bars, and this page lists no known fault.
+
 **Why the map looked empty, and what has changed** (Gus asked on 1 December). Only pubs and landmarks
 were on it: 277 places. On 1 December 204 shops and eating places read from the directory went on, and
 909 more by the morning of 3 December, so there are now 1,438 places. Still missing: the 522 directory entries not yet

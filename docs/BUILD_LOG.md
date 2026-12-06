@@ -166,6 +166,12 @@ upstairs in before trusting the rule in a new district.
 the rule is only the middle of what has been read, and on WC2 the sample (66 houses, all on side streets) left
 the main streets untested. About twenty houses per kind of street is my suggestion, not a tested figure.
 
+**Who is looked for, by Gus's rulings of 6 December** (`docs/gus_feedback.md`, section 2). Not the poor by name:
+no search of Poor Law, school or court registers. But every district is to have its later notables: people who
+were young or not yet born in 1927, or alive with no record until the first thing they are known for, those alive
+today included. How they are found, matched to what is known and kept on course is not designed, and the words
+for it in standing rule 2 wait on Gus.
+
 ### 10. Check the result blind
 
 A sample of 30 drawn with a fixed seed, each looked up in a source the positions did not come from,
@@ -491,3 +497,15 @@ them at one invented stall; shops and pubs stand open with nobody in them meanwh
 staff on Saturday evening; and most of New Year's morning's lateness is the eating places' 04:45 start. None of
 these is mended: they wait on Gus's answer to the first question in section 8 of the page. Lesson for the
 playbook: step 13.
+
+**6 December, 15:14 to 15:25.** A handover from another chat with Gus, which had drawn a map of every agent a
+living London needs and a design for the Claude agents to build it (project pages, not in the repo). Its pages
+were read first: the map review, the team review, the build team and the agent map. Gus's seven rulings of that
+day are recorded in his words in `docs/gus_feedback.md`, section 2, with two more open questions in section 8,
+and noted on the status page. The words for an exception to standing rule 2 (steering a later notable to their
+first recorded day) were drafted and put to him; **the rule itself is unchanged.** Nothing in the engine changed,
+so rule 10 has nothing to weigh. **Checked:** each quote against his handover message; that the repo stood where
+that chat read it (`65d822d`, with no `.claude` or `.github` folder); tests and soak. **Not checked:** the other
+chat's conversation, where the rulings were first given; the period facts on the agent map, which that page
+itself marks as leads. Lesson for the playbook: a ruling given in another chat is not in force for a builder
+until it is written into the repo, in Gus's words, with where it came from (step 9).

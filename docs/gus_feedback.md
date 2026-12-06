@@ -47,6 +47,29 @@ that was half the picture.
 | Spend on the stronger model only where it earns it | "we dont unecessarily waste credits on expensive models when cheaper ones would suffice. We also dont want to use cheaper models when more expensive ones would produce a significantly better result." | 4 December, 23:16 |
 | The aim of a review loop | "it prompts back whatever the next prompt should be so that we get closer to the goal without my constant involvement" | 4 December, 23:02 |
 
+### Rulings of 6 December
+
+Given by Gus in another chat (the one that drew the agent map and the build team) and handed to this chat at
+15:14 the same day. The first five are in the words he quoted in that handover; the last two are in the handover's
+own words. The fuller record is in the project, not the repo: `claude/living-worlds-map-review-1.md` ("Decided,
+and still open"), `claude/living-worlds-agent-map.md` ("Open questions put to Gus on the board") and
+`claude/living-worlds-team-review-1.md` ("The options put to Gus, and his choice").
+
+| What it settles (my reading) | His words |
+|---|---|
+| The build does not go looking for records that name the poor (Poor Law, school and court registers). The real people stay those the sources already in use name | "No need to search for the real poor people." |
+| The one exception: people the research has not listed because in 1927 they were young or not yet born, and who became notable. This holds for every district built | "The only caveat should be people that were not listed in the research so far, young or being born that went on to be notable people. If this simulation works well, we will let it run and those notable people will grow up within it. This will be a facet of every location we build" |
+| It also takes in people alive in 1927 with no record until the first thing they are known for. Until that point they live like anyone else, with a character matched to what is known; from it they follow the record | "There will be people that were alive at the time but have no record of their life until the first thing they did of note. We should include these people, match up their characteristics, personality etc as close as we can, let their life simulate the same as the others, but that will reach whatever point they first become known and then follow their life as it was documented afterwards" |
+| What keeps such a life on course for its first recorded day: the simulation steers it, and inside the world that looks like chance | "It appears as chance in the simulation. As in real life, there is a question around free will and determinism - this is where our simulation uses determinism to ensure the right people end up doing the things they are supposed to." |
+| People who became notable and are alive today are in | "Include people that are alive today" |
+| What green means on the agent map | On the agent map, green now means: runs, meets its bars, and the status page lists no known fault. |
+| The order for the build team | For the build team: the small version first; the sixteen after go-live. |
+
+**What these touch that is not yet changed.** Standing rule 2 says "Do not stage scenes" and that a real public
+figure may "only do what the historical record says". Steering a later notable to their first recorded day is an
+exception to both, and only Gus changes a standing rule. The words proposed for it were put to him on 6 December;
+rule 2 stays as it is until he says yes. Nothing of this is built.
+
 ## 3. Who decides what
 
 My reading of the last five rows above; not yet confirmed by Gus.
@@ -60,6 +83,8 @@ My reading of the last five rows above; not yet confirmed by Gus.
   changing a standing rule or loosening a bar; which model a scheduled task runs on; putting a piece of work
   ahead of an order he has given.
 - **Nobody:** staging a scene, or making a real public figure do what the record does not show (rule 2).
+  Since 6 December Gus has ruled one exception, for people who became notable later (section 2, rulings of
+  6 December); the wording of rule 2 waits on his yes.
 
 ## 4. What he has caught
 
@@ -243,6 +268,10 @@ My reading.
 4. For the real people the directory names: is there anything an invented life must never include?
 5. How much may one unattended night change: one piece of work, or as much as passes the bars?
 6. For anything a visitor would notice, is "Gus has looked at the page" part of done, or are the bars enough?
+7. Does the steering of later notables hold against 1927 Gus as well? (Raised on the agent map, 6 December; the
+   status page already lists as unsettled what happens when his own character gets in the way of a real event.)
+8. Where do the private source files (the 1927 directory's pages, the Goad sheets) live for a scheduled run, or
+   does reading stay in chats Gus attends? (Raised by the build-team review, 6 December.)
 
 ## 9. Keeping this page true
 
