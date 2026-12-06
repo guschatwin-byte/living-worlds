@@ -4,3 +4,7 @@ __pycache__/
 *.db
 viewer/data.json
 _look/
+
+# keys and secrets never go in the repo (the repo is public)
+.env
+*.key

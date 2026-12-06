@@ -97,6 +97,9 @@ def regenerate(write: bool) -> list[str]:
     return stale
 
 
+KEY_SIGNS = ("sk-" + "ant-",)     # (written in two parts so that this file does not trip itself) the start of every Claude API key: a key must never reach the public repo
+
+
 def too_big_or_forbidden() -> list[str]:
     bad = []
     for line in git("status", "--porcelain", "-uall").splitlines():
@@ -106,6 +109,11 @@ def too_big_or_forbidden() -> list[str]:
             bad.append(f"{name}: generated, never committed")
         elif os.path.isfile(full) and os.path.getsize(full) > LARGEST:
             bad.append(f"{name}: {os.path.getsize(full):,} bytes; downloaded material stays outside the repo")
+        elif os.path.isfile(full):
+            with open(full, "rb") as f:
+                body = f.read()
+            if any(sign.encode() in body for sign in KEY_SIGNS):
+                bad.append(f"{name}: holds what looks like an API key; keys live only in the cloud environment's settings")
     return bad
 
 

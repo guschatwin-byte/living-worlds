@@ -4,21 +4,100 @@ One page, worst first. Whoever stops a job for you writes the question here with
 (in any chat), your words are written back here and into `docs/gus_feedback.md`. The same page is in the project
 as `claude/living-worlds-for-gus.md`.
 
-Last brought up to date: 6 December 2026, 19:50, by the build chat.
+Last brought up to date: 6 December 2026, 20:48, by the build chat.
 
 ## 1. Needs your word
 
-Nothing is in hand. The empty job (job 3) has your yes and runs once tonight; every other job waits on one of these.
+Job 7 (rotas) is in hand. Job 2 starts after it and needs item 1; jobs 8 and 12 need items 3 and 4.
 
 | # | What | Options | Stops |
 |---|---|---|---|
-| 1 | **The first mind and the author: three things before it can start.** (a) "Author": I took it as dice drawing each person's skeleton and the model writing the words round it, only for people who need them. (b) Which model a mind runs on, and how it is paid for: this is the first work that spends money per run. (c) Who is in the first cast: 1927 Gus alone, or Gus and the people within two links of him. | (a) That, or the model writes every person outright. (b) A model, and a limit on spend. (c) One of the two, or name the cast. | Job 2, the next in your order. |
-| 2 | **Rotas: where in your order?** Found by the new bar. Dining rooms stand open with nobody due to serve for 43 in 100 of their hours (keepers go at two; the cook and waitress are early or late by chance), nobody is due anywhere on a Sunday, and the Corner Houses have nobody on a Saturday afternoon. Since today nobody is served in such a place, so Sunday eating out has all but stopped. | Next, before the first mind (my suggestion: it is the same fault as the one just mended, and the page shows it); after the first mind; or leave it until after go-live. | Job 7. |
-| 3 | **A job cut off in mid-work: who may park it?** Rule 11 says a session that finds a job in hand stops and changes nothing. So if a run dies half-way (trap 33), the job stays in hand and every session stops until you act. The ledger used to tell whoever found it, after a day, to park it; I took that out so that the two agree, as you asked. | Leave it so: only you park a job, or tell a session to. Or add to rule 11: "unless it has been in hand more than a day with no save; then park it, say so here, and take the next." | Nothing today. It will matter the first time a scheduled run dies. |
-| 4 | **The seller's terms for the 1927 directory.** You are checking them. | Go ahead with a private repo for the page pictures (not the 316 MB file), or keep reading in chats you attend. | Job 6. A scheduled run cannot read a new street until this is settled. |
-| 5 | **The repo is public on GitHub.** The status page said private until 5 December. Everything saved, this page and your words included, can be read by anyone. | Leave it public, or make it private in the repo's settings (GitHub's check then draws on your plan's allowance). | Nothing. |
-| 6 | **The judge:** its model and its hour, now that the two faults are mended. | Your word to go ahead, a model, and an hour of the day. | Job 4. |
-| 7 | **"Who decides what"** (`docs/gus_feedback.md`, section 3) is still my reading, not confirmed by you. | Confirm, or correct. | Nothing; a reviewer keeps to it meanwhile. |
+| 1 | **The Console key, for his mind.** Steps are below the table. The key goes into your own cloud environment's settings, never into the chat or the repo. | Tell me when it is in, and the name of the environment. | Job 2. |
+| 2 | **The private repo for your interview answers.** Steps are below the table. | Tell me when it is made. | Job 2 (his mind is matched to your answers). |
+| 3 | **Arriving: what he has on him, when and where.** Three questions, each with my suggestion first. | See "Arriving" below. | Job 8. |
+| 4 | **The edges: off the map, arrested, ill, dead.** | See "The edges" below. | Job 12. |
+| 5 | **A job cut off in mid-work: who may park it?** If a run dies half-way, the job stays in hand and every session stops until you act. | Leave it so: only you park a job, or tell a session to. Or add to rule 11: "unless it has been in hand more than a day with no save; then park it, say so here, and take the next." | Nothing today. |
+| 6 | **The seller's terms for the 1927 directory.** | Parked until after go-live, by your word. | Job 6. |
+| 7 | **The repo is public on GitHub.** Everything saved, this page and your words included, can be read by anyone. Your interview answers will be in the private one. | Leave it public, or make it private in the repo's settings. | Nothing. |
+| 8 | **"Who decides what"** (`docs/gus_feedback.md`, section 3) is still my reading. | Confirm, or correct. | Nothing. |
+
+### The Console key: what to do
+
+The monthly credit is claimed by linking one Console organisation to your plan. It cannot be changed afterwards,
+so link the one you mean to build in.
+
+1. On claude.ai: **Settings > Billing**, then in **API credits** choose **Link organization**. Pick an existing
+   Console organisation or create a new one, read the terms, and link it.
+2. Open the Console at platform.claude.com. **Settings > Billing** should show the credit under **Promotional
+   credits**. Add no card: when the credit runs out, calls stop until next month's arrives.
+3. In the Console, **API keys > Create key**. Name it `living-worlds`. Copy it (it begins with the letters "sk", then "ant").
+4. On claude.ai/code, open the environment selector and **add an environment** called `Living Worlds` (or edit the
+   one you use). Under **Environment variables** add one line: `LIVING_WORLDS_API_KEY=` followed by the key. Save.
+   **Not** `ANTHROPIC_API_KEY`: Claude Code reads that name itself and could start spending the credit on its own
+   work, which the credit does not cover.
+5. Tell me it is done and the environment's name. Do not paste the key into any chat.
+
+Why there and not elsewhere: the repo is public, so the key can never be in it, and the save script now refuses
+any file that holds something that looks like a key. The cloud's "network secrets", which would hide a key even
+from me, do not work for the Claude API (Anthropic's documentation lists it among the hosts they are never sent
+to), so an environment variable on your own environment is the place. Anyone who uses that environment can read
+the variable; only you use it.
+
+### The private repo: what to do
+
+1. On github.com, **New repository**. Owner `guschatwin-byte`, name `living-worlds-gus`, **Private**, tick **Add a
+   README**. Create.
+2. **Add file > Create new file**. Name it `interview.md`, paste your answers, and **Commit changes**.
+3. If the Claude app on GitHub is set to "Only select repositories" (GitHub **Settings > Applications > Claude >
+   Configure**), add `living-worlds-gus` to it, or I will be refused when I attach it.
+4. Tell me it is done. I will read it only for job 2, and nothing from it goes into the public repo.
+
+### Arriving (job 8): three questions
+
+**(a) When and where does he arrive?**
+- **A. At six on New Year's Eve, at Charing Cross station** (my suggestion). The run already begins then; he has the
+  night of the crowds to find his feet and a bed, and 1 January is his first whole day.
+- B. At dawn on 1 January, in Covent Garden market as the porters come in.
+- C. Waking in a bed already paid for, at Bruce House, on the morning of 1 January.
+
+**(b) What is in his pockets?**
+- **A. Five shillings** (my suggestion): what the simulation's men without work start with. Five nights' beds, or a
+  bed and a few meals. He must find work within days: the market takes on casual porters at 6s a morning, about
+  one try in three (both figures guesses in the pack).
+- B. About a clerk's week, £2 15s: comfortable for a fortnight, with no need to work at once.
+- C. A few pence: a bed the first night only if he earns it.
+- In all three: the clothes of a working man of 1927, no papers, no telephone, nothing from 2026.
+
+**(c) Where does he sleep?**
+- **A. Bruce House, Kemble Street** (my suggestion): the Westminster report has it licensed for 715 men, and the
+  simulation fills 60, so there is a bed for a shilling a night if he finds it. Every other bed in the district is
+  taken.
+- B. Any lodging he finds, with one more bed added wherever he first asks.
+- C. Rooms over a shop, at the rent rooms pay in the pack, if he can find and afford them.
+
+### The edges (job 12)
+
+**Walks off the map**
+- **A. He goes "beyond the district"** the way people who live outside do (my suggestion). He is away for the time
+  he means to be, nothing is simulated while he is gone, and the diary says so.
+- B. The run for that day ends when he leaves.
+- C. He cannot leave: the edge turns him back.
+
+**Is arrested.** There are no police or courts in the simulation yet.
+- **A. Until there are, the referee refuses anything a constable would stop** (theft, a fight, being drunk and
+  disorderly), logs that it did, and the diary says he thought better of it (my suggestion).
+- B. Build a constable's arrest, a night in the cells at Bow Street and the magistrate next morning before go-live.
+  Bow Street court and police station are in the pack, but none of the figures are.
+
+**Falls ill**
+- **A. The same body rules as everyone** (my suggestion): drink and short sleep can keep him in bed. Nothing worse.
+- B. Also ordinary illness by dice. There was an influenza epidemic in Britain early in 1927 (general knowledge, not
+  checked); this would let it reach him.
+
+**Dies**
+- **A. He cannot die before go-live.** If the dice would kill him, the run stops and asks you (my suggestion).
+- B. He can die: the diary ends, the world goes on, and you can start again from any saved day.
+- C. He can never die.
 
 ## 2. Choices of mine, for you to overrule
 
@@ -67,6 +146,13 @@ No judge is running yet (job 4). When one is, its latest guess goes here for you
 
 ## 5. Your latest answers, written back
 
+- **6 December, about 20:45.** Go-live is option A. Job 2: author as read; his mind on the Claude API from your Max
+  plan's monthly credit, no card; Sonnet 5.5 and Opus 5.5 each run 1 January and you pick blind; first cast 1927 Gus
+  alone. Interview answers in a second, private repo. Order: rotas, his mind, arriving, talk, the daily run, his
+  diary, the edges; one ledger job each. The daily run carries on from the saved end of the last day, never
+  rewrites a day you have read, and keeps his choices in the log. Parked until after go-live: the judge, the source
+  pictures, more streets, door positions, Goad, later notables, the team of sixteen. A dress rehearsal by 23
+  December, and the cost of each job as it is saved. All in your words in `docs/gus_feedback.md`.
 - **6 December, 19:37.** Rule 2: yes, with one addition (the limit on sexual matter covers anyone while they
   are a child in the world, living or dead, real or invented) and one change of wording; saved. The empty job:
   yes to Haiku 5.5, once, after job 1 is saved and with nothing in hand. Rule 11 and the ledger to be made to

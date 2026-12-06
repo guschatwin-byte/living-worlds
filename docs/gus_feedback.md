@@ -116,6 +116,22 @@ How they were made to agree is the builder's choice, for him to overrule: rule 1
 the ledger's own rules were changed to match (a session that finds a job in hand writes nothing to the repo, and
 says so in its own report).
 
+### Decisions of 6 December, about 20:45
+
+In his words, from his message to the build chat at 20:46.
+
+| On | His words |
+|---|---|
+| Go-live | "Go-live on 1 January is option A: 1927 Gus arrives and decides for himself; the world runs one day at a time and I read his day as a diary the next morning; he talks only to the people he deals with. No live clock and no phone by then. The plan is in the project as claude/living-worlds-go-live.md." |
+| Job 2 (a), the author | "Author: your reading. Dice decide who a person is; the model writes their words only when 1927 Gus meets them, marked invented, then fixed. Rule 2 holds." |
+| Job 2 (b), his mind and its cost | "His mind runs on the Claude API, paid from my Max plan's monthly API credit. Tell me the steps to link a Console account, and where the key goes so it never reaches the public repo. I'll add no card, so calls stop if the credit runs out. Model: run 1 January twice, on Sonnet 5.5 and Opus 5.5, and give me both diaries without saying which is which. I'll pick." |
+| Job 2 (c), the first cast | "First cast: 1927 Gus alone." |
+| His interview answers | "My interview answers go in a second, private repo that holds only them for now. Tell me what to create and I'll paste them in." |
+| The order | "Order: rotas (job 7) first, because he arrives on a Saturday and on Sunday there's almost nowhere to eat; then job 2; then arriving, talk, the daily run and his diary, and the edges. One ledger job each. Give me options for what he arrives with, and for what happens if he walks off the map, is arrested, falls ill or dies." |
+| The daily run | "Two rules for the daily run: each day carries on from the saved end of the last, and a fix never rewrites a day I've read. Keep his choices in the log." |
+| Parked | "Park until after go-live: the judge (job 4), source pictures in a private repo (job 6), more streets, door positions, Goad, later notables, and the team of sixteen." |
+| Dates and cost | "Aim for a dress rehearsal by 23 December. As each job is saved, tell me what it cost in tokens and money." |
+
 **What these touched in the standing rules.** Standing rule 2 says "Do not stage scenes" and that a real public
 figure may "only do what the historical record says". Steering a later notable to their first recorded day is an
 exception to both, and only Gus changes a standing rule. The words proposed for it were put to him on 6 December;

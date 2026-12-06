@@ -5,6 +5,7 @@
                                                         or if job 3 is not waiting
     python tools/ledger.py state 3 saved ["a note"]     set job 3 to saved, waiting, parked, dropped or "with Gus"
     python tools/ledger.py line "who I am" "what"       one dated line under Hand-overs
+    python tools/ledger.py add "the job" "a note"       a new job, waiting, numbered after the last
 
 It changes docs/LEDGER.md and nothing else: saving is still tools/save.py. Times are London time, read from
 the clock when the command runs, never written ahead (trap 37). It ends with 1, and changes nothing, when it
@@ -95,6 +96,11 @@ def main(argv):
             c[6] = (c[6] + " " if c[6] else "") + argv[3]
         lines[i] = row(c)
         print(add_line(lines, who, f"job {n} is now {new}." + (" " + argv[3] if len(argv) == 4 else "")))
+    elif argv[0] == "add" and len(argv) in (2, 3):
+        n = max(jobs) + 1 if jobs else 1
+        last_row = max(i for i, _c in jobs.values())
+        lines.insert(last_row + 1, row([str(n), argv[1], "waiting", "", f"{now():%-d %b, %H:%M}", "", argv[2] if len(argv) == 3 else ""]))
+        print(f"added job {n}")
     elif argv[0] == "line" and len(argv) == 3:
         print(add_line(lines, argv[1], argv[2]))
     else:

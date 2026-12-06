@@ -253,6 +253,12 @@ not proof of what his browser shows.
 
 ## What I need from you
 
+**Go-live, decided 6 December about 20:45:** Gus's option A. 1927 Gus arrives and decides for himself; the world runs
+one day at a time and Gus reads the day as a diary the next morning; he talks only to the people he deals with. His
+order of work and his words are in `docs/LEDGER.md` and `docs/gus_feedback.md`; the plan is the project page
+`claude/living-worlds-go-live.md`. **The empty job ran** at 20:08 on Haiku 5.5, took job 3, ran the bars and saved
+twice to main in eighteen minutes; GitHub's check was green on both saves.
+
 **From 6 December, what waits for Gus is on one page, `docs/FOR_GUS.md`, worst first, and the jobs are in
 `docs/LEDGER.md`.** The items below are the record of the questions put before then, with their answers.
 
