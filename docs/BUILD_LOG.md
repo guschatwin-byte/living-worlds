@@ -249,6 +249,8 @@ Added 6 December with the first job in the ledger (`docs/serving.md`).
 3. **Look for a law before guessing a custom.** The dinner and tea hours came from the Shops Act in one search.
    Read the statute itself where it can be reached; say so where it was read at second hand.
 4. **After changing when something happens in a person's day, measure the hours after it too** (traps 38 and 39).
+5. **Rotas are built by `lw/rota.py` for the kinds listed under `rota.cover`.** A new kind of place that must have
+   someone due whenever it is open goes on that list; the test of rotas then checks every open quarter-hour.
 
 ---
 
@@ -297,6 +299,7 @@ Added 6 December with the first job in the ledger (`docs/serving.md`).
 | 39 | Giving eating places a number of seats turned 8,885 people away on the first evening of the run: everyone starts equally hungry at six. | Counting `found_full` by day. | When a place is given a limit, look at the first hours of the run, where everyone is alike (trap 26 again). |
 | 40 | The opening hours and the rotas never agreed: dining rooms open till eight with their keepers gone at two and nobody due on a Sunday; the late shift's day off is Saturday for everyone at once. It had been so since each kind of place was added. | The engine began counting who is serving, for another fault. | Playbook step 14: check that every opening hour has someone due before the first run. A check that counts one fault often shows the next. |
 | 41 | Standing rule 11 said a session that finds a job in hand must "stop and change nothing"; the ledger, written in the same hour by the same hand, told it to add a line saying it had stopped. And the empty job was proposed for a time when a job was in hand, when by rule 11 it would have written nothing. | Gus, reading the two pages, 6 December, 19:37. | Where a page restates a standing rule, quote the rule; do not paraphrase it. Before saving a page of rules, read each line against the standing rules it leans on, and walk one real case through both. The ledger is now written through `tools/ledger.py`, which refuses to take a job while one is in hand. |
+| 42 | I told Gus that a dining room's cook and waitress "each draw early or late by chance". They did not: the people-maker hands each job's shifts out by position, so the first of each job always got the first shift, and every dining room's three people were on the early shift. I had described a cause without reading the code that makes it. | Writing the rotas, by reading `lw/popsynth.py`. | Before saying how something is handed out, read the code that hands it out. A pattern that looks like chance may be a rule. |
 
 ---
 
@@ -636,3 +639,20 @@ paragraph against his message, change by change; `tools/ledger.py` by using it f
 changes, and that it refuses to take a job while one is in hand (tried on a copy); tests and soak. **Not
 checked:** anything about the scheduled run, which is what it is for. Job 1's save, `8ccb414`, reached main at
 19:47.
+
+**6 December, 20:47 to 21:12.** Gus's decisions of about 20:45 recorded in his words (go-live is his option A; his
+order: rotas, his mind, arriving, talk, the daily run, his diary, the edges, a rehearsal by 23 December). The
+ledger tool can add a job; the save script refuses any file that holds what looks like an API key. Then **job 7,
+rotas** (`docs/serving.md`, section 7): `lw/rota.py` gives each place of a kind in `rota.cover` whose people's
+shifts leave an open hour uncovered a rota of its own, with no dice; 259 places; no turn left empty; seven figures
+under `rota.`, all guesses; the serving bar now holds for those kinds too; two tests (89). **Rule 10:** wrong, a
+turn with one person, who eats at their post (8,618 times in thirty days) and opens late if late (8 times); right,
+every eating place, hotel and station staffed whenever open, Sundays included, and a day off a week for everyone
+on a rota. Both counted from a run. **Checked:** every open quarter-hour of every such place against the rotas,
+by a test; rest between turns, by the test (it caught a tube station's late Saturday turn followed by an early
+Sunday one, mended before saving); that two builds give the same rotas; the first Sunday by hand (all 232 dining
+rooms open and staffed from seven until three); all four measuring scripts before and after; the soak. **Not
+checked:** any rota figure against a source; whether 1927 dining rooms opened on a Sunday at all (`hours.cafe` is
+general knowledge). **Mistakes found:** trap 42; and two New Year's Eve tests that took shift names for granted, now
+written for rotas (one of them had asked that nobody be late on the evening itself; with rotas a hotel's night turn
+begins that evening, and a kitchen porter who slept through it is late with his cause in the log).

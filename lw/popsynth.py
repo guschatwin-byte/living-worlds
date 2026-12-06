@@ -182,6 +182,10 @@ def populate(store: Store, world: World, seed: int = 1927) -> tuple[list[Agent],
                     # Where the printed street section corrected the transcribed pub list, the name is from the page.
                     a.named_in = "po-directory-1927-streets" if p.attrs.get("licensee_transcribed") else p.source
 
+    # ---- rotas: a place that must have someone due whenever it is open gets one (lw/rota.py). No dice.
+    from .rota import make_rotas
+    world.rota_report = make_rotas(agents, world)
+
     # ---- a house licensed for men only, or for women only, takes nobody else, and nobody's family.
     # Households are drawn here for a first look at who has family at home; they are drawn again below, with the
     # same dice in the same order, and changing places inside the district alters none of them.

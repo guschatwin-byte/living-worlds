@@ -320,3 +320,13 @@ meal.seats:              [{coffee_stall: 12, cafe: 24, dining_rooms: 30, corner_
 meal.full_puts_off_days: [7, synthetic, character-engine, "Someone who finds a place full gives it a miss for this many days. A guess."]
 meal.home_to_eat:        [{below_hunger: 80, free_minutes: 360}, synthetic, character-engine, "Someone hungry and away from home, with at least this many minutes before they are next due at work, goes home to eat (where the meal is paid for already, or costs least) unless they are hungrier than this. Before, they ate at the nearest stall first. A guess."]
 meal.company_ease:       [8, synthetic, character-engine, "How far a meal eaten where someone they know is eating eases the want of company (0 to 100). A guess."]
+
+# ------------------------------------------------------------------ rotas (lw/rota.py; ledger job 7, 6 December 2026)
+rota.cover:              [[dining_rooms, cafe, corner_house, restaurant, hotel, station, tube_station, police_station, hospital], synthetic, popsynth, "Kinds of place that must have one of their own people due whenever they are open. Gus, 6 December: eating places, hotels and stations. The police station and the hospital are the builder's addition. A place whose people's shifts already cover its hours keeps them; the others get a rota."]
+rota.turn_hours_most:    [9, synthetic, popsynth, "The longest turn of work in a day, in hours: longer opening hours are cut into two or three turns. A guess."]
+rota.days_a_week:        [6, synthetic, popsynth, "Days a week each person on a rota works: one day off, taken in turn. A guess: no source read for catering, hotel or railway hours in 1927."]
+rota.lead_minutes:       [15, synthetic, popsynth, "Minutes before the doors open that the first turn of the day is due. A guess."]
+rota.handover_minutes:   [30, synthetic, popsynth, "Minutes a later turn is due before the earlier one ends, so the place is never left at the change. A guess."]
+rota.rest_hours_least:   [8, synthetic, popsynth, "Nobody is moved to another turn if it would leave them fewer than this many hours between one day's turn and the next. A guess."]
+rota.day_starts:         [360, synthetic, popsynth, "For a place that never shuts, when its day is taken to begin (six in the morning), so that the night turn runs across midnight. A modelling choice."]
+

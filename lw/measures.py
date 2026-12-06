@@ -95,10 +95,12 @@ def promise_bars(store, eng) -> dict:
 COUNTERS = ("shop", "small_shop", "pub")     # the kinds of place the bar of 6 December 2026 holds to
 
 
-def serving_bar(store) -> dict:
+def serving_bar(store, also=()) -> dict:
     """Gus, 6 December 2026: a bar that sees an open shop or pub with nobody serving. The engine writes every
     spell in which a place with staff of its own stood open with none of them serving ('unattended'), with the
-    reason. HOLDS: no shop or pub was left by people who had come in to work, and none was open at an hour when
+    reason. Since 6 December (rotas, ledger job 7) the bar holds as well for the kinds of place the pack lists under
+    `rota.cover` (eating places, hotels, stations, the police station, the hospital), passed in as `also`.
+    HOLDS: no shop or pub (or place of those kinds) was left by people who had come in to work, and none was open at an hour when
     none of its people was due. A shop or pub that opened late because its people were late or absent is
     counted, not failed: each of them has a cause in the log, which the lateness bar holds them to. Other
     kinds of place are counted and not yet held to it (docs/serving.md)."""
@@ -108,7 +110,7 @@ def serving_bar(store) -> dict:
     others: dict[str, list[int]] = {}
     for place, data in store.db.execute("SELECT place, data FROM event WHERE kind='unattended' ORDER BY seq"):
         d = json.loads(data)
-        if d["kind"] in COUNTERS:
+        if d["kind"] in COUNTERS or d["kind"] in also:
             if d["why"] == "late or absent":
                 opened_late += 1
                 late_minutes += d["minutes"]
@@ -122,7 +124,7 @@ def serving_bar(store) -> dict:
             n[1] += d["minutes"]
     count = lambda k: store.db.execute("SELECT COUNT(*) FROM event WHERE kind=?", (k,)).fetchone()[0]
     return {"holds": left == 0,
-            "shops_and_pubs_left_with_nobody_serving": left, "first_of_them": examples,
+            "shops_and_pubs_left_with_nobody_serving": left, "held_for": sorted(set(COUNTERS) | set(also)), "first_of_them": examples,
             "shops_and_pubs_opened_late_because_their_people_were_late_or_absent": opened_late,
             "minutes_they_stood_shut_for_that": late_minutes,
             "other_kinds_of_place_open_with_nobody_serving_times_and_hours":

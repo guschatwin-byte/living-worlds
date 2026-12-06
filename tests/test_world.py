@@ -588,8 +588,10 @@ def test_people_are_out_at_midnight_on_new_years_eve(new_year):
     assert not any(kind == "attend" for _, kind, _ in seen["20:00"].values())
     assert not any(kind in ("attend", "walk") and eng.agents[i].visit for i, (_, kind, _) in seen["03:00"].items())
     assert not any(kind == "attend" for _, kind, _ in seen["03:00"].values())
-    # nobody is late on the evening itself; the morning after is another matter (see the tests of the body)
-    assert eng.lead_in["late_for_work"] == 0
+    # since the rotas of 6 December some turns begin that evening, so someone can be late for one; each has its
+    # cause, as every lateness must, and the morning after is the worst (see the tests of the body)
+    evening = [json.loads(d) for (d,) in store.db.execute("SELECT data FROM event WHERE kind='late_for_work' AND t<0")]
+    assert eng.lead_in["late_for_work"] == len(evening) <= 3 and all(d["cause"] for d in evening)
 
 
 def test_visitors_are_invented_marked_and_kept_out_of_the_figures(new_year):
@@ -642,11 +644,15 @@ def test_hotel_staff_stay_on_until_the_party_is_over(new_year):
     store, world, eng, seen = new_year
     by_name = {p.name: p.id for p in world.premises.values()}
     savoy, waldorf = by_name["Savoy Hotel"], by_name["Waldorf Hotel"]
-    kept = [a for a in eng.residents if a.employer == savoy and a.shift in ("restaurant", "cater_late")]
-    assert len(kept) > 10 and all(seen["01:00"][a.id][:2] == (savoy, "work") for a in kept)
+    # those on duty when the party begins at half past eight stay on (since 6 December hotel staff have rotas)
+    start = -210
+    kept = [a for a in eng.residents if a.employer == savoy and world.shifts.is_open(a.shift, start)
+            and not world.shifts.is_open(a.shift, 60)]
+    assert len(kept) > 3 and all(seen["01:00"][a.id][:2] == (savoy, "work") for a in kept)
     assert not any(seen["03:00"][a.id][1] == "work" for a in kept)          # let go at a quarter past two
-    # a hotel with no party reported keeps its usual hours
-    assert not any(seen["01:00"][a.id][1] == "work" for a in eng.residents if a.employer == waldorf)
+    # a hotel with no party reported keeps its usual hours: at one in the morning only its night turn is at work
+    at_work = [a for a in eng.residents if a.employer == waldorf and seen["01:00"][a.id][1] == "work"]
+    assert all(world.shifts.is_open(a.shift, 60) for a in at_work)
 
 
 def test_a_mind_is_told_what_is_going_on_where_it_stands_and_nothing_to_come():
@@ -1080,15 +1086,16 @@ def test_an_open_shop_or_pub_always_has_someone_serving(week):
     such spell to the log with its reason. The only reason allowed is that its people were late or absent."""
     from lw.measures import serving_bar
     store, world, eng, status = week
-    bar = serving_bar(store)
+    bar = serving_bar(store, also=world.c["rota.cover"])
+    assert "dining_rooms" in bar["held_for"] and "hotel" in bar["held_for"] and "tube_station" in bar["held_for"]
     assert bar["holds"] and bar["shops_and_pubs_left_with_nobody_serving"] == 0, bar
     assert bar["times_the_last_one_serving_was_refused_leave"] == 0      # the routine never asks to walk out
     # the count the engine keeps agrees with where people are: at the end of the run, and for every place
     for pid in world.premises:
         there = sum(1 for a in eng.residents if a.employer == pid and a.loc == pid and a.post == pid)
         assert eng._serving[pid] == there, pid
-    # other kinds of place are seen too, and reported (their rotas are not mended yet)
-    assert bar["other_kinds_of_place_open_with_nobody_serving_times_and_hours"].get("dining_rooms")
+    # other kinds of place are seen too, and reported: a church can stand open with its verger away
+    assert bar["other_kinds_of_place_open_with_nobody_serving_times_and_hours"].get("church")
 
 
 def test_the_bar_sees_a_counter_left_empty():
@@ -1223,3 +1230,52 @@ def test_the_meal_figures_are_graded_and_only_the_hours_rest_on_a_source(built):
             assert (grade, source) == ("approximate", "shops-act-meal-times"), key
         else:
             assert (grade, source) == ("synthetic", "character-engine") and "guess" in note.lower(), key
+
+
+# ---- rotas (lw/rota.py; ledger job 7, 6 December 2026) ----
+
+def test_every_eating_place_hotel_and_station_has_someone_due_whenever_it_is_open(built):
+    """Gus, 6 December: rotas first, "because he arrives on a Saturday and on Sunday there's almost nowhere to
+    eat". By the rules alone, before anything is run: every open quarter-hour of the week at every place of the
+    kinds in `rota.cover` falls in some person's turn; nobody works more than the pack's days a week; and
+    everybody on a rota has the pack's rest between one day's turn and the next."""
+    from lw.clock import DAY as D
+    store, world, eng = built
+    cover = set(world.c["rota.cover"])
+    assert {"dining_rooms", "hotel", "station", "tube_station"} <= cover
+    days, rest = int(world.number("rota.days_a_week")), int(world.number("rota.rest_hours_least") * 60)
+    staff = {}
+    for a in eng.residents:
+        if a.employer:
+            staff.setdefault(a.employer, []).append(a)
+    checked = 0
+    for pid, p in world.premises.items():
+        if p.type not in cover or pid not in staff:
+            continue
+        for t in range(0, 7 * D, 15):
+            if world.is_open(pid, t):
+                assert any(world.shifts.is_open(a.shift, t) for a in staff[pid]), (p.name, t)
+        checked += 1
+    assert checked > 250
+    for a in eng.residents:
+        if a.shift and a.shift.startswith("rota:"):
+            week = world.shifts.rules[a.shift]
+            assert sum(1 for d in week if d) <= days, a.shift
+            for wd in range(7):
+                if week[wd] and week[(wd + 1) % 7]:
+                    end = max(b for _a, b in week[wd])
+                    assert (D + week[(wd + 1) % 7][0][0]) - end >= rest, a.shift
+    # a dining room is open and staffed on a Sunday morning: the place 1927 Gus can find his breakfast
+    sunday_9 = D + 9 * 60
+    rooms = world.of_type("dining_rooms")
+    assert all(world.is_open(r, sunday_9) and any(world.shifts.is_open(a.shift, sunday_9) for a in staff[r]) for r in rooms)
+
+
+def test_rotas_throw_no_dice_and_every_figure_is_a_graded_guess(built):
+    store, world, eng = built
+    store2, world2, eng2 = build()
+    assert {a.id: a.shift for a in eng.residents} == {a.id: a.shift for a in eng2.residents}
+    assert all(world.shifts.rules[k] == world2.shifts.rules[k] for k in world.shifts.rules if k.startswith("rota:"))
+    rows = store.db.execute("SELECT key, grade, source_id FROM const WHERE key LIKE 'rota.%'").fetchall()
+    assert len(rows) == 7 and all(g == "synthetic" and s == "popsynth" for _k, g, s in rows)
+    assert world.rota_report["short"] == []

@@ -104,7 +104,7 @@ def cmd_soak(args) -> int:
     character = character_bars(store, eng) if args.days >= 16 and any(a.leanings for a in eng.residents) else None
     society = society_holds(eng)
     promises = promise_bars(store, eng) if character and "promise.keep" in world.c else None
-    serving = serving_bar(store)
+    serving = serving_bar(store, also=world.c.get("rota.cover", ()))
     report = {
         "days": args.days, "seed": args.seed, "people": len(eng.residents), "visitors_for_an_occasion": len(eng.agents) - len(eng.residents), "premises": len(world.premises),
         "events": events, "payments": payments, "seconds": round(secs, 1),

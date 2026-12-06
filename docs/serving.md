@@ -83,11 +83,10 @@ or pub that opened late because its people were late or absent is counted and re
 A test makes two people stand idle in an open shop and checks that the bar then fails, so the bar is known to
 see what it is for.
 
-**What the bar does not cover.** It is held for shops and pubs, as Gus asked. The engine sees every kind of place,
-and the soak reports the rest: dining rooms above all, which stand open with nobody due for a large part of every
-day, because every keeper works the early shift only, the cook and the waitress each draw early or late by
-chance, and nobody at all is due on a Sunday. The Corner Houses on a Saturday afternoon are the same fault. That
-is a job of its own (rotas), on the ledger and on the page of what waits for Gus.
+**What the bar covers.** At first it was held for shops and pubs, as Gus asked. Since the rotas (section 7) it is
+held as well for eating places, hotels, stations, the police station and the hospital (the pack's `rota.cover`).
+The engine sees every kind of place, and the soak reports the rest: churches, the market, the press, the BBC and
+the lodging house, where an open door with nobody of the staff at work is no fault in itself.
 
 ## 5. What rests on what
 
@@ -106,3 +105,42 @@ is a job of its own (rotas), on the ledger and on the page of what waits for Gus
 Moving dinner to the middle of the day and adding tea changes more than the shops: more meals are eaten in a day,
 more money goes on food, and evenings begin differently. Every figure the status page quotes was measured before
 and after (`tools/helpers/measure_*.py`) and corrected.
+
+## 7. Rotas (ledger job 7, 6 December 2026)
+
+Gus, 6 December, about 20:45: rotas first, "because he arrives on a Saturday and on Sunday there's almost nowhere
+to eat".
+
+**The fault, as it really was.** Each worker was handed one shift from their job's list, and the first person of
+each job always got the first shift on it. At a dining room that put the keeper, the cook and the waitress all on
+the early shift, 4.45 a.m. to 2 p.m., Monday to Saturday: nobody was due from two until the eight o'clock close, and
+nobody at all on a Sunday. (Section 4 and the status page said at first that the cook and the waitress drew early or
+late by chance. They did not: it was always early. Corrected here.) The Corner Houses had the same fault on
+Saturday afternoons, and hotels, stations, the tube, the police station and the hospital had hours with nobody due,
+most of them at night or on a Sunday.
+
+**What was built** (`lw/rota.py`). A place of a kind in `rota.cover` whose people's shifts leave an open hour
+uncovered gets a rota of its own. Each day's opening hours are cut into turns of at most nine hours (a day short
+enough for one person is one turn, in two parts if the place shuts in the afternoon). Each person works six days
+and keeps to the same part of the day all week; days off fall where most people are free; where a day off leaves a
+turn empty, someone moves to it if they still get eight hours' rest. The first turn is due a quarter of an hour
+before the doors open, and a later turn half an hour before the earlier one ends. No dice: the same pack always
+gives the same rota. 259 places have one; no turn anywhere is left with nobody. Pubs, shops, theatres, offices and
+restaurants keep their shifts, which already covered their hours. A dining room now has its keeper on early, the
+cook on late, and the waitress early on weekdays and alone on a Sunday morning.
+
+**Both ways (standing rule 10).**
+
+| | What it lets go wrong | What it lets go right |
+|---|---|---|
+| **At work** | A turn with one person on it: that person eats at their post (8,627 times in thirty days, where it was 181), and if they are late the place opens late (13 times, 847 minutes in all). Some work a late turn and a Sunday. | Every eating place, hotel and station is staffed whenever it is open, Sundays included. Everyone on a rota has a day off a week and their rest between turns. |
+| **At home** | Someone on the late turn is out all evening; someone on the Sunday turn misses Sunday at home. | Someone on the early turn is home by the afternoon. |
+| **Among friends** | An evening promised to a friend falls on a late turn and is broken (work comes first, as before). | 1927 Gus, and anyone else, can find a meal on a Sunday: all 232 dining rooms are open and staffed from seven until three. |
+
+Most people still eat at home on a Sunday (11,110 meals at home and 39 out on 2 January). That is what the
+simulation's people choose, not a fault in the rotas: a meal at home costs least, and on a Sunday they are home.
+
+**What rests on what.** The kinds of place, the turn length, six days a week, the lead, the handover and the rest
+are all guesses (`rota.` in the pack, graded synthetic). No source was read for hours in catering, hotels or on the
+railway in 1927. Not modelled: a split turn for one person across lunch and dinner where a place's day is long;
+night turns being kept for night workers (a hotel's chambermaid can be on the night turn); weekly changes of turn.

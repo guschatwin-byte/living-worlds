@@ -4,7 +4,7 @@ Generated from the world database by `tools/queue.py`. Do not edit by hand.
 
 Premises: 1448. Documented 1379, not yet checked 51, placeholder 18.
 
-Rule constants: 260. Documented 8, not yet checked 160, stand-in 86.
+Rule constants: 267. Documented 8, not yet checked 160, stand-in 93.
 
 ## Premises to check: did it exist at this address in January 1927?
 
@@ -296,6 +296,13 @@ Rule constants: 260. Documented 8, not yet checked 160, stand-in 86.
 - [ ] `promise.stay_minutes`  (How long they mean to stay. A guess.)
 - [ ] `promise.wait_minutes`  (How long after the hour before a promise not set out for is counted broken. A guess.)
 - [ ] `record.memory_keep`  (How many notable things a person carries in mind, newest kept. A modelling choice.)
+- [ ] `rota.cover`  (Kinds of place that must have one of their own people due whenever they are open. Gus, 6 December: eating places, hotels and stations. The police station and the hospital are the builder's addition. A place whose people's shifts already cover its hours keeps them; the others get a rota.)
+- [ ] `rota.day_starts`  (For a place that never shuts, when its day is taken to begin (six in the morning), so that the night turn runs across midnight. A modelling choice.)
+- [ ] `rota.days_a_week`  (Days a week each person on a rota works: one day off, taken in turn. A guess: no source read for catering, hotel or railway hours in 1927.)
+- [ ] `rota.handover_minutes`  (Minutes a later turn is due before the earlier one ends, so the place is never left at the change. A guess.)
+- [ ] `rota.lead_minutes`  (Minutes before the doors open that the first turn of the day is due. A guess.)
+- [ ] `rota.rest_hours_least`  (Nobody is moved to another turn if it would leave them fewer than this many hours between one day's turn and the next. A guess.)
+- [ ] `rota.turn_hours_most`  (The longest turn of work in a day, in hours: longer opening hours are cut into two or three turns. A guess.)
 - [ ] `save.draw_meals`  (Someone who cannot pay for a meal and has money put by draws the price of this many plain meals. A guess.)
 - [ ] `save.share`  (The share of what is spare on payday that a person of low, middling or high carefulness puts by. Spare is what is left after housekeeping, the week's rent and a fortnight of plain meals. A guess.)
 - [ ] `share.household_live_in`  (Lives in at work with board. Share of wages sent home or put by.)

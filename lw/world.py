@@ -113,7 +113,8 @@ class World:
     def kept_on_until(self, employer: str | None, shift: str | None, t: int) -> int | None:
         """If the staff on this shift at this place are kept on at t for an occasion, the minute they are let go."""
         for a, b, shifts in self.kept_on.get(employer or "", ()):
-            if a <= t < b and shift in shifts:
+            # Someone on a rota of their own is kept on if their turn is on when the occasion begins.
+            if a <= t < b and (shift in shifts or (shift and shift.startswith("rota:") and self.shifts.is_open(shift, a))):
                 return b
         return None
 
