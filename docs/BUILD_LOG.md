@@ -131,8 +131,10 @@ python tools/coverage.py
 After any change to who people are, where they live or how they behave, run the three
 `tools/helpers/measure_*.py` before and after it and correct every figure on the status page that moved (trap 35).
 
-Then bring `docs/STATUS.md` up to date (with `tools/helpers/status_edit.py`), commit with the two
-attribution lines, push, and write the status page to the project (read the project's copy first:
+Then bring `docs/STATUS.md` and the job's row in `docs/LEDGER.md` up to date, save with
+`python tools/save.py -F message.txt` (from 6 December the only way a job is saved: it runs the bars, regenerates
+the queue and the counts, refuses on a red bar, commits and pushes; the message carries the two attribution
+lines), and write the status page to the project (read the project's copy first:
 another chat may have added to it, and anything it has that the repo lacks is carried in word for word).
 
 ### 8. Placing doors: the order of trust
@@ -547,3 +549,13 @@ whether a scheduled run gets the repo, can save, can start a browser, or what it
 that); the seller's terms for keeping the directory's pages in a private repo (a search did not find their
 wording). Lesson for the playbook: put the questions that block work to Gus as choices he can tap, and write
 his choices into the repo the same hour, with a note of who wrote the options.
+
+**6 December, 18:35 to 19:00.** The small version of the build team begun, at Gus's word of 18:34 (his words are
+in `docs/gus_feedback.md`, section 2): `docs/LEDGER.md`, `docs/FOR_GUS.md`, standing rule 11 (read the ledger
+first), `tools/save.py` and `requirements.txt`. From this save on a job is saved only by the save script. No
+branch rule on main, by his word. The words for standing rule 2, with his three changes made, were shown to him
+at 18:36 and are **not saved**. Nothing in the engine changed. **Checked:** that a red bar stops a save, in a
+throwaway copy with a test broken on purpose (the script ended with 1 and committed nothing); that this save
+was itself made by the script. **Not checked:** the script's stop when main has moved on GitHub, and its guard
+against large files, neither of which anything has yet tripped; whether a fresh session keeps to rule 11, which
+the empty job is for. Lesson for the playbook: step 7's last paragraph is now one command.

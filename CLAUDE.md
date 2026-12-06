@@ -52,11 +52,19 @@ plainly what is verified, what is your inference, and what you are unsure of.
    their figures in the pack and graded (rule 5). Balance means what the sources
    support, not an even split, and nothing is staged to even things up (rule 2).
    The build-log entry and the report to Gus say how this was checked.
+11. **Read the ledger first.** Gus's yes of 6 December 2026. Before anything else, read `docs/LEDGER.md`. If a
+   job there is in hand and it is not yours, stop and change nothing. Otherwise take the next waiting job in
+   Gus's order, mark it in hand with who you are and the time, and write its state again at every hand-over and
+   when it is saved. Save with `python tools/save.py`, which runs the bars of rule 7 and refuses on a red one.
+   Whatever waits for Gus goes on `docs/FOR_GUS.md`, with options; his answers are written back there and, in
+   his words, into `docs/gus_feedback.md`.
 
 ## Layout
 
 - `lw/` the engine. `packs/wc2_1927/` the first district. `tests/` the tests.
 - `viewer/` the page that plays a day back. `viewer/data.json` is generated; do not commit it.
+- `docs/LEDGER.md` the job ledger (rule 11). `docs/FOR_GUS.md` the one page of what waits for Gus. `tools/save.py`
+  the only way a job is saved; `.github/workflows/bars.yml` has GitHub run the same bars on every save.
 - `docs/STATUS.md` the current state, written for Gus. `docs/verification_queue.md` the work list.
 - `docs/BUILD_LOG.md` how a district is built: the playbook, the traps, and the dated log (rule 9).
 - `tools/helpers/` the small scripts for reading the directory and checking the placing (see its README).

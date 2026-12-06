@@ -86,10 +86,24 @@ the simulation attach crime, cruelty, scandal or sexual matters to their name, a
 for them, whatever the dice bring. For the people of 1927 his answer stands as he gave it. Nothing that could do
 either is built yet: the simulation has no crime, and no later notable is in it.
 
+### Decisions of 6 December, 18:34
+
+In his words, from his message to the build chat.
+
+| On | His words |
+|---|---|
+| The words for rule 2 | "Rule 2: yes, with three changes. - Replace "the first day the record has something for them" with "the first thing they are known for". - "That is the only steering there is" must not rule out my decision of 2 December that a real reported event happens on its date. Reword it or name that exception. - Add your limit for anyone alive today to the rule itself. Keep your last two sentences. Show me the final words before you save." |
+| What to build, and in what order | "Build now, in this order: the job ledger and the page of what waits for me, then the save script and GitHub's check. Yes to the line in CLAUDE.md telling sessions to read the ledger first. No branch rule yet." |
+| The empty job | "Then the empty job: propose the cheapest model that can write one line, and I will say yes." |
+| The judge | "Leave the judge until the two faults are mended." |
+| The two faults | "Yes, start on the two faults as the first job in the ledger. Add a bar that sees an open shop or pub with nobody serving. Make the fix work both ways, as rule 10 asks." |
+| The private repo | "Hold the private repo until I have checked the seller's terms. If it goes ahead, store the page pictures, not the 316 MB file." |
+
 **What these touch that is not yet changed.** Standing rule 2 says "Do not stage scenes" and that a real public
 figure may "only do what the historical record says". Steering a later notable to their first recorded day is an
 exception to both, and only Gus changes a standing rule. The words proposed for it were put to him on 6 December;
-rule 2 stays as it is until he says yes. Nothing of this is built.
+at 18:34 he said yes with three changes and asked to see the final words before they are saved. They were shown
+to him at 18:36. Rule 2 stays as it is until he says yes to them. Nothing of this is built.
 
 ## 3. Who decides what
 

@@ -1,0 +1,4 @@
+# What the engine, the tests and the builders need.
+pyyaml
+pytest
+# tools/look.py also needs Playwright and a browser; nothing else does.

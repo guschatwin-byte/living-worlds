@@ -230,6 +230,9 @@ not proof of what his browser shows.
 
 ## What I need from you
 
+**From 6 December, what waits for Gus is on one page, `docs/FOR_GUS.md`, worst first, and the jobs are in
+`docs/LEDGER.md`.** The items below are the record of the questions put before then, with their answers.
+
 Nothing is blocked. The three questions put on the morning of 3 December are answered. Questions 4 and 5 each have a first answer built, and each leaves something for Gus to judge. Question 6, put by Gus on the morning of 4 December, is the large one: how people come to behave as if they had agency.
 
 1. **The map's west edge: answered.** Gus, 3 December: include Regent Street. Done that morning (Decisions of 3 December, below).
@@ -406,6 +409,12 @@ this chat at 15:14. His words are in `docs/gus_feedback.md`, section 2.
   judge on its own schedule); the sixteen agents after go-live. Proposed to Gus on 6 December; nothing built or
   scheduled.
 - **Green on the agent map** now means: runs, meets its bars, and this page lists no known fault.
+- **The small version begun** (18:34, Gus's word). Built that evening: the job ledger (`docs/LEDGER.md`), the one
+  page of what waits for Gus (`docs/FOR_GUS.md`), standing rule 11 (read the ledger first), a save script
+  (`tools/save.py`) and GitHub's own run of the bars on every save. **No branch rule on main,** by his word. The
+  empty job waits on his yes to its model; the judge waits until the two faults are mended; the private repo is
+  held until he has checked the seller's terms (page pictures only, not the 316 MB file). Rule 2's new words
+  were shown to him at 18:36 with his three changes made, and are saved only on his yes.
 - **Eight answers** (about 16:07 to 16:16, each chosen by Gus from options this chat wrote; `docs/gus_feedback.md`,
   section 2). *Next job:* mend the two faults the reviewers found, then the first mind and the author. *What
   may be invented about a real person:* anything life held, crime and scandal included, marked as invented.
