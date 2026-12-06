@@ -277,6 +277,8 @@ Tested once on WC2 (4 and 5 December; `docs/gus_feedback.md`). Not yet run on a 
 | 33 | Three helpers started late in a heavy evening were cut off when the account's five-hour usage limit was reached. They could not be resumed next morning, and what they had used was lost. | The morning after. | Late in a heavy session, start helpers on the strongest model one at a time, or leave them for the morning. |
 | 34 | A lodging house put in the pack from general knowledge had 13 women living in it: the people-maker drew homes without asking whom a house took. | A reviewer of the agent map, 6 December, who found the house's licence in the borough's health report. | A home that took only some people says so in the pack (`lodgers: men`), from a source, and the people-maker keeps to it by having people change places, never by throwing new dice. For a new district, look up its common lodging houses in the borough's health report first: each is listed with what it was licensed for. |
 | 35 | Two figures quoted in the status page's prose (the midnight crowd, and how many are asleep at half past midnight) had been wrong since 4 December: measured once by hand, and not again when people were given characters. The scripts that measure the other figures lived outside the repo. | Measuring before and after the Bruce House change. | A figure quoted in prose is measured by a script in the repo (`tools/helpers/measure_*.py`); run them before and after any change to people and read the differences. Trap 12 again. |
+| 36 | The counts page carries how many seconds the soak took. A check on any other machine would have called the page out of date on every save. | Writing GitHub's check, before it had run once: the first scripted save "regenerated" the counts page over a change from 70 seconds to 66. | A check compares a generated page without its clock lines (`BY_THE_CLOCK` in `tools/save.py`). Keep a machine's own figures out of any page a check compares. |
+| 37 | Three time stamps in the new ledger were written a quarter of an hour ahead of the clock: I wrote the time I expected the save to finish. The same slip was made on 5 December. | Reading the clock after the save. | Read the clock (`date -u`; London is on the same time in winter) at the moment a time is written down. Never write a time for something that has not happened yet. |
 
 ---
 
@@ -550,7 +552,7 @@ that); the seller's terms for keeping the directory's pages in a private repo (a
 wording). Lesson for the playbook: put the questions that block work to Gus as choices he can tap, and write
 his choices into the repo the same hour, with a note of who wrote the options.
 
-**6 December, 18:35 to 19:00.** The small version of the build team begun, at Gus's word of 18:34 (his words are
+**6 December, 18:35 to 18:45.** The small version of the build team begun, at Gus's word of 18:34 (his words are
 in `docs/gus_feedback.md`, section 2): `docs/LEDGER.md`, `docs/FOR_GUS.md`, standing rule 11 (read the ledger
 first), `tools/save.py` and `requirements.txt`. From this save on a job is saved only by the save script. No
 branch rule on main, by his word. The words for standing rule 2, with his three changes made, were shown to him
@@ -559,3 +561,17 @@ throwaway copy with a test broken on purpose (the script ended with 1 and commit
 was itself made by the script. **Not checked:** the script's stop when main has moved on GitHub, and its guard
 against large files, neither of which anything has yet tripped; whether a fresh session keeps to rule 11, which
 the empty job is for. Lesson for the playbook: step 7's last paragraph is now one command.
+
+**6 December, 18:45 to 18:55.** GitHub's check, and the save script's other two stops. `.github/workflows/bars.yml`
+has GitHub run `python tools/save.py --check` on every save to main: the tests, the thirty-day soak, and whether
+the queue and the counts are up to date with the pack. Nothing is blocked by a red result; there is no branch
+rule (Gus, 18:34). `requirements.txt` now names the versions the bars are run with here (PyYAML 6.0.3, pytest
+9.1.1, on Python 3.13). Two mistakes found and made traps: 36 (a clock figure in a compared page) and 37 (times
+written ahead of the clock; the ledger's were corrected). **Checked,** each in a throwaway copy: the script stops
+with 3 before running anything when main has a save this copy lacks (a local stand-in for GitHub); it names a
+3 MB file as not to be committed; and its `--check` finds the generated pages up to date when only the soak's
+seconds differ. **Not checked when this was written:** whether GitHub accepts a workflow file pushed from this
+workspace, and whether the check passes on GitHub's machine, which is also the first test of "same seed, same
+history" on a second machine. The versions of GitHub's two standard steps (`checkout` and `setup-python`, both
+v7) were read from their tags; their release notes were not read. The result is written into the ledger and the
+status page once it is known.

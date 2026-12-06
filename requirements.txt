@@ -1,4 +1,5 @@
-# What the engine, the tests and the builders need.
-pyyaml
-pytest
+# What the engine, the tests and the builders need. The versions are the ones the bars were run with on
+# 6 December 2026 (Python 3.13); GitHub's check installs the same.
+PyYAML==6.0.3
+pytest==9.1.1
 # tools/look.py also needs Playwright and a browser; nothing else does.

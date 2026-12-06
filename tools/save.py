@@ -33,6 +33,7 @@ REPO = os.path.dirname(_HERE)
 SOAK = "reports/soak_30_days.json"
 GENERATED = [("tools/queue.py", "docs/verification_queue.md"), ("tools/counts.py", "docs/counts.md")]
 LARGEST = 2_000_000          # bytes; the largest file in the repo on 6 December 2026 was 300,000
+BY_THE_CLOCK = ("| Soak: seconds to run",)   # lines that differ from one machine to the next, and say nothing
 NEVER = ("viewer/data.json", "_look/")
 
 
@@ -74,8 +75,13 @@ def bars() -> bool:
     return True
 
 
+def steady(text: str) -> str:
+    return "\n".join(l for l in text.splitlines() if not l.startswith(BY_THE_CLOCK))
+
+
 def regenerate(write: bool) -> list[str]:
-    """Build the generated pages. With write, put them in place; without, only say which are out of date."""
+    """Build the generated pages. With write, put them in place; without, only say which are out of date.
+    How long the soak took is left out of the comparison: it is the machine's, not the pack's."""
     stale = []
     for tool, page in GENERATED:
         r = run([sys.executable, tool], capture_output=True)
@@ -83,7 +89,7 @@ def regenerate(write: bool) -> list[str]:
             raise SystemExit(f"{tool} failed:\n{r.stderr[-2000:]}")
         path = os.path.join(REPO, page)
         old = open(path).read() if os.path.exists(path) else ""
-        if r.stdout != old:
+        if steady(r.stdout) != steady(old):
             stale.append(page)
             if write:
                 with open(path, "w") as f:

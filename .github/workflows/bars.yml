@@ -1,0 +1,23 @@
+# GitHub runs the same bars on every save to main (standing rules 7 and 11): the tests, the thirty-day soak,
+# and whether the generated pages are up to date with the pack. A red cross beside a save on GitHub means one
+# of them failed there. Nothing is blocked by it: there is no branch rule on main (Gus, 6 December 2026).
+name: bars
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  bars:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements.txt
+      - name: The tests, the thirty-day soak, and the generated pages
+        run: python tools/save.py --check

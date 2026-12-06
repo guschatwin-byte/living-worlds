@@ -32,7 +32,7 @@ The states: **waiting** (not started), **in hand** (someone is on it), **with Gu
 
 | # | Job | State | Who has it | Since | Spent | Notes |
 |---|---|---|---|---|---|---|
-| 1 | Mend the two faults the reviewers found: everyone at a workplace eats at the same minute, mostly at invented stalls; shops and pubs stand open with nobody serving. Add a bar that sees an open shop or pub with nobody serving. Both ways, as rule 10 asks. | in hand | the build chat (claude.ai/code/session_017gDuXwGuTgJTQS9cAe3aFC) | 6 Dec, 19:00 | | Gus, 6 December, 18:34: "start on the two faults as the first job in the ledger" |
+| 1 | Mend the two faults the reviewers found: everyone at a workplace eats at the same minute, mostly at invented stalls; shops and pubs stand open with nobody serving. Add a bar that sees an open shop or pub with nobody serving. Both ways, as rule 10 asks. | in hand | the build chat (claude.ai/code/session_017gDuXwGuTgJTQS9cAe3aFC) | 6 Dec, 18:45 | | Gus, 6 December, 18:34: "start on the two faults as the first job in the ledger" |
 | 2 | The first mind for a cast, and the author | waiting | | | | Gus's order of 4 December; his answer of 6 December puts it after job 1. "Author" read as: dice draw each person's skeleton and the model writes the words. Not yet confirmed by him. |
 | 3 | The empty job: one agent file and one scheduled run that writes a dated line under "Hand-overs" | with Gus | | 6 Dec, 18:34 | | Waits on his yes to the model proposed on `docs/FOR_GUS.md`. Nothing is scheduled. |
 | 4 | The judge on its own schedule | waiting | | | | Gus, 6 December, 18:34: "Leave the judge until the two faults are mended." Needs his word, its model and its hour. |
@@ -43,7 +43,8 @@ The states: **waiting** (not started), **in hand** (someone is on it), **with Gu
 
 | Job | Saved | Save | Spent |
 |---|---|---|---|
-| The ledger, the page of what waits for Gus, and standing rule 11 | 6 December | this save | 18:35 to 19:00; tokens not measured |
+| The save script's two other stops tried, and GitHub's own run of the bars | 6 December, 18:55 | the save after `3f88ab3` | 18:45 to 18:55; tokens not measured |
+| The ledger, the page of what waits for Gus, standing rule 11 and the save script | 6 December, 18:45 | `3f88ab3` | 18:35 to 18:45; tokens not measured |
 | Gus's eight answers recorded; the small version proposed | 6 December, 16:25 | `507fcec` | 16:05 to 16:25 |
 | Bruce House takes men only | 6 December, 16:05 | `2b50206` | 15:25 to 16:05 |
 | Gus's rulings of 6 December recorded | 6 December, 15:25 | `5b153fa` | 15:14 to 15:25 |
@@ -54,4 +55,5 @@ Earlier work is in `docs/BUILD_LOG.md`, part 4.
 
 Newest last. One line each: London time, who, what.
 
-- 2026-12-06 19:00, the build chat: ledger begun. Job 1 taken. Jobs 3, 5 and 6 are with Gus.
+- 2026-12-06 18:45, the build chat: ledger begun and saved (`3f88ab3`). Job 1 taken. Jobs 3, 5 and 6 are with Gus.
+- 2026-12-06 18:55, the build chat: GitHub's check added. Job 1 still in hand, not yet started on.
