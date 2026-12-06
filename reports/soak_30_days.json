@@ -6,7 +6,7 @@
   "premises": 1448,
   "events": 1199378,
   "payments": 259522,
-  "seconds": 70.5,
+  "seconds": 80.0,
   "rule_violations": 0,
   "first_violations": [],
   "times_someone_could_not_decide": 0,

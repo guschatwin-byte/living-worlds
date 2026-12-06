@@ -17,7 +17,7 @@ He catches things in two ways:
 - **By looking at what the simulation produces:** the map, the page at some hour, what a person did in a day.
   Catches A and C below came this way.
 - **By reading what the builder tells him and seeing what it takes for granted:** a question put to him about
-  one case, a bar reported as met, a plan for the next piece of work. Catches B, D and E came this way. Each
+  one case, a bar reported as met, a plan for the next piece of work. Catches B, D and E came this way, and so did F, on 6 December. Each
   time the thing he read was offered as progress.
 
 In both, his test is whether a person who knew the place would say "that is not how it was". Every one of the
@@ -84,7 +84,9 @@ the choice is his.** They answer the eight questions of section 8.
 **A limit of the builder's own, told to Gus the same afternoon.** For anyone alive today the builder will not have
 the simulation attach crime, cruelty, scandal or sexual matters to their name, and will write no words or thoughts
 for them, whatever the dice bring. For the people of 1927 his answer stands as he gave it. Nothing that could do
-either is built yet: the simulation has no crime, and no later notable is in it.
+either is built yet: the simulation has no crime, and no later notable is in it. **Since 6 December the limit is
+in standing rule 2, and Gus added to it:** the limit on sexual matter covers anyone while they are a child in the
+world, living or dead, real or invented.
 
 ### Decisions of 6 December, 18:34
 
@@ -99,11 +101,27 @@ In his words, from his message to the build chat.
 | The two faults | "Yes, start on the two faults as the first job in the ledger. Add a bar that sees an open shop or pub with nobody serving. Make the fix work both ways, as rule 10 asks." |
 | The private repo | "Hold the private repo until I have checked the seller's terms. If it goes ahead, store the page pictures, not the 316 MB file." |
 
-**What these touch that is not yet changed.** Standing rule 2 says "Do not stage scenes" and that a real public
+### Decisions of 6 December, 19:37
+
+In his words, from his message to the build chat.
+
+| On | His words |
+|---|---|
+| The final words for rule 2 | "Rule 2: yes, with one addition and one change. - Add: the limit on sexual matter covers anyone while they are a child in the world, living or dead, real or invented. - Change "whom the record first shows after 1 January 1927" to "who first became known after 1 January 1927", and "with nothing yet recorded of them" to "with nothing yet known of them". Then save it." |
+| The empty job | "Empty job: yes to Haiku 5.5. Run it once, after job 1 is saved, not while a job is in hand. Rule 11 tells a session that finds a job in hand to stop and change nothing, so tonight it would write nothing." |
+| Rule 11 and the ledger | "Rule 11 says "change nothing" and the ledger says to add a line under Hand-overs. Make them agree." |
+| GitHub's check | "Tell me how GitHub's first check ended." |
+
+How they were made to agree is the builder's choice, for him to overrule: rule 11 stands as he approved it, and
+the ledger's own rules were changed to match (a session that finds a job in hand writes nothing to the repo, and
+says so in its own report).
+
+**What these touched in the standing rules.** Standing rule 2 says "Do not stage scenes" and that a real public
 figure may "only do what the historical record says". Steering a later notable to their first recorded day is an
 exception to both, and only Gus changes a standing rule. The words proposed for it were put to him on 6 December;
 at 18:34 he said yes with three changes and asked to see the final words before they are saved. They were shown
-to him at 18:36. Rule 2 stays as it is until he says yes to them. Nothing of this is built.
+to him at 18:36, and at 19:37 he said yes with one addition and one change. **Standing rule 2 has carried the
+exception, in those words, since the save that followed.** Nothing of it is built.
 
 ## 3. Who decides what
 
@@ -120,11 +138,11 @@ My reading of the last five rows of the first table in section 2; not yet confir
   changing a standing rule or loosening a bar; which model a scheduled task runs on.
 - **Nobody:** staging a scene, or making a real public figure do what the record does not show (rule 2).
   Since 6 December Gus has ruled one exception, for people who became notable later (section 2, rulings of
-  6 December); the wording of rule 2 waits on his yes.
+  6 December), and rule 2 now carries it in his words.
 
 ## 4. What he has caught
 
-Five times he saw something the builder had not raised as a fault.
+Six times he saw something the builder had not raised as a fault.
 
 | | When | His words | What the project showed | How it reached him | What was done |
 |---|---|---|---|---|---|
@@ -133,6 +151,7 @@ Five times he saw something the builder had not raised as a fault.
 | C | 3 December, 23:28 | "there is no one outside at midnight or the following few hours, even though its new years day, that is not realistic at all" | At 00:00 on 1 January: nobody walking, nobody in a pub | The page | The run now begins on the evening of 31 December, with New Year's Eve in it |
 | D | 4 December, 06:33 | "the fact no-one is late for work on New Years day is not realistic" | The status page gave "Late for work: 0 times in 30 days" as a bar that was met | A bar reported as met | The character engine; that bar retired for one that asks every lateness to have a cause |
 | E | 4 December, 20:50 | "make them work both ways, not just for things going wrong" | Stage one of the character engine saved: mornings could go wrong, nothing could go better than routine | The plan for the stages to come | Rule 10; rises, saving, a neighbour's help, family first and kept promises built beside their opposites |
+| F | 6 December, 19:37 | "Rule 11 says "change nothing" and the ledger says to add a line under Hand-overs. Make them agree." And, of the empty job: "Rule 11 tells a session that finds a job in hand to stop and change nothing, so tonight it would write nothing." | Standing rule 11 and the first rule of the ledger, saved together an hour earlier, told a session that finds a job in hand two different things; and the builder had proposed running the empty job without saying it could not run while a job was in hand | Reading the rule and the ledger | The ledger's rules changed to agree with rule 11; the empty job run only once nothing was in hand; trap 41 |
 
 ## 5. The five-catch test (4 and 5 December)
 

@@ -18,6 +18,21 @@ plainly what is verified, what is your inference, and what you are unsure of.
    stage scenes; people do what the simulation makes of them. Real public figures
    may only do what the historical record says they did. Never invent words or
    actions for them. Where the sources name nobody, invented people still fill in.
+
+   **One exception, by Gus's ruling of 6 December 2026: people who became notable later.** A real person who
+   first became known after 1 January 1927 is in the simulation like anyone else until the first thing they are
+   known for. That takes in people alive on that day with nothing yet known of them, people born after it, and
+   people alive today. Until then, their character is matched as closely as it can be to what is known of them,
+   and what they do is whatever the simulation makes of it: all of it invented, graded `synthetic` and shown as
+   invented. For anyone alive today one limit holds whatever the dice bring: no crime, cruelty, scandal or
+   sexual matter is attached to their name, and no words or thoughts are written for them. The limit on sexual
+   matter covers anyone while they are a child in the world, living or dead, real or invented. From the first
+   thing they are known for, they do only what the record says, as any real public figure does. So that each of
+   them reaches it, the referee may weight its seeded dice for that person; inside the world it looks like
+   chance. Apart from a real reported event happening on its date (Gus's decision of 2 December 2026), that is
+   the only steering there is. It works through the dice, never by handing anyone words or a scene; its weights
+   are figures in the pack, with grades; the same seed still gives the same history; and each time the dice
+   are weighted, the log says for whom and towards what.
 3. **The engine never invents.** Minds return intents. The referee decides what
    happens from rules and seeded dice. Reports and diaries are written from the
    event log, never the other way round.
@@ -63,7 +78,9 @@ plainly what is verified, what is your inference, and what you are unsure of.
 
 - `lw/` the engine. `packs/wc2_1927/` the first district. `tests/` the tests.
 - `viewer/` the page that plays a day back. `viewer/data.json` is generated; do not commit it.
-- `docs/LEDGER.md` the job ledger (rule 11). `docs/FOR_GUS.md` the one page of what waits for Gus. `tools/save.py`
+- `docs/LEDGER.md` the job ledger (rule 11); `python tools/ledger.py` takes a job, sets its state and adds a
+  hand-over line, so nobody edits its table by hand. `docs/FOR_GUS.md` the one page of what waits for Gus.
+  `.claude/agents/` the steps of a job a scheduled run does (the empty job is the first). `tools/save.py`
   the only way a job is saved; `.github/workflows/bars.yml` has GitHub run the same bars on every save.
 - `docs/STATUS.md` the current state, written for Gus. `docs/verification_queue.md` the work list.
 - `docs/BUILD_LOG.md` how a district is built: the playbook, the traps, and the dated log (rule 9).

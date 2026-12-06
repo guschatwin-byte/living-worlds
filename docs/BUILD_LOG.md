@@ -296,6 +296,7 @@ Added 6 December with the first job in the ledger (`docs/serving.md`).
 | 38 | Moving dinner to midday left shop people hungry at seven, and they bought a second meal out every evening before going home: 5,257 pub suppers at a shilling in one week. | Reading where meals were eaten after the first version (`measure_serving.py`), before any test was written. | After changing when something happens in a person's day, measure the hours that follow it, and where the money goes. Here it took two more rules: tea in the shops, and going home to eat when the evening is free. |
 | 39 | Giving eating places a number of seats turned 8,885 people away on the first evening of the run: everyone starts equally hungry at six. | Counting `found_full` by day. | When a place is given a limit, look at the first hours of the run, where everyone is alike (trap 26 again). |
 | 40 | The opening hours and the rotas never agreed: dining rooms open till eight with their keepers gone at two and nobody due on a Sunday; the late shift's day off is Saturday for everyone at once. It had been so since each kind of place was added. | The engine began counting who is serving, for another fault. | Playbook step 14: check that every opening hour has someone due before the first run. A check that counts one fault often shows the next. |
+| 41 | Standing rule 11 said a session that finds a job in hand must "stop and change nothing"; the ledger, written in the same hour by the same hand, told it to add a line saying it had stopped. And the empty job was proposed for a time when a job was in hand, when by rule 11 it would have written nothing. | Gus, reading the two pages, 6 December, 19:37. | Where a page restates a standing rule, quote the rule; do not paraphrase it. Before saving a page of rules, read each line against the standing rules it leans on, and walk one real case through both. The ledger is now written through `tools/ledger.py`, which refuses to take a job while one is in hand. |
 
 ---
 
@@ -623,3 +624,15 @@ the status page said 3,207 people asleep at half past midnight on 1 January; the
 3,206 for that version, one out, and I cannot say why. And rises fell from 55 to 36 with the chance unchanged:
 people make more decisions in a day now, so the dice fall differently. The soak takes about 75 seconds here,
 where it took about 60. Lesson for the playbook: step 14.
+
+**6 December, 19:48 to 19:50.** Gus's three instructions of 19:37 (his words are in `docs/gus_feedback.md`,
+section 2). (1) **Standing rule 2 now carries the exception for people who became notable later,** in his final
+words, with his addition that the limit on sexual matter covers anyone while they are a child in the world.
+Nothing of it is built. (2) **Rule 11 and the ledger made to agree** (trap 41): rule 11 stands; the ledger's
+rules changed; `tools/ledger.py` takes a job, sets a state and adds a hand-over line, reading the clock itself.
+(3) **The empty job:** its steps are in `.claude/agents/empty-job.md`; one run on Haiku 5.5 is to be set once
+this save is on main. Nothing in the engine changed, so rule 10 has nothing to weigh. **Checked:** rule 2's
+paragraph against his message, change by change; `tools/ledger.py` by using it for this save's own ledger
+changes, and that it refuses to take a job while one is in hand (tried on a copy); tests and soak. **Not
+checked:** anything about the scheduled run, which is what it is for. Job 1's save, `8ccb414`, reached main at
+19:47.

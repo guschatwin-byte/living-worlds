@@ -426,8 +426,9 @@ this chat at 15:14. His words are in `docs/gus_feedback.md`, section 2.
   they are known for. Each lives like anyone else, with a character matched to what is known, until that first
   point, and follows the record from it. People alive today are included. This holds for every district built.
 - **What keeps such a life on course:** the simulation steers it, and in the world that looks like chance.
-  **Not built, and standing rule 2 is not yet changed:** steering is an exception to "Do not stage scenes", so
-  the words for it were put to Gus and wait on his yes.
+  **Not built.** Steering is an exception to "Do not stage scenes", so it needed words of Gus's own in
+  standing rule 2: he approved them at 19:37 on 6 December, with a limit for anyone alive today and for anyone
+  while they are a child in the world, and rule 2 has carried them since the save that followed.
 - **The build team:** the small version first (a job ledger, a save script, one page of what waits for Gus, a
   judge on its own schedule); the sixteen agents after go-live. Proposed to Gus on 6 December; nothing built or
   scheduled.
@@ -435,9 +436,12 @@ this chat at 15:14. His words are in `docs/gus_feedback.md`, section 2.
 - **The small version begun** (18:34, Gus's word). Built that evening: the job ledger (`docs/LEDGER.md`), the one
   page of what waits for Gus (`docs/FOR_GUS.md`), standing rule 11 (read the ledger first), a save script
   (`tools/save.py`) and GitHub's own run of the bars on every save. **No branch rule on main,** by his word. The
-  empty job waits on his yes to its model; the judge waits until the two faults are mended; the private repo is
+  judge waits on his word, its model and its hour; the private repo is
   held until he has checked the seller's terms (page pictures only, not the 316 MB file). Rule 2's new words
-  were shown to him at 18:36 with his three changes made, and are saved only on his yes. **GitHub's first run of
+  were shown to him at 18:36 with his three changes made; at 19:37 he said yes with one addition and one change,
+  and they are saved. He also said yes to Haiku 5.5 for the empty job, to run once with nothing in hand, and
+  had rule 11 and the ledger made to agree (they had told a session that finds a job in hand two different
+  things). **GitHub's first run of
   the bars** (on the save `9b62f89`) passed in seven minutes on its own machine, with the same counts as here: the
   first time the same seed has been seen to give the same history on a second machine.
 - **The two faults mended, and the bar added** (the first job in the ledger; saved that evening; `docs/serving.md`).
