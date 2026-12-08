@@ -300,6 +300,7 @@ Added 6 December with the first job in the ledger (`docs/serving.md`).
 | 40 | The opening hours and the rotas never agreed: dining rooms open till eight with their keepers gone at two and nobody due on a Sunday; the late shift's day off is Saturday for everyone at once. It had been so since each kind of place was added. | The engine began counting who is serving, for another fault. | Playbook step 14: check that every opening hour has someone due before the first run. A check that counts one fault often shows the next. |
 | 41 | Standing rule 11 said a session that finds a job in hand must "stop and change nothing"; the ledger, written in the same hour by the same hand, told it to add a line saying it had stopped. And the empty job was proposed for a time when a job was in hand, when by rule 11 it would have written nothing. | Gus, reading the two pages, 6 December, 19:37. | Where a page restates a standing rule, quote the rule; do not paraphrase it. Before saving a page of rules, read each line against the standing rules it leans on, and walk one real case through both. The ledger is now written through `tools/ledger.py`, which refuses to take a job while one is in hand. |
 | 42 | I told Gus that a dining room's cook and waitress "each draw early or late by chance". They did not: the people-maker hands each job's shifts out by position, so the first of each job always got the first shift, and every dining room's three people were on the early shift. I had described a cause without reading the code that makes it. | Writing the rotas, by reading `lw/popsynth.py`. | Before saying how something is handed out, read the code that hands it out. A pattern that looks like chance may be a rule. |
+| 43 | Twice in one evening a save was started in the background and the reply ended; the save was stopped with it and nothing was saved, once without my noticing. | Its output stopped at "the tests" and no process was running. | Run the save script in the foreground and wait for it, or as a background task the chat stays to watch; never end a reply with a save still running. |
 
 ---
 
@@ -666,4 +667,14 @@ edges (`docs/gus_feedback.md`). Rule 10: nothing in anyone's behaviour changed. 
 through against the same two days saved and picked up at midnight, the same history to the last event; the
 command, by hand. **Not checked:** a pick-up after a change to the code (it would carry the old engine's objects);
 thirty days of saves. **Found:** each save is about 80 MB, so where saved days live is a question for Gus.
+
+**8 December, 21:12 to 22:31.** Ledger job 2, the plumbing of 1927 Gus's mind (`lw/mind.py`), at Gus's word. The mind
+gets `mind.md` whole from the private repo (any other file name is refused) and the request the slot builds; the
+answer is logged as `mind_choice` with tokens and cost; the referee decides. Prices from Anthropic's pricing page
+(new source `anthropic-pricing`). `tools/mind_check.py` runs Gus's test 1 where the key is. Three tests (93). Rule
+10: nothing in anyone's behaviour changed. **Checked:** a stand-in mind running one person through a day, every
+decision asked, logged and refereed, and the mind shown nothing but the request; that the notes file is refused;
+the prices against the page. **Not checked:** a real call (this chat cannot see the key); his test 2 (nothing to bet
+on). **Found:** a save left running in the background when a reply ends is stopped, twice tonight; a save is now
+run in the foreground (trap 43).
 

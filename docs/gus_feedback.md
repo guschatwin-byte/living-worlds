@@ -143,6 +143,14 @@ To a question card from the build chat (options written by the builder, choice h
 | Where can he sleep? | In his own words: "any place he finds that has space or he can afford" |
 | The edges: take the builder's four suggestions? | "Yes, all four": off the map, he goes beyond the district as those who live outside do; no arrest until there are police, the referee refusing what a constable would stop; ill by the same body rules as everyone; he cannot die before go-live, and if the dice would kill him the run stops and asks Gus |
 
+### 8 December, 21:02: what the mind is given
+
+| On | His words |
+|---|---|
+| The private repo and job 2 | "The private repo `living-worlds-gus` now has `interview.md`, `mind.md` and `mind-notes.md`. For job 2, give the mind `mind.md` only, the whole file, as the standing part of every call. `mind-notes.md` says where each line came from and has three tests to run. Never give it to the mind." |
+
+None of the three files' contents goes into this repo, which is public.
+
 **What these touched in the standing rules.** Standing rule 2 says "Do not stage scenes" and that a real public
 figure may "only do what the historical record says". Steering a later notable to their first recorded day is an
 exception to both, and only Gus changes a standing rule. The words proposed for it were put to him on 6 December;

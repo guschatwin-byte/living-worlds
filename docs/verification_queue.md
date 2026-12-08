@@ -4,7 +4,7 @@ Generated from the world database by `tools/queue.py`. Do not edit by hand.
 
 Premises: 1448. Documented 1379, not yet checked 51, placeholder 18.
 
-Rule constants: 267. Documented 8, not yet checked 160, stand-in 93.
+Rule constants: 269. Documented 10, not yet checked 160, stand-in 93.
 
 ## Premises to check: did it exist at this address in January 1927?
 

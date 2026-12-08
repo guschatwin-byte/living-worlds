@@ -330,3 +330,7 @@ rota.handover_minutes:   [30, synthetic, popsynth, "Minutes a later turn is due 
 rota.rest_hours_least:   [8, synthetic, popsynth, "Nobody is moved to another turn if it would leave them fewer than this many hours between one day's turn and the next. A guess."]
 rota.day_starts:         [360, synthetic, popsynth, "For a place that never shuts, when its day is taken to begin (six in the morning), so that the night turn runs across midnight. A modelling choice."]
 
+
+# ------------------------------------------------- 1927 Gus's mind (lw/mind.py; ledger job 2). What a call costs, not 1927.
+mind.price.claude-opus-5-5:   [{in: 4.0, out: 20.0, cache_read: 0.20, cache_write: 5.0}, documented, anthropic-pricing, "Dollars per million tokens, read 8 December 2026."]
+mind.price.claude-sonnet-5-5: [{in: 2.0, out: 10.0, cache_read: 0.10, cache_write: 2.50}, documented, anthropic-pricing, "Dollars per million tokens, read 8 December 2026."]

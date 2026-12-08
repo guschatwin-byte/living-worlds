@@ -210,3 +210,12 @@
     this is graded approximate and not unverified. Not known from these: whether the rule was kept in small
     shops in 1927, and a shop where only the keeper's family served was outside it (a Commons answer of
     6 May 1912 is listed on that question; its text was not read).
+
+- id: anthropic-pricing
+  title: "Claude API pricing, platform.claude.com/docs/en/about-claude/pricing"
+  kind: price list, read 8 December 2026
+  url: https://platform.claude.com/docs/en/about-claude/pricing
+  note: >-
+    Dollars per million tokens, read through a page reader on 8 December 2026: Opus 5.5 input 4, output 20, five-minute
+    cache writes 5, cache hits 0.20; Sonnet 5.5 input 2, output 10, cache writes 2.50, hits 0.10. What 1927 Gus's mind
+    costs is counted from these. Not a fact about 1927.

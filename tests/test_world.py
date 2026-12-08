@@ -1301,3 +1301,50 @@ def test_a_day_picked_up_from_its_save_carries_on_exactly(tmp_path):
     assert made["day"] == 2 and made["log_fingerprint"] == s1.log_hash()[:16] and len(made["made_with"]) == 16
     with pytest.raises(FileExistsError):
         cp.save(w3, e3, str(tmp_path))
+
+
+# ---- 1927 Gus's mind (lw/mind.py; ledger job 2) ----
+
+def test_the_mind_is_given_mind_md_whole_and_never_the_notes(tmp_path):
+    """Gus, 8 December: "give the mind `mind.md` only, the whole file, as the standing part of every call ...
+    Never give it [mind-notes.md] to the mind." The file here is a stand-in: the real one stays private."""
+    from lw import mind
+    (tmp_path / "mind.md").write_text("STAND-IN STANDING PART\nsecond line\n")
+    (tmp_path / "mind-notes.md").write_text("never for the mind")
+    assert mind.standing_part(str(tmp_path / "mind.md")) == "STAND-IN STANDING PART\nsecond line\n"
+    with pytest.raises(ValueError):
+        mind.standing_part(str(tmp_path / "mind-notes.md"))
+
+
+def test_a_person_with_an_outside_mind_lives_a_day_and_every_choice_is_logged(tmp_path):
+    """A stand-in mind (no key, no cost) runs one person through New Year's Eve and 1 January. Every decision
+    he owed was asked of the mind, logged as a `mind_choice` with its thought and cost, and handed to the referee;
+    no rule is broken; and nothing but the request the slot builds reaches the mind (standing rule 4)."""
+    from lw import mind
+    store, world, eng = build()
+    gus = next(a for a in eng.residents if a.employer is None and a.home)
+    gus.mind = "external"
+    seen = []
+
+    class Watching(mind.StandInMind):
+        def decide(self, standing, request):
+            seen.append((standing, set(request)))
+            return super().decide(standing, request)
+
+    out = mind.run_with_mind(eng, DAY, Watching(), "STAND-IN")
+    assert out["stopped"] is None and out["calls"] > 5 and out["cost_usd"] == 0 and not eng.violations
+    rows = [json.loads(d) for (d,) in store.db.execute("SELECT data FROM event WHERE kind='mind_choice' AND actor=?", (gus.id,))]
+    assert len(rows) == out["calls"] and all(r["thought"] and r["intents"] for r in rows)
+    assert all(s == "STAND-IN" for s, _ in seen)
+    assert all(keys == {"agent", "t", "clock", "dark", "you", "here", "people_here", "more_people_here", "nearby", "intents"}
+               for _, keys in seen)
+
+
+def test_with_no_key_the_run_stops_and_says_so_rather_than_deciding_for_him(monkeypatch):
+    from lw import mind
+    monkeypatch.delenv(mind.KEY_ENV, raising=False)
+    store, world, eng = build()
+    with pytest.raises(mind.MindUnavailable):
+        mind.ClaudeMind("claude-sonnet-5-5", mind.prices_for(world, "claude-sonnet-5-5"))
+    assert mind.cost({"in": 1_000_000, "out": 1_000_000, "cache_read": 0, "cache_write": 0},
+                     mind.prices_for(world, "claude-opus-5-5")) == 24.0

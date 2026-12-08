@@ -4,9 +4,18 @@ One page, worst first. Whoever stops a job for you writes the question here with
 (in any chat), your words are written back here and into `docs/gus_feedback.md`. The same page is in the project
 as `claude/living-worlds-for-gus.md`.
 
-Last brought up to date: 8 December 2026, 12:30, by the build chat.
+Last brought up to date: 8 December 2026, 22:31, by the build chat.
 
 ## 1. Needs your word
+
+**Your test 1 of the mind, when you have ten minutes (costs a few cents).** On claude.ai/code, start a session in the
+`Living Worlds` environment on the `living-worlds` repo, attach `living-worlds-gus` too, and ask it to run
+`python tools/mind_check.py claude-sonnet-5-5` and then the same with `claude-opus-5-5`, and to judge the answers
+against your bar in `mind-notes.md`. It asks him things you have not said you know, then things on your list.
+
+**Your test 2 needs something to bet on.** There is no betting in the world yet (no bookmaker, no racing results, no
+shares). It can be added after go-live, or as a job before the rehearsal: your choice.
+
 
 Job 7 (rotas) is in hand. Job 2 starts after it and needs item 1; jobs 8 and 12 need items 3 and 4.
 
@@ -145,6 +154,7 @@ No judge is running yet (job 4). When one is, its latest guess goes here for you
 
 ## 5. Your latest answers, written back
 
+- **8 December, 21:02.** The private repo holds `interview.md`, `mind.md` and `mind-notes.md`. "For job 2, give the mind `mind.md` only, the whole file, as the standing part of every call. `mind-notes.md` says where each line came from and has three tests to run. Never give it to the mind."
 - **8 December, about 12:30.** Arriving: Charing Cross at 6pm on New Year's Eve, with five shillings; he sleeps "any place he finds that has space or he can afford". The edges: all four of my suggestions. In your words in `docs/gus_feedback.md`.
 - **6 December, about 20:45.** Go-live is option A. Job 2: author as read; his mind on the Claude API from your Max
   plan's monthly credit, no card; Sonnet 5.5 and Opus 5.5 each run 1 January and you pick blind; first cast 1927 Gus
