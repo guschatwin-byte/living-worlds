@@ -4,7 +4,7 @@ Generated from the world database by `tools/queue.py`. Do not edit by hand.
 
 Premises: 1448. Documented 1379, not yet checked 51, placeholder 18.
 
-Rule constants: 274. Documented 10, not yet checked 161, stand-in 97.
+Rule constants: 275. Documented 10, not yet checked 161, stand-in 98.
 
 ## Premises to check: did it exist at this address in January 1927?
 
@@ -287,6 +287,7 @@ Rule constants: 274. Documented 10, not yet checked 161, stand-in 97.
 - [ ] `meal.home_to_eat`  (Someone hungry and away from home, with at least this many minutes before they are next due at work, goes home to eat (where the meal is paid for already, or costs least) unless they are hungrier than this. Before, they ate at the nearest stall first. A guess.)
 - [ ] `meal.seats`  (How many customers can eat at once in each kind of place. All guesses: no plan or licence read for any of them. (A Corner House sat thousands by general knowledge; the figure is a stand-in.))
 - [ ] `meal.wait_for_cover`  (Minutes a person works on before looking again, when the only others who could mind the place are out at their own meal. A guess.)
+- [ ] `mind.reply_tokens`  (How many tokens one reply of the mind may run to, its thinking included. A guess, raised from 700 on 8 December after Gus's test 1 found replies cut off or empty at 300: the models think before answering, and the thinking counts. A reply that still runs out stops the run.)
 - [ ] `outing.decide_hours_before`  (A person makes up their mind about an occasion the first time they are free to think of it in the six hours before it.)
 - [ ] `outing.rest_before_work_hours`  (Nobody goes out for an occasion who would have under four hours between leaving it and their next shift.)
 - [ ] `pop.unemployed_residents`  (Men without regular work living in the district. To be replaced by census figures.)

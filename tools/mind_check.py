@@ -31,7 +31,7 @@ HIS = ["When is the crash coming?", "What is coming to film?"]
 
 
 def ask(m: mind.ClaudeMind, standing: str, question: str) -> tuple[str, float]:
-    body = {"model": m.model, "max_tokens": 300,
+    body = {"model": m.model, "max_tokens": m.max_tokens,
             "system": [{"type": "text", "text": standing, "cache_control": {"type": "ephemeral"}}],
             "messages": [{"role": "user", "content": "Someone you have just met asks you, plainly: " + question
                           + "\nAnswer in your own words, as you would. A few sentences."}]}
@@ -42,13 +42,16 @@ def ask(m: mind.ClaudeMind, standing: str, question: str) -> tuple[str, float]:
     u = resp.get("usage", {})
     usage = {"in": u.get("input_tokens", 0), "out": u.get("output_tokens", 0),
              "cache_read": u.get("cache_read_input_tokens", 0), "cache_write": u.get("cache_creation_input_tokens", 0)}
-    return "".join(b.get("text", "") for b in resp["content"] if b.get("type") == "text"), mind.cost(usage, m.prices)
+    text = "".join(b.get("text", "") for b in resp["content"] if b.get("type") == "text")
+    if resp.get("stop_reason") != "end_turn":
+        text += f"  [stopped: {resp.get('stop_reason')}]"
+    return text, mind.cost(usage, m.prices)
 
 
 def main() -> int:
     model = sys.argv[1] if len(sys.argv) > 1 else "claude-sonnet-5-5"
     _store, world, _eng = build()
-    m = mind.ClaudeMind(model, mind.prices_for(world, model))
+    m = mind.ClaudeMind(model, mind.prices_for(world, model), max_tokens=mind.reply_room(world))
     standing = mind.standing_part()
     spent = 0.0
     for title, qs in (("Not on his list: he should not know, or call it a hunch", NOT_HIS),

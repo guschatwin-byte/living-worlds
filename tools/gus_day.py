@@ -34,7 +34,7 @@ def main() -> int:
     if model == "stand-in":                          # a dry run: no key, no cost, no mind.md
         out = mind.run_with_mind(eng, DAY, mind.StandInMind(), "STAND-IN")
     else:
-        m = mind.ClaudeMind(model, mind.prices_for(world, model))
+        m = mind.ClaudeMind(model, mind.prices_for(world, model), max_tokens=mind.reply_room(world))
         out = mind.run_with_mind(eng, DAY, m, mind.standing_part())
     os.makedirs(folder, exist_ok=True)
     lines = []

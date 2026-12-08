@@ -67,7 +67,7 @@ def _reply_json(text: str) -> dict:
 class ClaudeMind:
     """The Claude API, with the standing part cached so that only the moment is paid for in full."""
 
-    def __init__(self, model: str, prices: dict, key: str | None = None, max_tokens: int = 700):
+    def __init__(self, model: str, prices: dict, key: str | None = None, max_tokens: int = 4000):
         self.model, self.prices, self.max_tokens = model, prices, max_tokens
         self.key = key or os.environ.get(KEY_ENV)
         if not self.key:
@@ -87,10 +87,13 @@ class ClaudeMind:
         except urllib.error.URLError as e:
             raise MindUnavailable(f"the API could not be reached: {e.reason}") from None
         text = "".join(b.get("text", "") for b in resp.get("content", []) if b.get("type") == "text")
+        stop = resp.get("stop_reason", "")
         try:
             reply = _reply_json(text)
         except (ValueError, json.JSONDecodeError) as e:
-            reply = {"thought": "", "intents": [], "unreadable": f"{e}: {text[:300]}"}
+            why = "the reply ran out of room before it was finished" if stop == "max_tokens" else str(e)
+            reply = {"thought": "", "intents": [], "unreadable": f"{why}: {text[:300]}"}
+        reply["stop_reason"] = stop
         u = resp.get("usage", {})
         usage = {"in": u.get("input_tokens", 0), "out": u.get("output_tokens", 0),
                  "cache_read": u.get("cache_read_input_tokens", 0), "cache_write": u.get("cache_creation_input_tokens", 0)}
@@ -133,6 +136,11 @@ def cost(usage: dict, prices: dict) -> float:
     return round(sum(usage.get(k, 0) * prices.get(k, 0.0) for k in ("in", "out", "cache_read", "cache_write")) / 1e6, 6)
 
 
+def reply_room(world) -> int:
+    """How many tokens a reply may run to, thinking included (the pack's `mind.reply_tokens`)."""
+    return int(world.number("mind.reply_tokens"))
+
+
 def prices_for(world, model: str) -> dict:
     row = world.c.get(f"mind.price.{model}")
     if row is None:
@@ -159,12 +167,17 @@ def run_with_mind(eng, until: int, mind, standing: str) -> dict:
                 break
             calls += 1
             spent += reply["cost_usd"]
+            if reply.get("unreadable"):                  # the rules do not decide for him: the run stops and says why
+                stopped = "the mind's reply could not be read: " + reply["unreadable"][:200]
             for k in usage:
                 usage[k] += reply["usage"].get(k, 0)
             eng.note(req["t"], "mind_choice", eng.agents[aid], {
                 "thought": reply["thought"], "intents": reply["intents"], "model": reply["model"],
                 "usage": reply["usage"], "cost_usd": reply["cost_usd"],
+                **({"stop_reason": reply["stop_reason"]} if reply.get("stop_reason") else {}),
                 **({"unreadable": reply["unreadable"]} if reply.get("unreadable") else {})})
+            if stopped:
+                break
             eng.submit(aid, reply["intents"])
         if stopped:
             break

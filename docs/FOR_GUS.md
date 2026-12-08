@@ -4,14 +4,22 @@ One page, worst first. Whoever stops a job for you writes the question here with
 (in any chat), your words are written back here and into `docs/gus_feedback.md`. The same page is in the project
 as `claude/living-worlds-for-gus.md`.
 
-Last brought up to date: 8 December 2026, 22:54, by the build chat.
+Last brought up to date: 8 December 2026, 23:20, by the build chat.
 
 ## 1. Needs your word
 
-**Your test 1 of the mind, when you have ten minutes (costs a few cents).** On claude.ai/code, start a session in the
-`Living Worlds` environment on the `living-worlds` repo, attach `living-worlds-gus` too, and ask it to run
-`python tools/mind_check.py claude-sonnet-5-5` and then the same with `claude-opus-5-5`, and to judge the answers
-against your bar in `mind-notes.md`. It asks him things you have not said you know, then things on your list.
+**Your test 1 of the mind: first run, 8 December, about 23:00 (cost about 9 cents).** Most answers could not be
+judged: the replies were cut off or empty, because the check let each reply run to only 300 tokens and the models
+think before they answer. Mended the same night (the limit is now 4,000, and a reply that still runs out stops the
+run). Of the Opus answers that could be read, two leaked hindsight: he named *The Jazz Singer* and Lindbergh, each
+behind only an "I reckon". **Your decision:**
+- **A. Run test 1 again first** (my suggestion; well under a dollar for both models), then decide.
+- **B. Sharpen `mind.md` yourself**, with a line such as: "If a name, a date or a result comes to you that is not on
+  this page, you do not really know it: say you have no idea." It is your file, so only you change it.
+- **C. Allow it:** a hunch with the right answer behind it counts, as long as he calls it a hunch.
+
+To run it again: the same session in the `Living Worlds` environment, `python tools/mind_check.py claude-sonnet-5-5`,
+then `claude-opus-5-5`, after it has pulled the latest `living-worlds`.
 
 **Your test 2 needs something to bet on.** There is no betting in the world yet (no bookmaker, no racing results, no
 shares). It can be added after go-live, or as a job before the rehearsal: your choice.

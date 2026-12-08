@@ -301,6 +301,8 @@ Added 6 December with the first job in the ledger (`docs/serving.md`).
 | 41 | Standing rule 11 said a session that finds a job in hand must "stop and change nothing"; the ledger, written in the same hour by the same hand, told it to add a line saying it had stopped. And the empty job was proposed for a time when a job was in hand, when by rule 11 it would have written nothing. | Gus, reading the two pages, 6 December, 19:37. | Where a page restates a standing rule, quote the rule; do not paraphrase it. Before saving a page of rules, read each line against the standing rules it leans on, and walk one real case through both. The ledger is now written through `tools/ledger.py`, which refuses to take a job while one is in hand. |
 | 42 | I told Gus that a dining room's cook and waitress "each draw early or late by chance". They did not: the people-maker hands each job's shifts out by position, so the first of each job always got the first shift, and every dining room's three people were on the early shift. I had described a cause without reading the code that makes it. | Writing the rotas, by reading `lw/popsynth.py`. | Before saying how something is handed out, read the code that hands it out. A pattern that looks like chance may be a rule. |
 | 43 | Twice in one evening a save was started in the background and the reply ended; the save was stopped with it and nothing was saved, once without my noticing. | Its output stopped at "the tests" and no process was running. | Run the save script in the foreground and wait for it, or as a background task the chat stays to watch; never end a reply with a save still running. |
+| 44 | I began job 8 without first saving my claim on it, though the ledger asks for that. Another session, checking the ledger on main, saw job 8 still waiting. | That session's report. | Take a job with `tools/ledger.py take` and save before starting, even when it means ten minutes of bars. |
+| 45 | The mind's first real replies were cut off or empty: I gave a reply 300 tokens in the check and 700 in the run, not knowing the models think before they answer and that the thinking counts. An unreadable reply was then passed over, leaving him to idle. | Gus's test 1, run in his own environment. | A reply's room is a graded figure in the pack (`mind.reply_tokens`); the reason each reply stopped is logged; a reply that cannot be read stops the run. Try any new call to a model once, for real, before building on it. |
 
 ---
 
@@ -688,4 +690,12 @@ shilling bed where there is room, and money left for meals; both counted by a te
 evening and day with the stand-in mind (135 decisions, no rule broken, money conserved); what he is shown on arrival,
 by eye. **Not checked:** a real mind; whether Bruce House took a stranger off the street for a shilling in 1927 (the
 price is the research doc's "about 1s", marked unsure). **Found:** he was first shown the station as his home.
+
+**8 December, 23:09 to 23:20.** Ledger job 15, from Gus's test 1 of the mind, run in his `Living Worlds` environment by
+another session (read-only, about 9 cents): replies cut off or empty at 300 tokens; an unreadable reply passed over.
+Now `mind.reply_tokens` (4,000, a guess) sets the room, `stop_reason` is logged with each choice, an unreadable reply
+stops the run, and `tools/mind_check.py` shows why each reply stopped. One test (97). Traps 44 and 45. Rule 10:
+nothing in anyone's behaviour changed. **Checked:** by a test with a reply that runs out. **Not checked:** a real call
+at the new limit; what it costs (more thinking means more output tokens). Two of Opus's readable answers leaked
+hindsight: put to Gus, since `mind.md` is his.
 

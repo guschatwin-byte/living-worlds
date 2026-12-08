@@ -1408,3 +1408,23 @@ def test_with_a_stand_in_mind_he_lives_through_new_years_eve_and_1_january_break
     assert out["stopped"] is None and out["calls"] > 10 and not eng.violations
     assert sum(eng.bal.values()) == 0
     assert store.db.execute("SELECT COUNT(*) FROM event WHERE actor='gus-1927' AND kind='meal'").fetchone()[0] >= 1
+
+
+def test_an_unreadable_reply_stops_the_run_rather_than_letting_the_rules_decide():
+    """Found by Gus's test 1 of the mind (8 December): a reply cut off by its token limit could not be read and
+    was passed over, leaving him to idle. Now the run stops and says why."""
+    from lw import mind
+    from lw.arrival import arrive
+    store, world, eng = build()
+    gus = arrive(eng)
+
+    class CutOff(mind.StandInMind):
+        def decide(self, standing, request):
+            return {"thought": "", "intents": [], "model": "cut-off", "stop_reason": "max_tokens",
+                    "unreadable": "the reply ran out of room before it was finished: {\"thou",
+                    "usage": {"in": 0, "out": 0, "cache_read": 0, "cache_write": 0}, "cost_usd": 0.0}
+
+    out = mind.run_with_mind(eng, DAY, CutOff(), "STAND-IN")
+    assert out["calls"] == 1 and "could not be read" in out["stopped"] and gus.id in eng.pending
+    assert mind.reply_room(world) >= 2000
+
