@@ -18,7 +18,8 @@ NOTABLE = {"overslept", "laid_up", "late_for_work", "stayed_away", "docked", "we
            "made_up", "family_short", "arranged", "kept_word", "broke_word", "let_down", "put_off",
            "rise", "put_by", "drew_savings", "helped", "was_helped", "repaid",
            "casual_work_none", "casual_work_found", "attend",
-           "ate_at_post", "kept_at_post", "found_full", "nobody_serving", "ate_with"}
+           "ate_at_post", "kept_at_post", "found_full", "nobody_serving", "ate_with",
+           "arrived", "took_bed", "no_room", "could_not_pay", "no_beds_here"}
 # Everyday things a person would not carry in mind for long, but which belong in the account of their day.
 SEEN_IN_A_DAY = {"pub_visit", "waited_for_cover", "carried_dinner", "tea_at_work"}
 
@@ -89,6 +90,16 @@ def in_words(item: dict) -> str:
     if kind == "pub_visit":
         why = "; ".join(d.get("why") or [])
         return ("stayed for another" if d.get("round") else "went for a drink") + (f": {why}" if why else "")
+    if kind == "arrived":
+        return "arrived at Charing Cross with what was in your pockets"
+    if kind == "took_bed":
+        return "paid for a bed"
+    if kind == "no_room":
+        return "was told there was no room"
+    if kind == "could_not_pay":
+        return f"could not pay for {d.get('wanted', 'it')}"
+    if kind == "no_beds_here":
+        return "found they let no beds there"
     if kind == "ate_at_post":
         return "ate at their post: there was nobody else to serve"
     if kind == "kept_at_post":

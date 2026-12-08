@@ -109,6 +109,15 @@ class StandInMind:
         if hungry and eat:
             intents = [{"do": "move", "to": eat[0]["id"]}, {"do": "eat", "at": eat[0]["id"], "meal": "price.cafe_meal"}]
             thought = "Hungry. There's a place a step away."
+        elif you.get("bed") == "none for tonight" and request["t"] % 1440 >= 21 * 60 - 1440 % 1440:
+            beds = sorted((n for n in request["nearby"] if n.get("bed") and n["open"]),
+                          key=lambda n: (n["type"] != "lodging_house", n["walk_minutes"]))
+            if here.get("bed") and here["type"] == "lodging_house":
+                intents, thought = [{"do": "take_bed", "at": here["id"]}], "A bed, if they'll have me."
+            elif beds:
+                intents, thought = [{"do": "move", "to": beds[0]["id"]}], "Need somewhere to sleep."
+            else:
+                intents, thought = [{"do": "move", "to": request["nearby"][-1]["id"]}], "Keep walking; find a bed."
         elif you["tiredness"] in ("tired", "dead on your feet") and you.get("home"):
             intents = [{"do": "move", "to": you["home"]}, {"do": "sleep", "until": request["t"] + 480}]
             thought = "Done in. Bed."

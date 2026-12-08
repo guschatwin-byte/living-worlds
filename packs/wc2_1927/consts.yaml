@@ -334,3 +334,11 @@ rota.day_starts:         [360, synthetic, popsynth, "For a place that never shut
 # ------------------------------------------------- 1927 Gus's mind (lw/mind.py; ledger job 2). What a call costs, not 1927.
 mind.price.claude-opus-5-5:   [{in: 4.0, out: 20.0, cache_read: 0.20, cache_write: 5.0}, documented, anthropic-pricing, "Dollars per million tokens, read 8 December 2026."]
 mind.price.claude-sonnet-5-5: [{in: 2.0, out: 10.0, cache_read: 0.10, cache_write: 2.50}, documented, anthropic-pricing, "Dollars per million tokens, read 8 December 2026."]
+
+# ------------------------------------------------- 1927 Gus arrives (lw/arrival.py; ledger job 8). Gus's own choices, 8 December 2026.
+arrival.place:  [station-charing-cross-station, synthetic, gus-decisions, "Gus, 8 December: \"Charing Cross, 6pm New Year's Eve\". The station's place in the pack is from general knowledge."]
+arrival.t:      [-360, synthetic, gus-decisions, "Six in the evening of 31 December 1926, when the run begins."]
+arrival.cash:   ["5s", synthetic, gus-decisions, "Gus, 8 December: \"Five shillings\"."]
+arrival.name:   ["Gus", synthetic, gus-decisions, "What the simulation calls him. What he tells people is his own affair (mind.md)."]
+price.hotel_room: ["7s 6d", unverified, general-knowledge, "A night in one of the Strand's hotels, the cheapest room. A guess: no tariff read."]
+

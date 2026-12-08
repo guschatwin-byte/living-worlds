@@ -105,6 +105,13 @@ class Engine:
             if evening:
                 a.hunger, a.fatigue = w.number("start.evening_hunger"), w.number("start.evening_fatigue")
             r = self._rng(a, salt=99)
+            if a.newcomer is not None:               # 1927 Gus (lw/arrival.py): here, with what he brought, and no bed
+                if a.newcomer["cash"]:
+                    self.transfer(t0, EXTERNAL, a.id, a.newcomer["cash"], "what he arrived with")
+                a.bed_until = t0
+                self.note(t0, "arrived", a, {"with": a.newcomer["cash"]})
+                self._begin(a, t0, "idle", a.loc, t0 + 1, why="just arrived")
+                continue
             if a.visit is not None:                  # a visitor for an occasion has not come yet; visitors
                 self._begin(a, t0, "idle", a.home, t0 + 1 + r.randrange(0, 10), why="not yet come")   # carry no money here
                 continue
@@ -423,8 +430,29 @@ class Engine:
             self._begin(a, t, "work", a.loc, intent["until"], casual=casual)
             return True
 
+        if do == "take_bed":                         # someone with no home pays for a bed (lw/arrival.py)
+            from .arrival import bed_price, beds_free, bed_ends
+            place = intent.get("at")
+            if a.loc != place or a.bed_until is None:
+                return False
+            price = bed_price(w, place)
+            if price is None:
+                self.note(t, "no_beds_here", a, {})
+                return False
+            if not beds_free(self, place, t):
+                self.note(t, "no_room", a, {"wanted": "a bed"})
+                return False
+            if self.balance(a.id) < price[0]:
+                self.note(t, "could_not_pay", a, {"wanted": "a bed", "price": price[0]})
+                return False
+            self.transfer(t, a.id, f"biz:{place}", price[0], "a bed")
+            a.home, a.bed_until = place, bed_ends(t, price[1])
+            self.note(t, "took_bed", a, {"price": price[0], "until": a.bed_until})
+            self._begin(a, t, "idle", place, t + 1, why="has a bed")
+            return True
+
         if do == "sleep":
-            if a.loc != a.home:
+            if a.loc != a.home or (a.bed_until is not None and a.bed_until <= t):
                 return False
             self.note(t, "sleep", a, {"until": intent["until"]})
             a.woke = None                             # a new night: the last getting-up is done with

@@ -18,7 +18,7 @@ class Agent:
     idx: int
     name: str
     sex: str                      # 'm' or 'f'
-    age: int
+    age: int | None               # None where no source gives it (1927 Gus)
     home: str                     # premises id (a dwelling, a lodging house, or a way out of the district)
     job: str | None = None
     employer: str | None = None   # premises id
@@ -58,6 +58,8 @@ class Agent:
     visit: dict | None = None     # a visitor for an occasion: where, what and when; None for everyone who lives or works here
     outing: dict | None = None    # what this person decided to do for an occasion; {} once they have decided to stay in
     post: str | None = None       # the place of work they are serving at this minute, if any (kept by the engine)
+    newcomer: dict | None = None  # 1927 Gus on arrival: where, when and with what (lw/arrival.py); None for everyone else
+    bed_until: int | None = None  # for someone with no home, until when the bed they have paid for is theirs
 
     @property
     def employed(self) -> bool:

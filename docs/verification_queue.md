@@ -4,7 +4,7 @@ Generated from the world database by `tools/queue.py`. Do not edit by hand.
 
 Premises: 1448. Documented 1379, not yet checked 51, placeholder 18.
 
-Rule constants: 269. Documented 10, not yet checked 160, stand-in 93.
+Rule constants: 274. Documented 10, not yet checked 161, stand-in 97.
 
 ## Premises to check: did it exist at this address in January 1927?
 
@@ -86,6 +86,7 @@ Rule constants: 269. Documented 10, not yet checked 160, stand-in 93.
 - [ ] `price.cafe_meal` = "8d"
 - [ ] `price.coffee_stall` = "3d"  (Tea and something to eat at a stall.)
 - [ ] `price.fare_return` = "4d"  (There and back by bus, tram or Tube.)
+- [ ] `price.hotel_room` = "7s 6d"  (A night in one of the Strand's hotels, the cheapest room. A guess: no tariff read.)
 - [ ] `price.lodging_bed` = "1s"  (The research doc gives 'about 1s' and marks it Unsure.)
 - [ ] `price.meal_home` = "4d"  (One plain meal cooked at home, per adult.)
 - [ ] `price.newspaper` = "1d"
@@ -239,6 +240,10 @@ Rule constants: 269. Documented 10, not yet checked 160, stand-in 93.
 
 ## Stand-ins to retire once the real thing is modelled
 
+- [ ] `arrival.cash`  (Gus, 8 December: "Five shillings".)
+- [ ] `arrival.name`  (What the simulation calls him. What he tells people is his own affair (mind.md).)
+- [ ] `arrival.place`  (Gus, 8 December: "Charing Cross, 6pm New Year's Eve". The station's place in the pack is from general knowledge.)
+- [ ] `arrival.t`  (Six in the evening of 31 December 1926, when the run begins.)
 - [ ] `body.drink.wears_off_per_hour`  (How fast drink stops telling on a person, in pints an hour. Three pints are gone in seven and a half hours. A guess; how strong a pint of mild was in 1927 is not checked.)
 - [ ] `body.laid_up.chance`  (The chance that they then stay in bed. A guess.)
 - [ ] `body.laid_up.hours_least`  (The shortest they stay in bed. A guess.)

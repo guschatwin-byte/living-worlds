@@ -219,3 +219,10 @@
     Dollars per million tokens, read through a page reader on 8 December 2026: Opus 5.5 input 4, output 20, five-minute
     cache writes 5, cache hits 0.20; Sonnet 5.5 input 2, output 10, cache writes 2.50, hits 0.10. What 1927 Gus's mind
     costs is counted from these. Not a fact about 1927.
+
+- id: gus-decisions
+  title: "Gus's own decisions about 1927 Gus, recorded in his words in docs/gus_feedback.md"
+  kind: the owner's choice
+  note: >-
+    Not a fact about 1927: what Gus chose for his own arrival in the simulation. Graded synthetic.
+

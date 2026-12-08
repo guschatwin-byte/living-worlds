@@ -1348,3 +1348,63 @@ def test_with_no_key_the_run_stops_and_says_so_rather_than_deciding_for_him(monk
         mind.ClaudeMind("claude-sonnet-5-5", mind.prices_for(world, "claude-sonnet-5-5"))
     assert mind.cost({"in": 1_000_000, "out": 1_000_000, "cache_read": 0, "cache_write": 0},
                      mind.prices_for(world, "claude-opus-5-5")) == 24.0
+
+
+# ---- 1927 Gus arrives (lw/arrival.py; ledger job 8) ----
+
+def test_1927_gus_arrives_at_charing_cross_at_six_on_new_years_eve_with_five_shillings():
+    """Gus, 8 December: "Charing Cross, 6pm New Year's Eve", "Five shillings". He is not in an ordinary run."""
+    from lw.arrival import arrive
+    from lw.brainslot import build_request
+    store0, world0, eng0 = build()
+    assert "gus-1927" not in eng0.agents
+    store, world, eng = build()
+    gus = arrive(eng)
+    eng.run_until(eng.t0 + 1)
+    assert gus.loc == "station-charing-cross-station" and eng.balance(gus.id) == world.amount("arrival.cash")
+    req = eng.pending[gus.id]
+    assert req["clock"].startswith("Fri 31 Dec 1926 18:0") and req["you"]["purse"] == "5s"
+    assert req["you"]["bed"] == "none for tonight" and req["you"]["home"] is None and req["you"]["job"] is None
+    assert any(n.get("meal") for n in req["nearby"]) and any(n.get("bed") for n in req["nearby"])
+    row = store.db.execute("SELECT grade, source_id FROM const WHERE key='arrival.cash'").fetchone()
+    assert tuple(row) == ("synthetic", "gus-decisions")
+
+
+def test_he_sleeps_any_place_that_has_space_and_that_he_can_afford():
+    """Gus, 8 December: "any place he finds that has space or he can afford". A bed is paid for by the night;
+    full places and places he cannot pay are refused, and he remembers being turned away."""
+    from lw.arrival import arrive
+    store, world, eng = build()
+    gus = arrive(eng)
+    eng.run_until(eng.t0 + 1)
+    t = eng.pending.pop(gus.id)["t"]
+    gus.act = {}
+    bruce = next(pid for pid in world.of_type("lodging_house") if world.premises[pid].attrs.get("licensed_for"))
+    full = next(pid for pid in world.of_type("rooms"))
+    gus.loc = full
+    assert not eng._apply(gus, {"do": "take_bed", "at": full}, t)                       # no room
+    gus.loc = "hotel-savoy-hotel" if "hotel-savoy-hotel" in world.premises else next(iter(world.of_type("hotel")))
+    assert not eng._apply(gus, {"do": "take_bed", "at": gus.loc}, t)                  # 7s 6d: more than he has
+    gus.loc = bruce
+    assert not eng._apply(gus, {"do": "sleep", "until": t + 600}, t)                  # no bed yet
+    assert eng._apply(gus, {"do": "take_bed", "at": bruce}, t)
+    assert eng.balance(gus.id) == world.amount("arrival.cash") - world.amount("price.lodging_bed") and gus.home == bruce
+    gus.act = {}
+    assert eng._apply(gus, {"do": "sleep", "until": t + 600}, t + 1)
+    gus.act = {}
+    assert not eng._apply(gus, {"do": "sleep", "until": gus.bed_until + 600}, gus.bed_until)   # the night is over
+    eng.flush()
+    kinds = [k for (k,) in store.db.execute("SELECT kind FROM event WHERE actor='gus-1927' ORDER BY seq")]
+    assert kinds[:1] == ["arrived"] and "no_room" in kinds and "could_not_pay" in kinds and "took_bed" in kinds
+    assert any("no room" in m for m in __import__("lw.record", fromlist=["lately"]).lately(gus.memory, 10))
+
+
+def test_with_a_stand_in_mind_he_lives_through_new_years_eve_and_1_january_breaking_no_rule():
+    from lw.arrival import arrive
+    from lw.mind import StandInMind, run_with_mind
+    store, world, eng = build()
+    gus = arrive(eng)
+    out = run_with_mind(eng, DAY, StandInMind(), "STAND-IN")
+    assert out["stopped"] is None and out["calls"] > 10 and not eng.violations
+    assert sum(eng.bal.values()) == 0
+    assert store.db.execute("SELECT COUNT(*) FROM event WHERE actor='gus-1927' AND kind='meal'").fetchone()[0] >= 1

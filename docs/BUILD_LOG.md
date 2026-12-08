@@ -678,3 +678,14 @@ the prices against the page. **Not checked:** a real call (this chat cannot see 
 on). **Found:** a save left running in the background when a reply ends is stopped, twice tonight; a save is now
 run in the foreground (trap 43).
 
+**8 December, 22:49 to 22:54.** Ledger job 8, 1927 Gus arriving (`lw/arrival.py`), from Gus's answers of 12:30: Charing
+Cross at six on New Year's Eve, five shillings, a bed "any place he finds that has space or he can afford". A new
+intent, `take_bed`, refereed on room and money; prices of meals and beds shown to a mind; refusals and beds join what
+a person remembers (only minds and the page's diaries read memory, so nobody else's behaviour changed); four lines
+under `arrival.` (graded synthetic, new source `gus-decisions`) and a guessed hotel price. `tools/gus_day.py` for job
+14. Three tests (96). **Rule 10:** wrong, refused for no room or too little money, a night without sleep; right, a
+shilling bed where there is room, and money left for meals; both counted by a test. **Checked:** a dry run of his
+evening and day with the stand-in mind (135 decisions, no rule broken, money conserved); what he is shown on arrival,
+by eye. **Not checked:** a real mind; whether Bruce House took a stranger off the street for a shilling in 1927 (the
+price is the research doc's "about 1s", marked unsure). **Found:** he was first shown the station as his home.
+

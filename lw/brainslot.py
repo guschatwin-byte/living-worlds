@@ -29,12 +29,27 @@ INTENT_GUIDE = [
     {"do": "sleep", "until": "<minute>"},
     {"do": "idle", "until": "<minute>", "why": "<a few words>"},
     {"do": "seek_work", "at": "<market id you are in>"},
+    {"do": "take_bed", "at": "<id of a lodging house, hotel or rooms you are in>",
+     "note": "pay for a bed for the night (rooms: the week); refused if there is no room or you cannot pay"},
     {"do": "attend", "at": "<premises id you are in>", "until": "<minute>", "what": "church | show | <what is going on here>"},
 ]
 
 
 def _word(value: float, words: list[str]) -> str:
     return words[min(len(words) - 1, int(value // (100 / len(words))))]
+
+
+def _prices(w, pid: str) -> dict:
+    """What a person would see in the window or be told at the door: a meal's price, a bed's."""
+    from .arrival import bed_price
+    out = {}
+    meal = w.type_of(pid).get("meal")
+    if meal:
+        out["meal"] = {"key": meal, "price": money.fmt(w.amount(meal))}
+    bed = bed_price(w, pid)
+    if bed:
+        out["bed"] = money.fmt(bed[0]) + (" a night" if bed[1] == 1440 else " a week")
+    return out
 
 
 def build_request(eng, a, t: int) -> dict:
@@ -59,7 +74,7 @@ def build_request(eng, a, t: int) -> dict:
         walk = w.walk_minutes(a.loc, pid)
         if walk <= 6:
             nearby.append({"id": pid, "name": p.name, "type": p.type, "walk_minutes": walk,
-                           "open": w.is_open(pid, t),
+                           "open": w.is_open(pid, t), **_prices(w, pid),
                            **({"upstairs": True} if p.attrs.get("floor") == "upstairs" else {})})
     nearby.sort(key=lambda n: (n["walk_minutes"], n["id"]))
     centre_lat, centre_lon = here.lat, here.lon
@@ -82,9 +97,12 @@ def build_request(eng, a, t: int) -> dict:
                 "wanting": {k: _word(a.wants[k], ["not at all", "a little", "rather", "badly"]) for k in ("company", "amusement", "drink")}}
                if a.leanings else {}),
             "purse": money.fmt(eng.balance(a.id)),
-            "home": a.home, "employer": a.employer, "job": a.job,
+            "home": a.home if a.bed_until is None or a.bed_until > t else None,
+            "employer": a.employer, "job": a.job,
+            **({"bed": ("paid for until " + fmt(a.bed_until)) if a.bed_until > t else "none for tonight"}
+               if a.bed_until is not None else {}),
         },
-        "here": {"id": here.id, "name": here.name, "type": here.type, "open": w.is_open(here.id, t),
+        "here": {"id": here.id, "name": here.name, "type": here.type, "open": w.is_open(here.id, t), **_prices(w, here.id),
                  **({"upstairs": True} if here.attrs.get("floor") == "upstairs" else {}),
                  **({"going_on": going_on} if going_on else {})},
         "people_here": people[:12],
