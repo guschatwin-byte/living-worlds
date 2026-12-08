@@ -656,3 +656,14 @@ checked:** any rota figure against a source; whether 1927 dining rooms opened on
 general knowledge). **Mistakes found:** trap 42; and two New Year's Eve tests that took shift names for granted, now
 written for rotas (one of them had asked that nobody be late on the evening itself; with rotas a hotel's night turn
 begins that evening, and a kitchen porter who slept through it is late with his cause in the log).
+
+**8 December, 12:28 to 12:30.** Half an hour before Gus's weekly allowance reset. Ledger job 10, first part: `lw/checkpoint.py` writes the
+whole world at midnight (the database by SQLite's own backup, everything in memory by pickle) with a note of the
+day, the seed, the history's fingerprint and a fingerprint of the code and pack it was made with; picks it up; runs
+the next day; and refuses to save over a day already saved. It works because each person's dice are drawn from the
+seed and their own count of decisions, not from a running stream. One test (90). Gus also answered arriving and the
+edges (`docs/gus_feedback.md`). Rule 10: nothing in anyone's behaviour changed. **Checked:** two days straight
+through against the same two days saved and picked up at midnight, the same history to the last event; the
+command, by hand. **Not checked:** a pick-up after a change to the code (it would carry the old engine's objects);
+thirty days of saves. **Found:** each save is about 80 MB, so where saved days live is a question for Gus.
+

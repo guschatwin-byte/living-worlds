@@ -1279,3 +1279,25 @@ def test_rotas_throw_no_dice_and_every_figure_is_a_graded_guess(built):
     rows = store.db.execute("SELECT key, grade, source_id FROM const WHERE key LIKE 'rota.%'").fetchall()
     assert len(rows) == 7 and all(g == "synthetic" and s == "popsynth" for _k, g, s in rows)
     assert world.rota_report["short"] == []
+
+
+# ---- one day at a time (lw/checkpoint.py; ledger job 10) ----
+
+def test_a_day_picked_up_from_its_save_carries_on_exactly(tmp_path):
+    """Gus, 6 December: "each day carries on from the saved end of the last, and a fix never rewrites a day
+    I've read". Two days run straight through, and the same two days saved at midnight and picked up, give the
+    same history to the last event; and a day already saved is never saved over."""
+    from lw import checkpoint as cp
+    s1, w1, e1 = build()
+    e1.run_until(2 * DAY)
+    e1.flush()
+    s2, w2, e2 = build()
+    e2.run_until(DAY)
+    cp.save(w2, e2, str(tmp_path))
+    cp.next_day(str(tmp_path))
+    s3, w3, e3 = cp.load(str(tmp_path))
+    assert e3.t == 2 * DAY and s3.log_hash() == s1.log_hash() and not e3.violations
+    made = json.load(open(tmp_path / "day-02.json"))
+    assert made["day"] == 2 and made["log_fingerprint"] == s1.log_hash()[:16] and len(made["made_with"]) == 16
+    with pytest.raises(FileExistsError):
+        cp.save(w3, e3, str(tmp_path))

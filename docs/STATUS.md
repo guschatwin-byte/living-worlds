@@ -110,7 +110,7 @@ Thirty simulated days and the evening before them, 4,325 people and 1,700 visito
 | Same seed gives the same history | Yes |
 | A different seed gives a different history | Yes |
 | Rule violations in 30 days | 0 |
-| Automated tests | 89 of 89 pass |
+| Automated tests | 90 of 90 pass |
 | Pub list audit: two independent readings of the transcription agree on every WC2 pub taken from it | Yes, all 113 (re-run 3 December). The 106 pubs of other districts are outside this audit: 104 read once from the transcription, 2 from the printed page. 78 of the 106 have been found on the printed street pages; the other 28 came in on 3 December with the wider map, on streets not yet read. |
 | Pubs on the streets read so far: sign and number agree with the printed page | 189 of the 192 found so far (one is printed under its owner's name, not its sign; two have no number in the pack or on the page). The other 28 pubs in the pack came in on 3 December with the wider map and are on streets not yet read. |
 | Door positions: a sample of 30, each within 25 metres of its true door, or inside its outline for a building over 50 metres across | **Not met: 25 of 30** in a second blind check on 3 December, with a fresh sample of 30 drawn from all 1,384 places, most of them now shops (`docs/position_check.md`). The first, on 1 December, had 23 of 30. Of the 23 doors in the new sample that were placed from the printed page, 18 were within 25 metres. One of the five misses (the Bath House, 96 Dean street, 412 metres) I believe to be the reference's mistake, not the pack's: Google Places puts it at the wrong end of Dean street, against both the printed page and today's map. The other four are at rebuilt places: Centre Point, the north end of Charing Cross road, and modern blocks on Long acre and High Holborn. |
@@ -254,6 +254,11 @@ one day at a time and Gus reads the day as a diary the next morning; he talks on
 order of work and his words are in `docs/LEDGER.md` and `docs/gus_feedback.md`; the plan is the project page
 `claude/living-worlds-go-live.md`. **The empty job ran** at 20:08 on Haiku 5.5, took job 3, ran the bars and saved
 twice to main in eighteen minutes; GitHub's check was green on both saves.
+
+**One day at a time, first part (8 December, ledger job 10):** the whole world can be saved at the end of a day and picked
+up again; a test holds that two days run that way have exactly the same history as two run straight through, and a
+day already saved is never saved over (`lw/checkpoint.py`; `python -m lw.cli day FOLDER [--start]`). Not yet: the
+nightly run, and where the saved days are kept (each is about 80 MB).
 
 **From 6 December, what waits for Gus is on one page, `docs/FOR_GUS.md`, worst first, and the jobs are in
 `docs/LEDGER.md`.** The items below are the record of the questions put before then, with their answers.

@@ -4,7 +4,7 @@ One page, worst first. Whoever stops a job for you writes the question here with
 (in any chat), your words are written back here and into `docs/gus_feedback.md`. The same page is in the project
 as `claude/living-worlds-for-gus.md`.
 
-Last brought up to date: 6 December 2026, 20:48, by the build chat.
+Last brought up to date: 8 December 2026, 12:30, by the build chat.
 
 ## 1. Needs your word
 
@@ -14,8 +14,7 @@ Job 7 (rotas) is in hand. Job 2 starts after it and needs item 1; jobs 8 and 12 
 |---|---|---|---|
 | 1 | **The Console key, for his mind.** Steps are below the table. The key goes into your own cloud environment's settings, never into the chat or the repo. | Tell me when it is in, and the name of the environment. | Job 2. |
 | 2 | **The private repo for your interview answers.** Steps are below the table. | Tell me when it is made. | Job 2 (his mind is matched to your answers). |
-| 3 | **Arriving: what he has on him, when and where.** Three questions, each with my suggestion first. | See "Arriving" below. | Job 8. |
-| 4 | **The edges: off the map, arrested, ill, dead.** | See "The edges" below. | Job 12. |
+| 3 | **Where the saved days are kept.** Each day saved is about 80 MB (the whole world at midnight), so 31 days is about 2.5 GB: too big for GitHub. Answered 8 December: arriving and the edges (section 5). | Keep every day's history (about 25 MB) and only the last few whole saves; or keep everything in the workspace and copy out what you have read. | Job 10's nightly run. |
 | 5 | **A job cut off in mid-work: who may park it?** If a run dies half-way, the job stays in hand and every session stops until you act. | Leave it so: only you park a job, or tell a session to. Or add to rule 11: "unless it has been in hand more than a day with no save; then park it, say so here, and take the next." | Nothing today. |
 | 6 | **The seller's terms for the 1927 directory.** | Parked until after go-live, by your word. | Job 6. |
 | 7 | **The repo is public on GitHub.** Everything saved, this page and your words included, can be read by anyone. Your interview answers will be in the private one. | Leave it public, or make it private in the repo's settings. | Nothing. |
@@ -146,6 +145,7 @@ No judge is running yet (job 4). When one is, its latest guess goes here for you
 
 ## 5. Your latest answers, written back
 
+- **8 December, about 12:30.** Arriving: Charing Cross at 6pm on New Year's Eve, with five shillings; he sleeps "any place he finds that has space or he can afford". The edges: all four of my suggestions. In your words in `docs/gus_feedback.md`.
 - **6 December, about 20:45.** Go-live is option A. Job 2: author as read; his mind on the Claude API from your Max
   plan's monthly credit, no card; Sonnet 5.5 and Opus 5.5 each run 1 January and you pick blind; first cast 1927 Gus
   alone. Interview answers in a second, private repo. Order: rotas, his mind, arriving, talk, the daily run, his

@@ -132,6 +132,17 @@ In his words, from his message to the build chat at 20:46.
 | Parked | "Park until after go-live: the judge (job 4), source pictures in a private repo (job 6), more streets, door positions, Goad, later notables, and the team of sixteen." |
 | Dates and cost | "Aim for a dress rehearsal by 23 December. As each job is saved, tell me what it cost in tokens and money." |
 
+### Answers of 8 December, about 12:30
+
+To a question card from the build chat (options written by the builder, choice his).
+
+| Question | His answer |
+|---|---|
+| When and where does 1927 Gus arrive? | "Charing Cross, 6pm New Year's Eve" |
+| What is in his pockets? | "Five shillings" |
+| Where can he sleep? | In his own words: "any place he finds that has space or he can afford" |
+| The edges: take the builder's four suggestions? | "Yes, all four": off the map, he goes beyond the district as those who live outside do; no arrest until there are police, the referee refusing what a constable would stop; ill by the same body rules as everyone; he cannot die before go-live, and if the dice would kill him the run stops and asks Gus |
+
 **What these touched in the standing rules.** Standing rule 2 says "Do not stage scenes" and that a real public
 figure may "only do what the historical record says". Steering a later notable to their first recorded day is an
 exception to both, and only Gus changes a standing rule. The words proposed for it were put to him on 6 December;

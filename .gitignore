@@ -8,3 +8,5 @@ _look/
 # keys and secrets never go in the repo (the repo is public)
 .env
 *.key
+# saved days (lw/checkpoint.py): where Gus's read days are kept is not yet settled
+runs/

@@ -55,6 +55,20 @@ def cmd_run(args) -> int:
     return 1 if eng.violations else 0
 
 
+def cmd_day(args) -> int:
+    """One day at a time (lw/checkpoint.py): with --start, run to the end of the first day and save it; otherwise
+    pick up the latest saved day in the folder, run the next, and save it."""
+    from . import checkpoint as cp
+    if args.start:
+        store, world, eng = build(seed=args.seed)
+        eng.run_until(DAY)
+        base = cp.save(world, eng, args.folder)
+    else:
+        base, _status = cp.next_day(args.folder)
+    print(f"saved {base}")
+    return 0
+
+
 def cmd_diary(args) -> int:
     """Print one person's day straight from the engine's record."""
     store, world, eng, status, secs = _run(args.day + 1, args.seed, timeline=True)
@@ -167,6 +181,8 @@ def main(argv=None) -> int:
     r.add_argument("--db", default=":memory:"); r.set_defaults(fn=cmd_run)
     s = sub.add_parser("soak"); s.add_argument("--days", type=int, default=30)
     s.add_argument("--out", default=""); s.set_defaults(fn=cmd_soak)
+    dd = sub.add_parser("day"); dd.add_argument("folder"); dd.add_argument("--start", action="store_true")
+    dd.add_argument("--seed", type=int, default=1927); dd.set_defaults(fn=cmd_day)
     d = sub.add_parser("diary"); d.add_argument("--person", type=int, default=0)
     d.add_argument("--day", type=int, default=0, help="0 is 1 January 1927; -1 is the evening before"); d.set_defaults(fn=cmd_diary)
     e = sub.add_parser("export"); e.add_argument("--days", type=int, nargs="+", default=[0], help="0 is 1 January 1927; -1 is the evening of 31 December 1926")
