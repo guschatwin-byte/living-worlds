@@ -50,6 +50,7 @@ The states: **waiting** (not started), **in hand** (someone is on it), **with Gu
 | 12 | The edges: if he walks off the map, is arrested, falls ill or dies | waiting |  | 8 Dec, 12:30 |  | Options to Gus first (docs/FOR_GUS.md). Gus answered on 8 December: all four of the builder's suggestions. Ready to build. |
 | 13 | Dress rehearsal | waiting |  | 6 Dec, 20:47 |  | Gus, 20:45: aim for it by 23 December. |
 | 14 | Is it you? 1 January run on Sonnet 5.5 and Opus 5.5 in Gus's Living Worlds environment; two unlabelled diaries; he picks | waiting |  | 8 Dec, 22:31 |  | After job 8. His test 1 (tools/mind_check.py) can run any time there. |
+| 15 | Mend the mind's reply limit and its unreadable replies (found by Gus's test 1 of the mind, 8 December) | in hand | the build chat (claude.ai/code/session_017gDuXwGuTgJTQS9cAe3aFC) | 8 Dec, 23:09 |  |  |
 
 **Gus's order, 6 December, about 20:45:** 7 (rotas), 2 (his mind), 8 (arriving), 9 (talk), 10 (one day at a time),
 11 (his diary), 12 (the edges), 13 (dress rehearsal, aimed for 23 December). Go-live on 1 January is his option A
@@ -103,3 +104,4 @@ Newest last. One line each: London time, who, what.
 - 2026-12-08 22:31, the build chat (claude.ai/code/session_017gDuXwGuTgJTQS9cAe3aFC): job 2 is now saved. The plumbing: lw/mind.py, mind.md whole as the standing part, every choice logged with its cost, tested with a stand-in. The real calls and the blind test of two models wait on job 8 (him in the world) and Gus's Living Worlds environment.
 - 2026-12-08 22:49, the build chat (claude.ai/code/session_017gDuXwGuTgJTQS9cAe3aFC): took job 8.
 - 2026-12-08 22:54, the build chat (claude.ai/code/session_017gDuXwGuTgJTQS9cAe3aFC): job 8 is now saved. He arrives at Charing Cross at 6pm on New Year's Eve with 5s and can take a bed by the night where there is room and he can pay (lw/arrival.py). tools/gus_day.py runs his day with a real mind.
+- 2026-12-08 23:09, the build chat (claude.ai/code/session_017gDuXwGuTgJTQS9cAe3aFC): took job 15.
