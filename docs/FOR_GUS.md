@@ -116,6 +116,11 @@ the variable; only you use it.
 - B. He can die: the diary ends, the world goes on, and you can start again from any saved day.
 - C. He can never die.
 
+**Star signs (job 16, your idea of 9 December).** On the list as *with Gus*: you want to hash it out in detail
+before anything is built. Not in your go-live order. To settle together: whether a sign nudges the leanings or
+decides them; which sign shifts which leaning, and by how much; the good side as well as the bad (rule 10); and
+whether real people get their real birthdays where a source gives one.
+
 ## 2. Choices of mine, for you to overrule
 
 Newest first. Each was made to keep work moving and is easy to change.
