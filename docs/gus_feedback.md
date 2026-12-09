@@ -151,6 +151,15 @@ To a question card from the build chat (options written by the builder, choice h
 
 None of the three files' contents goes into this repo, which is public.
 
+### 9 December, 19:10: star signs (job 16)
+
+| On | His words |
+|---|---|
+| Real birthdays | "If people have known real birthdays, then we should use their real birthday." |
+
+Said by voice. The other three questions on job 16 (nudge or decide; which sign shifts which leaning and by how
+much; the good side as well as the bad) are still open.
+
 **What these touched in the standing rules.** Standing rule 2 says "Do not stage scenes" and that a real public
 figure may "only do what the historical record says". Steering a later notable to their first recorded day is an
 exception to both, and only Gus changes a standing rule. The words proposed for it were put to him on 6 December;

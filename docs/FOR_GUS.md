@@ -118,8 +118,8 @@ the variable; only you use it.
 
 **Star signs (job 16, your idea of 9 December).** On the list as *with Gus*: you want to hash it out in detail
 before anything is built. Not in your go-live order. To settle together: whether a sign nudges the leanings or
-decides them; which sign shifts which leaning, and by how much; the good side as well as the bad (rule 10); and
-whether real people get their real birthdays where a source gives one.
+decides them; which sign shifts which leaning, and by how much; and the good side as well as the bad (rule 10).
+Settled 9 December: where a person's real birthday is known, they get it.
 
 ## 2. Choices of mine, for you to overrule
 
@@ -168,6 +168,7 @@ No judge is running yet (job 4). When one is, its latest guess goes here for you
 
 ## 5. Your latest answers, written back
 
+- **9 December, 19:10.** Star signs (job 16): "If people have known real birthdays, then we should use their real birthday." The other three questions stay open.
 - **8 December, 21:02.** The private repo holds `interview.md`, `mind.md` and `mind-notes.md`. "For job 2, give the mind `mind.md` only, the whole file, as the standing part of every call. `mind-notes.md` says where each line came from and has three tests to run. Never give it to the mind."
 - **8 December, about 12:30.** Arriving: Charing Cross at 6pm on New Year's Eve, with five shillings; he sleeps "any place he finds that has space or he can afford". The edges: all four of my suggestions. In your words in `docs/gus_feedback.md`.
 - **6 December, about 20:45.** Go-live is option A. Job 2: author as read; his mind on the Claude API from your Max
