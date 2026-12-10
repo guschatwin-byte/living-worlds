@@ -479,7 +479,7 @@ this chat at 15:14. His words are in `docs/gus_feedback.md`, section 2.
 - **The small version begun** (18:34, Gus's word). Built that evening: the job ledger (`docs/LEDGER.md`), the one
   page of what waits for Gus (`docs/FOR_GUS.md`), standing rule 11 (read the ledger first), a save script
   (`tools/save.py`) and GitHub's own run of the bars on every save. **No branch rule on main,** by his word. The
-  judge waits on his word, its model and its hour; the private repo is
+  judge, written on 10 December (job 17), runs every night at 02:17 on Sonnet 5.5, his choice (job 4); the private repo is
   held until he has checked the seller's terms (page pictures only, not the 316 MB file). Rule 2's new words
   were shown to him at 18:36 with his three changes made; at 19:37 he said yes with one addition and one change,
   and they are saved. He also said yes to Haiku 5.5 for the empty job, to run once with nothing in hand, and

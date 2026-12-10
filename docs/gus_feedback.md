@@ -176,6 +176,16 @@ Said by voice. The "both sides" question should not have been put to him: standi
 and he has said so more than once. The twelve cards are in `docs/star_signs.md`. Still open on job 16: how much a
 sign shifts a leaning.
 
+### 10 December, 22:07: the judge's model and hour (job 4)
+
+| On | His words |
+|---|---|
+| The judge's model and hour | "A": Sonnet 5.5, every night at 02:17, the first of the three options on `docs/FOR_GUS.md`, section 4 |
+| When to do it (22:23) | "whatever you decide is best", asked whether to wait for another chat's job to be saved (rule 11), leave job 4 to that chat, or schedule it at once |
+
+Typed in chat. Before he chose he was told the page was wrong on cost: by the pack's prices (`mind.price.*`) Opus 5.5
+is twice Sonnet 5.5, not about five times (trap 49). The chat waited for the other job to be saved.
+
 **What these touched in the standing rules.** Standing rule 2 says "Do not stage scenes" and that a real public
 figure may "only do what the historical record says". Steering a later notable to their first recorded day is an
 exception to both, and only Gus changes a standing rule. The words proposed for it were put to him on 6 December;

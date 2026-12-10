@@ -179,18 +179,32 @@ A job is done when the bars pass (your answer of 6 December). This is the list o
 
 ## 4. The judge's guess at your remark
 
-The judge is written (`.claude/agents/judge.md`, job 17) but not yet scheduled. **Your word needed:** its model and
-its hour, which only you choose.
-- **A. Sonnet 5.5, every night at 02:17** (my suggestion): a different model from the one that does the work, as the
-  review of 6 December asked, and run when nothing is in hand.
-- B. Opus 5.5, every night at 02:17: the strongest reader, at about five times the cost.
-- C. Haiku 5.5, every night at 02:17: the cheapest, and the most likely to miss things.
+The judge (`.claude/agents/judge.md`, job 17) runs **every night at 02:17 London time on Sonnet 5.5**, your choice
+of 10 December (section 5); its first run is at 02:17 on 11 December. Each night it reads every save since its last
+report against your rules and decisions, files its report in `reports/judge/`, and puts one line at the top of this
+section: the date, how many saves it read, how many slips it found, and its guess at what you would say. Mark the
+guess right or wrong. If a job is in hand when it starts, it stops and changes nothing, so a night when a chat is
+working may bring no line.
 
-*Checked against:* the "Only Gus" line in `docs/gus_feedback.md` (which model a scheduled task runs on); rule 11 (it
-stops if a job is in hand). When one is running, its latest guess goes here for you to mark.
+**Your word needed, once: its connectors.** The task stores none: a chat here cannot choose them when it makes a
+task, and the default was none. The empty job's run on 6 December had the Claude Code Remote connector, which is
+probably where its tool for attaching the repo with write access came from (my inference, not tested). Without it,
+a run may not be able to reach the repo; its instructions then tell it to stop, change nothing and say so in its own
+session, so nothing is harmed, but no report is filed.
+- **A. Add the Claude Code Remote connector, and only that one,** on the task's page ("Living Worlds: the judge",
+  under Routines in Claude Code), before 02:17 (my suggestion).
+- B. Leave it, and see what the first run does.
+
+*Checked against:* the "Only Gus" line in `docs/gus_feedback.md` (which model a scheduled task runs on: his choice,
+"A"); rule 11 (it stops if a job is in hand); rule 12 (the judge reads every save against the rules). The connectors:
+no tool in a chat can add one to a task already made, so only Gus can, on his own account's page.
 
 ## 5. Your latest answers, written back
 
+- **10 December, 22:07 and 22:23.** The judge (job 4): "A", Sonnet 5.5, every night at 02:17. Before you chose
+  you were told the page was wrong on cost: by the pack's prices Opus 5.5 is twice Sonnet 5.5, not about five times
+  (trap 49). Then, with another chat's job in hand: "whatever you decide is best". It waited for that job to be
+  saved and was scheduled at 22:46 (section 4).
 - **10 December, 21:27.** Test 1 of the mind: "No i wouldnt have known any of those things". The hunches are leaks (section 1).
 - **10 December, 21:08.** Yes to the rules check: a "Checked against" list on every save, refused without it; a small judge brought forward; every catch you make written down as a trap. Standing rule 12 carries it.
 - **10 December, 17:35 and 17:40.** Star signs (job 16): a card for each sign as the reference for new characters; and "it needs to bring out good and bad traits. Both ends of the coin." The cards are in `docs/star_signs.md`.

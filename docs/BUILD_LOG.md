@@ -306,6 +306,8 @@ Added 6 December with the first job in the ledger (`docs/serving.md`).
 | 46 | Four questions on star signs went to Gus; one, whether every sign should bring out good traits as well as bad, was answered by standing rule 10 weeks before. I wrote the questions from what stands out about each sign, not from his rules. | Gus, by voice, 10 December, 17:40: "I don't know how many times I have to tell you." | Standing rule 12: before anything goes to Gus, read the standing rules and his recorded decisions; a question they answer is not asked; each question says what it was checked against. The save script refuses a save whose message has no "Checked against:" list, and the judge reads every save against the rules. |
 | 47 | Gus's yes to building the rules check reached this chat from a voice call on its own, "Okay, we'll do it then", without the question it answered. I took it for a yes to the star-sign cards I was making, and nothing of the rules check was started; on the call he was told it was being set up. | Gus asked whether the star signs were finished, four hours later, and the answer had to say the rules check was never begun. | When a yes or a no arrives without its question, ask what it answers before acting on it. Never tell Gus a piece of work has started until a command for it has run. |
 | 48 | A saved day could not have been picked up by newer code: anything the engine came to keep after the save (job 9's record of talk, say) would have been missing, and the next night would have stopped with an error. Mending that by reading the world again from today's pack, the first dry run stopped too: the rotas the people-maker writes onto the world are not in the pack. The day files were also read by their fifth and sixth letters, so day 100 would have been taken for day 10. | Building and dry-running the night tool, two nights in a row, 10 December. | Anything kept at run time on the world, the engine or a person must be carried over or filled in by `lw/checkpoint.py` `load`; when a change adds one, dry-run `tools/night.py stand-in` across two nights. Read numbers in file names with a pattern, never by position. |
+| 49 | The options put to Gus for the judge's model said Opus 5.5 would cost "about five times" Sonnet 5.5. By the pack's own prices (`mind.price.*`: $4 and $20 a million tokens in and out, against $2 and $10) it is twice. | Another chat checked the page against the pack before he chose, and told him. | A cost put to Gus is worked out from the pack's figures, or from a source read that day, and says which; never from memory (rule 12: checked before it goes to him). |
+| 50 | Two chats took a job seven minutes apart (job 10 at 22:02, job 4 at 22:09). A take reaches main only when its save is pushed, after about nine minutes of bars, so each chat read a ledger with nothing in hand. | The second push was refused, as `tools/save.py` is meant to do. That chat stopped and dropped its own unpushed commit, so nothing on main was touched. | A take that is refused is not pushed again: the chat stops (rule 11) and takes the job only once main shows nothing in hand. A chat that means to take a job as soon as another chat's job is saved tells that chat first, where it can. A take that reaches main sooner would need Gus's word on rule 7 (the bars before every commit). |
 
 ---
 
@@ -743,3 +745,18 @@ the stand-ins; a save altered to look older, picked up with a pint corrected fro
 saved files unchanged byte for byte, the old price still in the day as saved); a place taken out of the pack,
 refused. **Not checked:** a real night with his mind; a change to people-making figures between nights (people are
 not made again, so it would wait for a fresh start); disk space for many nights. Trap 48.
+
+**10 December, 22:07 to 22:47 (handed to the save).** Ledger job 4, the judge on its own schedule, at Gus's "A" of 22:07: Sonnet 5.5,
+every night at 02:17 London time. The steps are job 17's (`.claude/agents/judge.md`); nothing in them changed. A
+scheduled task, "Living Worlds: the judge", starts a fresh session each night in his Living Worlds environment, set
+up as the empty job's run was on 6 December: it attaches the repo with write access, carries out the steps file
+itself and nothing else. Its model is set to Sonnet 5.5; its first run is at 02:17 on 11 December. It stores no
+connectors: choosing them when a task is made is refused for this account, and the default was none. The empty
+job's run had the Claude Code Remote connector, probably the source of its tool for attaching the repo; whether a
+run can reach the repo without it is untested, so adding it is on Gus's page. The take waited from 22:09 until the build chat's job 10 was saved: that chat's take reached main first
+(trap 50), and at 22:23 Gus said "whatever you decide is best". A mistake found before he chose: the options said
+Opus 5.5 would cost about five times Sonnet 5.5; by the pack's prices it is twice (trap 49). Rule 10: nothing in
+anyone's behaviour changed. **Checked:** the scheduled task as stored (its hour and time zone, a fresh session each
+run, its model, no connectors stored); the prices against `mind.price.*`. **Not checked:** a run itself, which comes
+at 02:17; whether a run without the Claude Code Remote connector can attach the repo; whether a run on Sonnet 5.5 finishes in the time a scheduled session is given; what a night costs; whether a
+run finds nothing in hand (a chat working overnight will make some nights stop at step 2).
