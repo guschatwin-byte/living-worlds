@@ -342,4 +342,5 @@ arrival.cash:   ["5s", synthetic, gus-decisions, "Gus, 8 December: \"Five shilli
 arrival.name:   ["Gus", synthetic, gus-decisions, "What the simulation calls him. What he tells people is his own affair (mind.md)."]
 price.hotel_room: ["7s 6d", unverified, general-knowledge, "A night in one of the Strand's hotels, the cheapest room. A guess: no tariff read."]
 mind.reply_tokens: [4000, synthetic, character-engine, "How many tokens one reply of the mind may run to, its thinking included. A guess, raised from 700 on 8 December after Gus's test 1 found replies cut off or empty at 300: the models think before answering, and the thinking counts. A reply that still runs out stops the run."]
+diary.reply_tokens: [6000, synthetic, character-engine, "How many tokens his diary may run to, its thinking included (job 11). A guess: a page of writing is about a thousand tokens, and the models think before they write. An entry that runs out is kept, marked unfinished."]
 

@@ -17,7 +17,8 @@ empty. The one thing a running world cannot take is a change to its map; then th
 If the mind or the author cannot be reached or read, the day is not saved, and the next night tries it again from
 the same saved end.
 
-Each night writes `day-NN.txt` beside the saved day: a plain account of his day from the log (lw/account.py).
+Each night writes, beside the saved day, `day-NN-diary.md`, his diary, written by his own mind from the log
+(lw/diary.py, job 11), and `day-NN.txt`, a plain account of his day with what the minds cost (lw/account.py).
 
 When it runs, and where the saved days are kept, are Gus's to decide (docs/FOR_GUS.md): nothing schedules it yet.
 Nothing it writes is committed: runs/ is kept out of the repo.
@@ -34,6 +35,7 @@ from lw.account import write_account  # noqa: E402
 from lw.arrival import arrive  # noqa: E402
 from lw.build import build  # noqa: E402
 from lw.clock import DAY  # noqa: E402
+from lw.diary import diarist_for, write_diary  # noqa: E402
 
 GUS = "gus-1927"
 
@@ -58,8 +60,14 @@ def one_night(model: str, folder: str) -> tuple[int, str]:
     if run["stopped"]:
         return 1, f"STOPPED, nothing saved (${run['cost_usd']:.4f} spent): {run['stopped']}"
     base = checkpoint.save(world, eng, folder)
+    try:                                         # his diary, by his own mind; if it cannot be written now,
+        wrote = write_diary(store, world, eng, gus, start, end, base + "-diary.md", diarist_for(world, model), standing)
+        run = {**run, "calls": run["calls"] + 1, "cost_usd": round(run["cost_usd"] + wrote["cost_usd"], 4)}
+        diary = f"; diary written" + (f" (names not in his days: {', '.join(wrote['stray'])})" if wrote["stray"] else "")
+    except mind.MindUnavailable as e:            # tools/diary.py writes it later from the saved day
+        diary = f"; NO DIARY ({e}): run tools/diary.py {model} {folder} {end // DAY}"
     write_account(store, world, eng, gus, start, end, base + ".txt", run)
-    return 0, f"saved {base}: {run['calls']} calls, ${run['cost_usd']:.4f}"
+    return 0, f"saved {base}: {run['calls']} calls, ${run['cost_usd']:.4f}{diary}"
 
 
 def main() -> int:

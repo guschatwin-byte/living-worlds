@@ -23,8 +23,9 @@ def events_of(store, gus_id: str, t0: int, t1: int):
         yield t, kind, actor, place, json.loads(data)
 
 
-def line(world, eng, t: int, kind: str, actor: str, place: str | None, d: dict) -> str | None:
-    """One event in plain words, or None for one that says nothing on its own (setting off on a walk)."""
+def line(world, eng, t: int, kind: str, actor: str, place: str | None, d: dict, for_him: bool = False) -> str | None:
+    """One event in plain words, or None for one that says nothing on its own (setting off on a walk). `for_him`
+    leaves out what only Gus is told (that the words were invented, rule 2), for his own mind writing his diary."""
     where = world.premises[place].name if place in world.premises else ""
     at = f", {where}" if where else ""
     who = eng.agents[actor].name if actor in eng.agents else actor
@@ -33,11 +34,11 @@ def line(world, eng, t: int, kind: str, actor: str, place: str | None, d: dict) 
     if kind == "said":
         return f"{fmt(t)}  he says to {eng.agents[d['to']].name}: \"{d['words']}\""
     if kind == "replied":
-        return f"{fmt(t)}  {who} answers (their words invented): \"{d['words']}\""
+        return f"{fmt(t)}  {who} answers" + ("" if for_him else " (their words invented)") + f": \"{d['words']}\""
     if kind == "no_reply":
         return f"{fmt(t)}  {who} gives no answer that could be read"
     if kind == "no_words":
-        return f"{fmt(t)}  {who} answers, but no words are written for them (standing rule 2)"
+        return f"{fmt(t)}  {who} answers" + ("" if for_him else ", but no words are written for them (standing rule 2)")
     if kind == "arrive":
         return f"{fmt(t)}  at {where}"
     if kind == "depart":

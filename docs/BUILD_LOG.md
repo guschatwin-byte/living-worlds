@@ -760,3 +760,17 @@ anyone's behaviour changed. **Checked:** the scheduled task as stored (its hour 
 run, its model, no connectors stored); the prices against `mind.price.*`. **Not checked:** a run itself, which comes
 at 02:17; whether a run without the Claude Code Remote connector can attach the repo; whether a run on Sonnet 5.5 finishes in the time a scheduled session is given; what a night costs; whether a
 run finds nothing in hand (a chat working overnight will make some nights stop at step 2).
+
+**10 December, 22:36 to 23:10 (handed to the save).** Ledger job 11, his diary, in Gus's order after job 10. My first take collided with the mind-check chat's take of job 4 (trap 50) and was dropped before it reached main; the work went on in a copy outside the repo until job 4 was saved, and the job was taken again at 22:58. `lw/diary.py`:
+at the end of each day his own mind (the same model as decides for him, `mind.md` whole as its standing part) is given
+his day as he lived it, from the log and nothing else, and writes the entry; told to add no happening, person, place,
+price or words, and not to say what anyone else was thinking. The file Gus reads has the entry, then every log line it
+rests on marked real or invented (places and people by their grade and source; others' words invented; his thoughts
+and words his mind's), then a check naming anything in the entry his days do not hold. Written once, never again;
+names no model (job 14 is read blind). `tools/night.py` writes it after the day is saved; `tools/diary.py` writes a
+missing one later; `tools/gus_day.py` writes `diary.md` for the blind test. A pack figure, `diary.reply_tokens`
+(6,000, a guess). Two tests (109). **Rule 10:** no behaviour, trait, want or event added; nothing to weigh.
+**Checked:** two nights dry-run with a stand-in diarist; the diary's call, caught before it left, carried `mind.md`
+as its standing part and his day without a mark or a grade; a name of a theatre he never went to was caught by the
+check. **Not checked:** a real entry, its length or cost; whether a real entry keeps to the log (the check catches
+names only, not invented happenings without a name).

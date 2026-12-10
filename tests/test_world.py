@@ -1558,3 +1558,64 @@ def test_talk_goes_both_ways_an_acquaintance_can_be_asked_to_meet_and_the_dice_d
     kinds = {k for (k,) in store.db.execute("SELECT kind FROM event WHERE actor='gus-1927'")}
     assert "arranged" in kinds and "turned_down" in kinds
 
+
+
+# ---- his diary (lw/diary.py; ledger job 11) ----
+
+def _gus_day_with_stand_ins():
+    from lw import mind
+    from lw.arrival import arrive
+    from lw.talk import StandInAuthor
+    store, world, eng = build()
+    gus = arrive(eng)
+    mind.run_with_mind(eng, DAY, mind.StandInMind(), "STAND-IN", author=StandInAuthor())
+    return store, world, eng, gus
+
+
+def test_his_diary_is_written_once_from_his_day_with_real_and_invented_marked(tmp_path):
+    """Gus, 6 December: "I read his day as a diary the next morning". The diary is written from the log by his own
+    mind, once; what it rests on is listed line by line with what is real and what is invented; it names no model,
+    so the blind test can be read blind; and a name in the entry that his days do not hold is shown."""
+    from lw import diary
+    store, world, eng, gus = _gus_day_with_stand_ins()
+    path = tmp_path / "day-01-diary.md"
+    got = diary.write_diary(store, world, eng, gus, eng.t0, DAY, str(path), diary.StandInDiarist(), "STAND-IN")
+    text = path.read_text()
+    assert text.startswith("# His diary: Sat 1 Jan 1927") and "## What it rests on" in text and "## The check" in text
+    assert "[his mind's]" in text and "their words invented" in text and "Fri 31 Dec 1926 18:00" in text
+    assert ("real place" in text or "invented place" in text) and ("real name" in text or "invented person" in text)
+    assert "claude" not in text.lower() and "opus" not in text.lower() and "sonnet" not in text.lower()
+    assert got["stray"] == [] and "Every name of a person or place in the entry is in his days so far." in text
+    with pytest.raises(FileExistsError):
+        diary.write_diary(store, world, eng, gus, eng.t0, DAY, str(path), diary.StandInDiarist(), "STAND-IN")
+    lived = diary.as_lived(store, world, eng, gus, eng.t0, DAY)
+    assert lived and not any("invented" in x or "[" in x for x in lived)
+    been = {world.premises[r[0]].name for r in store.db.execute("SELECT place FROM event WHERE actor = ?", (gus.id,)) if r[0] in world.premises}
+    never = next(p.name for p in world.premises.values() if p.type == "theatre" and p.name not in been)
+    assert diary.names_not_his(world, eng, gus, store, f"I went to the {never}, then to {sorted(been)[0]}.", DAY) == [never]
+
+
+def test_his_diary_is_asked_of_his_own_mind_with_mind_md_and_his_day_only(monkeypatch):
+    """Standing rule 4 and Gus's rule of 8 December: the diary's call carries mind.md whole as its standing part and,
+    below the ask, his day as he lived it, and nothing else: no marks, no grades, no other person's day."""
+    import io
+    from lw import diary
+    store, world, eng, gus = _gus_day_with_stand_ins()
+    sent = {}
+
+    def fake(req, timeout=0):
+        sent.update(json.loads(req.data))
+        return io.BytesIO(json.dumps({"content": [{"type": "text", "text": "Dear diary."}], "stop_reason": "end_turn",
+                                      "usage": {"input_tokens": 10, "output_tokens": 5}}).encode())
+    monkeypatch.setattr(diary.urllib.request, "urlopen", fake)
+    d = diary.ClaudeDiarist("claude-opus-5-5", {"in": 4.0, "out": 20.0, "cache_read": 0.2, "cache_write": 5.0}, key="test")
+    got = d.write("THE WHOLE OF MIND.MD", "Sat 1 Jan 1927", diary.as_lived(store, world, eng, gus, eng.t0, DAY))
+    assert got["entry"] == "Dear diary." and got["cost_usd"] > 0 and "unfinished" not in got
+    assert sent["system"][0]["text"] == "THE WHOLE OF MIND.MD" and len(sent["messages"]) == 1
+    asked = sent["messages"][0]["content"]
+    assert asked.startswith("It is the end of Sat 1 Jan 1927") and "(thinking)" in asked
+    assert "invented" not in asked and "grade" not in asked and "synthetic" not in asked
+    others = {a.name for a in eng.residents} - {eng.agents[r[0]].name for r in store.db.execute(
+        "SELECT actor FROM event WHERE kind = 'replied' AND data LIKE ?", (f'%"to": "{gus.id}"%',))}
+    assert not any(f"  {n} " in asked for n in list(others)[:200])
+    assert world.number("diary.reply_tokens") >= 2000
