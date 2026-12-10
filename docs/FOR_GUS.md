@@ -117,10 +117,16 @@ the variable; only you use it.
 - C. He can never die.
 
 **Star signs (job 16, your idea of 9 December).** On the list as *with Gus*: you want to hash it out in detail
-before anything is built. Not in your go-live order. Still to settle together: which sign shifts which leaning,
-and by how much; and the good side as well as the bad (rule 10). Settled: where a person's real birthday is known,
-they get it (9 December); a sign shifts the odds when a person's leanings are drawn and never decides them, so a
-shy Leo is rarer but possible (10 December).
+before anything is built. Not in your go-live order. Settled: where a person's real birthday is known, they get
+it (9 December); a sign shifts the odds when a person's leanings are drawn and never decides them, so a shy Leo is
+rarer but possible; every sign brings out good and bad alike (10 December). The twelve cards you asked for, each
+with good and bad at work, at home and among friends, and which leanings each sign makes more or less likely, are
+in `docs/star_signs.md`. **Your word needed:** how much a sign shifts a leaning.
+- **A. The proposed size** (my suggestion): if one person in four is sociable, about three Leos in eight would be.
+- B. Smaller: the sign is a faint tint, about one Leo in three.
+- C. Larger: about one Leo in two.
+And one more: where more signs push a leaning up than down (fond of drink, neighbourly), whether the overall share
+stays where the sources put it, or the signs may move it.
 
 ## 2. Choices of mine, for you to overrule
 
@@ -169,6 +175,7 @@ No judge is running yet (job 4). When one is, its latest guess goes here for you
 
 ## 5. Your latest answers, written back
 
+- **10 December, 17:35 and 17:40.** Star signs (job 16): a card for each sign as the reference for new characters; and "it needs to bring out good and bad traits. Both ends of the coin." The cards are in `docs/star_signs.md`.
 - **10 December, 17:33.** Star signs (job 16): "It should lean on the weights so that it's more likely they'd be outgoing, but it's not impossible to get a shy Leo, for example."
 - **9 December, 19:10.** Star signs (job 16): "If people have known real birthdays, then we should use their real birthday." The other three questions stay open.
 - **8 December, 21:02.** The private repo holds `interview.md`, `mind.md` and `mind-notes.md`. "For job 2, give the mind `mind.md` only, the whole file, as the standing part of every call. `mind-notes.md` says where each line came from and has three tests to run. Never give it to the mind."

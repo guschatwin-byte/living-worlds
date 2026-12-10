@@ -157,9 +157,12 @@ None of the three files' contents goes into this repo, which is public.
 |---|---|
 | Real birthdays | "If people have known real birthdays, then we should use their real birthday." |
 | Nudge or decide (10 December, 17:33) | "It should lean on the weights so that it's more likely they'd be outgoing, but it's not impossible to get a shy Leo, for example." |
+| A card for each sign (10 December, 17:35) | "Put together a card for each one, fill in the characteristics, personality traits, anything that would be associated with someone of that star sign, have one for each star sign so that there's a reference point for any new characters." |
+| Both sides (10 December, 17:40) | "It needs to bring out good and bad traits. Both ends of the coin. We are trying to make an accurate simulation of 1927, so everything that that includes: the people, the places, what happened, the type of things that happened, the stories that would have been made. If we're making NPC characters and they're going to have personalities, and we're going to use astrology to weight their decision making based on their personality types, then yes, it will be both good and bad." |
 
-Said by voice. Still open on job 16: which sign shifts which leaning and by how much; the good side as well as
-the bad.
+Said by voice. The "both sides" question should not have been put to him: standing rule 10 already answered it,
+and he has said so more than once. The twelve cards are in `docs/star_signs.md`. Still open on job 16: how much a
+sign shifts a leaning.
 
 **What these touched in the standing rules.** Standing rule 2 says "Do not stage scenes" and that a real public
 figure may "only do what the historical record says". Steering a later notable to their first recorded day is an
