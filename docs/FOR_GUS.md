@@ -125,8 +125,12 @@ in `docs/star_signs.md`. **Your word needed:** how much a sign shifts a leaning.
 - **A. The proposed size** (my suggestion): if one person in four is sociable, about three Leos in eight would be.
 - B. Smaller: the sign is a faint tint, about one Leo in three.
 - C. Larger: about one Leo in two.
-And one more: where more signs push a leaning up than down (fond of drink, neighbourly), whether the overall share
-stays where the sources put it, or the signs may move it.
+
+*Checked against:* rule 10 and your words of 17:40 (both sides: settled, not asked); rule 5 (the size is a figure
+for the pack, graded as a guess); the "Gus decides, from options" line in `docs/gus_feedback.md` (how people choose is
+a key part of the world). One question I had added is dropped, because your rules answer it: where more signs push a
+leaning up than down, the overall share stays where the sources put it (rule 10: "balance means what the sources
+support"; your aim of an accurate 1927), and the signs only change who has it.
 
 ## 2. Choices of mine, for you to overrule
 
@@ -171,10 +175,19 @@ A job is done when the bars pass (your answer of 6 December). This is the list o
 
 ## 4. The judge's guess at your remark
 
-No judge is running yet (job 4). When one is, its latest guess goes here for you to mark.
+The judge is written (`.claude/agents/judge.md`, job 17) but not yet scheduled. **Your word needed:** its model and
+its hour, which only you choose.
+- **A. Sonnet 5.5, every night at 02:17** (my suggestion): a different model from the one that does the work, as the
+  review of 6 December asked, and run when nothing is in hand.
+- B. Opus 5.5, every night at 02:17: the strongest reader, at about five times the cost.
+- C. Haiku 5.5, every night at 02:17: the cheapest, and the most likely to miss things.
+
+*Checked against:* the "Only Gus" line in `docs/gus_feedback.md` (which model a scheduled task runs on); rule 11 (it
+stops if a job is in hand). When one is running, its latest guess goes here for you to mark.
 
 ## 5. Your latest answers, written back
 
+- **10 December, 21:08.** Yes to the rules check: a "Checked against" list on every save, refused without it; a small judge brought forward; every catch you make written down as a trap. Standing rule 12 carries it.
 - **10 December, 17:35 and 17:40.** Star signs (job 16): a card for each sign as the reference for new characters; and "it needs to bring out good and bad traits. Both ends of the coin." The cards are in `docs/star_signs.md`.
 - **10 December, 17:33.** Star signs (job 16): "It should lean on the weights so that it's more likely they'd be outgoing, but it's not impossible to get a shy Leo, for example."
 - **9 December, 19:10.** Star signs (job 16): "If people have known real birthdays, then we should use their real birthday." The other three questions stay open.

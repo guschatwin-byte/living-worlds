@@ -303,6 +303,8 @@ Added 6 December with the first job in the ledger (`docs/serving.md`).
 | 43 | Twice in one evening a save was started in the background and the reply ended; the save was stopped with it and nothing was saved, once without my noticing. | Its output stopped at "the tests" and no process was running. | Run the save script in the foreground and wait for it, or as a background task the chat stays to watch; never end a reply with a save still running. |
 | 44 | I began job 8 without first saving my claim on it, though the ledger asks for that. Another session, checking the ledger on main, saw job 8 still waiting. | That session's report. | Take a job with `tools/ledger.py take` and save before starting, even when it means ten minutes of bars. |
 | 45 | The mind's first real replies were cut off or empty: I gave a reply 300 tokens in the check and 700 in the run, not knowing the models think before they answer and that the thinking counts. An unreadable reply was then passed over, leaving him to idle. | Gus's test 1, run in his own environment. | A reply's room is a graded figure in the pack (`mind.reply_tokens`); the reason each reply stopped is logged; a reply that cannot be read stops the run. Try any new call to a model once, for real, before building on it. |
+| 46 | Four questions on star signs went to Gus; one, whether every sign should bring out good traits as well as bad, was answered by standing rule 10 weeks before. I wrote the questions from what stands out about each sign, not from his rules. | Gus, by voice, 10 December, 17:40: "I don't know how many times I have to tell you." | Standing rule 12: before anything goes to Gus, read the standing rules and his recorded decisions; a question they answer is not asked; each question says what it was checked against. The save script refuses a save whose message has no "Checked against:" list, and the judge reads every save against the rules. |
+| 47 | Gus's yes to building the rules check reached this chat from a voice call on its own, "Okay, we'll do it then", without the question it answered. I took it for a yes to the star-sign cards I was making, and nothing of the rules check was started; on the call he was told it was being set up. | Gus asked whether the star signs were finished, four hours later, and the answer had to say the rules check was never begun. | When a yes or a no arrives without its question, ask what it answers before acting on it. Never tell Gus a piece of work has started until a command for it has run. |
 
 ---
 
@@ -699,3 +701,16 @@ nothing in anyone's behaviour changed. **Checked:** by a test with a reply that 
 at the new limit; what it costs (more thinking means more output tokens). Two of Opus's readable answers leaked
 hindsight: put to Gus, since `mind.md` is his.
 
+
+**10 December, 21:08 to 21:18 (handed to the save).** Ledger job 17, the rules check, at Gus's yes of 21:08 after a star-sign question went
+to him that standing rule 10 had already answered (trap 46), and his yes to this work was lost on its way from a voice
+call (trap 47). Standing rule 12: work is checked against the standing rules and his recorded decisions before it
+starts and before anything goes to him; every save names them under "Checked against:", and `tools/save.py` refuses a
+message without that list, before the bars; every question on `docs/FOR_GUS.md` says what it was checked against;
+every catch of his becomes a trap. The judge (`.claude/agents/judge.md`) reads each save against the rules and files
+its own report in `reports/judge/`; it waits on Gus for its model and hour (job 4). The empty job's two messages carry
+the list. Five tests (102). Rule 10: nothing in anyone's behaviour changed. Applied at once: one star-sign question
+was dropped from his page, because rule 10 answers it. **Checked:** the script refused a message without the list
+before running the bars, by hand; the five tests. **Not checked:** GitHub's run does not read the commit message, so a
+commit made without the script is not refused there; the judge has not yet run, so whether it catches what Gus
+catches is untried; a list shows the rules were read, not that they were kept.

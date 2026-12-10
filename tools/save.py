@@ -13,6 +13,9 @@ What it does, in order:
   4. Refuses to commit anything large (downloaded material never goes in the repo) or anything git should ignore.
   5. Commits everything with the message given, and pushes to main.
 
+The message must carry a section that begins "Checked against:" and names at least one standing rule
+("rule 10"); without it the script stops before the bars (standing rule 12).
+
 It ends with 0 when the work is saved, 1 when a bar is red or a check fails (nothing saved), 2 when the commit was
 made but the push did not go through, 3 when main has moved on GitHub. The message is the caller's, attribution
 lines included; the script adds nothing to it. Updating the ledger row and the status page is the caller's job
@@ -26,6 +29,7 @@ _HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:] = [p for p in sys.path if os.path.abspath(p or os.getcwd()) != _HERE]
 
 import argparse  # noqa: E402
+import re  # noqa: E402
 import subprocess  # noqa: E402
 import time  # noqa: E402
 
@@ -117,6 +121,22 @@ def too_big_or_forbidden() -> list[str]:
     return bad
 
 
+def checked_against(message: str) -> str:
+    """Standing rule 12: a save names the rules it was checked against. Returns why a message falls short, or ""."""
+    lines = message.splitlines()
+    starts = [i for i, l in enumerate(lines) if l.strip().lower().startswith("checked against:")]
+    if not starts:
+        return 'the message has no section beginning "Checked against:" (standing rule 12)'
+    section = []
+    for l in lines[starts[0]:]:
+        if section and (not l.strip() or re.match(r"(Co-Authored-By|Claude-Session):", l.strip())):
+            break
+        section.append(l)
+    if not re.search(r"\brules?\s+\d+", " ".join(section), re.I):
+        return 'the "Checked against:" section names no standing rule by number, as in "rule 10" (standing rule 12)'
+    return ""
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Run the bars and save, or refuse.")
     ap.add_argument("-m", "--message")
@@ -138,6 +158,10 @@ def main() -> int:
     message = open(args.file).read() if args.file else args.message
     if not message.strip():
         raise SystemExit("the commit message is empty")
+    short = checked_against(message)
+    if short:
+        say(f"REFUSED: {short}. Nothing is saved.")
+        return 1
 
     if not args.no_push:
         git("fetch", "origin", "main")

@@ -22,6 +22,8 @@ retry it and do not find another way round**: go straight to step 8 and report w
 
        The empty job takes job 3 (a scheduled run, the first test of the small version)
 
+       Checked against: rule 11, the job is taken through the ledger and saved before work starts.
+
    and run `python tools/save.py -F /tmp/m1.txt`. It runs the tests and the thirty-day soak first (allow it
    fifteen minutes) and prints SAVED when the save is on main. Note its exit code and its last three lines.
    If the exit code is not 0, go to step 8.
@@ -38,8 +40,9 @@ retry it and do not find another way round**: go straight to step 8 and report w
        python tools/ledger.py line "the empty job" "model: ...; rules shown before reading: ...; agent file seen as a helper: ...; python ...; browser: ...; started on branch ...; bars took ... seconds; first save ..."
        python tools/ledger.py state 3 saved
 
-7. Save again. Write `/tmp/m2.txt`: first line `The empty job: its line in the ledger, and job 3 saved`, then the
-   same attribution lines as in step 4. Run `python tools/save.py -F /tmp/m2.txt` and note its exit code.
+7. Save again. Write `/tmp/m2.txt`: first line `The empty job: its line in the ledger, and job 3 saved`, a blank
+   line, `Checked against: rule 11, the ledger written at the hand-over.`, then the same attribution lines as in
+   step 4. Run `python tools/save.py -F /tmp/m2.txt` and note its exit code.
 8. Your last reply, in plain English, for Gus: which steps were done; each exit code; what `git log origin/main --oneline -3`
    shows; whether both saves are on `main`; anything that was refused, in the exact words of the refusal; and
    which model you ran as. Change nothing else in the repo, start no other job, and schedule nothing.

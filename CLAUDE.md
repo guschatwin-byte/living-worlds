@@ -73,6 +73,16 @@ plainly what is verified, what is your inference, and what you are unsure of.
    when it is saved. Save with `python tools/save.py`, which runs the bars of rule 7 and refuses on a red one.
    Whatever waits for Gus goes on `docs/FOR_GUS.md`, with options; his answers are written back there and, in
    his words, into `docs/gus_feedback.md`.
+12. **Every piece of work is checked against the rules, and shows it.** Gus's yes of 10 December 2026, after a
+   question was put to him that rule 10 had already answered: "every decision that you make should be based on
+   the rules we're laying out." Before starting a job, and before putting anything to Gus, read these standing
+   rules and his recorded decisions (`docs/gus_feedback.md`). Nothing goes to Gus that they already answer.
+   Every save message carries a section that begins `Checked against:` and names each standing rule and
+   decision the work leans on, with how it holds; `tools/save.py` refuses a save without one. Every question on
+   `docs/FOR_GUS.md` says what it was checked against. Every mistake Gus catches becomes a trap in Part 2 of
+   `docs/BUILD_LOG.md`, with the rule it leaves, in the same save. The judge (`.claude/agents/judge.md`), which
+   did not do the work, reads every save against the rules and files its own report in `reports/judge/`. A list
+   shows the rules were read, not that they were kept: that is the judge's job, and Gus's.
 
 ## Layout
 

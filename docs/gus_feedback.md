@@ -160,6 +160,9 @@ None of the three files' contents goes into this repo, which is public.
 | A card for each sign (10 December, 17:35) | "Put together a card for each one, fill in the characteristics, personality traits, anything that would be associated with someone of that star sign, have one for each star sign so that there's a reference point for any new characters." |
 | Both sides (10 December, 17:40) | "It needs to bring out good and bad traits. Both ends of the coin. We are trying to make an accurate simulation of 1927, so everything that that includes: the people, the places, what happened, the type of things that happened, the stories that would have been made. If we're making NPC characters and they're going to have personalities, and we're going to use astrology to weight their decision making based on their personality types, then yes, it will be both good and bad." |
 
+| Everything checked against the rules (10 December, about 19:00) | "It's not just the questions it needs to consider that on. It's everything. Like every decision that you make should be based on the rules we're laying out." |
+| The three parts (10 December, 21:08) | "Yes": to a "Checked against" list on every save, refused without it; a small judge brought forward from after go-live; every mistake he catches written down as a trap. Standing rule 12 carries it. |
+
 Said by voice. The "both sides" question should not have been put to him: standing rule 10 already answered it,
 and he has said so more than once. The twelve cards are in `docs/star_signs.md`. Still open on job 16: how much a
 sign shifts a leaning.
