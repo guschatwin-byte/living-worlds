@@ -1,4 +1,5 @@
 """The district pack and the running world: the bars it has to clear."""
+import os
 import json
 
 import pytest
@@ -1301,6 +1302,69 @@ def test_a_day_picked_up_from_its_save_carries_on_exactly(tmp_path):
     assert made["day"] == 2 and made["log_fingerprint"] == s1.log_hash()[:16] and len(made["made_with"]) == 16
     with pytest.raises(FileExistsError):
         cp.save(w3, e3, str(tmp_path))
+
+
+def test_a_fix_reaches_the_next_day_and_never_the_saved_one(tmp_path):
+    """Job 10. A day is saved; then the pack's price of a pint is corrected, and today's code keeps something the
+    saved day did not (here the engine's record of talk and a person's bed, taken out of the save to stand for
+    an older one). Picked up, the next day has the corrected price and the new things start empty; the saved day's
+    files are untouched; and a pack with a place gone is refused, with nothing run."""
+    import hashlib
+    import pickle
+    import shutil
+    from lw import checkpoint as cp
+    from lw.build import DEFAULT_PACK
+    folder = tmp_path / "days"
+    store, world, eng = build()
+    eng.run_until(DAY)
+    cp.save(world, eng, str(folder))
+    with open(folder / "day-01.pkl", "rb") as f:            # make it look like a day saved by older code
+        w, e = pickle.load(f)
+    del e.talks
+    someone = next(iter(e.agents.values()))
+    del someone.__dict__["bed_until"]
+    with open(folder / "day-01.pkl", "wb") as f:
+        pickle.dump((w, e), f)
+    before = {n: hashlib.sha256((folder / n).read_bytes()).hexdigest() for n in ("day-01.db", "day-01.pkl", "day-01.json")}
+    pack = tmp_path / "pack"
+    shutil.copytree(DEFAULT_PACK, pack)
+    text = (pack / "consts.yaml").read_text()
+    assert 'price.pint_mild:        ["6d"' in text
+    (pack / "consts.yaml").write_text(text.replace('price.pint_mild:        ["6d"', 'price.pint_mild:        ["5d"'))
+    s2, w2, e2 = cp.load(str(folder), pack=str(pack))
+    assert w2.amount("price.pint_mild") == money.parse("5d") and e2.talks == {} and e2.agents[someone.id].bed_until is None
+    assert {"engine.talks", "person.bed_until"} <= set(e2.carried_over["filled_in"])
+    e2.run_until(2 * DAY)
+    assert not e2.violations
+    pints = [r[0] for r in s2.db.execute("SELECT amount FROM ledger WHERE reason LIKE '%pint(s) of mild' AND t >= ?", (DAY,))]
+    assert pints and all(x % money.parse("5d") == 0 for x in pints) and any(x % money.parse("6d") for x in pints)
+    assert before == {n: hashlib.sha256((folder / n).read_bytes()).hexdigest() for n in before}
+    plain = cp.load(str(folder), today=False)[1]                # the day as it was saved: the old price
+    assert plain.amount("price.pint_mild") == money.parse("6d")
+    premises = (pack / "premises.yaml").read_text()
+    rules = '- [Rules, restaurant, "35 Maiden Lane", documented, po-directory-1927-streets]\n'
+    assert rules in premises
+    (pack / "premises.yaml").write_text(premises.replace(rules, ""))
+    with pytest.raises(cp.MapChanged, match="gone: restaurant-rules"):
+        cp.load(str(folder), pack=str(pack))
+
+
+def test_the_night_run_carries_his_days_on_one_after_another(tmp_path):
+    """Job 10's tool, dry-run with the stand-ins (no key, no cost): the first night he arrives and 1 January is run
+    and saved; the second night carries on from its end; each leaves an account of his day from the log, with his
+    thinking, what he said and the answers marked invented."""
+    import subprocess
+    import sys
+    folder = tmp_path / "runs"
+    for n in (1, 2):
+        r = subprocess.run([sys.executable, "tools/night.py", "stand-in", str(folder)], capture_output=True, text=True,
+                           cwd=os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        assert r.returncode == 0, r.stdout + r.stderr
+        assert f"saved {folder}/day-{n:02d}" in r.stdout
+    one, two = (folder / "day-01.txt").read_text(), (folder / "day-02.txt").read_text()
+    assert "Fri 31 Dec 1926 18:00" in one and "arrived at Charing Cross" in one and "Sun 2 Jan" not in one
+    assert two.startswith("Sun 2 Jan 1927") and "(thinking)" in two
+    assert "(their words invented)" in one + two and "in his purse" in two
 
 
 # ---- 1927 Gus's mind (lw/mind.py; ledger job 2) ----

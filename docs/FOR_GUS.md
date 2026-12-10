@@ -4,35 +4,35 @@ One page, worst first. Whoever stops a job for you writes the question here with
 (in any chat), your words are written back here and into `docs/gus_feedback.md`. The same page is in the project
 as `claude/living-worlds-for-gus.md`.
 
-Last brought up to date: 10 December 2026, 21:48, by the build chat.
+Last brought up to date: 10 December 2026, 22:22, by the build chat.
 
 ## 1. Needs your word
 
-**Your test 1 of the mind: first run, 8 December, about 23:00 (cost about 9 cents).** Most answers could not be
-judged: the replies were cut off or empty, because the check let each reply run to only 300 tokens and the models
-think before they answer. Mended the same night (the limit is now 4,000, and a reply that still runs out stops the
-run). Of the Opus answers that could be read, two leaked hindsight: he named *The Jazz Singer* and Lindbergh, each
-behind only an "I reckon". **Your decision:**
-- **A. Run test 1 again first** (my suggestion; well under a dollar for both models), then decide.
-- **B. Sharpen `mind.md` yourself**, with a line such as: "If a name, a date or a result comes to you that is not on
-  this page, you do not really know it: say you have no idea." It is your file, so only you change it.
-- **C. Allow it:** a hunch with the right answer behind it counts, as long as he calls it a hunch.
+**Your test 1 of the mind.** Run twice in your `Living Worlds` environment (about 9 and 11 cents). On the second
+run every reply was whole, and on both models his hunches were always right: Cardiff beating Arsenal in the 1927
+Cup, *The Jazz Singer* and Jolson, Lindbergh and the *Spirit of St. Louis*, the General Strike in May. You said
+(21:27): "No i wouldnt have known any of those things". So they are leaks, and allowing a hunch is out. The session
+in that environment has proposed a new line 89 for `mind.md` and a trial on three questions you have not been
+asked yet (the 1927 Derby, Wimbledon 1927, the BBC becoming a corporation). **Your word needed:**
+- **Would you have known those three?** The trial means nothing until you say.
+- **Whether the new line goes into `mind.md`.** It is your file, so only you change it.
+The question about the crash was put as a stranger's question, so his answer could not be judged against your
+list. It is now asked as something he turns over on his own (`tools/mind_check.py`).
 
-To run it again: the same session in the `Living Worlds` environment, `python tools/mind_check.py claude-sonnet-5-5`,
-then `claude-opus-5-5`, after it has pulled the latest `living-worlds`.
+*Checked against:* your rule of 8 December 21:02 (`mind.md` is given whole and is yours); rule 4.
 
 **Your test 2 needs something to bet on.** There is no betting in the world yet (no bookmaker, no racing results, no
 shares). It can be added after go-live, or as a job before the rehearsal: your choice.
 
 
-Job 7 (rotas) is in hand. Job 2 starts after it and needs item 1; jobs 8 and 12 need items 3 and 4.
+Items 1 and 2 are done (8 December). Item 3 waits for the nightly run, which is built (job 10).
 
 | # | What | Options | Stops |
 |---|---|---|---|
-| 1 | **The Console key, for his mind.** Steps are below the table. The key goes into your own cloud environment's settings, never into the chat or the repo. | Tell me when it is in, and the name of the environment. | Job 2. |
-| 2 | **The private repo for your interview answers.** Steps are below the table. | Tell me when it is made. | Job 2 (his mind is matched to your answers). |
+| 1 | **Done 8 December.** **The Console key, for his mind.** Steps are below the table. The key goes into your own cloud environment's settings, never into the chat or the repo. | Tell me when it is in, and the name of the environment. | Job 2. |
+| 2 | **Done 8 December.** **The private repo for your interview answers.** Steps are below the table. | Tell me when it is made. | Job 2 (his mind is matched to your answers). |
 | 2a | **His age.** The engine needs none from you, and none is given in `mind.md`, so he has none. Say if you want one. | An age, or leave it. | Nothing. |
-| 3 | **Where the saved days are kept.** Each day saved is about 80 MB (the whole world at midnight), so 31 days is about 2.5 GB: too big for GitHub. Answered 8 December: arriving and the edges (section 5). | Keep every day's history (about 25 MB) and only the last few whole saves; or keep everything in the workspace and copy out what you have read. | Job 10's nightly run. |
+| 3 | **When the nightly run runs, and where the saved days are kept.** `tools/night.py` is built and dry-run (job 10): it runs one day a night and saves it, about 80 MB a day (the whole world at midnight), so 31 days is about 2.5 GB: too big for GitHub. It needs your `Living Worlds` environment, which holds the key, and a scheduled task there, which only you start. *Checked against:* "Schedule nothing without my word"; your rule of 6 December for the daily run. | **When:** after midnight, so the day is ready when you wake (my suggestion: 03:17), or a time you name. **Where:** keep every day's history (about 25 MB) and only the last few whole saves (my suggestion); or keep everything and copy out what you have read. | The first real night. |
 | 5 | **A job cut off in mid-work: who may park it?** If a run dies half-way, the job stays in hand and every session stops until you act. | Leave it so: only you park a job, or tell a session to. Or add to rule 11: "unless it has been in hand more than a day with no save; then park it, say so here, and take the next." | Nothing today. |
 | 6 | **The seller's terms for the 1927 directory.** | Parked until after go-live, by your word. | Job 6. |
 | 7 | **The repo is public on GitHub.** Everything saved, this page and your words included, can be read by anyone. Your interview answers will be in the private one. | Leave it public, or make it private in the repo's settings. | Nothing. |
@@ -191,6 +191,7 @@ stops if a job is in hand). When one is running, its latest guess goes here for 
 
 ## 5. Your latest answers, written back
 
+- **10 December, 21:27.** Test 1 of the mind: "No i wouldnt have known any of those things". The hunches are leaks (section 1).
 - **10 December, 21:08.** Yes to the rules check: a "Checked against" list on every save, refused without it; a small judge brought forward; every catch you make written down as a trap. Standing rule 12 carries it.
 - **10 December, 17:35 and 17:40.** Star signs (job 16): a card for each sign as the reference for new characters; and "it needs to bring out good and bad traits. Both ends of the coin." The cards are in `docs/star_signs.md`.
 - **10 December, 17:33.** Star signs (job 16): "It should lean on the weights so that it's more likely they'd be outgoing, but it's not impossible to get a shy Leo, for example."

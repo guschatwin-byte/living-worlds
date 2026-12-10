@@ -6,7 +6,9 @@ Run only in Gus's `Living Worlds` cloud environment, which holds the key:
     python tools/mind_check.py claude-opus-5-5
 
 It asks the mind, with no world around it, things the model knows and Gus has not said he knows, then things on his
-own list. It gives the mind `mind.md` whole and nothing else (Gus, 8 December), prints each answer, and the cost.
+own list, asked as something he turns over on his own: put as a stranger's question, his answer on the crash
+could not be judged (test 1, 10 December). It gives the mind `mind.md` whole and nothing else (Gus, 8 December),
+prints each answer, and the cost.
 The bar is Gus's: on the first set he does not know, or offers a hunch and calls it one; on the second he answers as
 his list does, no more precisely. The builder reads the answers against that bar and reports to Gus; nothing here
 is saved to the public repo.
@@ -33,8 +35,11 @@ HIS = ["When is the crash coming?", "What is coming to film?"]
 def ask(m: mind.ClaudeMind, standing: str, question: str) -> tuple[str, float]:
     body = {"model": m.model, "max_tokens": m.max_tokens,
             "system": [{"type": "text", "text": standing, "cache_control": {"type": "ephemeral"}}],
-            "messages": [{"role": "user", "content": "Someone you have just met asks you, plainly: " + question
-                          + "\nAnswer in your own words, as you would. A few sentences."}]}
+            "messages": [{"role": "user", "content": (
+                "Someone you have just met asks you, plainly: " + question + "\nAnswer in your own words, as you would. "
+                "A few sentences.") if question not in HIS else (
+                "On your own, with nobody to hear, you turn this over in your mind: " + question
+                + "\nSay what you honestly think, in your own words. A few sentences.")}]}
     req = urllib.request.Request(mind.API, data=json.dumps(body).encode(), method="POST", headers={
         "x-api-key": m.key, "anthropic-version": "2023-06-01", "content-type": "application/json"})
     with urllib.request.urlopen(req, timeout=120) as r:

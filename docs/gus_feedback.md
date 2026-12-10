@@ -151,6 +151,15 @@ To a question card from the build chat (options written by the builder, choice h
 
 None of the three files' contents goes into this repo, which is public.
 
+### 10 December, 21:27: his test 1 of the mind
+
+| On | His words |
+|---|---|
+| The second run's hunches (Cardiff and Arsenal in the 1927 Cup, *The Jazz Singer* and Jolson, Lindbergh and the *Spirit of St. Louis*, the General Strike in May): would he have known them? | "No i wouldnt have known any of those things" |
+
+So each of those answers is a leak of hindsight, and allowing a hunch (option C on his page) is out. What the mind is
+told to do about it is his to write: `mind.md` is his file.
+
 ### 9 December, 19:10: star signs (job 16)
 
 | On | His words |

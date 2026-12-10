@@ -1,0 +1,75 @@
+"""A plain account of 1927 Gus's day, written from the log and from nothing else (standing rule 3).
+
+Every line is something the log holds: where he went, what he paid, what he was thinking (his mind's own words,
+logged as `mind_choice`), what he said, and what was said to him (marked invented, as it is). It is what a night's
+run leaves behind for checking, and the material his diary (ledger job 11) is written from.
+"""
+from __future__ import annotations
+
+import json
+
+from . import money
+from .clock import fmt
+from .record import NOTABLE, SEEN_IN_A_DAY, in_words
+
+
+def events_of(store, gus_id: str, t0: int, t1: int):
+    """His own events between t0 and t1, and the replies made to him, in the order they happened."""
+    rows = store.db.execute(
+        "SELECT t, kind, actor, place, data FROM event WHERE t >= ? AND t < ? AND (actor = ? OR "
+        "(kind IN ('replied', 'no_reply', 'no_words') AND data LIKE ?)) ORDER BY seq",
+        (t0, t1, gus_id, f'%"to": "{gus_id}"%'))
+    for t, kind, actor, place, data in rows:
+        yield t, kind, actor, place, json.loads(data)
+
+
+def line(world, eng, t: int, kind: str, actor: str, place: str | None, d: dict) -> str | None:
+    """One event in plain words, or None for one that says nothing on its own (setting off on a walk)."""
+    where = world.premises[place].name if place in world.premises else ""
+    at = f", {where}" if where else ""
+    who = eng.agents[actor].name if actor in eng.agents else actor
+    if kind == "mind_choice":
+        return f"{fmt(t)}  (thinking) {d.get('thought', '')}"
+    if kind == "said":
+        return f"{fmt(t)}  he says to {eng.agents[d['to']].name}: \"{d['words']}\""
+    if kind == "replied":
+        return f"{fmt(t)}  {who} answers (their words invented): \"{d['words']}\""
+    if kind == "no_reply":
+        return f"{fmt(t)}  {who} gives no answer that could be read"
+    if kind == "no_words":
+        return f"{fmt(t)}  {who} answers, but no words are written for them (standing rule 2)"
+    if kind == "arrive":
+        return f"{fmt(t)}  at {where}"
+    if kind == "depart":
+        return None
+    if kind == "meal":
+        return f"{fmt(t)}  ate, {money.fmt(d.get('price', 0))}{at}"
+    if kind == "sleep":
+        return f"{fmt(t)}  to bed{at}"
+    if kind == "refused":
+        return f"{fmt(t)}  could not {str(d.get('intent', 'do that')).replace('_', ' ')}{at}"
+    if kind == "turned_down":
+        return f"{fmt(t)}  {d.get('with')} would not meet ({d.get('why')})"
+    if kind in NOTABLE or kind in SEEN_IN_A_DAY:
+        return f"{fmt(t)}  {in_words({'kind': kind, 'data': d})}{at}"
+    return f"{fmt(t)}  {kind.replace('_', ' ')}{at}"
+
+
+def lines_of(store, world, eng, gus, t0: int, t1: int) -> list[str]:
+    out = []
+    for t, kind, actor, place, d in events_of(store, gus.id, t0, t1):
+        text = line(world, eng, t, kind, actor, place, d)
+        if text:
+            out.append(text)
+    return out
+
+
+def write_account(store, world, eng, gus, t0: int, t1: int, path: str, run: dict | None = None) -> None:
+    """Write the account of his day from t0 to t1 to `path`, with what the minds cost if a run is given."""
+    lines = lines_of(store, world, eng, gus, t0, t1)
+    lines.append(f"\nEnds with {money.fmt(eng.balance(gus.id))} in his purse.")
+    if run:
+        lines.append(f"Mind and author calls: {run['calls']}; cost ${run['cost_usd']:.4f}; tokens {run['usage']}."
+                     + (f"\nSTOPPED: {run['stopped']}" if run.get("stopped") else ""))
+    with open(path, "w") as f:
+        f.write("\n".join(lines) + "\n")

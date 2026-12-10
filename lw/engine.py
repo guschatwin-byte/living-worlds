@@ -47,12 +47,7 @@ class Engine:
         self.t = self.t0
         self.lead_in: dict | None = None                     # the figures for the hours before 1 January, if any
         self.brain = RoutineBrain()
-        self._wears_off = world.number("body.drink.wears_off_per_hour", 0.0)     # drink: pints an hour
-        self._memory_keep = int(world.number("record.memory_keep", 0))
-        # Wants (lw/character.py): how fast each builds through the waking day and how fast company eases it.
-        self._wants = [(k, world.c[f"want.{k}"]["rise_per_hour"], world.c[f"want.{k}"].get("ease_per_hour", 0.0), WANT_LEANING[k])
-                       for k in WANTS] if "want.company" in world.c else []
-        self._shift_minutes: dict[str, int] = {}             # how long each shift's working week is
+        self.read_pack()
         self._regard: dict[tuple[str, str], float] = {}      # what one person thinks of another they know (lw/promises.py)
         self._pseq = 0
         self.bal: dict[str, int] = defaultdict(int)
@@ -76,10 +71,21 @@ class Engine:
         for a in agents:
             if a.employer and a.visit is None:
                 self._staff[a.employer].append(a)
-        self._watched = {pid for pid in world.premises if world.type_of(pid).get("staff")}
         self._serving: dict[str, int] = defaultdict(int)     # how many of a place's own people are serving there now
         self._empty: dict[str, tuple[int, int, str]] = {}    # open with nobody serving: since when, until when at most, and why
         self._seated: dict[str, int] = defaultdict(int)      # customers eating in each eating place now
+
+    def read_pack(self) -> None:
+        """Read the figures the engine keeps to hand from the pack. Run when the engine is made, and again when a
+        saved day is picked up (lw/checkpoint.py), so a corrected figure holds from the next day on."""
+        world = self.world
+        self._wears_off = world.number("body.drink.wears_off_per_hour", 0.0)     # drink: pints an hour
+        self._memory_keep = int(world.number("record.memory_keep", 0))
+        # Wants (lw/character.py): how fast each builds through the waking day and how fast company eases it.
+        self._wants = [(k, world.c[f"want.{k}"]["rise_per_hour"], world.c[f"want.{k}"].get("ease_per_hour", 0.0), WANT_LEANING[k])
+                       for k in WANTS] if "want.company" in world.c else []
+        self._shift_minutes: dict[str, int] = {}             # how long each shift's working week is
+        self._watched = {pid for pid in world.premises if world.type_of(pid).get("staff")}
         self._seats: dict = dict(world.c["meal.seats"]) if "meal.seats" in world.c else {}
         self._near: dict[str, list] = {}                     # eating places near each place, worked out once
 

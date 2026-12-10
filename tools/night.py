@@ -1,0 +1,75 @@
+"""One night's run (ledger job 10; Gus, 6 December 2026: "each day carries on from the saved end of the last, and a fix
+never rewrites a day I've read. Keep his choices in the log").
+
+Run in Gus's `Living Worlds` cloud environment, which holds the key, with `living-worlds-gus` cloned beside this repo:
+
+    python tools/night.py claude-sonnet-5-5 runs/live      the next day after the last one saved in runs/live
+    python tools/night.py stand-in runs/dry                a dry run anywhere: no key, no cost
+
+The first night, the folder is empty: 1927 Gus arrives at six on New Year's Eve and the run goes to the end of
+1 January. Every night after, the latest saved day is picked up and the next day is run, with his mind deciding
+and the author writing the words of those he talks to, and saved. Every choice his mind makes is in the log with
+what it cost (`mind_choice`).
+
+A day already saved is never run again over itself (lw/checkpoint.py), so a fix to the code or the pack changes only
+the days after it: the code and the pack's figures are always today's, and anything new the code keeps starts
+empty. The one thing a running world cannot take is a change to its map; then this stops, runs nothing and says why.
+If the mind or the author cannot be reached or read, the day is not saved, and the next night tries it again from
+the same saved end.
+
+Each night writes `day-NN.txt` beside the saved day: a plain account of his day from the log (lw/account.py).
+
+When it runs, and where the saved days are kept, are Gus's to decide (docs/FOR_GUS.md): nothing schedules it yet.
+Nothing it writes is committed: runs/ is kept out of the repo.
+"""
+import os
+import sys
+
+_HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path[:] = [p for p in sys.path if os.path.abspath(p or os.getcwd()) != _HERE]   # trap 30
+sys.path.insert(0, os.path.dirname(_HERE))
+
+from lw import checkpoint, mind  # noqa: E402
+from lw.account import write_account  # noqa: E402
+from lw.arrival import arrive  # noqa: E402
+from lw.build import build  # noqa: E402
+from lw.clock import DAY  # noqa: E402
+
+GUS = "gus-1927"
+
+
+def one_night(model: str, folder: str) -> tuple[int, str]:
+    """Run the next day into `folder`. Returns (0, what was saved) or (1, why nothing was)."""
+    if checkpoint.saved_days(folder):
+        try:
+            store, world, eng = checkpoint.load(folder)
+        except checkpoint.MapChanged as e:
+            return 1, f"NOTHING RUN: {e}"
+        gus, start = eng.agents[GUS], eng.t
+        carried = eng.carried_over["filled_in"]
+        if carried:
+            print("today's code keeps things the saved day did not; they start empty: " + ", ".join(carried))
+    else:
+        store, world, eng = build()
+        gus, start = arrive(eng), eng.t0
+    end = (start // DAY + 1) * DAY if start >= 0 else DAY
+    his_mind, author, standing = mind.for_run(world, model)
+    run = mind.run_with_mind(eng, end, his_mind, standing, author=author)
+    if run["stopped"]:
+        return 1, f"STOPPED, nothing saved (${run['cost_usd']:.4f} spent): {run['stopped']}"
+    base = checkpoint.save(world, eng, folder)
+    write_account(store, world, eng, gus, start, end, base + ".txt", run)
+    return 0, f"saved {base}: {run['calls']} calls, ${run['cost_usd']:.4f}"
+
+
+def main() -> int:
+    if len(sys.argv) != 3:
+        print(__doc__)
+        return 2
+    code, said = one_night(sys.argv[1], sys.argv[2])
+    print(said)
+    return code
+
+
+if __name__ == "__main__":
+    sys.exit(main())

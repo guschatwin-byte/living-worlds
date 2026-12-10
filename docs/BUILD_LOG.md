@@ -305,6 +305,7 @@ Added 6 December with the first job in the ledger (`docs/serving.md`).
 | 45 | The mind's first real replies were cut off or empty: I gave a reply 300 tokens in the check and 700 in the run, not knowing the models think before they answer and that the thinking counts. An unreadable reply was then passed over, leaving him to idle. | Gus's test 1, run in his own environment. | A reply's room is a graded figure in the pack (`mind.reply_tokens`); the reason each reply stopped is logged; a reply that cannot be read stops the run. Try any new call to a model once, for real, before building on it. |
 | 46 | Four questions on star signs went to Gus; one, whether every sign should bring out good traits as well as bad, was answered by standing rule 10 weeks before. I wrote the questions from what stands out about each sign, not from his rules. | Gus, by voice, 10 December, 17:40: "I don't know how many times I have to tell you." | Standing rule 12: before anything goes to Gus, read the standing rules and his recorded decisions; a question they answer is not asked; each question says what it was checked against. The save script refuses a save whose message has no "Checked against:" list, and the judge reads every save against the rules. |
 | 47 | Gus's yes to building the rules check reached this chat from a voice call on its own, "Okay, we'll do it then", without the question it answered. I took it for a yes to the star-sign cards I was making, and nothing of the rules check was started; on the call he was told it was being set up. | Gus asked whether the star signs were finished, four hours later, and the answer had to say the rules check was never begun. | When a yes or a no arrives without its question, ask what it answers before acting on it. Never tell Gus a piece of work has started until a command for it has run. |
+| 48 | A saved day could not have been picked up by newer code: anything the engine came to keep after the save (job 9's record of talk, say) would have been missing, and the next night would have stopped with an error. Mending that by reading the world again from today's pack, the first dry run stopped too: the rotas the people-maker writes onto the world are not in the pack. The day files were also read by their fifth and sixth letters, so day 100 would have been taken for day 10. | Building and dry-running the night tool, two nights in a row, 10 December. | Anything kept at run time on the world, the engine or a person must be carried over or filled in by `lw/checkpoint.py` `load`; when a change adds one, dry-run `tools/night.py stand-in` across two nights. Read numbers in file names with a pattern, never by position. |
 
 ---
 
@@ -727,3 +728,18 @@ both counted by a test. **Checked:** a stand-in evening and day (159 decisions a
 real named keeper's words marked invented. **Not checked:** a real author's words; their cost. **A choice:** the
 author is the same model as his mind (on Gus's page).
 
+**10 December, 22:04 to 22:24 (handed to the save).** Ledger job 10, one day at a time, the parts that need
+nothing from Gus, at his word of 21:32 to work overnight. `tools/night.py MODEL FOLDER` runs the next day after the
+last one saved, with his mind and the author, and saves it; the first night builds the world and he arrives. A day
+that stops (mind or author unreachable or unreadable) is not saved; the next night tries again from the same end.
+`lw/checkpoint.py` `load` now reads the world again from today's pack, so a corrected figure holds from the next day
+and never touches a saved one; people keep what they were made with, rotas included; anything today's code keeps
+that the save lacked starts empty and is named; a pack whose places differ is refused with nothing run (`MapChanged`).
+The engine's figures from the pack moved into `Engine.read_pack`, run when it is made and when a day is picked up.
+`lw/account.py` writes `day-NN.txt`, his day from the log; `tools/gus_day.py` uses it. His test 1 answer of 21:27
+written back; the crash question in `tools/mind_check.py` is now one he turns over alone. Two tests (107). **Rule
+10:** no behaviour, trait, want or event added; nothing to weigh. **Checked:** three nights dry-run in a row with
+the stand-ins; a save altered to look older, picked up with a pint corrected from 6d to 5d (new pints at 5d, the
+saved files unchanged byte for byte, the old price still in the day as saved); a place taken out of the pack,
+refused. **Not checked:** a real night with his mind; a change to people-making figures between nights (people are
+not made again, so it would wait for a fresh start); disk space for many nights. Trap 48.

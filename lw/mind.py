@@ -152,6 +152,17 @@ def prices_for(world, model: str) -> dict:
     return dict(row)
 
 
+def for_run(world, model: str):
+    """His mind, the author of the words of those he speaks to, and the standing part, for one run. `stand-in` gives
+    the rule-following stand-ins, which need no key and cost nothing; any other name is a Claude model, and the
+    author is the same model as his mind (job 9)."""
+    from .talk import ClaudeAuthor, StandInAuthor
+    if model == "stand-in":
+        return StandInMind(), StandInAuthor(), "STAND-IN"
+    prices, room = prices_for(world, model), reply_room(world)
+    return ClaudeMind(model, prices, max_tokens=room), ClaudeAuthor(model, prices, max_tokens=room), standing_part()
+
+
 def run_with_mind(eng, until: int, mind, standing: str, author=None) -> dict:
     """Run the world to `until`, sending every decision a person with an outside mind owes to `mind`, and every reply
     owed to them by someone they speak to, to `author` (lw/talk.py). Each answer is logged, then handed to the
