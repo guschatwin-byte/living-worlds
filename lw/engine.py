@@ -62,7 +62,8 @@ class Engine:
         self._lseq = 0
         self._events: list[tuple] = []
         self._ledger: list[tuple] = []
-        self.pending: dict[str, dict] = {}        # decisions awaited from external minds
+        self.pending: dict[str, dict] = {}        # decisions awaited from external minds ('author:<id>': a reply to them)
+        self.talks: dict[tuple, list] = {}        # what has passed between two people, in order, never rewritten (lw/talk.py)
         self.timeline: dict[str, list] | None = defaultdict(list) if record_timeline else None
         self.daily: list[dict] = []
         self._day_counts: dict[str, int] = defaultdict(int)
@@ -466,6 +467,26 @@ class Engine:
         if do == "draw":                             # take from what they have put by; nothing else happens
             return self._draw(a, t, int(intent["amount"]), str(intent.get("for", "a meal"))[:40])
 
+        if do == "talk":                             # say something to someone here (lw/talk.py); their reply is the author's
+            from .talk import no_words, request as talk_request
+            b, said = self.agents.get(intent.get("to")), str(intent.get("say", "")).strip()
+            if b is None or b is a or b.loc != a.loc or b.act.get("kind") in ("sleep", "walk") or not said:
+                return False
+            pair = tuple(sorted((a.id, b.id)))
+            req = talk_request(self, a, b, said, t)
+            self.talks.setdefault(pair, []).append({"t": t, "by": a.id, "name": a.name, "words": said[:600]})
+            self.note(t, "said", a, {"to": b.id, "words": said[:600]})
+            knows = getattr(self, "knows", None)
+            if knows is not None:                    # talking makes them acquainted
+                knows.setdefault(a.id, set()).add(b.id)
+                knows.setdefault(b.id, set()).add(a.id)
+            if no_words(b):                          # standing rule 2: no words for a public figure or anyone alive today
+                self.note(t, "no_words", b, {"to": a.id, "why": "standing rule 2"})
+            else:
+                self.pending["author:" + a.id] = req
+            self._begin(a, t, "idle", a.loc, t + 5, why="talking", to=b.id)
+            return True
+
         if do == "arrange":                          # ask someone they know to meet for a drink on a named evening
             a.flags["arranged"] = t
             b, place, when = self.agents.get(intent.get("with")), intent.get("at"), int(intent.get("when", 0))
@@ -482,6 +503,8 @@ class Engine:
             free = (not at_work(a) and not at_work(b)
                     and not any(p["state"] in ("made", "going") and abs(p["when"] - when) < 4 * 60 for p in b.promises + a.promises))
             agrees = self._rng(a, salt=7307).random() < w.number("promise.accept") * lean(b, "sociable") * self.regard(b.id, a.id) / 50.0
+            if a.mind == "external" and not (free and agrees and b.mind != "external"):
+                self.note(t, "turned_down", a, {"with": b.name, "why": "not free" if not free else "would rather not"})
             if free and agrees and b.mind != "external":           # the referee's dice on the friend's own character
                 # (a friend with an outside mind would have to be asked, not thrown for: not built yet)
                 self._pseq += 1
@@ -864,6 +887,17 @@ class Engine:
             self._begin(a, t, "work", a.loc, t + 15)
         else:
             self._begin(a, t, "idle", a.loc, t + 15, why="intent not possible")
+
+    def submit_reply(self, key: str, out: dict) -> None:
+        """Hand in the author's words for someone spoken to (lw/talk.py). Logged once, marked invented, never rewritten."""
+        req = self.pending.pop(key)
+        a, b, t = self.agents[req["speaker"]], self.agents[req["listener"]], req["t"]
+        meta = {"by": out.get("model"), "usage": out.get("usage"), "cost_usd": out.get("cost_usd", 0.0)}
+        if out.get("reply"):
+            self.talks.setdefault(tuple(sorted((a.id, b.id))), []).append({"t": t, "by": b.id, "name": b.name, "words": out["reply"]})
+            self.note(t, "replied", b, {"to": a.id, "words": out["reply"], "invented": True, **meta})
+        else:
+            self.note(t, "no_reply", b, {"to": a.id, "unreadable": out.get("unreadable", "")[:300], **meta})
 
     def run_until(self, t_end: int) -> str:
         """Advance the world to t_end. Returns 'done', or 'waiting' if an

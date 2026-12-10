@@ -714,3 +714,16 @@ was dropped from his page, because rule 10 answers it. **Checked:** the script r
 before running the bars, by hand; the five tests. **Not checked:** GitHub's run does not read the commit message, so a
 commit made without the script is not refused there; the judge has not yet run, so whether it catches what Gus
 catches is untried; a list shows the rules were read, not that they were kept.
+
+**10 December, 21:33 to 21:48.** Ledger job 9, talk (`lw/talk.py`), at Gus's word of 21:32 to work overnight, in his
+order of 6 December. A `talk` intent, refereed on being in the same place and awake; the clock stops for the
+author, who sees only who the listener is, what passed between them before and what was just said; the reply is
+logged as `replied`, marked invented, and kept in `eng.talks`, which is saved with the day and never rewritten;
+talking makes two people acquainted; `arrange` from an outside mind now logs `turned_down` when the dice say no;
+rule 2's guard gives no words to a public figure or anyone alive today. What a mind heard in the last hour is in
+its request. Three tests (105). **Rule 10:** wrong, refused when the person has gone, turned down when he asks to
+meet, no reply when the author's answer cannot be read; right, an acquaintance made, a meeting agreed and kept;
+both counted by a test. **Checked:** a stand-in evening and day (159 decisions and replies, no rule broken); a
+real named keeper's words marked invented. **Not checked:** a real author's words; their cost. **A choice:** the
+author is the same model as his mind (on Gus's page).
+

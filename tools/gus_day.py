@@ -32,15 +32,26 @@ def main() -> int:
     store, world, eng = build()
     gus = arrive(eng)
     if model == "stand-in":                          # a dry run: no key, no cost, no mind.md
-        out = mind.run_with_mind(eng, DAY, mind.StandInMind(), "STAND-IN")
+        from lw.talk import StandInAuthor
+        out = mind.run_with_mind(eng, DAY, mind.StandInMind(), "STAND-IN", author=StandInAuthor())
     else:
-        m = mind.ClaudeMind(model, mind.prices_for(world, model), max_tokens=mind.reply_room(world))
-        out = mind.run_with_mind(eng, DAY, m, mind.standing_part())
+        from lw.talk import ClaudeAuthor
+        prices = mind.prices_for(world, model)
+        m = mind.ClaudeMind(model, prices, max_tokens=mind.reply_room(world))
+        author = ClaudeAuthor(model, prices, max_tokens=mind.reply_room(world))      # the same model writes others' words
+        out = mind.run_with_mind(eng, DAY, m, mind.standing_part(), author=author)
     os.makedirs(folder, exist_ok=True)
     lines = []
     for t, kind, place, data in store.db.execute(
-            "SELECT t, kind, place, data FROM event WHERE actor=? ORDER BY seq", (gus.id,)):
+            "SELECT t, kind, place, data FROM event WHERE actor=? OR (kind IN ('replied','no_reply') AND data LIKE ?) ORDER BY seq",
+            (gus.id, f'%"to": "{gus.id}"%')):
         d = json.loads(data)
+        if kind == "said":
+            lines.append(f"{fmt(t)}  he says to {eng.agents[d['to']].name}: \"{d['words']}\"")
+            continue
+        if kind == "replied":
+            lines.append(f"{fmt(t)}  they answer (their words invented): \"{d['words']}\"")
+            continue
         where = world.premises[place].name if place in world.premises else ""
         if kind == "mind_choice":
             lines.append(f"{fmt(t)}  (thinking) {d['thought']}")

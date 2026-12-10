@@ -4,7 +4,7 @@ One page, worst first. Whoever stops a job for you writes the question here with
 (in any chat), your words are written back here and into `docs/gus_feedback.md`. The same page is in the project
 as `claude/living-worlds-for-gus.md`.
 
-Last brought up to date: 8 December 2026, 23:20, by the build chat.
+Last brought up to date: 10 December 2026, 21:48, by the build chat.
 
 ## 1. Needs your word
 
@@ -136,6 +136,10 @@ support"; your aim of an accurate 1927), and the signs only change who has it.
 
 Newest first. Each was made to keep work moving and is easy to change.
 
+- **Talk (10 December, job 9).** The author is the same model as his mind (whichever you pick in the blind test),
+  so one choice covers both. Whether someone agrees to meet is left to the referee's dice, not the author: your
+  "the model writes their words" read with rule 3 ("the referee decides what happens"). Talking to someone once
+  makes them acquainted both ways.
 - **Rule 11 and the ledger (6 December).** You said to make them agree. I kept rule 11 as you approved it and
   changed the ledger: a session that finds a job in hand writes nothing to the repo, not even a line here,
   and says so in its own report. A line from a stopped session would itself have been a save under the feet

@@ -109,7 +109,11 @@ class StandInMind:
         you, here = request["you"], request["here"]
         hungry = you["hunger"] in ("hungry", "famished")
         eat = [n for n in request["nearby"] if n["open"] and n["type"] in ("dining_rooms", "cafe", "coffee_stall")]
-        if hungry and eat:
+        workers = [p for p in request["people_here"] if p["doing"] == "work"]
+        if workers and not request.get("heard") and here["type"] in ("dining_rooms", "cafe", "pub"):
+            intents = [{"do": "talk", "to": workers[0]["id"], "say": "Evening. Is there any work going round here?"}]
+            thought = "Worth asking."
+        elif hungry and eat:
             intents = [{"do": "move", "to": eat[0]["id"]}, {"do": "eat", "at": eat[0]["id"], "meal": "price.cafe_meal"}]
             thought = "Hungry. There's a place a step away."
         elif you.get("bed") == "none for tonight" and request["t"] % 1440 >= 21 * 60 - 1440 % 1440:
@@ -148,9 +152,10 @@ def prices_for(world, model: str) -> dict:
     return dict(row)
 
 
-def run_with_mind(eng, until: int, mind, standing: str) -> dict:
-    """Run the world to `until`, sending every decision a person with an outside mind owes to `mind`. Each answer
-    is logged as a `mind_choice`, then handed to the referee. Stops, and says why, if the mind cannot be reached."""
+def run_with_mind(eng, until: int, mind, standing: str, author=None) -> dict:
+    """Run the world to `until`, sending every decision a person with an outside mind owes to `mind`, and every reply
+    owed to them by someone they speak to, to `author` (lw/talk.py). Each answer is logged, then handed to the
+    referee. Stops, and says why, if the mind or the author cannot be reached or cannot be read."""
     calls, spent, usage = 0, 0.0, {"in": 0, "out": 0, "cache_read": 0, "cache_write": 0}
     stopped = None
     while True:
@@ -159,6 +164,21 @@ def run_with_mind(eng, until: int, mind, standing: str) -> dict:
             break
         for aid in sorted(eng.pending):
             req = eng.pending[aid]
+            if aid.startswith("author:"):            # someone he spoke to answers, in words the author writes
+                if author is None:
+                    stopped = "someone was spoken to, and no author was given to write their reply"
+                    break
+                try:
+                    out = author.write(req)
+                except MindUnavailable as e:
+                    stopped = str(e)
+                    break
+                calls += 1
+                spent += out["cost_usd"]
+                for k in usage:
+                    usage[k] += out["usage"].get(k, 0)
+                eng.submit_reply(aid, out)
+                continue
             try:
                 reply = mind.decide(standing, req)
             except MindUnavailable as e:

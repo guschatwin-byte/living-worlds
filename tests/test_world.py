@@ -1331,12 +1331,13 @@ def test_a_person_with_an_outside_mind_lives_a_day_and_every_choice_is_logged(tm
             seen.append((standing, set(request)))
             return super().decide(standing, request)
 
-    out = mind.run_with_mind(eng, DAY, Watching(), "STAND-IN")
+    from lw.talk import StandInAuthor
+    out = mind.run_with_mind(eng, DAY, Watching(), "STAND-IN", author=StandInAuthor())
     assert out["stopped"] is None and out["calls"] > 5 and out["cost_usd"] == 0 and not eng.violations
     rows = [json.loads(d) for (d,) in store.db.execute("SELECT data FROM event WHERE kind='mind_choice' AND actor=?", (gus.id,))]
-    assert len(rows) == out["calls"] and all(r["thought"] and r["intents"] for r in rows)
+    assert len(rows) == len(seen) and all(r["thought"] and r["intents"] for r in rows)
     assert all(s == "STAND-IN" for s, _ in seen)
-    assert all(keys == {"agent", "t", "clock", "dark", "you", "here", "people_here", "more_people_here", "nearby", "intents"}
+    assert all(keys - {"heard"} == {"agent", "t", "clock", "dark", "you", "here", "people_here", "more_people_here", "nearby", "intents"}
                for _, keys in seen)
 
 
@@ -1404,7 +1405,7 @@ def test_with_a_stand_in_mind_he_lives_through_new_years_eve_and_1_january_break
     from lw.mind import StandInMind, run_with_mind
     store, world, eng = build()
     gus = arrive(eng)
-    out = run_with_mind(eng, DAY, StandInMind(), "STAND-IN")
+    out = run_with_mind(eng, DAY, StandInMind(), "STAND-IN", author=__import__("lw.talk", fromlist=["StandInAuthor"]).StandInAuthor())
     assert out["stopped"] is None and out["calls"] > 10 and not eng.violations
     assert sum(eng.bal.values()) == 0
     assert store.db.execute("SELECT COUNT(*) FROM event WHERE actor='gus-1927' AND kind='meal'").fetchone()[0] >= 1
@@ -1427,4 +1428,69 @@ def test_an_unreadable_reply_stops_the_run_rather_than_letting_the_rules_decide(
     out = mind.run_with_mind(eng, DAY, CutOff(), "STAND-IN")
     assert out["calls"] == 1 and "could not be read" in out["stopped"] and gus.id in eng.pending
     assert mind.reply_room(world) >= 2000
+
+
+# ---- talk (lw/talk.py; ledger job 9) ----
+
+def test_he_talks_only_to_people_he_is_with_and_their_words_are_invented_and_fixed():
+    """Gus, 6 December: he "talks only to the people he deals with"; "the model writes their words only when 1927 Gus
+    meets them, marked invented, then fixed. Rule 2 holds." A stand-in author writes here (no key, no cost)."""
+    from lw.arrival import arrive
+    from lw.mind import StandInMind, run_with_mind
+    from lw.talk import StandInAuthor
+    store, world, eng = build()
+    gus = arrive(eng)
+    out = run_with_mind(eng, DAY, StandInMind(), "STAND-IN", author=StandInAuthor())
+    assert out["stopped"] is None and not eng.violations
+    said = [json.loads(d) for (d,) in store.db.execute("SELECT data FROM event WHERE kind='said' AND actor='gus-1927'")]
+    replies = [(a, json.loads(d)) for a, d in store.db.execute("SELECT actor, data FROM event WHERE kind='replied'")]
+    assert said and len(replies) == len(said)
+    assert all(r["invented"] and r["to"] == "gus-1927" and r["words"] for _a, r in replies)
+    # fixed: what passed between two people is kept in order and shown to the author next time
+    pair = tuple(sorted((gus.id, said[0]["to"])))
+    lines = eng.talks[pair]
+    assert lines[0]["by"] == gus.id and lines[1]["by"] == said[0]["to"]
+    assert any(r["words"] == "You again." for _a, r in replies) or len(said) == len({s["to"] for s in said})
+    # talking makes them acquainted
+    assert said[0]["to"] in eng.knows[gus.id] and gus.id in eng.knows[said[0]["to"]]
+
+
+def test_talk_is_refused_with_nobody_there_and_rule_2_gives_no_words():
+    from lw.arrival import arrive
+    store, world, eng = build()
+    gus = arrive(eng)
+    eng.run_until(eng.t0 + 1)
+    t = eng.pending.pop(gus.id)["t"]
+    gus.act = {}
+    away = next(a for a in eng.residents if a.loc != gus.loc and a.act.get("kind") not in ("sleep", "walk"))
+    assert not eng._apply(gus, {"do": "talk", "to": away.id, "say": "Hello"}, t)
+    here = next(a for a in eng.agents.values() if a is not gus and a.loc == gus.loc and a.act.get("kind") not in ("sleep", "walk"))
+    here.public_figure = True                     # as a real public figure would be
+    assert eng._apply(gus, {"do": "talk", "to": here.id, "say": "Good evening, sir."}, t)
+    assert "author:" + gus.id not in eng.pending      # nobody is asked to write a public figure's words
+    eng.flush()
+    assert store.db.execute("SELECT COUNT(*) FROM event WHERE kind='no_words'").fetchone()[0] == 1
+
+
+def test_talk_goes_both_ways_an_acquaintance_can_be_asked_to_meet_and_the_dice_decide():
+    """Rule 10. Right: someone he has talked to knows him, and can be asked to meet. Wrong: they can turn him
+    down. Either way the referee's dice decide (rule 3), never the author's words."""
+    from lw.arrival import arrive
+    store, world, eng = build()
+    gus = arrive(eng)
+    eng.run_until(eng.t0 + 1)
+    t = eng.pending.pop(gus.id)["t"]
+    pub = next(pid for pid in world.of_type("pub"))
+    outcomes = set()
+    for b in [a for a in eng.residents if a.mind != "external" and a.wage][:40]:
+        gus.act, gus.flags = {}, {}
+        b.loc = gus.loc
+        b.act = {"kind": "idle", "t0": t, "t1": t + 60, "place": gus.loc}
+        eng._apply(gus, {"do": "talk", "to": b.id, "say": "Fancy a drink one evening?"}, t)
+        eng.pending.pop("author:" + gus.id, None)
+        gus.act = {}
+        eng._apply(gus, {"do": "arrange", "with": b.id, "at": pub, "when": t + DAY + 120}, t)
+    eng.flush()
+    kinds = {k for (k,) in store.db.execute("SELECT kind FROM event WHERE actor='gus-1927'")}
+    assert "arranged" in kinds and "turned_down" in kinds
 

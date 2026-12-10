@@ -29,6 +29,8 @@ INTENT_GUIDE = [
     {"do": "sleep", "until": "<minute>"},
     {"do": "idle", "until": "<minute>", "why": "<a few words>"},
     {"do": "seek_work", "at": "<market id you are in>"},
+    {"do": "talk", "to": "<id of someone here>", "say": "<what you say to them>",
+     "note": "they answer in their own words; once you have talked they know you, and you can arrange to meet"},
     {"do": "take_bed", "at": "<id of a lodging house, hotel or rooms you are in>",
      "note": "pay for a bed for the night (rooms: the week); refused if there is no room or you cannot pay"},
     {"do": "attend", "at": "<premises id you are in>", "until": "<minute>", "what": "church | show | <what is going on here>"},
@@ -37,6 +39,11 @@ INTENT_GUIDE = [
 
 def _word(value: float, words: list[str]) -> str:
     return words[min(len(words) - 1, int(value // (100 / len(words))))]
+
+
+def _heard(eng, a, t: int) -> list:
+    from .talk import heard
+    return heard(eng, a, t) if getattr(eng, "talks", None) else []
 
 
 def _prices(w, pid: str) -> dict:
@@ -105,6 +112,7 @@ def build_request(eng, a, t: int) -> dict:
         "here": {"id": here.id, "name": here.name, "type": here.type, "open": w.is_open(here.id, t), **_prices(w, here.id),
                  **({"upstairs": True} if here.attrs.get("floor") == "upstairs" else {}),
                  **({"going_on": going_on} if going_on else {})},
+        **({"heard": heard} if (heard := _heard(eng, a, t)) else {}),
         "people_here": people[:12],
         "more_people_here": max(0, len(people) - 12),
         "nearby": nearby[:20],

@@ -255,6 +255,15 @@ order of work and his words are in `docs/LEDGER.md` and `docs/gus_feedback.md`; 
 `claude/living-worlds-go-live.md`. **The empty job ran** at 20:08 on Haiku 5.5, took job 3, ran the bars and saved
 twice to main in eighteen minutes; GitHub's check was green on both saves.
 
+**Talk (10 December, ledger job 9):** 1927 Gus can say something to anyone in the same place who is awake
+(`lw/talk.py`). The clock stops and the author writes their reply, shown only who they are (what the dice and the
+pack made of them), what has passed between the two before, and what he said. The reply goes into the log marked
+invented and is never written again; next time they talk, the author goes on from it. Talking makes them
+acquainted, so he can then ask them to meet; whether they agree is the referee's seeded dice on their character,
+never the author's words. A real public figure or anyone alive today is given no words (rule 2). **Both ways:** he
+can be turned down, or find the person gone; he can make an acquaintance and a meeting that is kept. Tested with a
+stand-in author; real words need the `Living Worlds` environment.
+
 **1927 Gus arrives (8 December, ledger job 8):** by Gus's choices, at Charing Cross Station at six on New Year's
 Eve with five shillings, and no bed (`lw/arrival.py`). He is added only to a run with a mind, never to the soak. He
 sees what a meal or a bed costs at the places around him, and can pay for a bed by the night wherever there is room:
