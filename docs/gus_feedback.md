@@ -156,9 +156,10 @@ None of the three files' contents goes into this repo, which is public.
 | On | His words |
 |---|---|
 | Real birthdays | "If people have known real birthdays, then we should use their real birthday." |
+| Nudge or decide (10 December, 17:33) | "It should lean on the weights so that it's more likely they'd be outgoing, but it's not impossible to get a shy Leo, for example." |
 
-Said by voice. The other three questions on job 16 (nudge or decide; which sign shifts which leaning and by how
-much; the good side as well as the bad) are still open.
+Said by voice. Still open on job 16: which sign shifts which leaning and by how much; the good side as well as
+the bad.
 
 **What these touched in the standing rules.** Standing rule 2 says "Do not stage scenes" and that a real public
 figure may "only do what the historical record says". Steering a later notable to their first recorded day is an
