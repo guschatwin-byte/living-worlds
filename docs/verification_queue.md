@@ -4,7 +4,7 @@ Generated from the world database by `tools/queue.py`. Do not edit by hand.
 
 Premises: 1448. Documented 1379, not yet checked 51, placeholder 18.
 
-Rule constants: 276. Documented 10, not yet checked 161, stand-in 99.
+Rule constants: 278. Documented 10, not yet checked 161, stand-in 101.
 
 ## Premises to check: did it exist at this address in January 1927?
 
@@ -264,6 +264,8 @@ Rule constants: 276. Documented 10, not yet checked 161, stand-in 99.
 - [ ] `choice.pub`  (What pulls a person to the pub of an evening (each want, the day of the week from Monday, a friend asking, a night such as New Year's Eve) and what holds them back (the cost to a thin purse, an early start, devoutness, and being a woman in 1927). Chosen so that the district makes about as many pub visits as before character was added, which was itself a guess.)
 - [ ] `choice.stay_in`  (The pull of staying in: the same for all, more for the home-loving, more when tired; more again with a family to go home to, and less for someone alone in lodgings. A guess.)
 - [ ] `diary.reply_tokens`  (How many tokens his diary may run to, its thinking included (job 11). A guess: a page of writing is about a thousand tokens, and the models think before they write. An entry that runs out is kept, marked unfinished.)
+- [ ] `edges.constable_stops`  (Gus, 8 December, the edges, his yes to option A: until there are police, the referee refuses anything a constable would stop, logs it, and the diary says he thought better of it. An intent of his whose name holds one of these words is refused so. The words are the builder's list.)
+- [ ] `edges.drunk_pints`  (Pints still telling on him (they wear off by the hour, body.drink.wears_off_per_hour) at which another drink is refused for him, as one a constable would have him up for drunk and disorderly after (Gus, 8 December). A guess. Only an outside mind is held to it: the routine people never drink so much.)
 - [ ] `help.chance`  (The chance that a person of low, middling or high neighbourliness stands a meal to someone they know who cannot pay for one and asks. A guess.)
 - [ ] `help.lender_keeps_meals`  (Nobody lends who would be left with less than the price of this many plain meals. A guess.)
 - [ ] `help.meals`  (What is lent: the price of this many plain meals. It is owed, and paid back when money next comes in. A guess.)

@@ -19,7 +19,8 @@ NOTABLE = {"overslept", "laid_up", "late_for_work", "stayed_away", "docked", "we
            "rise", "put_by", "drew_savings", "helped", "was_helped", "repaid",
            "casual_work_none", "casual_work_found", "attend",
            "ate_at_post", "kept_at_post", "found_full", "nobody_serving", "ate_with",
-           "arrived", "took_bed", "no_room", "could_not_pay", "no_beds_here"}
+           "arrived", "took_bed", "no_room", "could_not_pay", "no_beds_here",
+           "went_beyond", "came_back", "thought_better"}
 # Everyday things a person would not carry in mind for long, but which belong in the account of their day.
 SEEN_IN_A_DAY = {"pub_visit", "waited_for_cover", "carried_dinner", "tea_at_work"}
 
@@ -100,6 +101,14 @@ def in_words(item: dict) -> str:
         return f"could not pay for {d.get('wanted', 'it')}"
     if kind == "no_beds_here":
         return "found they let no beds there"
+    if kind == "went_beyond":
+        return (f"went out of the district until {fmt(d.get('until', 0))}" + (f" ({d['what']})" if d.get("what") else "")
+                + ": what happened there is not simulated")
+    if kind == "came_back":
+        return "came back into the district"
+    if kind == "thought_better":
+        return ("thought better of another drink" if d.get("why") == "drunk and disorderly"
+                else f"thought better of it ({d.get('wanted')}): a constable would have stopped it")
     if kind == "ate_at_post":
         return "ate at their post: there was nobody else to serve"
     if kind == "kept_at_post":

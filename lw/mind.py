@@ -171,6 +171,9 @@ def run_with_mind(eng, until: int, mind, standing: str, author=None) -> dict:
     stopped = None
     while True:
         status = eng.run_until(until)
+        if getattr(eng, "asks_gus", None):       # the edges (job 12): the run stops and asks Gus
+            stopped = eng.asks_gus
+            break
         if status != "waiting":
             break
         for aid in sorted(eng.pending):

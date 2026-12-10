@@ -27,6 +27,9 @@ def line(world, eng, t: int, kind: str, actor: str, place: str | None, d: dict, 
     """One event in plain words, or None for one that says nothing on its own (setting off on a walk). `for_him`
     leaves out what only Gus is told (that the words were invented, rule 2), for his own mind writing his diary."""
     where = world.premises[place].name if place in world.premises else ""
+    if place in world.premises and world.premises[place].type in ("gateway", "beyond"):
+        from .brainslot import _way_name
+        where = _way_name(where)
     at = f", {where}" if where else ""
     who = eng.agents[actor].name if actor in eng.agents else actor
     if kind == "mind_choice":
@@ -48,7 +51,8 @@ def line(world, eng, t: int, kind: str, actor: str, place: str | None, d: dict, 
     if kind == "sleep":
         return f"{fmt(t)}  to bed{at}"
     if kind == "refused":
-        return f"{fmt(t)}  could not {str(d.get('intent', 'do that')).replace('_', ' ')}{at}"
+        return (f"{fmt(t)}  could not {str(d.get('intent', 'do that')).replace('_', ' ')}"
+                + (f" ({d['why']})" if d.get("why") else "") + at)
     if kind == "turned_down":
         return f"{fmt(t)}  {d.get('with')} would not meet ({d.get('why')})"
     if kind in NOTABLE or kind in SEEN_IN_A_DAY:

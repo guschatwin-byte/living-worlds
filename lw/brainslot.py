@@ -34,11 +34,18 @@ INTENT_GUIDE = [
     {"do": "take_bed", "at": "<id of a lodging house, hotel or rooms you are in>",
      "note": "pay for a bed for the night (rooms: the week); refused if there is no room or you cannot pay"},
     {"do": "attend", "at": "<premises id you are in>", "until": "<minute>", "what": "church | show | <what is going on here>"},
+    {"do": "go_beyond", "by": "<id of a way out you are at>", "until": "<minute to be back>", "what": "<where and why, a few words>",
+     "note": "leave the district for a while; you come back by the same way at that minute; move to the way out first"},
 ]
 
 
 def _word(value: float, words: list[str]) -> str:
     return words[min(len(words) - 1, int(value // (100 / len(words))))]
+
+
+def _way_name(name: str) -> str:
+    """A way off the map, as he would put it: the pack calls the gateways the homes of those who live outside."""
+    return name.replace("Home beyond the district via ", "Out of the district by ")
 
 
 def _heard(eng, a, t: int) -> list:
@@ -64,8 +71,9 @@ def build_request(eng, a, t: int) -> dict:
     here = w.premises[a.loc]
     knows = getattr(eng, "knows", {}).get(a.id, set())
     people = []
+    beyond_here = here.type in ("gateway", "beyond")        # those "here" are at home beyond the district, out of sight
     for other in eng.agents.values():
-        if other.id == a.id or other.loc != a.loc or other.act.get("kind") in ("walk", "sleep"):
+        if beyond_here or other.id == a.id or other.loc != a.loc or other.act.get("kind") in ("walk", "sleep"):
             continue
         known = other.id in knows
         people.append({"id": other.id, "known": known,
@@ -84,6 +92,9 @@ def build_request(eng, a, t: int) -> dict:
                            "open": w.is_open(pid, t), **_prices(w, pid),
                            **({"upstairs": True} if p.attrs.get("floor") == "upstairs" else {})})
     nearby.sort(key=lambda n: (n["walk_minutes"], n["id"]))
+    ways_out = sorted(({"id": pid, "name": _way_name(p.name), "walk_minutes": w.walk_minutes(a.loc, pid)}
+                       for pid, p in w.premises.items() if p.type in ("gateway", "beyond")),
+                      key=lambda x: (x["walk_minutes"], x["id"]))
     centre_lat, centre_lon = here.lat, here.lon
     going_on = w.going_on(here.id, t)          # only what is under way here and now: never what is to come
     return {
@@ -116,5 +127,6 @@ def build_request(eng, a, t: int) -> dict:
         "people_here": people[:12],
         "more_people_here": max(0, len(people) - 12),
         "nearby": nearby[:20],
+        "ways_out_of_the_district": ways_out,
         "intents": INTENT_GUIDE,
     }

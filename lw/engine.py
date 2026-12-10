@@ -37,6 +37,19 @@ CUSTOMER_ACTS = {"eat", "drink", "attend"}
 KEPT_OVERNIGHT = ("break_at", "no_food_until", "shift_begun", "break_shift", "break_trig", "dinner_at", "tea_at", "dined", "had_tea", "waited", "full")
 
 
+# What the referee knows how to try, and what each needs (ledger job 12). An outside mind's intent that is not one of
+# these, or lacks what it needs, is refused and logged, and the mind is asked again: never a crash, and never the
+# routine rules deciding for him.
+INTENT_NEEDS = {"move": ("to",), "eat": ("at", "meal"), "drink": ("at", "minutes"), "work": ("until",),
+                "sleep": ("until",), "idle": ("until",), "attend": ("at", "until"), "seek_work": ("at",),
+                "talk": ("to", "say"), "take_bed": ("at",), "arrange": ("with", "at", "when"), "ask_help": ("of",),
+                "draw": ("amount",), "go_beyond": ("by", "until")}
+WHOLE_MINUTES = ("until", "minutes", "when", "amount")
+# Gus, 8 December, the edges: "he cannot die before go-live; if the dice would kill him the run stops and asks Gus".
+# Nothing in the simulation yet kills anyone; the day it does, it logs one of these, and the run stops at once.
+DEATHS = ("died",)
+
+
 class Engine:
     def __init__(self, world: World, agents: list[Agent], seed: int = 1927,
                  record_timeline: bool = False):
@@ -65,6 +78,7 @@ class Engine:
         self._day_minutes: dict[str, int] = defaultdict(int)
         self.violations: list[str] = []
         self._started = False
+        self.asks_gus: str | None = None          # set if the run must stop and ask Gus (DEATHS)
         # Who is serving where (docs/serving.md). A place with staff of its own is watched while it is open:
         # if nobody of its staff is there and at work, that is written to the log with the reason.
         self._staff: dict[str, list[Agent]] = defaultdict(list)
@@ -251,6 +265,8 @@ class Engine:
                              place if place is not None else (a.loc if a else None),
                              json.dumps(data or {}, sort_keys=True)))
         self._day_counts[kind] += 1
+        if kind in DEATHS and a is not None and a.mind == "external":
+            self.asks_gus = f"the dice would kill {a.name} at {t} ({json.dumps(data or {})[:200]}): Gus decides (his rule of 8 December)"
         if a is not None and kind in NOTABLE and self._memory_keep:      # the person remembers it (lw/record.py)
             a.memory.append({"t": t, "kind": kind, "data": data or {}})
             if len(a.memory) > self._memory_keep:
@@ -260,6 +276,9 @@ class Engine:
         """Bring hunger, fatigue and drink up to date for the time that has passed."""
         hours = (t - a.needs_t) / 60.0
         if hours <= 0:
+            return
+        if a.act.get("kind") == "away":              # beyond the district nothing is simulated, his body included
+            a.needs_t = t
             return
         kind = a.act.get("kind")
         asleep = kind == "sleep"
@@ -473,10 +492,20 @@ class Engine:
         if do == "draw":                             # take from what they have put by; nothing else happens
             return self._draw(a, t, int(intent["amount"]), str(intent.get("for", "a meal"))[:40])
 
+        if do == "go_beyond":                        # off the map, as people who live outside go (Gus, 8 December)
+            way, until = intent["by"], int(intent["until"])
+            if a.loc != way or w.premises[way].type not in ("gateway", "beyond") or until <= t:
+                return False
+            what = str(intent.get("what", ""))[:120]
+            self.note(t, "went_beyond", a, {"by": way, "until": until, **({"what": what} if what else {})})
+            self._begin(a, t, "away", way, until, what=what)
+            return True
+
         if do == "talk":                             # say something to someone here (lw/talk.py); their reply is the author's
             from .talk import no_words, request as talk_request
             b, said = self.agents.get(intent.get("to")), str(intent.get("say", "")).strip()
-            if b is None or b is a or b.loc != a.loc or b.act.get("kind") in ("sleep", "walk") or not said:
+            if (b is None or b is a or b.loc != a.loc or b.act.get("kind") in ("sleep", "walk", "away") or not said
+                    or w.premises[a.loc].type in ("gateway", "beyond")):
                 return False
             pair = tuple(sorted((a.id, b.id)))
             req = talk_request(self, a, b, said, t)
@@ -699,6 +728,8 @@ class Engine:
                 self._promise_end(a, act["promise"], t)
         elif act["kind"] == "sleep" and not act.get("on") and self._getting_up(a, t):
             return                                  # the body had its say: they sleep on
+        elif act["kind"] == "away":
+            self.note(t, "came_back", a, {"by": a.loc})
         if act["kind"] == "eat" and act.get("seat"):
             self._seated[act["place"]] -= 1
         a.act = {}
@@ -714,10 +745,14 @@ class Engine:
 
         for _ in range(8):
             if not a.plan:
+                if a.mind == "external":             # a step was refused: he decides again, not the routine
+                    from .brainslot import build_request
+                    self.pending[a.id] = build_request(self, a, t)
+                    return
                 a.decisions += 1
                 a.plan = self.brain.next_intents(a, self, t, self._rng(a))
             intent = a.plan.pop(0)
-            if not self._apply(a, intent, t):
+            if not (self._try(a, intent, t) if a.mind == "external" else self._apply(a, intent, t)):
                 a.plan = []
             if a.act:
                 return
@@ -884,8 +919,7 @@ class Engine:
             if not a.plan:
                 break
             intent = a.plan.pop(0)
-            if not self._apply(a, intent, t):
-                self.note(t, "refused", a, {"intent": intent.get("do")})
+            if not self._try(a, intent, t):
                 a.plan = []
             if a.act:
                 return
@@ -893,6 +927,49 @@ class Engine:
             self._begin(a, t, "work", a.loc, t + 15)
         else:
             self._begin(a, t, "idle", a.loc, t + 15, why="intent not possible")
+
+    def _try(self, a: Agent, intent, t: int) -> bool:
+        """An outside mind's intent, checked before the referee tries it (ledger job 12). Anything a constable would
+        stop is refused as his thinking better of it (Gus, 8 December: no arrest until there are police); an intent
+        the referee does not know, or one missing what it needs, is refused with the reason; each is logged."""
+        do = str(intent.get("do", "")).strip().lower() if isinstance(intent, dict) else ""
+        stops = self.world.c.get("edges.constable_stops", ())
+        if any(word in do for word in stops):
+            self.note(t, "thought_better", a, {"wanted": do[:40], "why": "a constable would stop it"})
+            return False
+        if do not in INTENT_NEEDS:
+            self.note(t, "refused", a, {"intent": do[:40], "why": "not something that can be done here"})
+            return False
+        missing = [k for k in INTENT_NEEDS[do] if k not in intent or intent[k] in (None, "")]
+        if missing:
+            self.note(t, "refused", a, {"intent": do, "why": "missing " + ", ".join(missing)})
+            return False
+        intent = {**intent, "do": do}
+        for k in WHOLE_MINUTES:
+            if k in intent:
+                try:
+                    intent[k] = int(float(intent[k]))
+                except (TypeError, ValueError):
+                    self.note(t, "refused", a, {"intent": do, "why": f"{k} is not a number"})
+                    return False
+        if do in ("work", "sleep", "idle", "attend", "go_beyond") and intent["until"] <= t:
+            self.note(t, "refused", a, {"intent": do, "why": "that hour has passed"})
+            return False
+        for k in ("to", "at", "by"):
+            if k in intent and k in INTENT_NEEDS[do] and do not in ("talk",) and intent[k] not in self.world.premises:
+                self.note(t, "refused", a, {"intent": do, "why": f"no such place: {str(intent[k])[:40]}"})
+                return False
+        if do == "eat" and str(intent["meal"]) not in self.world.c:
+            self.note(t, "refused", a, {"intent": do, "why": "no such meal"})
+            return False
+        most = self.world.number("edges.drunk_pints", 0)
+        if do == "drink" and most and a.drink >= most:       # one more and a constable would have him
+            self.note(t, "thought_better", a, {"wanted": "drink", "why": "drunk and disorderly"})
+            return False
+        if not self._apply(a, intent, t):
+            self.note(t, "refused", a, {"intent": do})
+            return False
+        return True
 
     def submit_reply(self, key: str, out: dict) -> None:
         """Hand in the author's words for someone spoken to (lw/talk.py). Logged once, marked invented, never rewritten."""
@@ -910,6 +987,8 @@ class Engine:
         external mind owes a decision (the clock stops until it is submitted)."""
         self.start()
         while self._q and self._q[0][0] <= t_end:
+            if self.asks_gus:
+                return "asks Gus"
             if self.pending:
                 return "waiting"
             t, _seq, kind, ref = heapq.heappop(self._q)

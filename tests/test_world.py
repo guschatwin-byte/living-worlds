@@ -1401,7 +1401,7 @@ def test_a_person_with_an_outside_mind_lives_a_day_and_every_choice_is_logged(tm
     rows = [json.loads(d) for (d,) in store.db.execute("SELECT data FROM event WHERE kind='mind_choice' AND actor=?", (gus.id,))]
     assert len(rows) == len(seen) and all(r["thought"] and r["intents"] for r in rows)
     assert all(s == "STAND-IN" for s, _ in seen)
-    assert all(keys - {"heard"} == {"agent", "t", "clock", "dark", "you", "here", "people_here", "more_people_here", "nearby", "intents"}
+    assert all(keys - {"heard"} == {"agent", "t", "clock", "dark", "you", "here", "people_here", "more_people_here", "nearby", "ways_out_of_the_district", "intents"}
                for _, keys in seen)
 
 
@@ -1619,3 +1619,121 @@ def test_his_diary_is_asked_of_his_own_mind_with_mind_md_and_his_day_only(monkey
         "SELECT actor FROM event WHERE kind = 'replied' AND data LIKE ?", (f'%"to": "{gus.id}"%',))}
     assert not any(f"  {n} " in asked for n in list(others)[:200])
     assert world.number("diary.reply_tokens") >= 2000
+
+
+# ---- the edges (ledger job 12; Gus, 8 December: "Yes, all four") ----
+
+def _gus_waiting(until_minute=None):
+    """The world with 1927 Gus in it and the clock stopped at his first decision."""
+    from lw.arrival import arrive
+    store, world, eng = build()
+    gus = arrive(eng)
+    assert eng.run_until(until_minute if until_minute is not None else DAY) == "waiting" and gus.id in eng.pending
+    return store, world, eng, gus
+
+
+def _kinds(eng, gus):
+    eng.flush()
+    return [r[0] for r in eng.world.store.db.execute("SELECT kind FROM event WHERE actor = ? ORDER BY seq", (gus.id,))]
+
+
+def test_what_a_constable_would_stop_is_refused_and_the_mind_asked_again():
+    """The edge of arrest, option A: no arrest until there are police; the referee refuses anything a constable
+    would stop and logs that he thought better of it. An intent the referee does not know, or one missing what it
+    needs, or for an hour gone by, is refused with the reason, never a crash; and his own mind is asked again,
+    never the routine rules."""
+    store, world, eng, gus = _gus_waiting()
+    t = eng.pending[gus.id]["t"]
+    eng.submit(gus.id, [{"do": "pickpocket", "whom": "anyone"}])
+    eng.flush()
+    rows = [json.loads(r[0]) for r in store.db.execute("SELECT data FROM event WHERE actor = ? AND kind = 'thought_better'", (gus.id,))]
+    assert rows == [{"wanted": "pickpocket", "why": "a constable would stop it"}]
+    assert gus.act.get("kind") == "idle" and not gus.plan
+    eng.run_until(gus.act["t1"])
+    assert gus.id in eng.pending                         # his mind is asked again
+    for bad, why in (({"do": "fly", "to": "anywhere"}, "not something that can be done here"),
+                     ({"do": "move"}, "missing to"),
+                     ({"do": "idle", "until": t - 5}, "that hour has passed"),
+                     ({"do": "move", "to": "nowhere-at-all"}, "no such place: nowhere-at-all"),
+                     ({"do": "idle", "until": "soon"}, "until is not a number")):
+        eng.submit(gus.id, [bad])
+        eng.flush()
+        last = store.db.execute("SELECT data FROM event WHERE actor = ? AND kind = 'refused' ORDER BY seq DESC LIMIT 1", (gus.id,)).fetchone()
+        assert json.loads(last[0])["why"] == why
+        eng.run_until(gus.act["t1"])
+        assert gus.id in eng.pending
+    eng.submit(gus.id, [{"do": "idle", "until": str(eng.pending[gus.id]["t"] + 30), "why": "waiting"}])   # a number in words is read
+    assert gus.act["kind"] == "idle" and not eng.violations
+
+
+def test_a_step_refused_partway_is_put_back_to_his_mind_not_the_routine():
+    """A plan of two steps whose second is refused when its turn comes: he decides again (job 12). Before, the
+    routine rules chose for him."""
+    store, world, eng, gus = _gus_waiting()
+    t = eng.pending[gus.id]["t"]
+    eng.submit(gus.id, [{"do": "idle", "until": t + 10, "why": "looking about"}, {"do": "fly"}])
+    assert eng.run_until(t + 11) == "waiting" and gus.id in eng.pending and gus.act == {} and not gus.plan
+    eng.flush()
+    last = store.db.execute("SELECT t, data FROM event WHERE actor = ? AND kind = 'refused'", (gus.id,)).fetchall()
+    assert [(r[0], json.loads(r[1])["intent"]) for r in last] == [(t + 10, "fly")]
+
+
+def test_he_can_go_beyond_the_district_and_come_back_and_nothing_is_simulated_there():
+    """The edge of the map, option A: he goes beyond the district as those who live outside do, for the time he
+    means to; nothing is simulated while he is gone (his hunger and tiredness stand still, he spends nothing); he
+    comes back by the same way; and the account says what he did there is not simulated."""
+    from lw.account import lines_of
+    store, world, eng, gus = _gus_waiting()
+    req = eng.pending[gus.id]
+    ways = req["ways_out_of_the_district"]
+    assert ways and all(w["name"].startswith(("Out of the district by", "Fleet Street")) for w in ways)
+    way = ways[0]["id"]
+    t = req["t"]
+    eng.submit(gus.id, [{"do": "move", "to": way}, {"do": "go_beyond", "by": way, "until": t + 6 * 60, "what": "to see a cousin in Camberwell"}])
+    eng.run_until(t + 60)
+    assert gus.act["kind"] == "away" and gus.loc == way
+    hunger, tired, purse = gus.hunger, gus.fatigue, eng.balance(gus.id)
+    eng.run_until(t + 6 * 60 - 1)
+    eng._needs(gus, t + 6 * 60 - 1)
+    assert (gus.hunger, gus.fatigue, eng.balance(gus.id)) == (hunger, tired, purse)
+    eng.run_until(t + 6 * 60 + 1)
+    assert gus.id in eng.pending and "came_back" in _kinds(eng, gus) and "went_beyond" in _kinds(eng, gus)
+    eng.flush()
+    text = "\n".join(lines_of(store, world, eng, gus, eng.t0, t + 6 * 60 + 1))
+    assert "what happened there is not simulated" in text and "Out of the district by" in text
+    assert eng.pending[gus.id]["people_here"] == []          # those at a way out are at home beyond it, out of sight
+
+
+def test_a_drink_too_many_is_refused_as_drunk_and_disorderly_and_the_body_has_its_say():
+    """Two edges at once. Drunk and disorderly: past the pack's pints he thinks better of another drink (only an
+    outside mind is held to it). Falling ill, option A: the same body rules as everyone, so drink and short sleep
+    can keep him in bed, by the same dice."""
+    store, world, eng, gus = _gus_waiting()
+    gus.drink = world.number("edges.drunk_pints") + 0.5
+    pub = next(p for p in world.of_type("pub") if world.is_open(p, eng.pending[gus.id]["t"]))
+    gus.loc = pub
+    eng.submit(gus.id, [{"do": "drink", "at": pub, "minutes": 60}])
+    eng.flush()
+    assert "thought_better" in _kinds(eng, gus) and "pub_visit" not in _kinds(eng, gus)
+    kept_in_bed = 0
+    for n in range(40):
+        gus.drink, gus.fatigue, gus.decisions = 6.0, 60.0, 1000 + n
+        gus.act = {}
+        if eng._getting_up(gus, eng.t):
+            kept_in_bed += 1
+    assert kept_in_bed > 0
+
+
+def test_he_cannot_die_before_go_live_the_run_stops_and_asks_gus():
+    """The last edge, option A: if the dice would kill him, the run stops and asks Gus. Nothing kills anyone yet, so
+    a death is put into the log by hand here; the run stops at once, says why, and a night's run would save nothing."""
+    from lw import mind
+    from lw.talk import StandInAuthor
+    store, world, eng, gus = _gus_waiting()
+    eng.note(eng.pending[gus.id]["t"], "died", gus, {"cause": "a test"})
+    out = mind.run_with_mind(eng, DAY, mind.StandInMind(), "STAND-IN", author=StandInAuthor())
+    assert out["stopped"] and "Gus decides" in out["stopped"] and out["calls"] == 0
+    resident = next(a for a in eng.residents if a.mind != "external")
+    store2, world2, eng2 = build()
+    eng2.note(0, "died", eng2.agents[resident.id], {})
+    assert eng2.asks_gus is None                              # the guard is his alone

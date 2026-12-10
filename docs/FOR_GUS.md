@@ -4,7 +4,7 @@ One page, worst first. Whoever stops a job for you writes the question here with
 (in any chat), your words are written back here and into `docs/gus_feedback.md`. The same page is in the project
 as `claude/living-worlds-for-gus.md`.
 
-Last brought up to date: 10 December 2026, 23:10, by the build chat.
+Last brought up to date: 10 December 2026, 23:38, by the build chat.
 
 ## 1. Needs your word
 
@@ -92,7 +92,7 @@ the variable; only you use it.
 - B. Any lodging he finds, with one more bed added wherever he first asks.
 - C. Rooms over a shop, at the rent rooms pay in the pack, if he can find and afford them.
 
-### The edges (job 12)
+### The edges (job 12): answered 8 December, "Yes, all four"; built 10 December (section 2)
 
 **Walks off the map**
 - **A. He goes "beyond the district"** the way people who live outside do (my suggestion). He is away for the time
@@ -136,6 +136,15 @@ support"; your aim of an accurate 1927), and the signs only change who has it.
 
 Newest first. Each was made to keep work moving and is easy to change.
 
+- **The edges (10 December, job 12), your four answers as I built them.** While he is beyond the district his
+  hunger and tiredness stand still and he spends nothing: "nothing is simulated while he is gone", read strictly.
+  He comes back by the way he left. Nobody is to be seen or spoken to at a way out: those there are at home beyond
+  it. The words a constable would stop are my list (steal, rob, pickpocket, fight, hit, punch, assault, break in,
+  burgle, shoplift, smash, threaten); another drink is refused once six pints are still telling on him, a guess,
+  and it holds for him only. The guard on his death stays after go-live until you say otherwise.
+- **Refused steps (10 December, job 12).** Anything the referee does not know, or that lacks what it needs, or is for
+  an hour gone by, is refused with the reason, and his own mind is asked again at once. Before, the routine rules
+  would have decided for him, which your rule that the rules do not decide for him forbids.
 - **His diary (10 December, job 11).** His own mind writes it (the same model, with `mind.md`), so it is in his
   voice and the blind test compares diaries written by each model. It is written once, at the end of the day, and
   never again. It sees his thoughts as he had them and what was said to him, without the marks, which are for you.

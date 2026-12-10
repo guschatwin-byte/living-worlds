@@ -308,6 +308,7 @@ Added 6 December with the first job in the ledger (`docs/serving.md`).
 | 48 | A saved day could not have been picked up by newer code: anything the engine came to keep after the save (job 9's record of talk, say) would have been missing, and the next night would have stopped with an error. Mending that by reading the world again from today's pack, the first dry run stopped too: the rotas the people-maker writes onto the world are not in the pack. The day files were also read by their fifth and sixth letters, so day 100 would have been taken for day 10. | Building and dry-running the night tool, two nights in a row, 10 December. | Anything kept at run time on the world, the engine or a person must be carried over or filled in by `lw/checkpoint.py` `load`; when a change adds one, dry-run `tools/night.py stand-in` across two nights. Read numbers in file names with a pattern, never by position. |
 | 49 | The options put to Gus for the judge's model said Opus 5.5 would cost "about five times" Sonnet 5.5. By the pack's own prices (`mind.price.*`: $4 and $20 a million tokens in and out, against $2 and $10) it is twice. | Another chat checked the page against the pack before he chose, and told him. | A cost put to Gus is worked out from the pack's figures, or from a source read that day, and says which; never from memory (rule 12: checked before it goes to him). |
 | 50 | Two chats took a job seven minutes apart (job 10 at 22:02, job 4 at 22:09). A take reaches main only when its save is pushed, after about nine minutes of bars, so each chat read a ledger with nothing in hand. | The second push was refused, as `tools/save.py` is meant to do. That chat stopped and dropped its own unpushed commit, so nothing on main was touched. | A take that is refused is not pushed again: the chat stops (rule 11) and takes the job only once main shows nothing in hand. A chat that means to take a job as soon as another chat's job is saved tells that chat first, where it can. A take that reaches main sooner would need Gus's word on rule 7 (the bars before every commit). |
+| 51 | An intent the referee did not know would have stopped the whole run with an error, and a step of his refused partway through a plan was handed to the routine rules, which then chose for him: since job 2, untried because the stand-in mind only asks for what works. | Building the edges, reading the referee for what it does with an intent it refuses. | Everything an outside mind asks for goes through `Engine._try`, which refuses what is unknown, incomplete or out of date with the reason; when his plan runs out or a step is refused, his own mind is asked again. A stand-in that only does what works tests nothing about refusals: test them by hand. |
 
 ---
 
@@ -774,3 +775,17 @@ missing one later; `tools/gus_day.py` writes `diary.md` for the blind test. A pa
 as its standing part and his day without a mark or a grade; a name of a theatre he never went to was caught by the
 check. **Not checked:** a real entry, its length or cost; whether a real entry keeps to the log (the check catches
 names only, not invented happenings without a name).
+
+**10 December, 23:24 to 23:38 (handed to the save).** Ledger job 12, the edges, by Gus's four answers of 8 December.
+Off the map: his request lists the ways out of the district; `go_beyond` at one takes him away until the minute he
+gives (an `away` act: his needs stand still, nothing is spent, nothing is simulated), and he comes back by it
+(`went_beyond`, `came_back`); nobody is seen or spoken to at a way out. Arrest: `Engine._try` refuses any intent whose
+name holds a word a constable would stop (`edges.constable_stops`) and another drink at `edges.drunk_pints` pints
+still telling, logged as `thought_better`. Ill: the body rules already applied to him; a test throws the dice for
+him. Death: a `died` event for an outside-minded person sets `Engine.asks_gus`, the run stops at once, and the night
+saves nothing. Unknown, incomplete or out-of-date intents are refused with the reason and his mind is asked again
+(trap 51). The account and the diary name the ways out as he would. Five tests (114). **Rule 10:** wrong, he can be
+refused, laid up, or miss what happens while he is away; right, he stays out of trouble, sleeps it off, and can
+leave and come back; both tested. **Checked:** the five tests; the thirty-day soak with the change has the same
+fingerprint as before, so nobody else's history moved. **Not checked:** a real mind going beyond, or asking for
+something a constable would stop; whether six pints is the right line.

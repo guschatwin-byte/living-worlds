@@ -40,6 +40,8 @@ def _source_title(world, source_id: str) -> str:
 
 def place_mark(world, pid: str) -> str:
     p = world.premises[pid]
+    if p.type in ("gateway", "beyond"):
+        return "a way off the map: a device of the simulation"
     if p.grade == "synthetic" or p.source == "placeholder":
         return "invented place"
     if p.grade in ("unverified", "lore"):
