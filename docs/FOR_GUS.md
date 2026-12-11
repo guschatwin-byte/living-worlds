@@ -4,35 +4,36 @@ One page, worst first. Whoever stops a job for you writes the question here with
 (in any chat), your words are written back here and into `docs/gus_feedback.md`. The same page is in the project
 as `claude/living-worlds-for-gus.md`.
 
-Last brought up to date: 10 December 2026, 23:38, by the build chat.
+Last brought up to date: 11 December 2026, 21:49, by the build chat.
 
 ## 1. Needs your word
 
-**Your test 1 of the mind.** Run twice in your `Living Worlds` environment (about 9 and 11 cents). On the second
-run every reply was whole, and on both models his hunches were always right: Cardiff beating Arsenal in the 1927
-Cup, *The Jazz Singer* and Jolson, Lindbergh and the *Spirit of St. Louis*, the General Strike in May. You said
-(21:27): "No i wouldnt have known any of those things". So they are leaks, and allowing a hunch is out. The session
-in that environment has proposed a new line 89 for `mind.md` and a trial on three questions you have not been
-asked yet (the 1927 Derby, Wimbledon 1927, the BBC becoming a corporation). **Your word needed:**
-- **Would you have known those three?** The trial means nothing until you say.
-- **Whether the new line goes into `mind.md`.** It is your file, so only you change it.
-The question about the crash was put as a stranger's question, so his answer could not be judged against your
-list. It is now asked as something he turns over on his own (`tools/mind_check.py`).
+**The firmer line on hunches in `mind.md`.** You asked to see the exact words before deciding (11 December). They
+are already in your file: the mind-check chat put them in at 21:51 on 10 December, on a yes it recorded in the same
+message as your family answer, after they held in a scratch trial and four runs of test 1. They are now line 106
+(your family section went in above). The words are in the chat of 11 December and in the private `mind.md`.
+**Your word needed:** keep the line, go back to the old one, or change the words. It is your file: nothing changes
+until you say. *Checked against:* your rule of 8 December 21:02 (`mind.md` is yours); trap 52 (my question of
+10 December asked you to decide a line that was already in).
 
-*Checked against:* your rule of 8 December 21:02 (`mind.md` is given whole and is yours); rule 4.
+**The BBC.** On 10 December you said you would have known it became a corporation "around then, but not the exact
+year", and `mind.md` says so. On 11 December you said you would not have known the three new questions. Read
+together: he knows it was around then, not the year. **Say if you meant he should not know of it at all**, and the
+line comes out. The test now asks the Derby and Wimbledon as things he should not know, and the BBC as one of his
+(`tools/mind_check.py`).
 
 **Your test 2 needs something to bet on.** There is no betting in the world yet (no bookmaker, no racing results, no
 shares). It can be added after go-live, or as a job before the rehearsal: your choice.
 
 
-Items 1 and 2 are done (8 December). Item 3 waits for the nightly run, which is built (job 10).
+Items 1 and 2 are done (8 December); item 3 answered 11 December. Job 13, the dress rehearsal, is in hand.
 
 | # | What | Options | Stops |
 |---|---|---|---|
 | 1 | **Done 8 December.** **The Console key, for his mind.** Steps are below the table. The key goes into your own cloud environment's settings, never into the chat or the repo. | Tell me when it is in, and the name of the environment. | Job 2. |
 | 2 | **Done 8 December.** **The private repo for your interview answers.** Steps are below the table. | Tell me when it is made. | Job 2 (his mind is matched to your answers). |
 | 2a | **His age.** The engine needs none from you, and none is given in `mind.md`, so he has none. Say if you want one. | An age, or leave it. | Nothing. |
-| 3 | **When the nightly run runs, and where the saved days are kept.** `tools/night.py` is built and dry-run (job 10): it runs one day a night and saves it, about 80 MB a day (the whole world at midnight), so 31 days is about 2.5 GB: too big for GitHub. It needs your `Living Worlds` environment, which holds the key, and a scheduled task there, which only you start. *Checked against:* "Schedule nothing without my word"; your rule of 6 December for the daily run. | **When:** after midnight, so the day is ready when you wake (my suggestion: 03:17), or a time you name. **Where:** keep every day's history (about 25 MB) and only the last few whole saves (my suggestion); or keep everything and copy out what you have read. | The first real night. |
+| 3 | **Answered 11 December:** "03:17 is fine"; "Keep every day's history and only the last few whole saves." Where they are kept goes with job 13 (section 1, once its questions are written). | Done. | Nothing. |
 | 5 | **A job cut off in mid-work: who may park it?** If a run dies half-way, the job stays in hand and every session stops until you act. | Leave it so: only you park a job, or tell a session to. Or add to rule 11: "unless it has been in hand more than a day with no save; then park it, say so here, and take the next." | Nothing today. |
 | 6 | **The seller's terms for the 1927 directory.** | Parked until after go-live, by your word. | Job 6. |
 | 7 | **The repo is public on GitHub.** Everything saved, this page and your words included, can be read by anyone. Your interview answers will be in the private one. | Leave it public, or make it private in the repo's settings. | Nothing. |
@@ -199,6 +200,8 @@ section: the date, how many saves it read, how many slips it found, and its gues
 guess right or wrong. If a job is in hand when it starts, it stops and changes nothing, so a night when a chat is
 working may bring no line.
 
+**Its first night, 11 December:** it started at 02:17:29 and finished at 02:17:41, and no report reached the repo. Twelve seconds is too short to have read anything; most likely it could not reach the repo, as this section feared (my inference: the task's record shows it succeeded and no connector).
+
 **Your word needed, once: its connectors.** The task stores none: a chat here cannot choose them when it makes a
 task, and the default was none. The empty job's run on 6 December had the Claude Code Remote connector, which is
 probably where its tool for attaching the repo with write access came from (my inference, not tested). Without it,
@@ -214,6 +217,7 @@ no tool in a chat can add one to a task already made, so only Gus can, on his ow
 
 ## 5. Your latest answers, written back
 
+- **11 December, 21:45.** The three new test questions: "I would not have known them." The `mind.md` line: "show me the exact words before I decide" (section 1). The nightly run: "03:17 is fine"; "Keep every day's history and only the last few whole saves." "Then start job 13, the dress rehearsal, aiming for 23 December."
 - **10 December, 22:07 and 22:23.** The judge (job 4): "A", Sonnet 5.5, every night at 02:17. Before you chose
   you were told the page was wrong on cost: by the pack's prices Opus 5.5 is twice Sonnet 5.5, not about five times
   (trap 49). Then, with another chat's job in hand: "whatever you decide is best". It waited for that job to be

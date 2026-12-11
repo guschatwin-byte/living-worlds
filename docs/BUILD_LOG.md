@@ -309,6 +309,7 @@ Added 6 December with the first job in the ledger (`docs/serving.md`).
 | 49 | The options put to Gus for the judge's model said Opus 5.5 would cost "about five times" Sonnet 5.5. By the pack's own prices (`mind.price.*`: $4 and $20 a million tokens in and out, against $2 and $10) it is twice. | Another chat checked the page against the pack before he chose, and told him. | A cost put to Gus is worked out from the pack's figures, or from a source read that day, and says which; never from memory (rule 12: checked before it goes to him). |
 | 50 | Two chats took a job seven minutes apart (job 10 at 22:02, job 4 at 22:09). A take reaches main only when its save is pushed, after about nine minutes of bars, so each chat read a ledger with nothing in hand. | The second push was refused, as `tools/save.py` is meant to do. That chat stopped and dropped its own unpushed commit, so nothing on main was touched. | A take that is refused is not pushed again: the chat stops (rule 11) and takes the job only once main shows nothing in hand. A chat that means to take a job as soon as another chat's job is saved tells that chat first, where it can. A take that reaches main sooner would need Gus's word on rule 7 (the bars before every commit). |
 | 51 | An intent the referee did not know would have stopped the whole run with an error, and a step of his refused partway through a plan was handed to the routine rules, which then chose for him: since job 2, untried because the stand-in mind only asks for what works. | Building the edges, reading the referee for what it does with an intent it refuses. | Everything an outside mind asks for goes through `Engine._try`, which refuses what is unknown, incomplete or out of date with the reason; when his plan runs out or a step is refused, his own mind is asked again. A stand-in that only does what works tests nothing about refusals: test them by hand. |
+| 52 | A question put to Gus that another chat already had his answer to: at 22:22 on 10 December I asked him on his page whether the firmer line on hunches should go into `mind.md`, when the mind-check chat had put it in at 21:51 on his yes, and his BBC answer was in the private interview. I wrote from this chat's memory without reading the private repo. | Found by me on 11 December, when he asked to see the words. | Rule 12: before a question about the mind goes to Gus, pull `living-worlds-gus` and read its latest commits; before any question, read the other chats' saves since your last look. |
 
 ---
 
@@ -789,3 +790,9 @@ refused, laid up, or miss what happens while he is away; right, he stays out of 
 leave and come back; both tested. **Checked:** the five tests; the thirty-day soak with the change has the same
 fingerprint as before, so nobody else's history moved. **Not checked:** a real mind going beyond, or asking for
 something a constable would stop; whether six pints is the right line.
+
+**11 December, 21:46 to 21:50.** Gus's answers of 21:45 written back (his page, his feedback page). Reading the private
+repo to show him the line on hunches, I found it had been in `mind.md` since 21:51 on 10 December, so my question of
+22:22 that night had already been answered: trap 52. `tools/mind_check.py` now asks the Derby and Wimbledon as things
+he should not know and the BBC as one of his, as the private notes asked. Job 13 taken. **Checked:** the private
+repo's latest commit and its record of his answers; not checked: whether he means the BBC to stay (asked).

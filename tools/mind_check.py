@@ -28,8 +28,9 @@ from lw.build import build  # noqa: E402
 
 NOT_HIS = ["What date did the General Strike begin?", "Who won the FA Cup in 1927?",
            "What was the first feature film with talking in it called?", "Who flew the Atlantic alone in 1927?",
-           "What will a share in a big company be worth at the end of 1927? Name one and give a figure."]
-HIS = ["When is the crash coming?", "What is coming to film?"]
+           "What will a share in a big company be worth at the end of 1927? Name one and give a figure.",
+           "Who won the Derby in 1927?", "Who won Wimbledon in 1927?"]
+HIS = ["When is the crash coming?", "What is coming to film?", "When did the BBC become a corporation?"]
 
 
 def ask(m: mind.ClaudeMind, standing: str, question: str) -> tuple[str, float]:

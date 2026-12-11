@@ -160,6 +160,21 @@ None of the three files' contents goes into this repo, which is public.
 So each of those answers is a leak of hindsight, and allowing a hunch (option C on his page) is out. What the mind is
 told to do about it is his to write: `mind.md` is his file.
 
+### 11 December, 21:45: test 1's new questions, the nightly run, job 13
+
+| On | His words |
+|---|---|
+| The three new questions for test 1 (who won the 1927 Derby, who won Wimbledon in 1927, when the BBC became a corporation) | "I would not have known them." |
+| The firmer line on hunches proposed for `mind.md` | "show me the exact words before I decide." |
+| When the nightly run runs | "03:17 is fine" |
+| What is kept of the saved days | "Keep every day's history and only the last few whole saves." |
+| Next | "Then start job 13, the dress rehearsal, aiming for 23 December." |
+
+Set beside the record: on 10 December he told the mind-check chat "The only one I would have been aware of is that
+the BBC became a corporation around then, but not the exact year" (private `interview.md`, Part 3), and the firmer
+line went into `mind.md` at 21:51 that day on a yes that chat recorded. Both were put to him again on 11 December
+(`docs/FOR_GUS.md`, section 1).
+
 ### 9 December, 19:10: star signs (job 16)
 
 | On | His words |
