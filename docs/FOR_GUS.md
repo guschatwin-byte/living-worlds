@@ -4,7 +4,7 @@ One page, worst first. Whoever stops a job for you writes the question here with
 (in any chat), your words are written back here and into `docs/gus_feedback.md`. The same page is in the project
 as `claude/living-worlds-for-gus.md`.
 
-Last brought up to date: 11 December 2026, 21:49, by the build chat.
+Last brought up to date: 11 December 2026, 22:02, by the build chat.
 
 ## 1. Needs your word
 
@@ -22,18 +22,47 @@ together: he knows it was around then, not the year. **Say if you meant he shoul
 line comes out. The test now asks the Derby and Wimbledon as things he should not know, and the BBC as one of his
 (`tools/mind_check.py`).
 
+**The dress rehearsal (job 13): the plan, and three things only you can do.** Each night's run starts in a fresh
+session with nothing on its disk, so the saved days need a home of their own. The tool is built and tried
+(`tools/nightly.py`): it keeps every day's history and the last three whole saves, as you said. The plan:
+1. **The blind test (job 14) first,** in your `Living Worlds` chat: 1 January once on Sonnet 5.5 and once on Opus
+   5.5 (`python tools/gus_day.py MODEL runs/a`, then `runs/b`). You read the two diaries blind and pick. It also
+   tells us what a day costs; until then my guess is a few dollars a day, not measured.
+2. **Your pick becomes day 1 of the rehearsal**, and from then the nightly run carries on at 03:17, one day a night,
+   until the night of 22 December, so you read the last on the 23rd. You read each diary in the morning on GitHub.
+3. **Go-live starts afresh** at six on New Year's Eve 1926 with the code as it then stands; the rehearsal's days are
+   practice (my reading; say if you want go-live to carry on from them instead).
+
+**Your word needed:**
+- **(a) Where the days live.** It must be private: his thoughts and diary can name your family.
+  - **A. A new private repo, `living-worlds-days`** (my suggestion): on github.com, **New repository**, owner
+    `guschatwin-byte`, that name, **Private**, tick **Add a README**, create; if the Claude app on GitHub is set to
+    "Only select repositories", add it there too.
+  - B. A branch of `living-worlds-gus`, so nothing new to make; but that repo was to hold only your interview
+    answers "for now", and it would carry about 60 MB of saves.
+- **(b) Which model runs the nightly task** (the session that runs the command, not his mind). **A. Sonnet 5.5**
+  (my suggestion; the judge's choice); B. Haiku 5.5, the cheapest, which only has to run one command and report.
+- **(c) Who makes the task.** It must live in your `Living Worlds` environment, where the key is, so I cannot make it
+  from here. **A. Your Living Worlds chat makes it on your word**, with the prompt in `docs/nightly_task.md`, and you
+  add the Claude Code Remote connector on its page (my suggestion); B. you make it yourself from that page.
+
+*Checked against:* "Schedule nothing without my word"; the "Only Gus" line in `docs/gus_feedback.md` (which model a
+scheduled task runs on); your rule of 6 December for the daily run; your decision of 6 December that the model is
+picked blind (job 14); private notes of 10 December (the days must not be public); trap 52 (nothing here was
+answered elsewhere: the private repo and the other chats' saves read at 21:46 on 11 December).
+
 **Your test 2 needs something to bet on.** There is no betting in the world yet (no bookmaker, no racing results, no
 shares). It can be added after go-live, or as a job before the rehearsal: your choice.
 
 
-Items 1 and 2 are done (8 December); item 3 answered 11 December. Job 13, the dress rehearsal, is in hand.
+Items 1 and 2 are done (8 December); item 3 answered 11 December. Job 13, the dress rehearsal, waits on you (above).
 
 | # | What | Options | Stops |
 |---|---|---|---|
 | 1 | **Done 8 December.** **The Console key, for his mind.** Steps are below the table. The key goes into your own cloud environment's settings, never into the chat or the repo. | Tell me when it is in, and the name of the environment. | Job 2. |
 | 2 | **Done 8 December.** **The private repo for your interview answers.** Steps are below the table. | Tell me when it is made. | Job 2 (his mind is matched to your answers). |
 | 2a | **His age.** The engine needs none from you, and none is given in `mind.md`, so he has none. Say if you want one. | An age, or leave it. | Nothing. |
-| 3 | **Answered 11 December:** "03:17 is fine"; "Keep every day's history and only the last few whole saves." Where they are kept goes with job 13 (section 1, once its questions are written). | Done. | Nothing. |
+| 3 | **Answered 11 December:** "03:17 is fine"; "Keep every day's history and only the last few whole saves." Where they are kept: job 13, section 1. | Done. | Nothing. |
 | 5 | **A job cut off in mid-work: who may park it?** If a run dies half-way, the job stays in hand and every session stops until you act. | Leave it so: only you park a job, or tell a session to. Or add to rule 11: "unless it has been in hand more than a day with no save; then park it, say so here, and take the next." | Nothing today. |
 | 6 | **The seller's terms for the 1927 directory.** | Parked until after go-live, by your word. | Job 6. |
 | 7 | **The repo is public on GitHub.** Everything saved, this page and your words included, can be read by anyone. Your interview answers will be in the private one. | Leave it public, or make it private in the repo's settings. | Nothing. |

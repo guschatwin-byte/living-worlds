@@ -1737,3 +1737,62 @@ def test_he_cannot_die_before_go_live_the_run_stops_and_asks_gus():
     store2, world2, eng2 = build()
     eng2.note(0, "died", eng2.agents[resident.id], {})
     assert eng2.asks_gus is None                              # the guard is his alone
+
+
+# ---- the nightly run with its store (tools/nightly.py; ledger job 13) ----
+
+def test_the_nightly_run_keeps_every_days_history_and_only_the_last_whole_saves(tmp_path):
+    """Gus, 11 December: "Keep every day's history and only the last few whole saves." Each night is a fresh session
+    with nothing on its disk, so the days live in a store of their own. Three nights, each from a fresh clone of the
+    store, with the stand-ins: every day's history is on main and never written again; the saves branch holds only
+    the last two whole saves, in one commit with no history; and the third night carries on from the second."""
+    import gzip
+    import subprocess
+    import sys
+    repo = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    remote = tmp_path / "store.git"
+    subprocess.run(["git", "init", "-q", "--bare", "-b", "main", str(remote)], check=True)
+    env = {**os.environ, "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t", "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@t"}
+    for night in (1, 2, 3):
+        clone = tmp_path / f"night{night}"
+        subprocess.run(["git", "clone", "-q", str(remote), str(clone)], check=True, env=env)
+        r = subprocess.run([sys.executable, "tools/nightly.py", "stand-in", str(clone), "--keep", "2", "--push"],
+                           capture_output=True, text=True, cwd=repo, env=env)
+        assert r.returncode == 0, r.stdout + r.stderr
+        assert f"the store has day {night}'s history" in r.stdout and "pushed" in r.stdout
+    last = tmp_path / "look"
+    subprocess.run(["git", "clone", "-q", str(remote), str(last)], check=True, env=env)
+    for day in (1, 2, 3):
+        folder = last / "days" / f"day-{day:02d}"
+        assert {p.name for p in folder.iterdir()} == {"history.jsonl.gz", "diary.md", "account.txt", "day.json"}
+        rows = gzip.open(folder / "history.jsonl.gz", "rt").read().splitlines()
+        events = [json.loads(x)["event"] for x in rows if '"event"' in x[:10]]
+        low = (day - 1) * DAY if day > 1 else -DAY          # day 1 begins on New Year's Eve
+        assert events and all(low <= e["t"] < day * DAY for e in events)
+    saves = subprocess.run(["git", "-C", str(last), "ls-tree", "--name-only", "origin/saves"], capture_output=True, text=True).stdout.split()
+    assert saves == [f"day-0{d}{p}.gz" for d in (2, 3) for p in (".db", ".json", ".pkl")]
+    assert subprocess.run(["git", "-C", str(last), "rev-list", "--count", "origin/saves"], capture_output=True, text=True).stdout.strip() == "1"
+    assert "Sun 2 Jan 1927" in (last / "days" / "day-02" / "account.txt").read_text()
+    assert (last / "days" / "day-03" / "account.txt").read_text().startswith("Mon 3 Jan 1927")
+    again = subprocess.run([sys.executable, "tools/nightly.py", "--seed", str(tmp_path), str(last)], capture_output=True, text=True, cwd=repo, env=env)
+    assert again.returncode == 1 and "already has days" in again.stdout
+
+
+def test_the_blind_tests_pick_can_be_day_one_of_the_store(tmp_path):
+    """Job 14's first day, run by tools/gus_day.py, can become day 1 of the store once Gus has picked, and the next
+    night carries on from it."""
+    import subprocess
+    import sys
+    repo = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    env = {**os.environ, "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t", "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@t"}
+    picked = tmp_path / "picked"
+    r = subprocess.run([sys.executable, "tools/gus_day.py", "stand-in", str(picked)], capture_output=True, text=True, cwd=repo)
+    assert r.returncode == 0, r.stdout + r.stderr
+    store = tmp_path / "store"
+    subprocess.run(["git", "init", "-q", "-b", "main", str(store)], check=True)
+    r = subprocess.run([sys.executable, "tools/nightly.py", "--seed", str(picked), str(store)], capture_output=True, text=True, cwd=repo, env=env)
+    assert r.returncode == 0 and "the store has day 1" in r.stdout, r.stdout + r.stderr
+    assert (store / "days" / "day-01" / "diary.md").read_text() == (picked / "diary.md").read_text()
+    subprocess.run(["git", "-C", str(store), "remote", "add", "origin", str(store)], check=True)
+    r = subprocess.run([sys.executable, "tools/nightly.py", "stand-in", str(store)], capture_output=True, text=True, cwd=repo, env=env)
+    assert r.returncode == 0 and "the store has day 2's history" in r.stdout, r.stdout + r.stderr
