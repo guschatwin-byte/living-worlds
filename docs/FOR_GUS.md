@@ -4,7 +4,7 @@ One page, worst first. Whoever stops a job for you writes the question here with
 (in any chat), your words are written back here and into `docs/gus_feedback.md`. The same page is in the project
 as `claude/living-worlds-for-gus.md`.
 
-Last brought up to date: 12 December 2026, 11:11, by the build chat.
+Last brought up to date: 12 December 2026, 16:01, by the judge's follow-up chat (job 19).
 
 ## 1. Needs your word
 
@@ -31,6 +31,13 @@ Items 1 and 2 are done (8 December); item 3 answered 11 December. Job 13, the dr
 | 6 | **The seller's terms for the 1927 directory.** | Parked until after go-live, by your word. | Job 6. |
 | 7 | **The repo is public on GitHub.** Everything saved, this page and your words included, can be read by anyone. Your interview answers will be in the private one. | Leave it public, or make it private in the repo's settings. | Nothing. |
 | 8 | **"Who decides what"** (`docs/gus_feedback.md`, section 3) is still my reading. | Confirm, or correct. | Nothing. |
+
+*Checked against* (added 12 December, job 19: these were put to you before rule 12 asked every question to say so):
+2a, your words of 8 December, 21:02 (the mind is given `mind.md` whole), and `mind.md` is your file, so what goes in it
+is yours; 5, rule 11 ("stop and change nothing") and the "Only Gus" line (changing a standing rule); 6, your word of 6
+December, 20:45 (parked until after go-live); 7, no rule or decision of yours says where the repo is kept, and only you
+can change it; 8, `docs/gus_feedback.md` section 3 is my reading, so only you can confirm it. Test 2's betting (above):
+your go-live order of 6 December has no betting in it, and putting work ahead of your order is yours to say.
 
 ### The Console key: what to do
 
@@ -120,13 +127,30 @@ in `docs/star_signs.md`. **Your word needed:** how much a sign shifts a leaning.
 - B. Smaller: the sign is a faint tint, about one Leo in three.
 - C. Larger: about one Leo in two.
 
+**And, put back on 12 December (job 19): may the signs move the whole district's shares?** More signs push some
+leanings up than down. At the proposed size, with birthdays spread evenly, the share of people highly neighbourly would
+go from 25 in 100 to about 29, sociable from 25 to about 27, fond of drink from 20 to about 22 (my sums from the pack's
+shares and the cards).
+- **A. Keep the district's shares as they are** (my suggestion): the base odds are set so the totals come out as now,
+  and the signs change only who has each leaning. Turning signs on then changes no total, and if a source for the
+  shares is found later it still holds.
+- B. Let the signs move them.
+
 *Checked against:* rule 10 and your words of 17:40 (both sides: settled, not asked); rule 5 (the size is a figure
 for the pack, graded as a guess); the "Gus decides, from options" line in `docs/gus_feedback.md` (how people choose is
-a key part of the world). One question I had added is dropped, because your rules answer it: where more signs push a
-leaning up than down, the overall share stays where the sources put it (rule 10: "balance means what the sources
-support"; your aim of an accurate 1927), and the signs only change who has it.
+a key part of the world). The second question was dropped on 10 December as answered by rule 10 ("balance means what
+the sources support") and your aim of an accurate 1927. It is not: rule 10 is about good and bad, and no source puts the
+shares anywhere (`leaning.shares` in the pack: "a guess with nothing behind it yet"). The judge found it on 12 December.
 
 ## 2. Choices of mine, for you to overrule
+
+- **Job 19 went ahead of job 14 (12 December, 15:51).** Ledger rule 2 lets a job go ahead of your order if the reason
+  is given here: the judge cannot save as its file was written (trap 59), so tonight's 02:17 run would have lost its
+  report too, and the nightly task, still to be made, had the same fault in its prompt. Job 14 runs only in your
+  Living Worlds environment, so nothing of it was held up. I did not act on two of the judge's slips: talk's reach (I
+  read "he talks only to the people he deals with" as against a phone to you, not as a limit on whom he may speak to
+  in the world) and the author's request being built outside `lw/brainslot.py` (rule 4 speaks of a person's mind, and the
+  author is not his: my reading, unsure). Say if you read either differently.
 
 Newest first. Each was made to keep work moving and is easy to change.
 
@@ -193,8 +217,16 @@ section: the date, how many saves it read, how many slips it found, and its gues
 guess right or wrong. If a job is in hand when it starts, it stops and changes nothing, so a night when a chat is
 working may bring no line.
 
-**12 December, its test run (10:14 to 10:35):** read 16 saves, found 7 slips; its report did not reach `main`, because
-another save landed while its bars ran. The slips, mended in job 18: your private BBC sentence quoted in the public
+**12 December, its run of 14:39 (started by hand):** read 20 saves (`5890545` to `d49e2fd`); 9 slipped, 14 slips, most
+of them this morning's, already mended in job 18. Its report did not reach `main`: its save was stopped at the
+ten-minute limit on a command (exit 143). Its guess at your remark: "It's the same thing as last time: things written
+down as mine that I never said, and a question I'd want to decide (how much the signs move who people are) closed on
+the builder's reading. Give me that one back, and cut that task's connectors." **Right or wrong?** What was done with
+its slips: job 19 (`docs/LEDGER.md`); the star-sign question is back in section 1.
+
+**12 December, its test run (10:14 to 10:35):** read 16 saves, found 7 slips; its report did not reach `main`. This
+page said another save landed while its bars ran; it may instead have been stopped at ten minutes, as its run of
+14:39 was (trap 59). The run's page under the task's History would say which. The slips, mended in job 18: your private BBC sentence quoted in the public
 pages (taken out; the repo's history keeps it, by your answer); two figures of talk in code; a rule quoted as yours
 that you never gave (dropped); "the last three saves, as you said" (three is my figure); stale counts on the status
 page; the star-sign page's counts. It now saves once more when another save beats it to `main`. Its next run, at
@@ -204,7 +236,10 @@ page; the star-sign page's counts. It now saves once more when another save beat
 your Scheduled page, had no connectors, and ran twelve and twenty-seven seconds on its first two nights without
 filing anything. It is paused, not deleted. The new one is on your Scheduled page: the same prompt, Sonnet 5.5,
 02:17, runs approved automatically. Your test run (10:14 to 10:35) filed nothing in the repo; what it said is in
-that run's page under the task's History.
+that run's page under the task's History. **It carries all seven of your connectors** (Gmail, Google Drive, Google
+Calendar, ZoomInfo, Claude Docs, web search and Claude Code Remote), where the question you said yes to was for "the
+connector it needs"; its prompt tells it to use only Claude Code Remote. A chat cannot take connectors off a task: on the task's page, remove
+the other six.
 
 *Checked against:* the "Only Gus" line in `docs/gus_feedback.md` (which model a scheduled task runs on: his choice,
 "A"); rule 11 (it stops if a job is in hand); rule 12 (the judge reads every save against the rules). The connectors:

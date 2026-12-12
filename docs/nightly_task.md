@@ -35,8 +35,13 @@ at `days/day-NN/diary.md` in `living-worlds-gus`, on GitHub.
 >    tells you: `living-worlds` (read) and `living-worlds-gus` (push). If either is refused, change nothing, say
 >    exactly what was refused, and end.
 > 2. In `living-worlds`, run `pip install -r requirements.txt` if PyYAML is missing.
-> 3. In `living-worlds`, run `python tools/nightly.py MODEL ../living-worlds-gus --push`, with a timeout of at least an hour.
->    Do not run it twice, and do not retry it if it fails.
+> 3. In `living-worlds`, run this as a background task, with the longest timeout the tool allows (two hours), because a
+>    command in the foreground is stopped at ten minutes:
+>    `python tools/nightly.py MODEL ../living-worlds-gus --push > /tmp/night.log 2>&1; echo "exit $?" >> /tmp/night.log`
+>    Then stay with it: run `sleep 240` in the foreground and read the last lines of `/tmp/night.log`, again and again,
+>    until its last line is `exit N`. Never end your reply while it is still running. Do not run it twice, and do not
+>    retry it if it fails.
 > 4. Never print, copy or move `LIVING_WORLDS_API_KEY`, `mind.md` or anything from the store anywhere else.
 >
-> End with the one line the command printed, and if it failed, what failed, in plain English with British spelling.
+> End with the last line the command printed before `exit N`, the exit code, and if it failed, what failed, in plain
+> English with British spelling.

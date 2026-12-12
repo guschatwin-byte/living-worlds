@@ -25,7 +25,7 @@ fond of drink, careful with money, devout, home-loving, neighbourly (`docs/chara
 **Leanings** line says which of the seven the sign makes more likely (↑) and which less likely (↓). Anything not
 named is drawn as now.
 
-**How much, proposed for Gus to settle** (the one question left on job 16): a ↑ makes "high" half as likely again and
+**How much, proposed for Gus to settle** (one of the two questions left on job 16): a ↑ makes "high" half as likely again and
 "low" a third less likely; a ↓ the reverse. So if one person in four is sociable, about three Leos in eight would be,
 and plenty would not. These are guesses, and they would sit in the pack graded as guesses (standing rule 5).
 
@@ -153,12 +153,14 @@ Across the twelve cards each leaning is pushed both ways, so no sign is simply g
 Five leanings are pushed up by more signs than down: sociable (five up, four down), fond of drink (four up, two
 down), careful with money (four up, three down), devout (three up, two down) and neighbourly (six up, three down).
 Steady (four up, five down) and home-loving (three up, four down) are pushed down by more. Left alone, the signs would
-move the whole population's shares; by Gus's rules (rule 10, "balance means what the sources support", and his aim of
-an accurate 1927) the overall shares stay where the sources put them, and the signs change only who has each leaning
-(his page, 10 December).
+move the whole population's shares. Whether they may is for Gus (`docs/FOR_GUS.md`, section 1). It was written here
+on 10 and 12 December as settled by his rules; it is not: rule 10's "balance means what the sources support" is about
+good and bad, and no source puts the shares anywhere (`leaning.shares` in the pack is "a guess with nothing behind it
+yet"). Put back to him on 12 December (job 19), after the judge found it.
 
 ## Not yet done
 
-Nothing here is built. Before it is: Gus's word on how much a sign shifts a leaning; the figures put in the pack with
+Nothing here is built. Before it is: Gus's word on how much a sign shifts a leaning, and on whether the signs may move
+the district's shares; the figures put in the pack with
 grades; the birthday drawn with seeded dice (standing rule 6); real birthdays read from a source where one exists;
 and tests that the same seed gives the same signs.

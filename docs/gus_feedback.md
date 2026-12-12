@@ -252,7 +252,7 @@ My reading of the last five rows of the first table in section 2; not yet confir
 
 ## 4. What he has caught
 
-Six times he saw something the builder had not raised as a fault.
+Eight times he saw something the builder had not raised as a fault.
 
 | | When | His words | What the project showed | How it reached him | What was done |
 |---|---|---|---|---|---|
@@ -262,6 +262,8 @@ Six times he saw something the builder had not raised as a fault.
 | D | 4 December, 06:33 | "the fact no-one is late for work on New Years day is not realistic" | The status page gave "Late for work: 0 times in 30 days" as a bar that was met | A bar reported as met | The character engine; that bar retired for one that asks every lateness to have a cause |
 | E | 4 December, 20:50 | "make them work both ways, not just for things going wrong" | Stage one of the character engine saved: mornings could go wrong, nothing could go better than routine | The plan for the stages to come | Rule 10; rises, saving, a neighbour's help, family first and kept promises built beside their opposites |
 | F | 6 December, 19:37 | "Rule 11 says "change nothing" and the ledger says to add a line under Hand-overs. Make them agree." And, of the empty job: "Rule 11 tells a session that finds a job in hand to stop and change nothing, so tonight it would write nothing." | Standing rule 11 and the first rule of the ledger, saved together an hour earlier, told a session that finds a job in hand two different things; and the builder had proposed running the empty job without saying it could not run while a job was in hand | Reading the rule and the ledger | The ledger's rules changed to agree with rule 11; the empty job run only once nothing was in hand; trap 41 |
+| G | 10 December, 17:40 | "I don't know how many times I have to tell you." | Four star-sign questions put to him, one of them (whether every sign brings out good as well as bad) already answered by rule 10 | A question the builder put to him, by voice | Standing rule 12, the "Checked against" list on every save, the judge; trap 46 |
+| H | 12 December | "there's no living worlds scheudled task" | The judge's task, made from a code chat with no project, did not show on his Scheduled page and had run two nights filing nothing | His Scheduled page (my reading) | The task made again from a chat in the project; trap 54 |
 
 ## 5. The five-catch test (4 and 5 December)
 

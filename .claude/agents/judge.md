@@ -48,13 +48,19 @@ another way round: go to step 7 and say what happened.
        Checked against: rule 11, nothing in hand when the judge began; rule 12, this report reads each save
        against the standing rules and Gus's decisions.
 
-   then whatever attribution lines your own session's instructions give you for commits. Run
-   `python tools/save.py -F /tmp/judge_msg.txt` in the foreground and wait for it (trap 43). Note its exit code.
-   If it is 2 or 3 (another save reached `main` while yours was being made), save once more, once only: copy your
+   then whatever attribution lines your own session's instructions give you for commits. The bars take longer than
+   the ten minutes a command in the foreground is allowed (trap 59), so run the save as a background task, with a
+   timeout of 45 minutes:
+
+       python tools/save.py -F /tmp/judge_msg.txt > /tmp/judge_save.log 2>&1; echo "exit $?" >> /tmp/judge_save.log
+
+   Then stay with it: run `sleep 240` in the foreground and read `/tmp/judge_save.log`, again and again, until its last
+   line is `exit N`. N is the exit code. Never end your reply while it is still running (trap 43), and never start it
+   a second time while it is. If it is 2 or 3 (another save reached `main` while yours was being made), save once more, once only: copy your
    report to `/tmp`, run `git fetch origin main` and `git reset --hard origin/main` (this drops only your own unsaved
    commit), and read `docs/LEDGER.md` again. If a job is now in hand, stop and go to step 7. Otherwise put your report
    back, add the line to section 4 of `docs/FOR_GUS.md` and the ledger line again as in step 5, and run the save script
-   as above. This is the same save, bars and all, not a way round; its first report, of 12 December, was lost so.
+   as above, in the background, and stay with it as above. This is the same save, bars and all, not a way round.
 7. Your last reply, for Gus, in plain English: how many saves you read, the slips worst first in a line each, your
    guess at his remark, and whether the save is on `main` (exit code and `git log origin/main --oneline -1`). Start
    no job, mend nothing, and schedule nothing.
