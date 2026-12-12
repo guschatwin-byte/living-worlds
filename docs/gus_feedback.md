@@ -160,6 +160,17 @@ None of the three files' contents goes into this repo, which is public.
 So each of those answers is a leak of hindsight, and allowing a hunch (option C on his page) is out. What the mind is
 told to do about it is his to write: `mind.md` is his file.
 
+### 12 December, 10:40: the hunch line, the BBC, the rehearsal
+
+| On | His words |
+|---|---|
+| The judge's test run | "doesn't look like there's any other connectors connected to it" |
+| The firmer line on hunches in `mind.md` | "Keep the new hunch line, whatever." |
+| The BBC | "I would have known it was around then, but not the exact year or date." |
+| Where the rehearsal's days are kept | "Save the dress rehearsal in the private repo." (read as `living-worlds-gus`) |
+| The nightly task's model | "Use Sonnet 5.5." |
+| Who makes the nightly task | "Set the nightly task up in the Living Worlds chat. That's fine." |
+
 ### 12 December, 10:12: the judge's task
 
 | On | His words |

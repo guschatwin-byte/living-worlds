@@ -816,3 +816,9 @@ twelve and twenty-seven seconds on its first two nights and filed nothing. On hi
 shows on his page, runs on Sonnet 5.5 at 02:17 (set after making, as he chose on 10 December), approved automatically,
 with all seven of his connectors, which he is to cut to Claude Code Remote. The hidden one is paused. Trap 54.
 **Not checked:** a run of the new task.
+
+**12 December, 10:40 to 10:41.** Gus's answers written back: the hunch line kept; the BBC as `mind.md` already has it
+(around then, not the year); the rehearsal's days in `living-worlds-gus` (read as that repo, with history on its main
+branch and whole saves on `saves`); the nightly task on Sonnet 5.5, made by his Living Worlds chat. `docs/nightly_task.md`
+filled in to match. The judge's test run (10:14 to 10:35) filed nothing in the repo; its page holds what it said.
+**Not checked:** a push to `living-worlds-gus` (the seed, run in his Living Worlds chat, will be the first).

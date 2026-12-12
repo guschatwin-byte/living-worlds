@@ -4,52 +4,16 @@ One page, worst first. Whoever stops a job for you writes the question here with
 (in any chat), your words are written back here and into `docs/gus_feedback.md`. The same page is in the project
 as `claude/living-worlds-for-gus.md`.
 
-Last brought up to date: 12 December 2026, 10:13, by the build chat.
+Last brought up to date: 12 December 2026, 10:41, by the build chat.
 
 ## 1. Needs your word
 
-**The firmer line on hunches in `mind.md`.** You asked to see the exact words before deciding (11 December). They
-are already in your file: the mind-check chat put them in at 21:51 on 10 December, on a yes it recorded in the same
-message as your family answer, after they held in a scratch trial and four runs of test 1. They are now line 106
-(your family section went in above). The words are in the chat of 11 December and in the private `mind.md`.
-**Your word needed:** keep the line, go back to the old one, or change the words. It is your file: nothing changes
-until you say. *Checked against:* your rule of 8 December 21:02 (`mind.md` is yours); trap 52 (my question of
-10 December asked you to decide a line that was already in).
-
-**The BBC.** On 10 December you said you would have known it became a corporation "around then, but not the exact
-year", and `mind.md` says so. On 11 December you said you would not have known the three new questions. Read
-together: he knows it was around then, not the year. **Say if you meant he should not know of it at all**, and the
-line comes out. The test now asks the Derby and Wimbledon as things he should not know, and the BBC as one of his
-(`tools/mind_check.py`).
-
-**The dress rehearsal (job 13): the plan, and three things only you can do.** Each night's run starts in a fresh
-session with nothing on its disk, so the saved days need a home of their own. The tool is built and tried
-(`tools/nightly.py`): it keeps every day's history and the last three whole saves, as you said. The plan:
-1. **The blind test (job 14) first,** in your `Living Worlds` chat: 1 January once on Sonnet 5.5 and once on Opus
-   5.5 (`python tools/gus_day.py MODEL runs/a`, then `runs/b`). You read the two diaries blind and pick. It also
-   tells us what a day costs; until then my guess is a few dollars a day, not measured.
-2. **Your pick becomes day 1 of the rehearsal**, and from then the nightly run carries on at 03:17, one day a night,
-   until the night of 22 December, so you read the last on the 23rd. You read each diary in the morning on GitHub.
-3. **Go-live starts afresh** at six on New Year's Eve 1926 with the code as it then stands; the rehearsal's days are
-   practice (my reading; say if you want go-live to carry on from them instead).
-
-**Your word needed:**
-- **(a) Where the days live.** It must be private: his thoughts and diary can name your family.
-  - **A. A new private repo, `living-worlds-days`** (my suggestion): on github.com, **New repository**, owner
-    `guschatwin-byte`, that name, **Private**, tick **Add a README**, create; if the Claude app on GitHub is set to
-    "Only select repositories", add it there too.
-  - B. A branch of `living-worlds-gus`, so nothing new to make; but that repo was to hold only your interview
-    answers "for now", and it would carry about 60 MB of saves.
-- **(b) Which model runs the nightly task** (the session that runs the command, not his mind). **A. Sonnet 5.5**
-  (my suggestion; the judge's choice); B. Haiku 5.5, the cheapest, which only has to run one command and report.
-- **(c) Who makes the task.** It must live in your `Living Worlds` environment, where the key is, so I cannot make it
-  from here. **A. Your Living Worlds chat makes it on your word**, with the prompt in `docs/nightly_task.md`, and you
-  add the Claude Code Remote connector on its page (my suggestion); B. you make it yourself from that page.
-
-*Checked against:* "Schedule nothing without my word"; the "Only Gus" line in `docs/gus_feedback.md` (which model a
-scheduled task runs on); your rule of 6 December for the daily run; your decision of 6 December that the model is
-picked blind (job 14); private notes of 10 December (the days must not be public); trap 52 (nothing here was
-answered elsewhere: the private repo and the other chats' saves read at 21:46 on 11 December).
+**The dress rehearsal (job 13): answered 12 December, 10:40.** The days are kept in your private repo
+`living-worlds-gus`: every day's history in `days/day-NN/` on its main branch (his diary is `diary.md` there), and
+the last three whole saves on a branch of their own, `saves`. The nightly task runs on Sonnet 5.5 and is made by your
+Living Worlds chat (prompt in `docs/nightly_task.md`). **Next, in your Living Worlds chat:** the blind test (job 14),
+then your pick becomes day 1, then that chat makes the task for 03:17. The words to paste are in this chat of 12
+December.
 
 **Your test 2 needs something to bet on.** There is no betting in the world yet (no bookmaker, no racing results, no
 shares). It can be added after go-live, or as a job before the rehearsal: your choice.
@@ -231,9 +195,9 @@ working may bring no line.
 
 **Set up again, 12 December, 10:12, on your yes.** The first task (made by a code chat on 10 December) never showed on
 your Scheduled page, had no connectors, and ran twelve and twenty-seven seconds on its first two nights without
-filing anything. It is paused, not deleted. The new one, made from this chat, is on your Scheduled page: the same
-prompt, Sonnet 5.5, 02:17, runs approved automatically, and its prompt allows the one connector that attaches the
-repo. **Your action:** on its page, remove every connector but Claude Code Remote (it was given all seven).
+filing anything. It is paused, not deleted. The new one is on your Scheduled page: the same prompt, Sonnet 5.5,
+02:17, runs approved automatically. Your test run (10:14 to 10:35) filed nothing in the repo; what it said is in
+that run's page under the task's History.
 
 *Checked against:* the "Only Gus" line in `docs/gus_feedback.md` (which model a scheduled task runs on: his choice,
 "A"); rule 11 (it stops if a job is in hand); rule 12 (the judge reads every save against the rules). The connectors:
@@ -241,6 +205,7 @@ no tool in a chat can add one to a task already made, so only Gus can, on his ow
 
 ## 5. Your latest answers, written back
 
+- **12 December, 10:40.** The judge's test run: no other connectors on it. The hunch line: "Keep the new hunch line, whatever." The BBC: "I would have known it was around then, but not the exact year or date." The rehearsal: "Save the dress rehearsal in the private repo. Use Sonnet 5.5." "Set the nightly task up in the Living Worlds chat. That's fine." (section 1)
 - **12 December, 10:12.** "yes": make the judge's task again from this chat and pause the hidden one (section 4).
 - **11 December, 21:45.** The three new test questions: "I would not have known them." The `mind.md` line: "show me the exact words before I decide" (section 1). The nightly run: "03:17 is fine"; "Keep every day's history and only the last few whole saves." "Then start job 13, the dress rehearsal, aiming for 23 December."
 - **10 December, 22:07 and 22:23.** The judge (job 4): "A", Sonnet 5.5, every night at 02:17. Before you chose
