@@ -89,6 +89,11 @@ world first, minds later.
   Friday 7 January (payday), on the surveyed street map. It opens at ten to midnight on New Year's Eve, and
   Play runs on past midnight into 1 January.
 
+- **The feedback loop (ledger job 22, 12 December; Gus, 23:17).** Each morning Gus says which of 1927
+  Gus's choices were him; a line for his mind goes into `mind.md` only on his yes to its exact words; and every
+  moment he has marked is asked again of the mind as it is now, with a judge saying whether it goes his way. A saved
+  day is replayed from the save before it to recover exactly what his mind was shown (the real day 1: the same to
+  the last of its 72,539 events). His words and the checks are kept in his private repo only. `docs/feedback_loop.md`.
 ## The bars it cleared
 
 Thirty simulated days and the evening before them, 4,325 people and 1,700 visitors, 1,197,824 events,

@@ -4,9 +4,28 @@ One page, worst first. Whoever stops a job for you writes the question here with
 (in any chat), your words are written back here and into `docs/gus_feedback.md`. The same page is in the project
 as `claude/living-worlds-for-gus.md`.
 
-Last brought up to date: 12 December 2026, 23:12, by the Living Worlds chat (job 14).
+Last brought up to date: 12 December 2026, 23:44, by the feedback-loop chat (job 22).
 
 ## 1. Needs your word
+
+**The feedback loop (job 22, your words of 23:17): three lines for his mind wait for your yes.** From now on, each
+morning: read his diary, then tell your Living Worlds chat what was you and what wasn't, any way you like. It keeps
+your words as you say them (in `living-worlds-gus`, under `feedback/`), ties each to the moment of the day you mean,
+drafts a line for his mind, and puts it in only on your yes to the exact words. He has it from the next night's run;
+a day you have read is never changed. Every moment you have marked is then asked again of his mind as it is now, and
+a judge says whether it goes your way: that share, over the weeks, is how close he is getting. How it works:
+`docs/feedback_loop.md`.
+
+Your points of 23:00 on the blind test are its first round (day 1 of the store is run A): your words are kept as
+cases there, and three lines for his mind are drafted from them, on "context", on asking for work and on his manner.
+They wait for your yes in `living-worlds-gus` (`feedback/feedback.md`, under "Waiting for his yes") and were shown to
+you word for word in the chat that drafted them; they are not quoted here, because this repo is public (trap 55). Say
+yes to any or all, or change the words, in any chat with both repos. Tonight's run (03:17) uses `mind.md` as it stands
+then; a yes after that reaches day 3. Once they are in, your Living Worlds chat runs the check and test 1 (his
+hindsight), which need the key. *Checked against:* `mind.md` is yours (10 December) and "show me the exact words
+before I decide" (11 December); how your mind was made (`mind-notes.md`, named only); standing rule 4 (no
+line names a person, place, year or price of the world: the tool refuses them); trap 55; your words of 12 December,
+23:00 and 23:17.
 
 **The nightly task needs one thing from you: the Claude Code Remote connector.** Your pick in the blind test (job 14)
 is day 1 of the rehearsal: run A, Sonnet 5.5, in `living-worlds-gus` (`days/day-01/diary.md` on its main branch; the
@@ -23,8 +42,8 @@ rather wait for them.
 
 **Your blind test (job 14): three questions from your words of 12 December** (job 21). Your words are in
 `docs/gus_feedback.md`. What they settle goes ahead without asking (job 20: what each person does, in what you read; a
-shorter list under the diary). `mind.md` is yours: put your personality test's results in `living-worlds-gus` beside it,
-and I will draft the exact words, with today's points on his manner, on asking for work and on "context", for your yes.
+shorter list under the diary). `mind.md` is yours: in place of the personality test (your words of 23:17), your points on
+his manner, on asking for work and on "context" are the feedback loop's first three drafts, above, for your yes.
 
 *(a) Leaving the district: how it works now, your question.* He picks a way out, says what for and when he will be
 back, and the clock jumps to that minute. Nothing happens while he is gone: no money spent, no meal, no bed, his
@@ -295,6 +314,7 @@ no tool in a chat can add one to a task already made, so only Gus can, on his ow
 
 ## 5. Your latest answers, written back
 
+- **12 December, 23:17.** "Instead then, we should have a feedback loop, where i give my feedback on what Gus did on each day, so that over time 1927 Gus gets closer aligned with what i would do given XYZ scenario - build that in." Built: job 22 (section 1). Read as in place of the personality test you floated at 23:10.
 - **12 December, about 23:00.** The blind test (job 14): "Overall i preferred A's version": A was Sonnet 5.5, B Opus 5.5. Run A cost $0.62 (59 calls) and B $0.50 (26 calls), by the pack's prices. A is day 1 of the rehearsal and the nightly task is made (section 1). Your points on money, streets, firms, who people are, leaving the district, "context", asking for work and the list under the diary: in your words in `docs/gus_feedback.md`; jobs 20 and 21.
 - **12 December, about 10:57.** The judge's first report: leave the repo's history as it is; "Schedule nothing without my word" is not your rule (dropped); mend the slips first (done, job 18).
 - **12 December, 10:40.** The judge's test run: no other connectors on it. The hunch line: "Keep the new hunch line, whatever." The BBC: answered (kept in the private repo). The rehearsal: "Save the dress rehearsal in the private repo. Use Sonnet 5.5." "Set the nightly task up in the Living Worlds chat. That's fine." (section 1)

@@ -160,6 +160,21 @@ None of the three files' contents goes into this repo, which is public.
 So each of those answers is a leak of hindsight, and allowing a hunch (option C on his page) is out. What the mind is
 told to do about it is his to write: `mind.md` is his file.
 
+### 12 December, 23:10 and 23:17: a personality test, then a feedback loop (job 22)
+
+Typed in a chat in the Living Worlds project, after the blind test; his words as he typed them.
+
+| On | His words |
+|---|---|
+| A personality test (23:10) | "im thinking that it would be a good idea to take a personality test and then uploading the results so that the 1927 Gus has a more accurate base for his personality - what do you think. Strong man straw man the idea and make it stronger" |
+| The feedback loop (23:17) | "hmm, okay. Instead then, we should have a feedback loop, where i give my feedback on what Gus did on each day, so that over time 1927 Gus gets closer aligned with what i would do given XYZ scenario - build that in" |
+
+Between the two, that chat answered that a test would add less than he might expect over his interview (it is still
+him describing himself), and that what others see and how the mind behaves would add more. My reading: "Instead then"
+puts the loop in place of the test, so the points of 23:00 that waited for the test (his manner, asking for work,
+"context") now go through the loop, as lines drafted from his words for his yes (job 21; `docs/FOR_GUS.md`). Built as
+job 22 (`docs/feedback_loop.md`).
+
 ### 12 December, about 23:00: the blind test (job 14)
 
 The two runs of 1 January, made on 12 December between 16:40 and 16:44, one on Sonnet 5.5 and one on Opus 5.5. He was

@@ -877,3 +877,27 @@ in his day (refusals, the ways out, what he was shown), never his thoughts about
 **Not checked:** the real bill in the Console (the costs are the pack's prices times the tokens the API reported);
 whether the task shows on Gus's Scheduled page (it was made from a chat with no project, as the hidden judge's task
 was: trap 54), so his page gives him its own link; a night's run.
+
+**12 December, 23:17 to 23:44 (handed to the save).** Ledger job 22, the feedback loop, built in a chat in the
+Living Worlds project (no key there). Gus, 23:17: "we should have a feedback loop, where i give my feedback on what Gus
+did on each day, so that over time 1927 Gus gets closer aligned with what i would do given XYZ scenario - build that
+in", after floating a personality test in the same chat at 23:10; "Instead then" read as the loop in place of the test.
+Built while job 14 was in hand in his Living Worlds chat: rule 11, so nothing was changed in either repo until that job
+was saved (23:10), and the work was held outside the repo while job 22 was taken and saved. `lw/feedback.py`: a saved
+day is replayed from the whole save before it, with its own logged choices and words handed back in order, which gives
+back exactly what his mind was shown at each choice; the replay is compared with the day's history event by event and
+not used if it differs. `tools/feedback.py`: `moments`, `add` (his words as said), `draft` (a line waiting for his yes, kept in the
+private repo so any chat can pick it up), `apply` (only with his yes in `--approved`; refuses a line that names a
+person or place of the world, a year of the century or a price; `--replaces` rewords a line where it stands), `strike`, `check` (each marked moment asked again of the mind as it is now, a judge on
+the same model saying his way, partly or not; stops at $2), `score`, `save` (refused 03:00 to 05:30, while the nightly
+run pushes). `docs/feedback_loop.md`. The loop writes only to the private repo, so its mornings are not ledger jobs.
+**Rule 10:** no behaviour added to the world; the loop keeps and checks his "me" marks as well as his "not me", so it
+holds what is already him as well as mending what is not. **Checked:** the real day 1 replayed exactly from the start
+(72,539 events and 16,253 payments the same; its 39 choices recovered), though the code had changed since it was run
+(made with `9504112ae56bfec3`, replayed with `eed434d6e31d45f3`); the whole loop on a scratch copy of his store, nothing
+pushed; the three lines drafted from his words of 23:00 pass the tool's guards; 7 new tests, stand-ins only. **Trap 55,
+caught before the save:** the first version of his page quoted the three draft lines and a line of `mind.md`; they are
+kept in the private repo and his page names the file only. **Not
+checked:** a real check with the key (his Living Worlds environment); a replay of a later day from the store's `saves`
+branch on real data (tested with the stand-ins; tonight's day 2 will be the first); whether one asking per moment is
+steady enough to show a trend.
