@@ -26,7 +26,11 @@ diary, adds the day's history to the store (`days/day-NN/`: `diary.md`, `account
 the credit has run out, nothing is added: the next night tries the same day again. Gus reads the diary in the morning
 at `days/day-NN/diary.md` in `living-worlds-gus`, on GitHub.
 
-## The prompt (to be made with `MODEL`, the blind test's pick, filled in)
+## The prompt (made with `MODEL`, the blind test's pick, filled in)
+
+Made on 12 December by the Living Worlds chat, after Gus picked A in the blind test (job 14): `MODEL` is
+`claude-sonnet-5-5`, and the task itself runs on Sonnet 5.5, as he chose. One change from job 19's words: a bare
+`sleep 240` in the foreground is refused in these sessions, so the run waits with a loop that ends within ten minutes.
 
 > You are the nightly run of Gus's simulator Living Worlds (GitHub owner `guschatwin-byte`). Gus does not write code
 > and is asleep. You run one command and report; you build nothing and change nothing else.
@@ -38,9 +42,9 @@ at `days/day-NN/diary.md` in `living-worlds-gus`, on GitHub.
 > 3. In `living-worlds`, run this as a background task, with the longest timeout the tool allows (two hours), because a
 >    command in the foreground is stopped at ten minutes:
 >    `python tools/nightly.py MODEL ../living-worlds-gus --push > /tmp/night.log 2>&1; echo "exit $?" >> /tmp/night.log`
->    Then stay with it: run `sleep 240` in the foreground and read the last lines of `/tmp/night.log`, again and again,
->    until its last line is `exit N`. Never end your reply while it is still running. Do not run it twice, and do not
->    retry it if it fails.
+>    Then stay with it: run `for i in $(seq 1 36); do grep -q '^exit' /tmp/night.log && break; sleep 15; done; tail -3 /tmp/night.log`
+>    in the foreground (it ends within ten minutes), again and again, until the last line of `/tmp/night.log` is
+>    `exit N`. Never end your reply while it is still running. Do not run it twice, and do not retry it if it fails.
 > 4. Never print, copy or move `LIVING_WORLDS_API_KEY`, `mind.md` or anything from the store anywhere else.
 >
 > End with the last line the command printed before `exit N`, the exit code, and if it failed, what failed, in plain

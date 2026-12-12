@@ -4,16 +4,64 @@ One page, worst first. Whoever stops a job for you writes the question here with
 (in any chat), your words are written back here and into `docs/gus_feedback.md`. The same page is in the project
 as `claude/living-worlds-for-gus.md`.
 
-Last brought up to date: 12 December 2026, 16:01, by the judge's follow-up chat (job 19).
+Last brought up to date: 12 December 2026, 23:12, by the Living Worlds chat (job 14).
 
 ## 1. Needs your word
 
-**The dress rehearsal (job 13): answered 12 December, 10:40.** The days are kept in your private repo
-`living-worlds-gus`: every day's history in `days/day-NN/` on its main branch (his diary is `diary.md` there), and
-the last three whole saves on a branch of their own, `saves`. The nightly task runs on Sonnet 5.5 and is made by your
-Living Worlds chat (prompt in `docs/nightly_task.md`). **Next, in your Living Worlds chat:** the blind test (job 14),
-then your pick becomes day 1, then that chat makes the task for 03:17. The words to paste are in this chat of 12
-December.
+**The nightly task needs one thing from you: the Claude Code Remote connector.** Your pick in the blind test (job 14)
+is day 1 of the rehearsal: run A, Sonnet 5.5, in `living-worlds-gus` (`days/day-01/diary.md` on its main branch; the
+whole day on its `saves` branch). The nightly task is made: "Living Worlds: the nightly run", every night at 03:17
+London time, Sonnet 5.5 for the task and for his mind, a fresh session each night, in your Living Worlds environment;
+first run 03:17 on 13 December. The tool that made it cannot add a connector for your account, so it has none, and
+without Claude Code Remote it cannot attach the two repos (trap 53): open
+https://claude.ai/code/routines/trig_01LnrpGVNQ1ArfJxEpGoB4d8, edit the task, add the **Claude Code Remote** connector
+(that one only) and save; if the page lets you choose, have its runs approved automatically, as the judge's are.
+*Checked against:* your answers of 12 December, 10:40 (Sonnet 5.5; made by the Living Worlds chat); the "Only Gus" line
+(which model a scheduled task runs on); traps 53 and 54. Tonight's day 2 runs with today's faults (jobs 20 and 21),
+and a fix never rewrites a day you have read (your rule of 6 December): pause the task on the same page if you would
+rather wait for them.
+
+**Your blind test (job 14): three questions from your words of 12 December** (job 21). Your words are in
+`docs/gus_feedback.md`. What they settle goes ahead without asking (job 20: what each person does, in what you read; a
+shorter list under the diary). `mind.md` is yours: put your personality test's results in `living-worlds-gus` beside it,
+and I will draft the exact words, with today's points on his manner, on asking for work and on "context", for your yes.
+
+*(a) Leaving the district: how it works now, your question.* He picks a way out, says what for and when he will be
+back, and the clock jumps to that minute. Nothing happens while he is gone: no money spent, no meal, no bed, his
+hunger and tiredness stand still (your answer of 8 December, read strictly). So "over Waterloo way for a bed" gave him
+two free nights in run A; in run B he left by Holborn to reach Bruce House, which is inside the district with beds
+at a shilling, because nothing he was shown told him where it was.
+- **A. Time beyond costs what it would cost** (my suggestion). A few places beyond the map, each with a source or
+  marked a guess (a Waterloo lodging house, the Salvation Army hostel, a Rowton House), with prices and the referee's
+  dice for room. Going beyond for a bed means paying for one or sleeping rough, and the hours pass on his body as
+  they would. One line in the log says what the dice gave. A place he names that is inside the district is reached
+  by walking, not by leaving.
+- B. Only the last part: a place inside the district is reached by walking, and beyond stays as it is.
+- C. As it is until after go-live.
+
+*(b) Work offered in words.* In run A a keeper's words (the author's) told him to come round the back and do the
+pots, but only the referee decides what happens, and it has no rule for being taken on by a keeper, so all five of
+his tries to work were refused (trap 60).
+- **A. Asking for work goes to the referee** (my suggestion). Asking someone in charge for work is a step the referee
+  decides with seeded dice, by kind of place, day and hour, its figures in the pack marked as guesses. The outcome is
+  taken on for a few hours at a casual rate, told to come back, or turned away. The author writes the words to fit.
+- B. The author is told never to offer work, a bed or a meeting; casual work stays at the market only.
+
+*(c) What his mind is shown* (your words on money, streets and Lyons). Now: his purse as a total in shillings and
+pence; every place within six minutes' walk, by name and price; every way out of the district; what someone does,
+only while they are at work (trap 62).
+- **A. Only what he would see and could make sense of** (my suggestion). His money as the coins in his pocket, with
+  no total until he has learned their worth by paying or asking; prices as the window shows them; places by what is
+  over the door, not by street; anywhere else only once he has been there, been told of it, or asked the way. Asking
+  the way becomes a step, as you said: a way to find things out and open chances.
+- B. Money as coins only; places as now.
+- C. As now, with `mind.md` alone telling him what he does not know.
+
+*Checked against:* rule 3 (the referee decides, the author only writes words); rule 4 (a mind sees only what its
+person could perceive); rule 5 (any new figure in the pack, graded); rule 10 (each brings good and bad: a bed found
+or not, taken on or turned away, help from asking the way or none); your answers of 8 December on the edges and of 6
+December on the author; the "Gus decides, from options" line in `docs/gus_feedback.md` (what a mind is given and how
+the world works).
 
 **Your test 2 needs something to bet on.** There is no betting in the world yet (no bookmaker, no racing results, no
 shares). It can be added after go-live, or as a job before the rehearsal: your choice.
@@ -247,6 +295,7 @@ no tool in a chat can add one to a task already made, so only Gus can, on his ow
 
 ## 5. Your latest answers, written back
 
+- **12 December, about 23:00.** The blind test (job 14): "Overall i preferred A's version": A was Sonnet 5.5, B Opus 5.5. Run A cost $0.62 (59 calls) and B $0.50 (26 calls), by the pack's prices. A is day 1 of the rehearsal and the nightly task is made (section 1). Your points on money, streets, firms, who people are, leaving the district, "context", asking for work and the list under the diary: in your words in `docs/gus_feedback.md`; jobs 20 and 21.
 - **12 December, about 10:57.** The judge's first report: leave the repo's history as it is; "Schedule nothing without my word" is not your rule (dropped); mend the slips first (done, job 18).
 - **12 December, 10:40.** The judge's test run: no other connectors on it. The hunch line: "Keep the new hunch line, whatever." The BBC: answered (kept in the private repo). The rehearsal: "Save the dress rehearsal in the private repo. Use Sonnet 5.5." "Set the nightly task up in the Living Worlds chat. That's fine." (section 1)
 - **12 December, 10:12.** "yes": make the judge's task again from this chat and pause the hidden one (section 4).

@@ -160,6 +160,34 @@ None of the three files' contents goes into this repo, which is public.
 So each of those answers is a leak of hindsight, and allowing a hunch (option C on his page) is out. What the mind is
 told to do about it is his to write: `mind.md` is his file.
 
+### 12 December, about 23:00: the blind test (job 14)
+
+The two runs of 1 January, made on 12 December between 16:40 and 16:44, one on Sonnet 5.5 and one on Opus 5.5. He was
+shown the two diaries in full as A and B, which run was A having been drawn at random, and was told which model was which
+only after he had picked. Typed in chat; his words as he typed them.
+
+| On | His words |
+|---|---|
+| His pick | "Overall i preferred A's version." A was Sonnet 5.5; B was Opus 5.5. |
+| Money | "He wouln't know how the currency works as he's used to pounds and pence like 2026." |
+| Streets | "He wouldn't know his way around specific road names. He would know general areas of london and might be able to walk th streets from memory, but other than the big names, he wouldn't know specific streets and roads, so he woudl have to ask people for directions which he would use as a way to find out information and open opportunities." |
+| His manner | "Gus should always be curious, ambitious, open and confident." |
+| Firms | "He wouldn't know what Lyons is to know its a big business." |
+| Who he talks to | "It should say what the job is of the person he's talking to." |
+| Leaving the district (a question) | "What happens when he goes out of district - time passes but how is that worked out and what could we do to improve the simulation for when that happens?" |
+| Saying "context" | "In A he keeps repeating that he's looking for context which just sounds like the agent is trying to show its looking for context as its part of its makeup. It can look for context without explicitly saying thats what its doing, it just comes across robotic." |
+| Other openings | "I like how A is open to trying to find different opportunities like his ask at the BBC, rather than B where he is just going for the kitchen work." |
+| Asking for work | "As I have a sales background, my appraoch in asking anyone for work would be to try and probe them for pain before i make my pitch. I would prefer to think about what work i would really want and try to pitch for that. I appreciate that early on i am just trying to survive, so kitchen work I would have thought would be easy to come by and help my find my feet before i try and get myself into somewhere with a higher ceiling. But overall i would always try and find out what the person in front of me needs before i pitch myself." |
+| The job he could not do | "In A Gus seemed to find a job at around 13:00 but was unable to work." |
+| The list under the diary | "The logs in A a far too repetitive and too many words for me to follow along." |
+| Next | "There is some work that needs to be done on the representation of me. I think i'll do a personality test and upload the results so there is a more accurate picture" |
+
+What his words settle and what they leave to him, as I read them: his pick is the model of his mind from day 1 of the
+rehearsal; the log naming what each person does, and a shorter list under the diary, are settled by his words and go
+ahead (job 20); leaving the district, work offered in words and what his mind is shown are put to him with options,
+being how the world works (`docs/FOR_GUS.md`, section 1; job 21); `mind.md` is his file, so his points on his manner,
+on asking for work and on "context" wait for the words he approves, after his personality test (job 21).
+
 ### 12 December, about 10:57: the judge's first report
 
 | On | His answer (cards) |
@@ -252,7 +280,7 @@ My reading of the last five rows of the first table in section 2; not yet confir
 
 ## 4. What he has caught
 
-Eight times he saw something the builder had not raised as a fault.
+Thirteen times he saw something the builder had not raised as a fault.
 
 | | When | His words | What the project showed | How it reached him | What was done |
 |---|---|---|---|---|---|
@@ -264,6 +292,11 @@ Eight times he saw something the builder had not raised as a fault.
 | F | 6 December, 19:37 | "Rule 11 says "change nothing" and the ledger says to add a line under Hand-overs. Make them agree." And, of the empty job: "Rule 11 tells a session that finds a job in hand to stop and change nothing, so tonight it would write nothing." | Standing rule 11 and the first rule of the ledger, saved together an hour earlier, told a session that finds a job in hand two different things; and the builder had proposed running the empty job without saying it could not run while a job was in hand | Reading the rule and the ledger | The ledger's rules changed to agree with rule 11; the empty job run only once nothing was in hand; trap 41 |
 | G | 10 December, 17:40 | "I don't know how many times I have to tell you." | Four star-sign questions put to him, one of them (whether every sign brings out good as well as bad) already answered by rule 10 | A question the builder put to him, by voice | Standing rule 12, the "Checked against" list on every save, the judge; trap 46 |
 | H | 12 December | "there's no living worlds scheudled task" | The judge's task, made from a code chat with no project, did not show on his Scheduled page and had run two nights filing nothing | His Scheduled page (my reading) | The task made again from a chat in the project; trap 54 |
+| I | 12 December, about 23:00 | "In A Gus seemed to find a job at around 13:00 but was unable to work." | A keeper's words, written by the author, offered him the pots; the referee refused all five of his tries to work, as work is allowed only at a person's employer or by the market's casual chance | Diary A of the blind test | Trap 60; job 21 |
+| J | 12 December, about 23:00 | "The logs in A a far too repetitive and too many words for me to follow along." | The list under diary A ran to 114 lines, 39 of them his thoughts, one every 15 to 20 minutes while he waited | Diary A | Trap 61; job 20 |
+| K | 12 December, about 23:00 | "He wouln't know how the currency works"; "he wouldn't know specific streets and roads"; "He wouldn't know what Lyons is to know its a big business." | His mind is shown his purse as a total in shillings and pence, every place within six minutes' walk by name and price, and every way out of the district | Both diaries | Trap 62; job 21 |
+| L | 12 December, about 23:00 | "It should say what the job is of the person he's talking to." | The list under his diary names a person and nothing more; his mind is told what someone does only while they are at work | Both diaries | Trap 63; job 20 |
+| M | 12 December, about 23:00 | "It can look for context without explicitly saying thats what its doing, it just comes across robotic." | His thoughts in diary A said "context" again and again | Diary A | Trap 64; `mind.md` is his (job 21) |
 
 ## 5. The five-catch test (4 and 5 December)
 

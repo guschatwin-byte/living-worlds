@@ -261,9 +261,10 @@ with nothing on its disk, so the saved days need a home of their own: a private 
 the author, his diary), adds the day's history to the store (`days/day-NN/`: his diary, the account, every event
 and payment of the day, about 0.35 MB), keeps only the last few whole saves, as Gus asked on 11 December (three, my figure; about 19 MB each, packed), in one
 commit with no history, and pushes. `--seed` makes the blind test's pick day 1 of the
-store. Tried with the stand-ins across three nights, each from a fresh clone. The task itself is written out in
-`docs/nightly_task.md` and not yet made: it waits on where the store lives and which model runs the task (his page,
-section 1), and on the blind test (job 14) for the model his mind runs on.
+store. Tried with the stand-ins across three nights, each from a fresh clone. **12 December:** the store is Gus's
+private `living-worlds-gus`; the blind test (job 14) picked Sonnet 5.5 for his mind, and its run is day 1 there; the
+task is made ("Living Worlds: the nightly run", 03:17 London time, Sonnet 5.5, prompt in `docs/nightly_task.md`), and
+waits on Gus to add the Claude Code Remote connector to it (his page, section 1).
 
 **The edges (10 December, ledger job 12), by Gus's four answers of 8 December.** *Off the map:* he is shown the ways
 out of the district and may go beyond by one for as long as he means to, as those who live outside do; nothing is
@@ -323,7 +324,8 @@ things and nothing else: `mind.md` from Gus's private repo, whole, as the fixed 
 see at that moment. His answer (a thought and a few intents) goes in the log as a `mind_choice`, with what the call
 cost, and the referee decides what happens. With no key, or no credit left, the run stops and says so. Tested with a
 stand-in mind, which costs nothing. **Not yet:** a real call, which needs Gus's `Living Worlds` environment; 1927 Gus
-himself in the world (job 8); the blind test of the two models (after job 8).
+himself in the world (job 8); the blind test of the two models (after job 8). **Done since:** job 8 (8 December); the
+blind test (job 14, 12 December): Gus read both diaries unlabelled and picked Sonnet 5.5's.
 
 **One day at a time, first part (8 December, ledger job 10):** the whole world can be saved at the end of a day and picked
 up again; a test holds that two days run that way have exactly the same history as two run straight through, and a

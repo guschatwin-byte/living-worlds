@@ -317,6 +317,11 @@ Added 6 December with the first job in the ledger (`docs/serving.md`).
 | 57 | "Schedule nothing without my word" quoted in three saves as Gus's words; it is in none of his recorded words, and he says it is not his rule. | The judge's first report, 12 December. | Quote Gus only from `docs/gus_feedback.md` or his message in front of you; anything else is the builder's reading, and says so. |
 | 58 | Counts written in prose and never checked against what they count: "three leanings" where the table shows five, "as many good lines as bad", "the last three, as you said" for his "few", and the status page's stand-ins (93 against the queue's 101). | The judge's first report, 12 December. | Count from the table or the queue in the same save, and say whose figure a number is. |
 | 59 | The judge's file told it to run the save in the foreground and wait (step 6, citing trap 43). A command in the foreground is stopped at ten minutes, and the bars now take longer: GitHub's runs of them took about 15 minutes on the saves of 12 December, against 7 to 11 on 10 December, and in this workspace they took 594 seconds on 12 December, 15:51, with the save's own steps after them. The judge's run of 12 December, 14:39, was stopped at the limit (exit 143) with nothing saved, so its report never reached `main`. Its morning run's loss was put down to another save landing first; it may have been the same limit (not known). The nightly task's prompt asked for "a timeout of at least an hour" in the same way. | The judge's run of 14:39, in its own report. | Anything that may run longer than ten minutes (a save, a night) runs as a background task, its output written to a file with its exit code at the end, and the session stays, sleeping a few minutes at a time and reading the file, until it has ended. When the bars grow, look at how long GitHub's runs take. |
+| 60 | Talk could promise what the referee could not give. In run A of the blind test a coffee-room keeper's words, written by the author, told him to come round the back and do the pots; the referee refused all five of his tries to work, because work is allowed only at a person's employer or by the market's casual chance, and no rule turns words into a job. The author had decided an outcome, which rule 3 leaves to the referee. Tested only with the stand-ins, which never ask for work. | Gus, 12 December: "In A Gus seemed to find a job at around 13:00 but was unable to work." | Anything a person can offer in words (work, a bed, a meeting) either goes through the referee's rules and seeded dice, with the author told what was decided, or the author is told not to offer it. Read a real run's refusals before calling it sound: each is a place where the words and the world disagree. |
+| 61 | The list under his diary ("What it rests on") gave every thought he had, one every 15 to 20 minutes while he waited by a door: 114 lines under diary A, 39 of them thoughts. It had only been read with the stand-in, which thinks in a line. | Gus, 12 December: "The logs in A a far too repetitive and too many words for me to follow along." | What Gus reads is tried on a real run before it is called done, and its length is checked like anything else he is to follow. |
+| 62 | His mind was shown more than a man from 2026 could make sense of: his purse as a total in shillings and pence, every place within six minutes' walk by name and price, and every way out of the district with its walking time. Both runs reckoned in shillings and pence from his first minute; run B knew what Lyons was and where a street lay. Rule 4 had been read as what he could see, not what he could understand. | Gus, 12 December: money, street names, Lyons. | Rule 4 covers understanding as well as sight: a mind is shown what its person would see and could make sense of, and what he could only learn by asking stays out until he asks. Try it in test 1: what a coin is worth, the way to a street, what a firm is. |
+| 63 | The list Gus reads names each person he speaks to and nothing more, and his mind is told what someone does only while they are at work. | Gus, 12 December: "It should say what the job is of the person he's talking to." | Wherever a person appears in what Gus reads, say what they do, as the pack has it, marked invented where it is; in what a mind is shown, only what could be seen of it. |
+| 64 | His mind said the same words about itself aloud, thought after thought, and read as a machine showing its instructions. | Gus, 12 December: "it just comes across robotic." | When a mind keeps repeating the same words about how it goes about things, read the whole run's thoughts for it before showing a diary, and take the wording to Gus: `mind.md` is his, and is changed only with his yes to the exact words. |
 
 ---
 
@@ -849,3 +854,26 @@ reading against the pack. **Not acted on, my reading:** talk's reach (Gus's "tal
 is read as against a phone to him) and the author's request outside `lw/brainslot.py` (unsure). **Not checked:** two
 smaller slips the judge named without detail (a builder's promise called his, two test changes), since its report was
 lost; a judge run with the new step 6 (tonight's at 02:17 will be the first).
+
+**12 December, 15:57 to 23:14 (handed to the save).** Ledger job 14, the blind test, in Gus's Living Worlds chat (his
+environment, which holds the key). Taken at 15:57; the take's push was refused, because job 19, taken at 15:51 by
+another chat, reached `main` at 16:01 while the bars ran here: the take was dropped unpushed (trap 50's rule) and the
+job taken again at 16:26, once job 19 was saved. `tools/gus_day.py` ran 1 January on Sonnet 5.5 (`runs/x`) and on Opus
+5.5 (`runs/y`) between 16:40 and 16:44, one at a time, in the background with the session waiting on each
+(trap 59); neither was stopped. Which was A was drawn with Python's `secrets.choice` and written to `runs/key.txt`
+(outside the repo); both diaries were checked to name no model, and shown to Gus whole. He picked A, Sonnet 5.5, at
+about 23:00. By the pack's prices, A cost $0.6181 (59 calls) and B $0.4977 (26 calls): Sonnet made more calls, since
+seven of its steps were refused for writing a clock time where a minute was asked, and five tries to work were refused
+(trap 60); each refusal asks his mind again (trap 51). The pack's prices for both models agree with the API's price
+list as the claude-api skill has it (3 November). Day 1 put in the store with `tools/nightly.py --seed runs/x
+../living-worlds-gus --push`; the nightly task made, 03:17, Sonnet 5.5, a fresh session each night. The tool could not
+give it a connector for this account, so Gus is to add Claude Code Remote. The task's prompt waits with a loop, not a
+bare `sleep 240`, which these sessions refuse in the foreground (`docs/nightly_task.md`). Gus's catches are traps 60 to
+64; what his words settle is job 20, and his three questions and `mind.md` are job 21. **Rule 10:** no behaviour added;
+the options put to him each carry both sides. **Trap 55, my reading:** the public pages describe what the referee did
+in his day (refusals, the ways out, what he was shown), never his thoughts about his own life, his family or
+`mind.md`; Gus may read the trap more strictly. **Checked:** the diary on GitHub is run A's, byte for byte; the
+`saves` branch holds day 1 whole; the task's settings in the account's list (its time, model and fresh session).
+**Not checked:** the real bill in the Console (the costs are the pack's prices times the tokens the API reported);
+whether the task shows on Gus's Scheduled page (it was made from a chat with no project, as the hidden judge's task
+was: trap 54), so his page gives him its own link; a night's run.
