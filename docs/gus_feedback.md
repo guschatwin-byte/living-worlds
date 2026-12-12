@@ -160,13 +160,21 @@ None of the three files' contents goes into this repo, which is public.
 So each of those answers is a leak of hindsight, and allowing a hunch (option C on his page) is out. What the mind is
 told to do about it is his to write: `mind.md` is his file.
 
+### 12 December, about 10:57: the judge's first report
+
+| On | His answer (cards) |
+|---|---|
+| A sentence from his private interview quoted in the public repo: rewrite the repo's history to remove it? | "Leave history" |
+| "Schedule nothing without my word", quoted as his in three saves but in none of his recorded words | "No, drop it" |
+| Mend the judge's slips before or after the blind test | "Not yet: fix first" |
+
 ### 12 December, 10:40: the hunch line, the BBC, the rehearsal
 
 | On | His words |
 |---|---|
 | The judge's test run | "doesn't look like there's any other connectors connected to it" |
 | The firmer line on hunches in `mind.md` | "Keep the new hunch line, whatever." |
-| The BBC | "I would have known it was around then, but not the exact year or date." |
+| The BBC | His answer is about what he knew, so it is kept in the private repo, not here (trap 55). |
 | Where the rehearsal's days are kept | "Save the dress rehearsal in the private repo." (read as `living-worlds-gus`) |
 | The nightly task's model | "Use Sonnet 5.5." |
 | Who makes the nightly task | "Set the nightly task up in the Living Worlds chat. That's fine." |
@@ -187,8 +195,8 @@ told to do about it is his to write: `mind.md` is his file.
 | What is kept of the saved days | "Keep every day's history and only the last few whole saves." |
 | Next | "Then start job 13, the dress rehearsal, aiming for 23 December." |
 
-Set beside the record: on 10 December he told the mind-check chat "The only one I would have been aware of is that
-the BBC became a corporation around then, but not the exact year" (private `interview.md`, Part 3), and the firmer
+Set beside the record: on 10 December he gave the mind-check chat his answer on the BBC (kept in the private repo),
+and the firmer
 line went into `mind.md` at 21:51 that day on a yes that chat recorded. Both were put to him again on 11 December
 (`docs/FOR_GUS.md`, section 1).
 

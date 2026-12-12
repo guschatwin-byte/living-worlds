@@ -2,7 +2,7 @@
 
 Gus's answers of 11 December: it runs at 03:17 London time; every day's history is kept, and only the last few whole
 saves. Of 12 December: the days are kept in his private repo `living-worlds-gus` (history in `days/` on its main
-branch, the last three whole saves on its `saves` branch); the task runs on Sonnet 5.5; his Living Worlds chat makes
+branch, the last few whole saves on its `saves` branch: three, my figure); the task runs on Sonnet 5.5; his Living Worlds chat makes
 it, after the blind test (job 14) has picked the model of his mind and that day has been put in as day 1:
 `python tools/nightly.py --seed runs/PICK ../living-worlds-gus --push`.
 

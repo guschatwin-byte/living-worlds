@@ -4,7 +4,7 @@ Generated from the world database by `tools/queue.py`. Do not edit by hand.
 
 Premises: 1448. Documented 1379, not yet checked 51, placeholder 18.
 
-Rule constants: 278. Documented 10, not yet checked 161, stand-in 101.
+Rule constants: 280. Documented 10, not yet checked 161, stand-in 103.
 
 ## Premises to check: did it exist at this address in January 1927?
 
@@ -323,6 +323,8 @@ Rule constants: 278. Documented 10, not yet checked 161, stand-in 101.
 - [ ] `start.cash_weeks_min`  (The run opens on a Saturday, the morning after payday. People hold between this many)
 - [ ] `start.evening_fatigue`  (How tired they are then. A modelling choice.)
 - [ ] `start.evening_hunger`  (How hungry people are at six in the evening when the run begins (0 just eaten, 100 starving). A modelling choice.)
+- [ ] `talk.heard_minutes`  (How far back what was said to and by a person is shown to their own mind as heard (job 9). A guess.)
+- [ ] `talk.minutes`  (How long a few words with someone take (job 9). A guess.)
 - [ ] `travel.away_minutes`  (Stand-in for the journey between the edge of the district and a home outside it.)
 - [ ] `type.beyond`  (A way out of the map that people take for an occasion and come back by.)
 - [ ] `type.cafe`

@@ -312,6 +312,10 @@ Added 6 December with the first job in the ledger (`docs/serving.md`).
 | 52 | A question put to Gus that another chat already had his answer to: at 22:22 on 10 December I asked him on his page whether the firmer line on hunches should go into `mind.md`, when the mind-check chat had put it in at 21:51 on his yes, and his BBC answer was in the private interview. I wrote from this chat's memory without reading the private repo. | Found by me on 11 December, when he asked to see the words. | Rule 12: before a question about the mind goes to Gus, pull `living-worlds-gus` and read its latest commits; before any question, read the other chats' saves since your last look. |
 | 53 | The nightly run (job 10) was built to keep its saved days on its own disk, and my question of 10 December offered to keep them "in the workspace": a scheduled task starts each night in a fresh session, with nothing from the night before. | Found by me on 11 December, building the rehearsal, from the task's own description and the judge's first night. | Anything a scheduled run needs from one night to the next lives in a repository it attaches with add_repo (the Claude Code Remote connector on the task); try it from a fresh clone. |
 | 54 | A scheduled task made from a code chat with no repo and no project did not show on Gus's Scheduled page, so he could not open it to add the connector it needed; it ran two nights and filed nothing. | Gus, 12 December: "there's no living worlds scheudled task". | Make scheduled tasks from a chat in the Living Worlds project, check the task's connectors and approval setting in the result, and set the model Gus chose after making it (the making tool has no model of its own). |
+| 55 | A sentence from Gus's private interview, quoted word for word in the public repo (his feedback page and his own page, 11 and 12 December), against "nothing from it goes into the public repo". It stays in the repo's history (his answer). | The judge's first report, 12 December. | Never quote, paraphrase or describe what `living-worlds-gus` holds in the public repo: name the file only. Where his answer is about what he knew, write back that he answered, and that the answer is kept there. |
+| 56 | Talk (job 9) put two figures in code: five minutes to talk, and an hour for what was heard. | The judge's first report, 12 December. | Rule 5 on every save: search the diff for bare numbers before saving, and name rule 5 in the save's list when figures are involved. |
+| 57 | "Schedule nothing without my word" quoted in three saves as Gus's words; it is in none of his recorded words, and he says it is not his rule. | The judge's first report, 12 December. | Quote Gus only from `docs/gus_feedback.md` or his message in front of you; anything else is the builder's reading, and says so. |
+| 58 | Counts written in prose and never checked against what they count: "three leanings" where the table shows five, "as many good lines as bad", "the last three, as you said" for his "few", and the status page's stand-ins (93 against the queue's 101). | The judge's first report, 12 December. | Count from the table or the queue in the same save, and say whose figure a number is. |
 
 ---
 
@@ -817,8 +821,16 @@ shows on his page, runs on Sonnet 5.5 at 02:17 (set after making, as he chose on
 with all seven of his connectors, which he is to cut to Claude Code Remote. The hidden one is paused. Trap 54.
 **Not checked:** a run of the new task.
 
-**12 December, 10:40 to 10:41.** Gus's answers written back: the hunch line kept; the BBC as `mind.md` already has it
-(around then, not the year); the rehearsal's days in `living-worlds-gus` (read as that repo, with history on its main
+**12 December, 10:40 to 10:41.** Gus's answers written back: the hunch line kept; the BBC as `mind.md` already has it; the rehearsal's days in `living-worlds-gus` (read as that repo, with history on its main
 branch and whole saves on `saves`); the nightly task on Sonnet 5.5, made by his Living Worlds chat. `docs/nightly_task.md`
 filled in to match. The judge's test run (10:14 to 10:35) filed nothing in the repo; its page holds what it said.
 **Not checked:** a push to `living-worlds-gus` (the seed, run in his Living Worlds chat, will be the first).
+
+**12 December, 10:58 to 11:11 (handed to the save).** Ledger job 18, the judge's slips. Its first real run (10:14) read
+16 saves and found 7 slips, and its report was lost when another save reached `main` first; Gus forwarded its last
+message. Mended: his private BBC sentence taken out of the public pages (history left, his answer; trap 55); talk's
+two figures moved to the pack (`talk.minutes`, `talk.heard_minutes`; trap 56); a rule quoted as his dropped (trap 57);
+"three, as you said" made "few, three my figure", the star-sign page's counts and the status page's counts corrected
+(trap 58). The judge's step 6 now saves once more if another save beats it. **Rule 10:** no behaviour added. **Checked:**
+the tests and the soak (the soak's fingerprint should not move: talk is his alone); a search of the public repo for the
+quote. **Not checked:** whether older commit messages quote him elsewhere (history left as it is).

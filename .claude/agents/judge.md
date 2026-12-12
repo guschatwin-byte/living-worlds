@@ -50,6 +50,11 @@ another way round: go to step 7 and say what happened.
 
    then whatever attribution lines your own session's instructions give you for commits. Run
    `python tools/save.py -F /tmp/judge_msg.txt` in the foreground and wait for it (trap 43). Note its exit code.
+   If it is 2 or 3 (another save reached `main` while yours was being made), save once more, once only: copy your
+   report to `/tmp`, run `git fetch origin main` and `git reset --hard origin/main` (this drops only your own unsaved
+   commit), and read `docs/LEDGER.md` again. If a job is now in hand, stop and go to step 7. Otherwise put your report
+   back, add the line to section 4 of `docs/FOR_GUS.md` and the ledger line again as in step 5, and run the save script
+   as above. This is the same save, bars and all, not a way round; its first report, of 12 December, was lost so.
 7. Your last reply, for Gus, in plain English: how many saves you read, the slips worst first in a line each, your
    guess at his remark, and whether the save is on `main` (exit code and `git log origin/main --oneline -1`). Start
    no job, mend nothing, and schedule nothing.

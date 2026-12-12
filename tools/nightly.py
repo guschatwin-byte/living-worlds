@@ -179,7 +179,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("model", nargs="?", help="stand-in, or a Claude model such as claude-sonnet-5-5")
     ap.add_argument("store", help="a clone of the private store repository")
-    ap.add_argument("--keep", type=int, default=3, help="how many whole saves to keep (Gus: 'the last few')")
+    ap.add_argument("--keep", type=int, default=3, help="how many whole saves to keep (Gus: 'the last few'; three is the builder's figure)")
     ap.add_argument("--push", action="store_true")
     ap.add_argument("--seed", metavar="FOLDER")
     a = ap.parse_args()

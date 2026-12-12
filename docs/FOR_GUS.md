@@ -4,7 +4,7 @@ One page, worst first. Whoever stops a job for you writes the question here with
 (in any chat), your words are written back here and into `docs/gus_feedback.md`. The same page is in the project
 as `claude/living-worlds-for-gus.md`.
 
-Last brought up to date: 12 December 2026, 10:41, by the build chat.
+Last brought up to date: 12 December 2026, 11:11, by the build chat.
 
 ## 1. Needs your word
 
@@ -193,6 +193,13 @@ section: the date, how many saves it read, how many slips it found, and its gues
 guess right or wrong. If a job is in hand when it starts, it stops and changes nothing, so a night when a chat is
 working may bring no line.
 
+**12 December, its test run (10:14 to 10:35):** read 16 saves, found 7 slips; its report did not reach `main`, because
+another save landed while its bars ran. The slips, mended in job 18: your private BBC sentence quoted in the public
+pages (taken out; the repo's history keeps it, by your answer); two figures of talk in code; a rule quoted as yours
+that you never gave (dropped); "the last three saves, as you said" (three is my figure); stale counts on the status
+page; the star-sign page's counts. It now saves once more when another save beats it to `main`. Its next run, at
+02:17, reads these saves again.
+
 **Set up again, 12 December, 10:12, on your yes.** The first task (made by a code chat on 10 December) never showed on
 your Scheduled page, had no connectors, and ran twelve and twenty-seven seconds on its first two nights without
 filing anything. It is paused, not deleted. The new one is on your Scheduled page: the same prompt, Sonnet 5.5,
@@ -205,7 +212,8 @@ no tool in a chat can add one to a task already made, so only Gus can, on his ow
 
 ## 5. Your latest answers, written back
 
-- **12 December, 10:40.** The judge's test run: no other connectors on it. The hunch line: "Keep the new hunch line, whatever." The BBC: "I would have known it was around then, but not the exact year or date." The rehearsal: "Save the dress rehearsal in the private repo. Use Sonnet 5.5." "Set the nightly task up in the Living Worlds chat. That's fine." (section 1)
+- **12 December, about 10:57.** The judge's first report: leave the repo's history as it is; "Schedule nothing without my word" is not your rule (dropped); mend the slips first (done, job 18).
+- **12 December, 10:40.** The judge's test run: no other connectors on it. The hunch line: "Keep the new hunch line, whatever." The BBC: answered (kept in the private repo). The rehearsal: "Save the dress rehearsal in the private repo. Use Sonnet 5.5." "Set the nightly task up in the Living Worlds chat. That's fine." (section 1)
 - **12 December, 10:12.** "yes": make the judge's task again from this chat and pause the hidden one (section 4).
 - **11 December, 21:45.** The three new test questions: "I would not have known them." The `mind.md` line: "show me the exact words before I decide" (section 1). The nightly run: "03:17 is fine"; "Keep every day's history and only the last few whole saves." "Then start job 13, the dress rehearsal, aiming for 23 December."
 - **10 December, 22:07 and 22:23.** The judge (job 4): "A", Sonnet 5.5, every night at 02:17. Before you chose

@@ -519,7 +519,7 @@ class Engine:
                 self.note(t, "no_words", b, {"to": a.id, "why": "standing rule 2"})
             else:
                 self.pending["author:" + a.id] = req
-            self._begin(a, t, "idle", a.loc, t + 5, why="talking", to=b.id)
+            self._begin(a, t, "idle", a.loc, t + int(w.number("talk.minutes")), why="talking", to=b.id)
             return True
 
         if do == "arrange":                          # ask someone they know to meet for a drink on a named evening

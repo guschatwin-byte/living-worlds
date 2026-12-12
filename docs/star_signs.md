@@ -33,7 +33,8 @@ The rest of a card (its good and bad sides, at work, at home and among friends) 
 the seven leanings are simulated. The rest is there for whoever, or whatever, describes or voices the person: the
 author that writes someone's words when 1927 Gus meets them, for one, if Gus wants that.
 
-Each card has as many good lines as bad (standing rule 10).
+Each card has good and bad at work, at home and among friends (standing rule 10); its lists of good and bad words
+are not of equal length.
 
 ---
 
@@ -149,10 +150,12 @@ Across the twelve cards each leaning is pushed both ways, so no sign is simply g
 | Home-loving | Taurus, Cancer, Virgo | Aries, Gemini, Sagittarius, Aquarius |
 | Neighbourly | Cancer, Leo, Virgo, Libra, Aquarius, Pisces | Aries, Scorpio, Capricorn |
 
-Three leanings are pushed up by more signs than down: fond of drink (four up, two down), neighbourly (six up, three
-down) and careful with money (four up, three down). With the proposed sizes the whole population would come out a
-little fonder of drink and a little more neighbourly than the pack's shares say now. Either the shares are lowered to keep the overall numbers where the sources put them, or the
-signs are allowed to move them. That is for Gus.
+Five leanings are pushed up by more signs than down: sociable (five up, four down), fond of drink (four up, two
+down), careful with money (four up, three down), devout (three up, two down) and neighbourly (six up, three down).
+Steady (four up, five down) and home-loving (three up, four down) are pushed down by more. Left alone, the signs would
+move the whole population's shares; by Gus's rules (rule 10, "balance means what the sources support", and his aim of
+an accurate 1927) the overall shares stay where the sources put them, and the signs change only who has each leaning
+(his page, 10 December).
 
 ## Not yet done
 

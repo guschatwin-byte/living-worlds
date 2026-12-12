@@ -122,10 +122,11 @@ class ClaudeAuthor:
 
 
 def heard(eng, a, t: int) -> list[dict]:
-    """What has been said to and by this person in the last hour, for their own mind: they heard it."""
-    out = []
+    """What has been said to and by this person lately (`talk.heard_minutes` in the pack), for their own mind: they
+    heard it."""
+    out, back = [], int(eng.world.number("talk.heard_minutes"))
     for pair, lines in eng.talks.items():
         if a.id in pair:
             out += [{"clock": fmt(x["t"]), "who": "you" if x["by"] == a.id else x["name"], "said": x["words"]}
-                    for x in lines if t - x["t"] <= 60]
+                    for x in lines if t - x["t"] <= back]
     return out[-12:]
