@@ -160,6 +160,12 @@ None of the three files' contents goes into this repo, which is public.
 So each of those answers is a leak of hindsight, and allowing a hunch (option C on his page) is out. What the mind is
 told to do about it is his to write: `mind.md` is his file.
 
+### 12 December, 10:12: the judge's task
+
+| On | His words |
+|---|---|
+| Making the judge's task again from the build chat, so it shows on his Scheduled page with the connector it needs, and pausing the hidden one | "yes" |
+
 ### 11 December, 21:45: test 1's new questions, the nightly run, job 13
 
 | On | His words |

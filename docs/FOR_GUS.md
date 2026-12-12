@@ -4,7 +4,7 @@ One page, worst first. Whoever stops a job for you writes the question here with
 (in any chat), your words are written back here and into `docs/gus_feedback.md`. The same page is in the project
 as `claude/living-worlds-for-gus.md`.
 
-Last brought up to date: 11 December 2026, 22:02, by the build chat.
+Last brought up to date: 12 December 2026, 10:13, by the build chat.
 
 ## 1. Needs your word
 
@@ -229,16 +229,11 @@ section: the date, how many saves it read, how many slips it found, and its gues
 guess right or wrong. If a job is in hand when it starts, it stops and changes nothing, so a night when a chat is
 working may bring no line.
 
-**Its first night, 11 December:** it started at 02:17:29 and finished at 02:17:41, and no report reached the repo. Twelve seconds is too short to have read anything; most likely it could not reach the repo, as this section feared (my inference: the task's record shows it succeeded and no connector).
-
-**Your word needed, once: its connectors.** The task stores none: a chat here cannot choose them when it makes a
-task, and the default was none. The empty job's run on 6 December had the Claude Code Remote connector, which is
-probably where its tool for attaching the repo with write access came from (my inference, not tested). Without it,
-a run may not be able to reach the repo; its instructions then tell it to stop, change nothing and say so in its own
-session, so nothing is harmed, but no report is filed.
-- **A. Add the Claude Code Remote connector, and only that one,** on the task's page ("Living Worlds: the judge",
-  under Routines in Claude Code), before 02:17 (my suggestion).
-- B. Leave it, and see what the first run does.
+**Set up again, 12 December, 10:12, on your yes.** The first task (made by a code chat on 10 December) never showed on
+your Scheduled page, had no connectors, and ran twelve and twenty-seven seconds on its first two nights without
+filing anything. It is paused, not deleted. The new one, made from this chat, is on your Scheduled page: the same
+prompt, Sonnet 5.5, 02:17, runs approved automatically, and its prompt allows the one connector that attaches the
+repo. **Your action:** on its page, remove every connector but Claude Code Remote (it was given all seven).
 
 *Checked against:* the "Only Gus" line in `docs/gus_feedback.md` (which model a scheduled task runs on: his choice,
 "A"); rule 11 (it stops if a job is in hand); rule 12 (the judge reads every save against the rules). The connectors:
@@ -246,6 +241,7 @@ no tool in a chat can add one to a task already made, so only Gus can, on his ow
 
 ## 5. Your latest answers, written back
 
+- **12 December, 10:12.** "yes": make the judge's task again from this chat and pause the hidden one (section 4).
 - **11 December, 21:45.** The three new test questions: "I would not have known them." The `mind.md` line: "show me the exact words before I decide" (section 1). The nightly run: "03:17 is fine"; "Keep every day's history and only the last few whole saves." "Then start job 13, the dress rehearsal, aiming for 23 December."
 - **10 December, 22:07 and 22:23.** The judge (job 4): "A", Sonnet 5.5, every night at 02:17. Before you chose
   you were told the page was wrong on cost: by the pack's prices Opus 5.5 is twice Sonnet 5.5, not about five times

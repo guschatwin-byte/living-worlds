@@ -311,6 +311,7 @@ Added 6 December with the first job in the ledger (`docs/serving.md`).
 | 51 | An intent the referee did not know would have stopped the whole run with an error, and a step of his refused partway through a plan was handed to the routine rules, which then chose for him: since job 2, untried because the stand-in mind only asks for what works. | Building the edges, reading the referee for what it does with an intent it refuses. | Everything an outside mind asks for goes through `Engine._try`, which refuses what is unknown, incomplete or out of date with the reason; when his plan runs out or a step is refused, his own mind is asked again. A stand-in that only does what works tests nothing about refusals: test them by hand. |
 | 52 | A question put to Gus that another chat already had his answer to: at 22:22 on 10 December I asked him on his page whether the firmer line on hunches should go into `mind.md`, when the mind-check chat had put it in at 21:51 on his yes, and his BBC answer was in the private interview. I wrote from this chat's memory without reading the private repo. | Found by me on 11 December, when he asked to see the words. | Rule 12: before a question about the mind goes to Gus, pull `living-worlds-gus` and read its latest commits; before any question, read the other chats' saves since your last look. |
 | 53 | The nightly run (job 10) was built to keep its saved days on its own disk, and my question of 10 December offered to keep them "in the workspace": a scheduled task starts each night in a fresh session, with nothing from the night before. | Found by me on 11 December, building the rehearsal, from the task's own description and the judge's first night. | Anything a scheduled run needs from one night to the next lives in a repository it attaches with add_repo (the Claude Code Remote connector on the task); try it from a fresh clone. |
+| 54 | A scheduled task made from a code chat with no repo and no project did not show on Gus's Scheduled page, so he could not open it to add the connector it needed; it ran two nights and filed nothing. | Gus, 12 December: "there's no living worlds scheudled task". | Make scheduled tasks from a chat in the Living Worlds project, check the task's connectors and approval setting in the result, and set the model Gus chose after making it (the making tool has no model of its own). |
 
 ---
 
@@ -809,3 +810,9 @@ behaviour added; nothing to weigh. **Checked:** three nights from fresh clones o
 two saves (the saves branch had one commit and the last two days; every day's history was there; the third day
 carried on from the second); a seed from `tools/gus_day.py` and the night after it. **Not checked:** a push to
 GitHub (only to a store on this disk); a scheduled run in his environment; a real night's cost or time.
+
+**12 December, 10:07 to 10:13.** The judge's task (job 4) never showed on Gus's Scheduled page and had no connectors: it ran
+twelve and twenty-seven seconds on its first two nights and filed nothing. On his yes, made again from this chat: it
+shows on his page, runs on Sonnet 5.5 at 02:17 (set after making, as he chose on 10 December), approved automatically,
+with all seven of his connectors, which he is to cut to Claude Code Remote. The hidden one is paused. Trap 54.
+**Not checked:** a run of the new task.
