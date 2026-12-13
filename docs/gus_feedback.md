@@ -160,6 +160,29 @@ None of the three files' contents goes into this repo, which is public.
 So each of those answers is a leak of hindsight, and allowing a hunch (option C on his page) is out. What the mind is
 told to do about it is his to write: `mind.md` is his file.
 
+### 13 December, 13:25: money in today's terms (job 30)
+
+Typed in the same chat; his words as he typed them:
+
+> Include a currency conversion so I understand how much money he has at any one time and how much things are for him
+
+Built on his dashboard: the cover gives his pocket with about what it is in today's money under it, every sum in his
+diary has today's money beside it in small type, and a ready reckoner under the poster gives the coins. The rate is a
+pack line graded approximate (`money.today_per_1927_pound`: 68, by what money would buy). The world never uses it.
+
+### 13 December, 10:22 and 10:37: the home-screen button (job 29)
+
+Typed in the same chat, each with a screenshot from his iPhone; his words as he typed them:
+
+> When I add it to my Home Screen it doesn't show the new logo
+
+> There's no add
+
+The first screenshot showed Safari's shortcut with a plain page picture, not the logo; the second was the Shortcuts
+page of the phone's Settings, not the Shortcuts app. He was walked through the Shortcuts app (Open URLs, Add to Home
+Screen, Choose Photo), and the page's icon word was set to "pencil" (the artifact service stored it as "Edit"). Whether the button now shows the logo was not
+heard back.
+
 ### 13 December, 09:25 to 09:31: a logo (job 29)
 
 Typed in the same chat; his words as he typed them, in order:

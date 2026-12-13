@@ -4,7 +4,7 @@ One page, worst first. Whoever stops a job for you writes the question here with
 (in any chat), your words are written back here and into `docs/gus_feedback.md`. The same page is in the project
 as `claude/living-worlds-for-gus.md`.
 
-Last brought up to date: 13 December 2026, 10:01, by the chat that mended the nightly task (job 29).
+Last brought up to date: 13 December 2026, 13:46, by the chat that mended the nightly task (job 30).
 
 ## 1. Needs your word
 
@@ -312,6 +312,8 @@ no tool in a chat can add one to a task already made, so only Gus can, on his ow
 
 ## 5. Your latest answers, written back
 
+- **13 December, 13:25.** "Include a currency conversion": his pocket on the cover now says about what it is in today's money, every sum in his diary has today's money beside it, and a ready reckoner gives the coins (job 30).
+- **13 December, 10:22 and 10:37.** The home-screen button showed a plain picture, and Settings had no "add": you were walked through the Shortcuts app instead (job 29).
 - **13 December, 09:31.** "Go with 3": the logo is the scrap, "Gus" in pencil; you have the picture for your home-screen button, and it is your page's picture too (job 29).
 - **13 December, 08:57.** "it would be written in a rough scrap of paper in his handwriting": his diary is now a torn scrap in pencil, in a ready-made hand until your sample makes his own (job 27); a notebook comes only when he buys one from a stationer in the district (job 28, waiting).
 - **13 December, 08:14.** "all i see is actionable or helps tell the story": your diary is now the entry and what was genuine, nothing else; your dashboard is his file (the day, his pocket, where he was last seen, his diary, earlier pages, when the next day is written), with a slip only when your word is wanted (the list above); and chats write to you that way (job 26).

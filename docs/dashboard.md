@@ -1,11 +1,12 @@
-# Gus's dashboard (ledger jobs 24 and 26)
+# Gus's dashboard (ledger jobs 24, 26, 27, 29 and 30)
 
 Gus, 13 December 2026: "Create a dashboard where i can see all the stuff i need to see regarding the simulation and
 link it to the various chats"; then "go with A, you should take inspiration from te london underground posters of the
 time as well as from newpapers of the time. This dashboard should make me feel like im picking something up from 1927
 but still have the functionality i need"; "You could also look at Mi5 or Mi6 case files"; and, at 08:14: "all i see is
 actionable or helps tell the story of whats going on in the simulation or how i can help ... i want to follow along
-as its unfolding as if the story is presenting itself to me" (all his words: `docs/gus_feedback.md`).
+as its unfolding as if the story is presenting itself to me"; and, at 13:25: "Include a currency conversion so I understand how much
+money he has at any one time and how much things are for him" (all his words: `docs/gus_feedback.md`).
 
 ## What it is
 
@@ -16,10 +17,11 @@ around this other self. Nothing of the build is on it: no jobs, chats, costs, ch
 
 | Part | What it shows | Live or as built |
 |---|---|---|
-| The cover | The day he has reached, what is in his pocket at its end, where he was last seen | As built |
+| The cover | The day he has reached, what is in his pocket at its end (with about what it is in today's money), where he was last seen | As built |
 | The slip | Only when Gus's word is wanted: the "In short" list at the top of section 1 of `docs/FOR_GUS.md`, and a link to his Living Worlds chat | As built |
-| His diary | The latest day's entry in full, as it would be: on what he has to write on (while he is skint, a torn scrap in pencil), in his hand; under it what was genuine (✦) on typed slips, with what says so; "Was this you?", with a copied start for his Living Worlds chat and his marks for that day if he has given any | As built |
+| His diary | The latest day's entry in full, as it would be: on what he has to write on (while he is skint, a torn scrap in pencil), in his hand, every sum in it followed by about what it is in today's money in small red type ("≈£2.30"); under it what was genuine (✦) on typed slips, with what says so; "Was this you?", with a copied start for his Living Worlds chat and his marks for that day if he has given any | As built |
 | Earlier pages | Each earlier day's scrap and what was genuine, folded | As built |
+| The ready reckoner | Under the poster: a penny, sixpence, a shilling, half a crown and a pound in today's money, and how many pence to the shilling and shillings to the pound | As built (the rate is the pack's) |
 | The poster | The next day, and when it is written (the nightly run's next time, from his scheduled tasks); "Write it now" (two presses), "Pause" or "Switch on"; a line if last night's run failed; and, once a run has ended since the page was made up, "A new day is in", with a link to his Living Worlds chat to ask for "Refresh the dashboard" | Live, through his Claude Code Remote connector (`list_triggers`, `fire_trigger`, `update_trigger`, declared on the artifact) |
 
 **What it carries from the store:** the entry of each diary (not what it rests on), his purse at the end of each day
@@ -39,6 +41,16 @@ ground, `viewer/logo.png` (1024 pixels square, for his phone's home-screen butto
 a wide ground, 1200 by 630, the page's picture in Claude's list of pages and its link previews; named in the first
 8 KB of the page, as the artifact service asks). The hand is Reenie Beanie (SIL Open Font Licence) until his own
 hand is made; the logo can then be drawn again in it.
+
+**Today's money** (job 30): the rate is the pack line `money.today_per_1927_pound` (68, graded approximate, source
+`uk-prices-1927-2026`): what a 1927 pound would buy now, by the consumer price index, about £68 in September 2026; on
+the older retail price index it is about £82. It is by what money buys, not by wages (no measure by wages was looked
+at). The world never reads it; it is only for Gus. Shown rounded: under a pound to the penny, under ten pounds to ten
+pence, under a hundred to the pound, above that to ten pounds, always with "≈" or "about". The page finds sums in the
+diary as written: "3s", "2s 4d", "8d", "9½d", "£1 10s", and the coin words (a farthing, ha'penny, a penny, tuppence or
+twopence up to elevenpence, a shilling, a bob, two shillings, a florin, half a crown, ten bob, a quid, a guinea). It
+leaves alone what is not a sum ("a few bob", "a pound of sugar", "the 1920s") and, for now, sums written out in words
+("four and fourpence").
 
 **Keeping the slip true:** when something is added to or taken off section 1 of `docs/FOR_GUS.md`, its "In short"
 list is changed in the same save: one plain line each, in the words of the story, no job numbers, rules or checks.

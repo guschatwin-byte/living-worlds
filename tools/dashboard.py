@@ -212,6 +212,14 @@ def johnston_css() -> str:
     return ('@font-face{font-family:Johnston;font-display:swap;'
             f'src:url(data:font/woff2;base64,{b64}) format("woff2")}}')
 
+def today_rate() -> float | None:
+    """What a pound of 1927 buys in today's money, from the pack (`money.today_per_1927_pound`, graded there)."""
+    import yaml
+    row = yaml.safe_load(open(os.path.join(REPO, "packs", "wc2_1927", "consts.yaml"), encoding="utf-8")).get(
+        "money.today_per_1927_pound")
+    return float(row[0]) if row else None
+
+
 def build(store: str) -> dict:
     days = days_of(store)
     nxt = None
@@ -223,7 +231,7 @@ def build(store: str) -> dict:
     t = now_london()
     return {"built": t.strftime("%-d %B %Y, %H:%M"), "built_at": t.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "days": days, "next": nxt,
-            "marks": marks_of(store), "asks": asks_of(), "chat": home_chat()}
+            "marks": marks_of(store), "asks": asks_of(), "chat": home_chat(), "today": today_rate()}
 
 
 def main() -> int:

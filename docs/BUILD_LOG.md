@@ -983,3 +983,16 @@ and the page names it in its first 8 KB. A shortcut made straight from the brows
 icon, since the page sits in a frame inside claude.ai's; that is inferred, not tried. **Rule 10:** no behaviour
 added. **Checked:** the dashboard tests (the picture written beside the page, and named in its first 8 KB); the page
 published with its picture. **Not checked:** the button on a real phone; how the picture shows in Claude's list.
+
+**13 December, 13:27 to 13:46 (handed to the save).** Ledger job 30, at Gus's word of 13:25, in the same chat: money in
+today's terms on his dashboard. One pack line, `money.today_per_1927_pound` (68, graded approximate, new source
+`uk-prices-1927-2026`: £68.06 by the consumer price index for September 2026, read at second hand through a web
+search; about £82 on the older retail price index), read by `tools/dashboard.py` into the page as `today`. The page
+puts "about £7.90 today" under his pocket, "≈£x" after every sum in a diary entry, and a ready reckoner (1d, 6d, 1s,
+2s 6d, £1) under the poster. The diaries were scanned for every way they write money: "ninepence" was missed on the
+first try and the penny words up to elevenpence were added. Left alone: sums in words ("four and fourpence"), and
+"a few bob". **Rule 10:** no behaviour added; the world never reads the rate. **Checked:** the dashboard tests (the
+rate reaches the page from the pack); the conversions on sample sentences and on both diaries (every sum in the two
+entries annotated, none wrongly); `lw.cli info` loads the pack (approximate now 7); the verification queue is
+unchanged (the line is graded approximate, not unverified); the page at 1280 and 400, light and dark, with no
+script errors and no sideways scroll. **Not checked:** a measure by wages; the page on a real phone.

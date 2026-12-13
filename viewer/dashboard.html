@@ -71,6 +71,14 @@ button[disabled]{opacity:.5;cursor:default}
   text-shadow:0 0 .4px rgba(40,40,40,.55);letter-spacing:.005em}
 .scrap .entry p{margin:0 0 .55em}
 .scrap .entry b{font-weight:500}
+.now{font:600 .62em/1 "Special Elite","Courier New",monospace;color:#b8261c;white-space:nowrap;margin-left:.25em;
+  text-shadow:none;letter-spacing:0;vertical-align:.12em}
+.boxes dd small{display:block;font:13px/1.3 "Special Elite","Courier New",monospace;font-weight:400;opacity:.85;margin-top:3px}
+.reckon{background:var(--paper);color:var(--ink);padding:14px 18px 16px;margin-top:18px;box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.reckon h3{font:17px/1.2 "Special Elite","Courier New",monospace;margin:0 0 8px}
+.reckon table{border-collapse:collapse;width:100%;font:16px/1.4 "Old Standard TT",Georgia,serif}
+.reckon td{padding:3px 0;border-top:1px dotted rgba(0,0,0,.25)}.reckon td:last-child{text-align:right;font-family:"Special Elite","Courier New",monospace;color:#b8261c}
+.reckon p{font-size:13.5px;margin:8px 0 0;opacity:.8}
 .gen{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px}
 .gen li{background:var(--paper);color:var(--ink);font:14.5px/1.4 "Special Elite","Courier New",monospace;padding:7px 12px;
   border-left:4px solid var(--red);width:fit-content;max-width:100%;box-shadow:0 1px 0 rgba(0,0,0,.15)}
@@ -82,7 +90,8 @@ button[disabled]{opacity:.5;cursor:default}
 .msg.warn{color:var(--red)}
 
 /* the poster */
-.poster{background:var(--yellow);color:#111;padding:22px 22px 20px;position:sticky;top:16px;box-shadow:0 3px 0 rgba(0,0,0,.2)}
+.side{position:sticky;top:16px}
+.poster{background:var(--yellow);color:#111;padding:22px 22px 20px;box-shadow:0 3px 0 rgba(0,0,0,.2)}
 .poster .kick{font:20px/1.1 Johnston,"Gill Sans",sans-serif;margin:0}
 .poster h2{font:clamp(30px,3.4vw,38px)/1.02 Johnston,"Gill Sans",sans-serif;margin:8px 0 6px}
 .poster .when{font:22px/1.2 Johnston,"Gill Sans",sans-serif;margin:0 0 12px}
@@ -103,7 +112,7 @@ button[disabled]{opacity:.5;cursor:default}
 
 @media (max-width:860px){
   .cover .wrap,.desk{grid-template-columns:minmax(0,1fr)}
-  .poster{position:static}
+  .side{position:static}
   .stamp{top:auto;bottom:14px;font-size:15px}
 }
 @media (max-width:520px){
@@ -131,7 +140,7 @@ button[disabled]{opacity:.5;cursor:default}
   <details class="slip" id="asks" hidden></details>
   <div class="desk">
     <article id="today" aria-label="His diary"></article>
-    <aside class="poster" id="poster" aria-label="The next day"></aside>
+    <div class="side"><aside class="poster" id="poster" aria-label="The next day"></aside><aside class="reckon" id="reckon" hidden></aside></div>
   </div>
   <section class="earlier" id="earlier" hidden></section>
 </main>
@@ -150,7 +159,7 @@ const chat = D.chat || 'https://claude.ai/code';
 
 /* his entry: paragraphs, with his own bold and italics */
 const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/(^|[^*])\*([^*\s][^*]*?)\*(?!\*)/g, '$1<i>$2</i>');
-const entry = t => String(t || '').split(/\n\s*\n/).map(p => p.trim()).filter(Boolean).map(p => `<p>${md(p).replace(/\n/g, '<br>')}</p>`).join('');
+const entry = t => withToday(String(t || '').split(/\n\s*\n/).map(p => p.trim()).filter(Boolean).map(p => `<p>${md(p).replace(/\n/g, '<br>')}</p>`).join(''));
 const genuine = d => (d.genuine || []).length ? `<ul class="gen">${d.genuine.map(g => `<li><b>✦ ${esc(g.name)}</b>: ${esc(g.why)}</li>`).join('')}</ul>` : '';
 /* a torn edge along the top and bottom, the same for a day each time it is drawn */
 const torn = n => { let x = (n * 9301 + 49297) % 233280; const r = () => (x = (x * 9301 + 49297) % 233280) / 233280;
@@ -161,9 +170,35 @@ const PAPER = {scrap: 'a scrap of paper, in pencil'};
 const sheet = d => `<p class="item">${esc(d.long)}: ${esc(PAPER[d.paper] || PAPER.scrap)}</p>
   <div class="scrapwrap"><div class="scrap" style="${torn(d.n)}"><div class="entry">${entry(d.entry) || '<p>No entry for this day.</p>'}</div></div></div>${genuine(d)}`;
 
+/* his money in today's terms: a 1927 pound is D.today pounds now (from the pack) */
+const RATE = +D.today || 0;
+const pounds = d => { const v = d / 240 * RATE;
+  return v < 1 ? Math.max(1, Math.round(v * 100)) + 'p' : v < 10 ? '£' + (Math.round(v * 10) / 10).toFixed(2) : v < 100 ? '£' + Math.round(v) : '£' + (Math.round(v / 10) * 10).toLocaleString('en-GB'); };
+const FR = {'\u00bc': .25, '\u00bd': .5, '\u00be': .75};
+const WORDS = {'a farthing': .25, "ha'penny": .5, 'halfpenny': .5, 'a penny': 1, 'tuppence': 2, 'twopence': 2, 'threepence': 3, 'thruppence': 3,
+  'fourpence': 4, 'fivepence': 5, 'sixpence': 6, 'sevenpence': 7, 'eightpence': 8, 'ninepence': 9, 'tenpence': 10, 'elevenpence': 11, 'a shilling': 12, 'one shilling': 12, 'a bob': 12, 'two shillings': 24, 'a florin': 24, 'half a crown': 30, 'half-a-crown': 30,
+  'ten bob': 120, 'a quid': 240, 'a guinea': 252};
+const MONEY = new RegExp("£(\\d+)(?:\\s+(\\d+)s)?(?:\\s+(\\d+)([\u00bc\u00bd\u00be])?d)?|\\b(\\d{1,2})s(?:\\s+(\\d{1,2})([\u00bc\u00bd\u00be])?d)?(?![\\w'])|\\b(\\d{1,2})([\u00bc\u00bd\u00be])?d\\b|\\b(" +
+  Object.keys(WORDS).sort((a, b) => b.length - a.length).map(w => w.replace(/[-']/g, m => '\\' + m)).join('|') + ")\\b", 'gi');
+const pence = m => m[1] != null ? +m[1] * 240 + (+m[2] || 0) * 12 + (+m[3] || 0) + (FR[m[4]] || 0)
+  : m[5] != null ? +m[5] * 12 + (+m[6] || 0) + (FR[m[7]] || 0) : m[8] != null ? +m[8] + (FR[m[9]] || 0) : WORDS[m[10].toLowerCase()];
+const sums = s => { const out = []; let m; MONEY.lastIndex = 0; while ((m = MONEY.exec(s))) out.push({at: m.index, len: m[0].length, d: pence(m)}); return out; };
+/* a short note beside each sum he writes, as the file's keeper would add it */
+const withToday = html => RATE ? html.replace(/>([^<]+)</g, (all, text) => '>' + text.replace(MONEY, (...a) => { const d = pence(a); return d ? `${a[0]}<span class="now" title="in today's money">≈${pounds(d)}</span>` : a[0]; }) + '<') : html;
+
 /* the cover */
-$('boxes').innerHTML = [['Today in his life', last ? last.long : 'Not yet begun'], ['In his pocket', last && last.purse ? last.purse : '-'],
-  ['Last seen', last && last.seen ? last.seen : '-']].map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
+const purseNow = last && last.purse && RATE ? sums(last.purse) : [];
+$('boxes').innerHTML = [['Today in his life', last ? last.long : 'Not yet begun', ''],
+  ['In his pocket', last && last.purse ? last.purse : '-', purseNow.length ? `about ${pounds(purseNow.reduce((a, x) => a + x.d, 0))} today` : ''],
+  ['Last seen', last && last.seen ? last.seen : '-', '']].map(([k, v, n]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}${n ? `<small>${esc(n)}</small>` : ''}</dd></div>`).join('');
+
+/* the ready reckoner: what his coins are worth now */
+if (RATE) {
+  $('reckon').hidden = false;
+  $('reckon').innerHTML = `<h3>Ready reckoner</h3><table>${[[1, 'A penny (1d)'], [6, 'Sixpence (6d)'], [12, 'A shilling (1s)'], [30, 'Half a crown (2s 6d)'], [240, 'A pound (£1)']]
+    .map(([d, n]) => `<tr><td>${esc(n)}</td><td>≈ ${pounds(d)}</td></tr>`).join('')}</table>
+    <p>In today's money, by what it would buy. Twelve pence to the shilling, twenty shillings to the pound.</p>`;
+}
 
 /* when his word is wanted */
 const asks = D.asks || [];

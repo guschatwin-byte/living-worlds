@@ -8,6 +8,11 @@
 #
 # Format: key: [value, grade, source, optional note]
 
+# ---------------------------------------------------------------- money in today's terms
+# For Gus only, beside the 1927 sums on his page (Gus, 13 December 2026: "Include a currency conversion so I
+# understand how much money he has at any one time and how much things are for him"). The world never uses it.
+money.today_per_1927_pound: [68, approximate, uk-prices-1927-2026, "What 1 pound of 1927 buys in today's money, by consumer prices: 68.06 pounds in September 2026 (ONS series D7BT, as compiled by The Right Trader), rounded. On the older retail prices index it is about 82 (in2013dollars, from the ONS composite index)."]
+
 # ---------------------------------------------------------------- prices
 price.pint_mild:        ["6d", documented, barclay-perkins-1920s-bar, "London public bar; 5d, 6d or 7d by strength. Mid value used."]
 price.pint_bitter:      ["8d", documented, barclay-perkins-1920s-bar]

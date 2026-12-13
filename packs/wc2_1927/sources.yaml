@@ -225,4 +225,8 @@
   kind: the owner's choice
   note: >-
     Not a fact about 1927: what Gus chose for his own arrival in the simulation. Graded synthetic.
-
+- id: uk-prices-1927-2026
+  title: What 100 pounds in 1927 is worth now (The Right Trader, from the ONS consumer price index, September 2026)
+  url: https://therighttrader.com/inflation-calculator/uk/1927
+  kind: secondary source drawing on official statistics
+  note: 1 pound of 1927 is 68.06 pounds in September 2026 (ONS series D7BT). The Bank of England's calculator works the same way (the ONS composite price index to 1948, consumer prices after). in2013dollars, on the ONS composite index, gives 81.55. Read through a web search on 13 December 2026.
