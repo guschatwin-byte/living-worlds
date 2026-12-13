@@ -284,6 +284,8 @@ section: the date, how many saves it read, how many slips it found, and its gues
 guess right or wrong. If a job is in hand when it starts, it stops and changes nothing, so a night when a chat is
 working may bring no line.
 
+**13 December, 02:17 (its first night on the task made again):** read 12 saves (`35945da` to `ddde246`); 9 slips, 6 of them new: the nightly task made again from a chat with no project (trap 54) and with no connector, so its 03:17 run will most likely not run until you add Claude Code Remote; a stale test count on the status page; a question on what his mind is shown that your words of 12 December already answer; a job begun before its claim was saved; job 22's jump ahead of job 20 not explained on this page; figures in a tool. Its guess at your remark: "You've made the nightly task in the wrong place again and it won't run tonight; and why are you asking me about money and streets when I already told you? Tell me exactly what to click." **Right or wrong?** Report: `reports/judge/2026-12-13.md`.
+
 **12 December, its run of 14:39 (started by hand):** read 20 saves (`5890545` to `d49e2fd`); 9 slipped, 14 slips, most
 of them this morning's, already mended in job 18. Its report did not reach `main`: its save was stopped at the
 ten-minute limit on a command (exit 143). Its guess at your remark: "It's the same thing as last time: things written
