@@ -4,9 +4,13 @@ One page, worst first. Whoever stops a job for you writes the question here with
 (in any chat), your words are written back here and into `docs/gus_feedback.md`. The same page is in the project
 as `claude/living-worlds-for-gus.md`.
 
-Last brought up to date: 13 December 2026, 13:46, by the chat that mended the nightly task (job 30).
+Last brought up to date: 13 December 2026, 14:22, by the blind-test chat (job 31).
 
 ## 1. Needs your word
+
+**Answer on your dashboard** (your words of 13 December; standing rule 13). Everything in this section is also a
+question on your dashboard, to tap or say; "Send my answers to Claude" sends them to your Living Worlds chat, which acts
+on them and marks each one done there. This page stays the record, with what each was checked against.
 
 **In short** (the lines his dashboard shows him: one plain line for each thing that needs him, in the words of his story, no job numbers, no rules; kept up to date with what is below):
 

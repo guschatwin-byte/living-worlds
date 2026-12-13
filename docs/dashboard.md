@@ -18,7 +18,7 @@ around this other self. Nothing of the build is on it: no jobs, chats, costs, ch
 | Part | What it shows | Live or as built |
 |---|---|---|
 | The cover | The day he has reached, what is in his pocket at its end (with about what it is in today's money), where he was last seen | As built |
-| The slip | Only when Gus's word is wanted: the "In short" list at the top of section 1 of `docs/FOR_GUS.md`, and a link to his Living Worlds chat | As built |
+| The slip: his questions | Each thing that waits for him, as a card of answers to tap (the suggested one marked "my pick"), a box for his own words with a Speak button, and "Send my answers to Claude"; under it, "Settled": what he said and what was done. Without the store (outside claude.ai), the "In short" list of section 1 of `docs/FOR_GUS.md` and a link to his Living Worlds chat | Live, from the page's own store (below) |
 | His diary | The latest day's entry in full, as it would be: on what he has to write on (while he is skint, a torn scrap in pencil), in his hand, every sum in it followed by about what it is in today's money in small red type ("≈£2.30"); under it what was genuine (✦) on typed slips, with what says so; "Was this you?", with a copied start for his Living Worlds chat and his marks for that day if he has given any | As built |
 | Earlier pages | Each earlier day's scrap and what was genuine, folded | As built |
 | The ready reckoner | Under the poster: a penny, sixpence, a shilling, half a crown and a pound in today's money, and how many pence to the shilling and shillings to the pound | As built (the rate is the pack's) |
@@ -79,14 +79,47 @@ Looked up on 13 December; ✦ where a source says so (trap 66).
   Noiseless), whose dates I have not checked; the paper colours, the ruled page with its red margin, and the clock are chosen by eye. A blackletter title was tried and left out: the free
   one is a German Fraktur of 1910, not the English letter British papers used.
 
+## Questions (job 31; standing rule 13)
+
+Gus, 13 December: "make this answers page within the app i've just added to my homescreen, inlcude a voice dictation
+option and ensure this is a permanent feature where anything you need from me, you put in here for me to answer and you
+action it off the back of it".
+
+The page declares a store (`db`) with two collections, both readable and writable by Gus alone (owner-only rules):
+
+- `questions/<id>`: `{id, n, q, opts: [{v, t, pick?, more?, copy?}], state: "open" | "done", asked, ref, done?, done_at?}`.
+  `q` is the question in plain words, one decision; `opts` the answers (`t` what he reads, `v` what is stored, `pick`
+  the suggested one, `more` a line shown when he chooses it, `copy` text he can copy from there); `n` the order; `ref`
+  where it comes from (`docs/FOR_GUS.md` and the job), for the chat, never shown. A chat adds one with `db_write`
+  (`set`), in the same work that puts it on `docs/FOR_GUS.md`. Questions are short: no job numbers, rules or file names.
+- `answers/<id>`: `{id, choice, note, at, sent}`, written by the page as he answers (his own words in `note`, typed or
+  spoken); `sent` once "Send my answers to Claude" has gone.
+
+**Sending:** the button sends one message, with each answered question and his answer and words, through his Claude
+Code Remote connector (`send_message`, declared on the artifact) to his Living Worlds chat, the session
+`tools/dashboard.py` finds in the ledger's hand-overs. If that fails, the page says so and links the chat; his answers
+are saved either way.
+
+**Acting on them (any chat, rule 13):** `db_list` `answers` and `questions` on slug `5924532a-a852-4dca-9c09-eaae1ce811c0`;
+for each answer to an open question, write it back (his words into `docs/gus_feedback.md`, the answer onto
+`docs/FOR_GUS.md`), do what it settles, then `db_write` `merge` on `questions/<id>` with `state: "done"`, `done` (one
+plain line of what was done) and `done_at` (the time, from the clock). The page shows it under "Settled".
+
+**Speaking:** the page declares `dictation`. The documentation says it is offered in a Chromium browser and in the
+desktop app's main window, not in the phone app; where it is not offered the Speak button is not shown and a line tells
+him to use his keyboard's microphone.
+
+**Private words:** a question may carry words from `living-worlds-gus` (the lines drafted for his mind) because the
+store is his alone; they never go into this repo (trap 55), and the `ref` names the file only.
+
 ## Bringing it up to date ("Refresh the dashboard")
 
 Any chat with both repos side by side and the artifact tools:
 
 1. `python tools/dashboard.py ../living-worlds-gus SCRATCH/dashboard/index.html` (any folder outside this repo).
 2. Publish it over the artifact, with `thumb.png`, which the tool writes beside it: `publish_files` with slug `5924532a-a852-4dca-9c09-eaae1ce811c0`, the live version as `base_version` (from
-   `get_artifact`), the page served as `index.html` and the picture as `thumb.png`. Its connector permission (Claude Code Remote:
-   `list_triggers`, `fire_trigger`, `update_trigger`) is kept from one version to the next.
+   `get_artifact`), the page served as `index.html` and the picture as `thumb.png`. Its declaration (Claude Code Remote:
+   `list_triggers`, `fire_trigger`, `update_trigger`, `send_message`; the store; dictation) and the store's questions and answers are kept from one version to the next.
 3. Tell Gus in one line that it is up to date, and give him the link.
 
 If the chat has no artifact tools, say so to Gus; do not publish the page anywhere else. The nightly run cannot do

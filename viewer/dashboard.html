@@ -57,6 +57,23 @@ button[disabled]{opacity:.5;cursor:default}
 .slip summary{font:22px/1.2 "Special Elite","Courier New",monospace;color:var(--red);cursor:pointer;min-height:44px;display:flex;align-items:center;gap:10px}
 .slip summary small{font-size:15px;color:var(--ink);opacity:.75}
 .slip ul{margin:10px 0 0;padding-left:1.2em}.slip li{margin:4px 0}
+/* his questions (docs/dashboard.md, "Questions") */
+.q{background:#fffdf0;border:1px solid #d8cfa0;padding:12px 14px;margin:12px 0}
+.q h4{font:600 18px/1.3 "Old Standard TT",Georgia,serif;margin:0 0 6px}
+.q label{display:flex;gap:10px;align-items:flex-start;padding:10px;border:2px solid #d8cfa0;margin:6px 0;cursor:pointer;min-height:44px;background:#fff;font-size:16px}
+.q label:has(input:checked){border-color:var(--red);background:#fff1ec}
+.q label:focus-within{outline:3px solid var(--red);outline-offset:2px}
+.q input[type=radio]{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:var(--red)}
+.q .pick{color:var(--red);font-size:14px;margin-left:6px;white-space:nowrap}
+.q .row{display:flex;gap:8px;align-items:flex-start;margin-top:6px}
+.q textarea{flex:1;width:100%;font:16px/1.4 Georgia,serif;padding:8px;border:1px solid #b9ad7a;min-height:44px;resize:vertical;background:#fff;color:#1a1a1a}
+.q .mic{flex:none;min-width:44px;min-height:44px;padding:0 10px}
+.q .mic[aria-pressed=true]{background:var(--red);color:#fff}
+.q .st{font-size:14px;margin:6px 0 0;opacity:.85}
+.q .extra{font-size:15px;margin:6px 0;padding:8px 10px;border:1px dashed var(--red);display:none;white-space:pre-wrap}
+.q .extra.on{display:block}
+.slip .hint{font-size:14px;opacity:.8;margin:8px 0 0}
+.slip .settled{margin-top:14px;font-size:15px}.slip .settled li{margin:6px 0}
 
 /* the desk: his diary, and the poster beside it */
 .desk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:28px;align-items:start;padding:26px 0 40px}
@@ -302,6 +319,121 @@ document.addEventListener('click', async e => {
   } catch (err) { note = why(err); }
   poster();
 });
+/* his questions: live from the page's own store, answered here, sent to his Living Worlds chat (docs/dashboard.md, "Questions") */
+const SID = (chat.match(/session_\w+/) || [])[0] || '';
+let qdb = null, dict = null, micAt = null, Qs = [], As = {};
+const cards = {}, saveT = {}, chainQ = {};
+const optText = (q, v) => ((q.opts || []).find(o => o.v === v) || {}).t || '';
+const qStatus = q => { const a = As[q.id] || {};
+  return !a.choice ? 'Waiting for you.' : a.sent ? 'Sent to Claude.' : 'Saved. Send it when you are ready.'; };
+function qCard(q) {
+  const el = document.createElement('div'); el.className = 'q'; el.dataset.id = q.id;
+  el.innerHTML = `<h4></h4>${(q.opts || []).map(o => `<label><input type="radio" name="q-${esc(q.id)}" value="${esc(o.v)}"><span>${esc(o.t)}${o.pick ? '<span class="pick">my pick</span>' : ''}</span></label>${o.more || o.copy ? `<div class="extra" data-for="${esc(o.v)}">${esc(o.more || '')}${o.copy ? `<div class="btns"><button type="button" data-copy="${esc(o.copy)}">Copy</button></div>` : ''}</div>` : ''}`).join('')}
+    <div class="row"><textarea rows="1" placeholder="Anything to add? (optional)"></textarea>${dict ? '<button type="button" class="mic" aria-pressed="false" aria-label="Speak instead of typing">Speak</button>' : ''}</div><p class="st"></p>`;
+  el.querySelector('h4').textContent = q.q || '';
+  return el;
+}
+function qSave(id) {
+  const a = As[id] || {}, c = cards[id];
+  if (!qdb) return;
+  const data = {id, choice: a.choice || '', note: a.note || '', at: new Date().toISOString(), sent: false};
+  As[id] = Object.assign({}, a, {sent: false});
+  if (c) c.querySelector('.st').textContent = 'Saving…';
+  chainQ[id] = (chainQ[id] || Promise.resolve()).then(() => qdb.doc('answers/' + id).set(data))
+    .then(() => qPatch())
+    .catch(() => { if (cards[id]) cards[id].querySelector('.st').textContent = 'Not saved. Try again.'; });
+}
+function qPatch() {
+  const open = Qs.filter(q => q.state !== 'done').sort((a, b) => (a.n || 0) - (b.n || 0));
+  const done = Qs.filter(q => q.state === 'done').sort((a, b) => String(b.done_at || '').localeCompare(String(a.done_at || ''))).slice(0, 12);
+  if (!open.length && !done.length) return;
+  const slip = $('asks');
+  if (!slip.dataset.live) {
+    slip.dataset.live = '1'; slip.hidden = false; slip.open = true;
+    slip.innerHTML = `<summary>Your word is wanted <small id="qcount"></small></summary><div id="qlist"></div>
+      <p class="hint">${dict ? 'Tap Speak to answer out loud, or type.' : 'To speak instead of typing, tap a box and use the microphone on your keyboard.'}</p>
+      <div class="btns"><button type="button" id="qsend">Send my answers to Claude</button></div><p class="msg" aria-live="polite"></p><div class="settled" id="qdone"></div>`;
+  }
+  const list = $('qlist');
+  for (const id of Object.keys(cards)) if (!open.find(q => q.id === id)) { cards[id].remove(); delete cards[id]; }
+  for (const q of open) {
+    if (!cards[q.id]) { cards[q.id] = qCard(q); list.appendChild(cards[q.id]); }
+    const c = cards[q.id], a = As[q.id] || {};
+    c.querySelectorAll('input[type=radio]').forEach(r => { if (document.activeElement !== r) r.checked = r.value === a.choice; });
+    c.querySelectorAll('.extra').forEach(x => x.classList.toggle('on', x.dataset.for === a.choice));
+    const ta = c.querySelector('textarea'); if (document.activeElement !== ta && !ta.value && a.note) ta.value = a.note;
+    c.querySelector('.st').textContent = qStatus(q);
+  }
+  const left = open.filter(q => !(As[q.id] || {}).choice).length;
+  $('qcount').textContent = !open.length ? 'nothing now' : left ? `${left} of ${open.length} to answer` : 'all answered';
+  $('qdone').innerHTML = done.length ? `<h4>Settled</h4><ul>${done.map(q => `<li><b>${esc(q.q)}</b><br>You said: ${esc(optText(q, (As[q.id] || {}).choice) || (As[q.id] || {}).choice || '')}${q.done ? `<br>Done: ${esc(q.done)}` : ''}</li>`).join('')}</ul>` : '';
+  qFoot();
+}
+function qFoot() {
+  const b = $('qsend'); if (!b) return;
+  const n = Qs.filter(q => q.state !== 'done' && (As[q.id] || {}).choice && !(As[q.id] || {}).sent).length;
+  b.disabled = !n; b.textContent = n ? `Send my answers to Claude (${n})` : 'Send my answers to Claude';
+}
+document.addEventListener('change', e => {
+  const r = e.target, c = r.closest && r.closest('.q'); if (!c || r.type !== 'radio') return;
+  const id = c.dataset.id; As[id] = Object.assign({}, As[id], {choice: r.value});
+  c.querySelectorAll('.extra').forEach(x => x.classList.toggle('on', x.dataset.for === r.value));
+  qSave(id);
+});
+document.addEventListener('input', e => {
+  const t = e.target, c = t.closest && t.closest('.q'); if (!c || t.tagName !== 'TEXTAREA') return;
+  const id = c.dataset.id; As[id] = Object.assign({}, As[id], {note: t.value});
+  clearTimeout(saveT[id]); saveT[id] = setTimeout(() => qSave(id), 900);
+});
+document.addEventListener('click', e => {
+  const m = e.target.closest('.q .mic'); if (!m || !dict) return;
+  if (micAt && micAt.btn === m) { dict.stop().catch(() => {}); return; }
+  if (micAt) dict.stop().catch(() => {});
+  micAt = {btn: m, ta: m.closest('.q').querySelector('textarea'), id: m.closest('.q').dataset.id};
+  dict.start().catch(err => { const st = m.closest('.q').querySelector('.st');
+    st.textContent = String(err && (err.code || err.message || err)).includes('not_granted') ? 'The microphone is off for this page. Type instead.' : 'Could not start listening. Try again, or type.';
+    if (String(err && (err.code || err.message || err)).includes('not_granted')) document.querySelectorAll('.q .mic').forEach(b => b.remove());
+    m.setAttribute('aria-pressed', 'false'); m.textContent = 'Speak'; micAt = null; });
+});
+document.addEventListener('click', async e => {
+  const b = e.target.closest('#qsend'); if (!b) return;
+  const msg = $('asks').querySelector('.msg');
+  const ready = Qs.filter(q => q.state !== 'done' && (As[q.id] || {}).choice && !(As[q.id] || {}).sent);
+  if (!ready.length) return;
+  const text = 'Gus has answered on his Living Worlds dashboard (artifact 5924532a-a852-4dca-9c09-eaae1ce811c0). Act on these as his word, as CLAUDE.md rule 13 says, then mark each question done there.\n\n' +
+    ready.map(q => { const a = As[q.id]; return `- ${q.id}: ${q.q}\n  His answer: ${optText(q, a.choice) || a.choice}${a.note ? `\n  His words: ${a.note}` : ''}`; }).join('\n');
+  b.disabled = true; msg.textContent = 'Sending…';
+  let sent = false;
+  try { const mm = window.claude && claude.use ? await claude.use('mcp') : null;
+    if (mm && SID) { await mm.callTool('Claude Code Remote', 'send_message', {session_id: SID, message: text}); sent = true; } }
+  catch (err) { sent = false; }
+  if (sent) {
+    for (const q of ready) { As[q.id] = Object.assign({}, As[q.id], {sent: true});
+      qdb.doc('answers/' + q.id).set({id: q.id, choice: As[q.id].choice || '', note: As[q.id].note || '', at: new Date().toISOString(), sent: true}).catch(() => {}); }
+    msg.textContent = 'Sent. Claude will act on it and mark each one done here.';
+  } else {
+    msg.innerHTML = `Could not send from here. Your answers are saved. <a href="${url(chat)}">Open your Living Worlds chat</a> and say "my answers are in".`;
+  }
+  qPatch();
+});
+if (window.claude && claude.use) {
+  claude.use('dictation').then(d => {
+    dict = d || null; if (!dict) return;
+    dict.onFinal(({text}) => { if (!micAt || !text) return; const t = micAt.ta; t.value = (t.value ? t.value.replace(/\s*$/, ' ') : '') + text;
+      const id = micAt.id; As[id] = Object.assign({}, As[id], {note: t.value}); clearTimeout(saveT[id]); saveT[id] = setTimeout(() => qSave(id), 900); });
+    dict.onState(({state}) => { if (!micAt) return; const on = state === 'listening';
+      micAt.btn.setAttribute('aria-pressed', String(on)); micAt.btn.textContent = on ? 'Stop' : 'Speak'; if (!on) micAt = null; });
+    for (const c of Object.values(cards)) if (!c.querySelector('.mic')) c.querySelector('.row').insertAdjacentHTML('beforeend', '<button type="button" class="mic" aria-pressed="false" aria-label="Speak instead of typing">Speak</button>');
+    const h = $('asks').querySelector('.hint'); if (h) h.textContent = 'Tap Speak to answer out loud, or type.';
+  }, () => {});
+  claude.use('db').then(db => {
+    qdb = db || null; if (!qdb) return;
+    qdb.collection('questions').onSnapshot(snap => { Qs = snap.docs.map(d => Object.assign({id: d.id}, d.data())).filter(q => q.id); qPatch(); }, () => {});
+    qdb.collection('answers').onSnapshot(snap => { const fresh = {}; snap.docs.forEach(d => { const v = d.data() || {}, k = d.id || v.id; if (k) fresh[k] = Object.assign({}, v); });
+      for (const id of Object.keys(fresh)) { const mine = As[id]; if (mine && saveT[id]) fresh[id].note = mine.note; }
+      As = Object.assign({}, As, fresh); qPatch(); }, () => {});
+  }, () => {});
+}
 if (window.claude && claude.use) {
   claude.use('mcp').then(m => { mcp = m; if (m) m.watchTool(SERVER, 'list_triggers', {limit: 100}, onEvent, {refetchInterval: 120000}); }, () => {});
 }

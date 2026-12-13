@@ -307,6 +307,7 @@ Every sum on it, his pocket and what things cost him in his diary, has about wha
 and a ready reckoner gives the coins (job 30; the rate is graded approximate).
 Its logo, which Gus chose ("Gus" in pencil on a torn scrap), is its picture and his phone's button. It carries his diary, so it stays his private page. Brought up to date when he says "Refresh the dashboard"
 (`docs/dashboard.md`).
+**His questions (13 December, job 31; standing rule 13):** everything that waits for Gus is a question on his dashboard: answers to tap, his own words typed or spoken, and "Send my answers to Claude", which sends them to his Living Worlds chat to act on. Twelve are there now (`docs/dashboard.md`, "Questions").
 
 **One day at a time (10 December, ledger job 10, the tool):** `python tools/night.py MODEL FOLDER` runs one day and
 saves it. The first night 1927 Gus arrives at six on New Year's Eve and the run goes to the end of 1 January; every

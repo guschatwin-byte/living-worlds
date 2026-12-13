@@ -160,6 +160,18 @@ None of the three files' contents goes into this repo, which is public.
 So each of those answers is a leak of hindsight, and allowing a hunch (option C on his page) is out. What the mind is
 told to do about it is his to write: `mind.md` is his file.
 
+### 13 December, about 14:00: one place for his answers (job 31)
+
+| On | His words |
+|---|---|
+| The connector I told him to add (12 December, late) | "the connector you desccribe doesvnt exist" |
+| Too much, across too many chats | "Right, I'm getting a bit fucking annoyed about this. Like, just tell me what I need to do or answer, and just make it easy for me to answer. Make a form, make something on this app that we've just made that I can just enter in and answer questions. I'm getting really frustrated with this. Just keep it fucking simple. Stop confusing me with too much information going across different chats. Super simple. That's what this has to be." |
+| Where, and for good | "make this answers page within the app i've just added to my homescreen, inlcude a voice dictation option and ensure this is a permanent feature where anything you need from me, you put in here for me to answer and you action it off the back of it" |
+
+My reading: he was right about the connector (trap 69); everything that waits for him is now a question on his
+dashboard, tapped or spoken, sent to his Living Worlds chat and acted on there (standing rule 13; trap 70). In a chat,
+a line or two at most.
+
 ### 13 December, 13:25: money in today's terms (job 30)
 
 Typed in the same chat; his words as he typed them:

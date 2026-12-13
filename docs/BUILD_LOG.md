@@ -326,6 +326,8 @@ Added 6 December with the first job in the ledger (`docs/serving.md`).
 | 66 | The dashboard was called "in the 1927 style" and rested on nothing checked: a font of 2011 whose own notes say it "suggests" the 1920s, a sunburst clock of my own, colours by eye. One part had a real link to 1927 (Futura, through a free lookalike), and that was luck. | Gus, 13 December: "what were your reference points for this styling being from 1927?" | Anything shown to Gus as of the period, a look as much as a fact of the world, names what it rests on, looked up, and says plainly what is chosen by eye; it is checked before it is shown, not after he asks. |
 | 67 | A scratch folder for drafts had its `docs` as a link into the repo's own `docs`, so the dashboard's notes, written "outside" the repo, were in its working tree; `tools/save.py` commits everything, and drafts of `docs/dashboard.md` went into job 23's save and job 24's take-save, before job 24's work was meant to go in (rule 11). Nothing private was in them. | Found by this chat, 13 December, 07:49, when `git status` showed the file as changed, not new. | A draft folder holds copies, never links into the repo. Before every save, read `git status --short` and account for each file in it against the job being saved. |
 | 68 | What Gus read was full of the build's workings: his diary carried a note on how it was written, what it rests on and a check; his dashboard carried jobs, chats, costs, the judge and the sources of its own look; his page of questions carried job numbers and "Checked against"; and each chat's report to him listed what was verified and what was not, because the opening of `CLAUDE.md` asked for it. | Gus, 13 December, 08:14: "There's too much informationgiven to me across this project ... Any checks or rules are for your own reference and not something i need to be aware of". | What Gus sees, and what a chat says to him, is 1927 Gus's story and what needs him; checks, rules and how the build works stay in the repo unless he asks (the opening of `CLAUDE.md`). Before anything is shown or said to him: does it tell the story, or need him? If neither, it stays out. |
+| 69 | I told Gus to add the "Claude Code Remote" connector to the nightly task on its page, as if he could; it is not among his connectors and the page does not offer it. | Gus, 12 December: "the connector you desccribe doesvnt exist". | Never tell Gus where to click on a page you have not seen: check first (his connectors with ListConnectors, the task with get_trigger, the ledger and his page for what another chat has done since) and say plainly what you could not check. The way that worked, the next morning in another chat: he attached both repos on the task's own page. |
+| 70 | What waited for Gus was spread over chats, his page and a separate form, in long messages with links, task ids and options he had to piece together. | Gus, 13 December: "Stop confusing me with too much information going across different chats. Super simple." | Everything that waits for Gus is a question on his dashboard, one decision each, tapped or spoken (standing rule 13); in a chat, a line or two at most. |
 
 ---
 
@@ -996,3 +998,22 @@ rate reaches the page from the pack); the conversions on sample sentences and on
 entries annotated, none wrongly); `lw.cli info` loads the pack (approximate now 7); the verification queue is
 unchanged (the line is graded approximate, not unverified); the page at 1280 and 400, light and dark, with no
 script errors and no sideways scroll. **Not checked:** a measure by wages; the page on a real phone.
+
+**13 December, 14:05 to 14:22 (handed to the save).** Ledger job 31, at Gus's word: his questions on his dashboard. The
+slip ("Your word is wanted") is now live from the dashboard's own store: each question is a card of answers to tap,
+the suggested one marked, a box for his own words with a Speak button where the app offers dictation (and, where it
+does not, a line telling him to use his keyboard's microphone), and "Send my answers to Claude", which sends them through
+his Claude Code Remote connector to his Living Worlds chat (the chat `tools/dashboard.py` finds). Answers stay in the
+store; a chat marks each question done with a line of what was done, shown under "Settled". The twelve open
+questions were put there: the three lines for his mind (their words are on his private page only, never in this
+repo, trap 55), the three from the blind test, betting, the two on star signs, his age, a stuck job
+and the repo being public. Standing rule 13 says every chat asks there and acts on the answers. The separate form
+made earlier the same day is no longer used. Traps 69 and 70. **Rule 10:** no behaviour added to the world.
+**Checked:** the page built from the real store, in a browser at 400 and 1280 pixels, with no script errors and no
+sideways scroll, without the store (the old list shows) and with a stand-in store (thirteen cards, choices and words
+saved, the count and the send button follow, a line shown under a chosen answer). A question on the nightly run was
+put there and taken off within minutes: another chat had mended it that morning (his page, section 5), which I had not
+read (trap 69); the dashboard tests.
+**Not checked:** the store, the Speak button and the send inside claude.ai and on his phone (the dictation
+documentation says it is offered in a Chromium browser and the desktop app, so on a phone the keyboard's microphone is
+the way); whether a message sent from the page reaches the chat.

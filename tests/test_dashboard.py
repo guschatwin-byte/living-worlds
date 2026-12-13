@@ -96,3 +96,19 @@ def test_the_dashboard_is_never_written_inside_this_repo(tmp_path):
     r = _run(store, out)
     assert r.returncode == 1 and "refused" in r.stdout
     assert not os.path.exists(out)
+
+
+def test_his_questions_are_asked_and_sent_from_the_page_and_nothing_private_is_built_in(tmp_path):
+    """Job 31 (standing rule 13): the page reads his questions and keeps his answers in its own store, offers a Speak
+    button where the app has dictation, and sends his answers to his Living Worlds chat; the questions themselves are
+    never built into the page, so nothing of the private store reaches it that way."""
+    store = _store(tmp_path / "store")
+    out = tmp_path / "page" / "index.html"
+    r = _run(store, out)
+    assert r.returncode == 0, r.stdout + r.stderr
+    page = out.read_text(encoding="utf-8")
+    for hook in ("collection('questions')", "'answers/' + id", "claude.use('dictation')", "'send_message'",
+                 "Send my answers to Claude", "use the microphone on your keyboard"):
+        assert hook in page, hook
+    data = json.loads(re.search(r'<script id="data" type="application/json">(.*?)</script>', page, re.S).group(1))
+    assert "questions" not in data and "answers" not in data

@@ -93,6 +93,18 @@ that is not; where something he must decide is uncertain, say so in a few words.
    `docs/BUILD_LOG.md`, with the rule it leaves, in the same save. The judge (`.claude/agents/judge.md`), which
    did not do the work, reads every save against the rules and files its own report in `reports/judge/`. A list
    shows the rules were read, not that they were kept: that is the judge's job, and Gus's.
+13. **Ask Gus on his dashboard, and act on what he answers there.** Gus's instruction of 13 December 2026: "ensure
+   this is a permanent feature where anything you need from me, you put in here for me to answer and you action it off
+   the back of it"; and, the same hour: "Stop confusing me with too much information going across different chats.
+   Super simple." Anything that waits for Gus is put to him as a question on his dashboard (`docs/dashboard.md`,
+   "Questions"): one decision, in plain words, with a few answers to tap and the suggested one marked "my pick", written
+   to the dashboard's `questions` with `db_write`, in the same piece of work that puts it on `docs/FOR_GUS.md` (which
+   stays the record, with what each was checked against, rule 12). No job numbers, rules or file names in the question.
+   In a chat, ask Gus only what blocks the work in front of you, in a line or two; the rest goes on the dashboard. Every
+   chat, after reading the ledger, reads the dashboard's `answers` (`db_list`), and a chat woken by the dashboard's
+   "Send my answers to Claude" does so first: each answer not yet acted on is Gus's word. Write it back (rule 11: his
+   words into `docs/gus_feedback.md`, the answer onto `docs/FOR_GUS.md`), do what it settles (taking a job on the
+   ledger if it is work), and mark the question done on the dashboard with one plain line of what was done.
 
 ## Layout
 
