@@ -160,6 +160,12 @@ None of the three files' contents goes into this repo, which is public.
 So each of those answers is a leak of hindsight, and allowing a hunch (option C on his page) is out. What the mind is
 told to do about it is his to write: `mind.md` is his file.
 
+### 13 December, about 17:00: where his feedback on each day goes (job 38)
+
+"Okay, so when i read the diary each day, where i can i input my feedback that will ensure that overtime 1927 Gus
+becomes closer aligned with what im like". Built: a box under the day on his dashboard, typed or spoken, sent to his
+Living Worlds chat, which runs the feedback loop.
+
 ### 13 December, 14:47 to 14:56, sent 15:48: his first answers from his dashboard (job 33)
 
 | Question | His answer | His words |

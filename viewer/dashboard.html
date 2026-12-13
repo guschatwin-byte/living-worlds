@@ -57,6 +57,12 @@ button[disabled]{opacity:.5;cursor:default}
 .slip summary{font:22px/1.2 "Special Elite","Courier New",monospace;color:var(--red);cursor:pointer;min-height:44px;display:flex;align-items:center;gap:10px}
 .slip summary small{font-size:15px;color:var(--ink);opacity:.75}
 .slip ul{margin:10px 0 0;padding-left:1.2em}.slip li{margin:4px 0}
+/* his feedback under the day (job 38) */
+.you .fbrow{display:flex;gap:8px;align-items:flex-start;margin-top:8px}
+.you textarea{flex:1;width:100%;font:16px/1.4 Georgia,serif;padding:8px;border:1px solid #b9ad7a;min-height:88px;resize:vertical;background:#fff;color:#1a1a1a}
+.you .mic{flex:none;min-width:44px;min-height:44px;padding:0 10px}
+.you .mic[aria-pressed=true]{background:var(--red);color:#fff}
+.you .fbhint{font-size:14px;opacity:.8;margin:6px 0 0}
 /* his questions (docs/dashboard.md, "Questions") */
 .q{background:#fffdf0;border:1px solid #d8cfa0;padding:12px 14px;margin:12px 0}
 .q h4{font:600 18px/1.3 "Old Standard TT",Georgia,serif;margin:0 0 6px}
@@ -228,9 +234,11 @@ if (asks.length) {
 
 /* today's page */
 const youBlock = d => { const m = marks[d.n], tot = m ? m.me + m.partly + m.not : 0;
-  return `<div class="you"><p>Was this you? Tell your Living Worlds chat what was you and what wasn't.</p>
+  return `<div class="you" data-day="${esc(d.n)}"><p>Was this you? Say what was you and what wasn't, in any words: each time, 1927 Gus comes closer to you.</p>
     ${tot ? `<p class="marks">You marked this day: ${m.me} me · ${m.partly} partly · ${m.not} not me</p>` : ''}
-    <div class="btns"><button type="button" data-copy="${esc(`${d.long}: what was me and what wasn't. `)}">Copy a start</button><a class="btn" href="${url(chat)}">Open the chat</a></div>
+    <div class="fbrow"><textarea id="fb" rows="3" placeholder="What was you, and what wasn't?"></textarea></div>
+    <p class="fbhint">To speak instead of typing, tap the box and use the microphone on your keyboard.</p>
+    <div class="btns"><button type="button" id="fbsend" disabled>Send to Claude</button></div>
     <p class="msg" aria-live="polite"></p></div>`; };
 $('today').innerHTML = last
   ? sheet(last) + youBlock(last)
@@ -388,13 +396,13 @@ document.addEventListener('input', e => {
   clearTimeout(saveT[id]); saveT[id] = setTimeout(() => qSave(id), 900);
 });
 document.addEventListener('click', e => {
-  const m = e.target.closest('.q .mic'); if (!m || !dict) return;
+  const m = e.target.closest('.mic'); if (!m || !dict) return;
   if (micAt && micAt.btn === m) { dict.stop().catch(() => {}); return; }
   if (micAt) dict.stop().catch(() => {});
-  micAt = {btn: m, ta: m.closest('.q').querySelector('textarea'), id: m.closest('.q').dataset.id};
-  dict.start().catch(err => { const st = m.closest('.q').querySelector('.st');
+  micAt = {btn: m, ta: m.closest('.q, .you').querySelector('textarea')};
+  dict.start().catch(err => { const st = m.closest('.q, .you').querySelector('.st, .msg');
     st.textContent = String(err && (err.code || err.message || err)).includes('not_granted') ? 'The microphone is off for this page. Type instead.' : 'Could not start listening. Try again, or type.';
-    if (String(err && (err.code || err.message || err)).includes('not_granted')) document.querySelectorAll('.q .mic').forEach(b => b.remove());
+    if (String(err && (err.code || err.message || err)).includes('not_granted')) document.querySelectorAll('.mic').forEach(b => b.remove());
     m.setAttribute('aria-pressed', 'false'); m.textContent = 'Speak'; micAt = null; });
 });
 document.addEventListener('click', async e => {
@@ -428,15 +436,55 @@ document.addEventListener('click', async e => {
   }
   qPatch();
 });
+/* his feedback on the latest day (job 38): kept in the page's store, sent to his chat, which runs the feedback loop */
+async function fireToClaude(text) {
+  let sent = false, fail = '', reply = '';
+  try { const mm = window.claude && claude.use ? await claude.use('mcp') : null;
+    if (!mm) fail = 'Sending needs this page open in the Claude app.';
+    else { const r = await mm.callTool(SERVER, 'list_triggers', {limit: 100});
+      const p = r && r.payload, t = ((p && p.data) || []).find(x => x.name === ANSWERS);
+      if (!t) fail = 'The task that carries your answers to Claude is missing.';
+      else { const fr = await mm.callTool(SERVER, 'fire_trigger', {trigger_id: t.id, text});
+        const fp = (fr && fr.payload) || {};
+        try { reply = JSON.stringify(fr && fr.payload !== undefined ? fr.payload : (fr || null)).slice(0, 800); } catch (e) { reply = String(fr).slice(0, 800); }
+        if ((fr && fr.isError) || fp.isError || fp.error) fail = 'It did not start: ' + String(fp.error || 'an error came back').slice(0, 160);
+        else if (fp.session_id || (fp.trigger && fp.trigger.id)) sent = true;
+        else fail = 'The dashboard could not confirm that it reached Claude.'; } } }
+  catch (err) { fail = why(err) + (err && err.code ? ' (' + String(err.code) + ')' : ''); }
+  return {sent, fail, reply};
+}
+const FBDOC = last ? 'feedback/day-' + last.n : '';
+let fbState = {text: '', sent: false}, fbT = null;
+const fbBox = () => document.getElementById('fb');
+function fbFoot(note) { const b = $('fbsend'), m = document.querySelector('.you .msg'); if (!b) return;
+  b.disabled = !qdb || !(fbState.text || '').trim() || fbState.sent;
+  b.textContent = fbState.sent ? 'Sent to Claude' : 'Send to Claude'; if (m && note !== undefined) m.textContent = note; }
+function fbSave() { if (!qdb || !FBDOC) return;
+  fbState = {text: fbBox().value, sent: false};
+  qdb.doc(FBDOC).set({day: last.n, long: last.long || '', text: fbState.text, at: new Date().toISOString(), sent: false})
+    .then(() => fbFoot('Saved. Send it when you are ready.'), () => fbFoot('Not saved. Try again.')); }
+document.addEventListener('input', e => { if (e.target.id !== 'fb') return; fbState.sent = false; fbFoot(''); clearTimeout(fbT); fbT = setTimeout(fbSave, 900); });
+document.addEventListener('click', async e => {
+  const b = e.target.closest('#fbsend'); if (!b || !last) return;
+  const words = (fbBox().value || '').trim(); if (!words) return;
+  clearTimeout(fbT); b.disabled = true; fbFoot('Sending…');
+  const text = `Gus's feedback on ${last.long || 'day ' + last.n} (day ${last.n}), from his dashboard (${FBDOC}). Run the feedback loop on it (docs/feedback_loop.md): keep his words in his private repo, tie them to the moments he means, draft lines for his mind, and put each draft on his dashboard as a question for his yes.\n\nHis words: ${words}`;
+  const r = await fireToClaude(text);
+  fbState = {text: words, sent: r.sent};
+  qdb.doc(FBDOC).set({day: last.n, long: last.long || '', text: words, at: new Date().toISOString(), sent: r.sent, reply: r.reply}).catch(() => {});
+  if (r.sent) fbFoot('Sent to your Living Worlds chat. Lines for his mind will come back to you as questions above. If nothing comes within the hour, type "sent" in the chat.');
+  else { fbFoot(''); const m = document.querySelector('.you .msg'); if (m) m.innerHTML = `${esc(r.fail || 'Could not send.')} Your words are saved. <a href="${url(chat)}">Open your Living Worlds chat</a> and type "sent".`; }
+});
 if (window.claude && claude.use) {
   claude.use('dictation').then(d => {
     dict = d || null; if (!dict) return;
     dict.onFinal(({text}) => { if (!micAt || !text) return; const t = micAt.ta; t.value = (t.value ? t.value.replace(/\s*$/, ' ') : '') + text;
-      const id = micAt.id; As[id] = Object.assign({}, As[id], {note: t.value}); clearTimeout(saveT[id]); saveT[id] = setTimeout(() => qSave(id), 900); });
+      t.dispatchEvent(new Event('input', {bubbles: true})); });
     dict.onState(({state}) => { if (!micAt) return; const on = state === 'listening';
       micAt.btn.setAttribute('aria-pressed', String(on)); micAt.btn.textContent = on ? 'Stop' : 'Speak'; if (!on) micAt = null; });
     for (const c of Object.values(cards)) if (!c.querySelector('.mic')) c.querySelector('.row').insertAdjacentHTML('beforeend', '<button type="button" class="mic" aria-pressed="false" aria-label="Speak instead of typing">Speak</button>');
     const h = $('asks').querySelector('.hint'); if (h) h.textContent = 'Tap Speak to answer out loud, or type.';
+    const fr = document.querySelector('.you .fbrow'); if (fr && !fr.querySelector('.mic')) { fr.insertAdjacentHTML('beforeend', '<button type="button" class="mic" aria-pressed="false" aria-label="Speak instead of typing">Speak</button>'); const fh = document.querySelector('.you .fbhint'); if (fh) fh.textContent = 'Tap Speak to say it out loud, or type.'; }
   }, () => {});
   claude.use('db').then(db => {
     qdb = db || null; if (!qdb) return;
@@ -444,6 +492,7 @@ if (window.claude && claude.use) {
     qdb.collection('answers').onSnapshot(snap => { const fresh = {}; snap.docs.forEach(d => { const v = d.data() || {}, k = d.id || v.id; if (k) fresh[k] = Object.assign({}, v); });
       for (const id of Object.keys(fresh)) { const mine = As[id]; if (mine && saveT[id]) fresh[id].note = mine.note; }
       As = Object.assign({}, As, fresh); qPatch(); }, () => {});
+    try { if (FBDOC) qdb.doc(FBDOC).get().then(snap => { if (snap && snap.exists) { const v = snap.data() || {}; if (fbBox() && !fbBox().value) fbBox().value = v.text || ''; fbState = {text: v.text || '', sent: !!v.sent}; } fbFoot(fbState.sent ? 'Sent to Claude.' : undefined); }, () => fbFoot()); } catch (e) { fbFoot(); }
   }, () => {});
 }
 if (window.claude && claude.use) {

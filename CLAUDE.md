@@ -101,7 +101,7 @@ that is not; where something he must decide is uncertain, say so in a few words.
    to the dashboard's `questions` with `db_write`, in the same piece of work that puts it on `docs/FOR_GUS.md` (which
    stays the record, with what each was checked against, rule 12). No job numbers, rules or file names in the question.
    In a chat, ask Gus only what blocks the work in front of you, in a line or two; the rest goes on the dashboard. Every
-   chat, after reading the ledger, reads the dashboard's `answers` (`db_list`), and a chat woken by the dashboard's
+   chat, after reading the ledger, reads the dashboard's `answers` and his `feedback` on each day (`db_list`), and a chat woken by the dashboard's
    "Send my answers to Claude" does so first: each answer not yet acted on is Gus's word. Write it back (rule 11: his
    words into `docs/gus_feedback.md`, the answer onto `docs/FOR_GUS.md`), do what it settles (taking a job on the
    ledger if it is work), and mark the question done on the dashboard with one plain line of what was done.

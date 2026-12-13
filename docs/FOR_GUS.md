@@ -38,7 +38,8 @@ steps (`docs/feedback_loop.md`: a line goes in only on his yes to its exact word
 - A stuck job: keep it that only you unstick it?
 
 **The feedback loop (job 22, your words of 23:17): three lines for his mind wait for your yes.** From now on, each
-morning: read his diary, then tell your Living Worlds chat what was you and what wasn't, any way you like. It keeps
+morning: read his diary, then say what was you and what wasn't, any way you like, in the box under the day on your
+dashboard, and press Send (13 December, job 38). It keeps
 your words as you say them (in `living-worlds-gus`, under `feedback/`), ties each to the moment of the day you mean,
 drafts a line for his mind, and puts it in only on your yes to the exact words. He has it from the next night's run;
 a day you have read is never changed. Every moment you have marked is then asked again of his mind as it is now, and

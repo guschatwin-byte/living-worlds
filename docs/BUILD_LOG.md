@@ -1053,3 +1053,12 @@ the reply names the session or the task, keeps the reply on each answer, and oth
 the session (sent) and an empty one (not confirmed, his answers kept). **Not checked:** why the page's start of 15:48
 did not arrive; the next send will show what the page got back.
 
+**13 December, 17:39 to 17:53 (handed to the save).** Ledger job 38, from Gus's question: where his feedback on each
+day goes. Under the latest day's diary on his dashboard, a box (typed, or Speak where offered) kept in the page's store
+(`feedback/day-N`, owner-only, declared) and sent with its own button through the same task as his answers, with
+the words and an ask to run the feedback loop; the copied start and the link to the chat are gone. Rule 13 and the
+feedback loop's step 1 now name it. **Rule 10:** nothing added to the world. **Checked:** the dashboard tests; the page
+with a stand-in store and connector (his words saved, sent with the day named, the button then reads "Sent to Claude";
+the questions unharmed); a read of his saved words that fails no longer stops the rest. **Not checked:** the box in his
+app; a send arriving here on its own (job 37).
+

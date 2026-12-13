@@ -8,7 +8,11 @@ anything of his private repo: his words, the moments and the checks are kept the
 
 ## What it does
 
-1. **Each morning Gus reads the diary and says what was him and what was not,** in any words, by voice or typed.
+1. **Each morning Gus reads the diary and says what was him and what was not,** in any words, by voice or typed: in
+   the box under the day on his dashboard (job 38), which keeps his words in its store (`feedback/day-N`) and sends
+   them to his Living Worlds chat; the chat reads them there (`db_list` `feedback` on the dashboard) and runs the
+   steps below, putting each drafted line on the dashboard as a question for his yes (rule 13). He can still say it
+   in any chat with both repos.
 2. **His words are kept as he said them,** each tied to the moment of the day he means (or to the day as a whole),
    with his verdict: *me*, *partly*, *not me*, or *world* (about the world or someone else, not his mind).
 3. **Where he says "not me" or "partly", a line for his mind is drafted and shown to him word for word.** On his yes

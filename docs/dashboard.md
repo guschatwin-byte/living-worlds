@@ -95,6 +95,11 @@ The page declares a store (`db`) with two collections, both readable and writabl
 - `answers/<id>`: `{id, choice, note, at, sent}`, written by the page as he answers (his own words in `note`, typed or
   spoken); `sent` once "Send my answers to Claude" has gone.
 
+**His feedback on the day** (job 38): under the latest day's diary, a box for what was him and what was not (typed,
+or spoken with Speak where offered), saved to `feedback/day-N` (`{day, long, text, at, sent, reply}`, owner-only) and
+sent by its own "Send to Claude" the same way as his answers. The chat runs the feedback loop (`docs/feedback_loop.md`)
+and puts each drafted line back on the dashboard as a question for his yes.
+
 **Sending:** a page may not message a chat: the connector gives pages no `send_message` or `create_session`, whatever
 anyone's settings (its documentation; trap 71). So the button starts a scheduled task instead, "Living Worlds: Gus's
 answers" (`trig_019LJJAVmnLeHAWxvA3FnspU`), which never runs on its own and fires into his Living Worlds chat
