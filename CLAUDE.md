@@ -107,7 +107,8 @@ that is not; where something he must decide is uncertain, say so in a few words.
   purse, where he was last seen, what was genuine, Gus's marks; never the diary's basis, his thoughts, the account,
   `mind.md` or Gus's feedback words; his own handwriting, `hand/hand.woff2`, if the store has it) and the "In short" list
   of `docs/FOR_GUS.md`, to a path outside the repo, and it is
-  published over his private artifact. It shows nothing of the build. When he says "Refresh the dashboard", follow
+  published over his private artifact with `viewer/thumb.png`, its picture (the logo Gus chose, `viewer/logo.png`).
+  It shows nothing of the build. When he says "Refresh the dashboard", follow
   `docs/dashboard.md`.
 - `docs/BUILD_LOG.md` how a district is built: the playbook, the traps, and the dated log (rule 9).
 - `tools/helpers/` the small scripts for reading the directory and checking the placing (see its README).

@@ -241,8 +241,9 @@ def main() -> int:
     os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, "w", encoding="utf-8") as f:
         f.write(page)
+    shutil.copy(os.path.join(REPO, "viewer", "thumb.png"), os.path.join(os.path.dirname(out), "thumb.png"))  # its picture
     d = data["days"][-1] if data["days"] else {}
-    print(f"wrote {out}: {len(data['days'])} days (last {d.get('long')}), {len(data['asks'])} things need Gus")
+    print(f"wrote {out} and thumb.png beside it: {len(data['days'])} days (last {d.get('long')}), {len(data['asks'])} things need Gus")
     return 0
 
 

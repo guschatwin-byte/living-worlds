@@ -76,6 +76,8 @@ def test_the_dashboard_tells_his_story_and_shows_nothing_of_the_build(tmp_path):
         assert builders not in page.lower().split("<script id=\"data\"")[0], builders
     assert "__DATA__" not in page and "__JOHNSTON__" not in page and "__HAND__" not in page
     assert "font-family:'His hand'" not in page                  # no hand of his in the store yet
+    assert (out.parent / "thumb.png").read_bytes()[:8] == b"\x89PNG\r\n\x1a\n"   # the logo, as the page's picture
+    assert '<link rel="artifact-thumbnail" href="thumb.png">' in page.encode()[:8192].decode("utf-8", "ignore")
 
 
 def test_his_own_hand_is_used_when_the_store_has_it(tmp_path):

@@ -4,7 +4,7 @@ One page, worst first. Whoever stops a job for you writes the question here with
 (in any chat), your words are written back here and into `docs/gus_feedback.md`. The same page is in the project
 as `claude/living-worlds-for-gus.md`.
 
-Last brought up to date: 13 December 2026, 09:24, by the chat that mended the nightly task (job 27).
+Last brought up to date: 13 December 2026, 10:01, by the chat that mended the nightly task (job 29).
 
 ## 1. Needs your word
 
@@ -312,6 +312,7 @@ no tool in a chat can add one to a task already made, so only Gus can, on his ow
 
 ## 5. Your latest answers, written back
 
+- **13 December, 09:31.** "Go with 3": the logo is the scrap, "Gus" in pencil; you have the picture for your home-screen button, and it is your page's picture too (job 29).
 - **13 December, 08:57.** "it would be written in a rough scrap of paper in his handwriting": his diary is now a torn scrap in pencil, in a ready-made hand until your sample makes his own (job 27); a notebook comes only when he buys one from a stationer in the district (job 28, waiting).
 - **13 December, 08:14.** "all i see is actionable or helps tell the story": your diary is now the entry and what was genuine, nothing else; your dashboard is his file (the day, his pocket, where he was last seen, his diary, earlier pages, when the next day is written), with a slip only when your word is wanted (the list above); and chats write to you that way (job 26).
 - **13 December, later that morning.** The dashboard's look: you asked what it rested on (nothing checked: trap 66), then "go with A", the Underground's posters and the newspapers of the time, and "Mi5 or Mi6 case files". Built as a personal file on 1927 Gus, with no real office's name or crest (job 24, section 3).

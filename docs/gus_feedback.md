@@ -160,6 +160,22 @@ None of the three files' contents goes into this repo, which is public.
 So each of those answers is a leak of hindsight, and allowing a hunch (option C on his page) is out. What the mind is
 told to do about it is his to write: `mind.md` is his file.
 
+### 13 December, 09:25 to 09:31: a logo (job 29)
+
+Typed in the same chat; his words as he typed them, in order:
+
+> Make a logo for this project that becomes the app button
+
+> Give me 3 potential ones and I'll decide the one to go with
+
+> Go with 3
+
+He was shown three: 1, the file (the buff cover, "LW", the red ✦, "1927" typed); 2, the poster (yellow, "LW" in the
+Underground's lettering, a red bar); 3, the scrap ("Gus" and "1927" in pencil on a torn scrap, on a dark ground). He
+chose 3. A shortcut made from the browser takes claude.ai's icon, not the page's (inferred, not tried on a phone), so
+he was given the picture to set as the button himself (on an iPhone, through the Shortcuts app). It is also the
+page's picture in Claude's list of pages and its link previews.
+
 ### 13 December, 08:57: his diary as it would be (jobs 27 and 28)
 
 Typed in the same chat, after his dashboard was made over to the story; his words as he typed them:

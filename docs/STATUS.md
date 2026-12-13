@@ -115,7 +115,7 @@ Thirty simulated days and the evening before them, 4,325 people and 1,700 visito
 | Same seed gives the same history | Yes |
 | A different seed gives a different history | Yes |
 | Rule violations in 30 days | 0 |
-| Automated tests | 126 of 126 pass (counted by the save of 13 December, 09:24: the run of the tests in that save) |
+| Automated tests | 126 of 126 pass (counted by the save of 13 December, 10:01: the run of the tests in that save) |
 | Pub list audit: two independent readings of the transcription agree on every WC2 pub taken from it | Yes, all 113 (re-run 3 December). The 106 pubs of other districts are outside this audit: 104 read once from the transcription, 2 from the printed page. 78 of the 106 have been found on the printed street pages; the other 28 came in on 3 December with the wider map, on streets not yet read. |
 | Pubs on the streets read so far: sign and number agree with the printed page | 189 of the 192 found so far (one is printed under its owner's name, not its sign; two have no number in the pack or on the page). The other 28 pubs in the pack came in on 3 December with the wider map and are on streets not yet read. |
 | Door positions: a sample of 30, each within 25 metres of its true door, or inside its outline for a building over 50 metres across | **Not met: 25 of 30** in a second blind check on 3 December, with a fresh sample of 30 drawn from all 1,384 places, most of them now shops (`docs/position_check.md`). The first, on 1 December, had 23 of 30. Of the 23 doors in the new sample that were placed from the printed page, 18 were within 25 metres. One of the five misses (the Bath House, 96 Dean street, 412 metres) I believe to be the reference's mistake, not the pack's: Google Places puts it at the wrong end of Dean street, against both the printed page and today's map. The other four are at rebuilt places: Centre Point, the north end of Charing Cross road, and modern blocks on Long acre and High Holborn. |
@@ -303,7 +303,7 @@ in his hand (a ready-made hand until his sample makes his own), with what was ge
 a way to tell his Living Worlds chat what was him; the earlier pages behind it; and an Underground-style poster of
 when the next day is written, live, with buttons to write it now, pause or switch on. A slip appears only when Gus's
 word is wanted (the "In short" list of `docs/FOR_GUS.md`). Nothing of the build is on it (Gus, 13 December, 08:14).
-It carries his diary, so it stays his private page. Brought up to date when he says "Refresh the dashboard"
+Its logo, which Gus chose ("Gus" in pencil on a torn scrap), is its picture and his phone's button. It carries his diary, so it stays his private page. Brought up to date when he says "Refresh the dashboard"
 (`docs/dashboard.md`).
 
 **One day at a time (10 December, ledger job 10, the tool):** `python tools/night.py MODEL FOLDER` runs one day and

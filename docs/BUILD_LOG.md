@@ -974,3 +974,12 @@ the first screen. No change to the world or to the diary file. **Rule 10:** no b
 dashboard tests (his hand used when the store has it, not otherwise; every day a scrap); the page from the real store
 at 1280 light and 400 light and dark (no script errors, no sideways scroll). **Not checked:** his own hand (no sample
 yet); how a font made from separate letters reads at length.
+
+**13 December, 09:43 to 10:01 (handed to the save).** Ledger job 29, at Gus's word of 09:25, in the same chat. Three
+logos were drawn (as SVG, rendered to PNG in the browser with the page's own fonts) and shown to him at full and
+home-screen size; he chose the third, the scrap. `viewer/logo.png` (1024 square) is the picture he sets as his
+phone's button; `viewer/thumb.png` (1200 by 630) is the page's picture: `tools/dashboard.py` writes it beside the page
+and the page names it in its first 8 KB. A shortcut made straight from the browser most likely shows claude.ai's own
+icon, since the page sits in a frame inside claude.ai's; that is inferred, not tried. **Rule 10:** no behaviour
+added. **Checked:** the dashboard tests (the picture written beside the page, and named in its first 8 KB); the page
+published with its picture. **Not checked:** the button on a real phone; how the picture shows in Claude's list.

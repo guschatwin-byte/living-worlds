@@ -34,6 +34,12 @@ Until then it falls back to Reenie Beanie, a ready-made pencil hand, then Caveat
 what he wrote on (`paper`); every day is a scrap until he owns a notebook in the world (ledger job 28), which a later
 job adds as another kind of sheet.
 
+**The logo** (Gus chose it, 13 December: the third of three): "Gus" and "1927" in pencil on a torn scrap, on a dark
+ground, `viewer/logo.png` (1024 pixels square, for his phone's home-screen button) and `viewer/thumb.png` (the same on
+a wide ground, 1200 by 630, the page's picture in Claude's list of pages and its link previews; named in the first
+8 KB of the page, as the artifact service asks). The hand is Reenie Beanie (SIL Open Font Licence) until his own
+hand is made; the logo can then be drawn again in it.
+
 **Keeping the slip true:** when something is added to or taken off section 1 of `docs/FOR_GUS.md`, its "In short"
 list is changed in the same save: one plain line each, in the words of the story, no job numbers, rules or checks.
 
@@ -66,8 +72,8 @@ Looked up on 13 December; ✦ where a source says so (trap 66).
 Any chat with both repos side by side and the artifact tools:
 
 1. `python tools/dashboard.py ../living-worlds-gus SCRATCH/dashboard/index.html` (any folder outside this repo).
-2. Publish that file over the artifact: `publish_files` with slug `5924532a-a852-4dca-9c09-eaae1ce811c0`, the live version as `base_version` (from
-   `get_artifact`), and the file served as `index.html`. Its connector permission (Claude Code Remote:
+2. Publish it over the artifact, with `thumb.png`, which the tool writes beside it: `publish_files` with slug `5924532a-a852-4dca-9c09-eaae1ce811c0`, the live version as `base_version` (from
+   `get_artifact`), the page served as `index.html` and the picture as `thumb.png`. Its connector permission (Claude Code Remote:
    `list_triggers`, `fire_trigger`, `update_trigger`) is kept from one version to the next.
 3. Tell Gus in one line that it is up to date, and give him the link.
 
