@@ -100,8 +100,11 @@ anyone's settings (its documentation; trap 71). So the button starts a scheduled
 answers" (`trig_019LJJAVmnLeHAWxvA3FnspU`), which never runs on its own and fires into his Living Worlds chat
 (`session_017gDuXwZKSM5t8wroC94qSj`) with a standing prompt to act on his answers (rule 13), the page's summary of
 them appended. The page finds it by name with `list_triggers` and starts it with `fire_trigger`, both already declared for
-the poster. If the task is missing or the call fails, the page says why and links the chat; his answers are saved
-either way. To send them to another chat, make the task again from that chat (`create_trigger` with no schedule, from the
+the poster. The page counts a send as gone only when the reply names the session or the task, and keeps
+the reply (`reply`) on each answer; otherwise, and when the task is missing or the call fails, it says so and asks him
+to type "sent" in the chat. His answers are saved either way. On 13 December his first send (15:48) was marked sent but
+never reached the chat, while a start from the chat itself arrived in 8 seconds (job 37): why is not yet known, and the
+kept reply is how the next send will show it. Until a send from the page is seen to arrive, he types "sent". To send them to another chat, make the task again from that chat (`create_trigger` with no schedule, from the
 chat itself, the same name and prompt) and delete the old one.
 
 **Acting on them (any chat, rule 13):** `db_list` `answers` and `questions` on slug `5924532a-a852-4dca-9c09-eaae1ce811c0`;

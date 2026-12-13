@@ -405,20 +405,26 @@ document.addEventListener('click', async e => {
   const text = 'Gus has answered on his Living Worlds dashboard (artifact 5924532a-a852-4dca-9c09-eaae1ce811c0). Act on these as his word, as CLAUDE.md rule 13 says, then mark each question done there.\n\n' +
     ready.map(q => { const a = As[q.id]; return `- ${q.id}: ${q.q}\n  His answer: ${optText(q, a.choice) || a.choice || '(none tapped: see his words)'}${a.note ? `\n  His words: ${a.note}` : ''}`; }).join('\n');
   b.disabled = true; msg.textContent = 'Sending…';
-  let sent = false, fail = '';
+  let sent = false, fail = '', reply = '';
   try { const mm = window.claude && claude.use ? await claude.use('mcp') : null;
     if (!mm) fail = 'Sending needs this page open in the Claude app.';
     else { const r = await mm.callTool(SERVER, 'list_triggers', {limit: 100});
       const p = r && r.payload, t = ((p && p.data) || []).find(x => x.name === ANSWERS);
       if (!t) fail = 'The task that carries your answers to Claude is missing.';
-      else { await mm.callTool(SERVER, 'fire_trigger', {trigger_id: t.id, text}); sent = true; } } }
+      else { const fr = await mm.callTool(SERVER, 'fire_trigger', {trigger_id: t.id, text});
+        const fp = (fr && fr.payload) || {};
+        try { reply = JSON.stringify(fr && fr.payload !== undefined ? fr.payload : (fr || null)).slice(0, 800); } catch (e) { reply = String(fr).slice(0, 800); }
+        if ((fr && fr.isError) || fp.isError || fp.error) fail = 'The task did not start: ' + String(fp.error || 'an error came back').slice(0, 160);
+        else if (fp.session_id || (fp.trigger && fp.trigger.id)) sent = true;
+        else fail = 'The dashboard could not confirm that your answers reached Claude.'; } } }
   catch (err) { fail = why(err) + (err && err.code ? ' (' + String(err.code) + ')' : ''); }
   if (sent) {
     for (const q of ready) { As[q.id] = Object.assign({}, As[q.id], {sent: true});
-      qdb.doc('answers/' + q.id).set({id: q.id, choice: As[q.id].choice || '', note: As[q.id].note || '', at: new Date().toISOString(), sent: true}).catch(() => {}); }
-    msg.textContent = 'Sent. Claude will act on it and mark each one done here.';
+      qdb.doc('answers/' + q.id).set({id: q.id, choice: As[q.id].choice || '', note: As[q.id].note || '', at: new Date().toISOString(), sent: true, reply}).catch(() => {}); }
+    msg.textContent = 'Sent to your Living Worlds chat. Claude will act on it and mark each one done here. If nothing is marked done within the hour, type "sent" in the chat.';
   } else {
-    msg.innerHTML = `${esc(fail || 'Could not send.')} Your answers are saved. <a href="${url(chat)}">Open your Living Worlds chat</a> and say "my answers are in".`;
+    if (reply) for (const q of ready) qdb.doc('answers/' + q.id).set({id: q.id, choice: (As[q.id] || {}).choice || '', note: (As[q.id] || {}).note || '', at: new Date().toISOString(), sent: false, reply}).catch(() => {});
+    msg.innerHTML = `${esc(fail || 'Could not send.')} Your answers are saved. <a href="${url(chat)}">Open your Living Worlds chat</a> and type "sent".`;
   }
   qPatch();
 });

@@ -1042,3 +1042,14 @@ star signs now or later. The page now counts and sends an answer given in words 
 **Rule 10:** nothing added to the world yet; jobs 34 and 35 must each build both sides (a bed found or not; taken on
 or turned away). **Checked:** the dashboard tests; the page with a stand-in connector; the store's answers and
 questions after writing. **Not checked:** the chat waking from his Send.
+
+**13 December, 16:33 to 16:47 (handed to the save).** Ledger job 37, from Gus's question of 16:32 ("will i need to
+tell you that ive completed the list again or will it get to you at some point?"). His send at 15:48 was marked sent
+by the page, but nothing reached this chat (its events from 15:25 to 16:02 hold nothing; the chat was idle) and the task
+shows no run. Started from this chat at 16:32, the same task's message arrived in 8 seconds. So the task wakes the chat;
+what fails is the page's start, and the page took a reply it did not read as success. Now it counts a send only when
+the reply names the session or the task, keeps the reply on each answer, and otherwise asks him to type "sent". **Rule
+10:** nothing added to the world. **Checked:** the dashboard tests; the page with a stand-in connector, a reply naming
+the session (sent) and an empty one (not confirmed, his answers kept). **Not checked:** why the page's start of 15:48
+did not arrive; the next send will show what the page got back.
+
