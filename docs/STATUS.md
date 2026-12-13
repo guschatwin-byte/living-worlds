@@ -115,7 +115,7 @@ Thirty simulated days and the evening before them, 4,325 people and 1,700 visito
 | Same seed gives the same history | Yes |
 | A different seed gives a different history | Yes |
 | Rule violations in 30 days | 0 |
-| Automated tests | 123 of 123 pass (counted by the save of 13 December, 07:13: the run of the tests in that save) |
+| Automated tests | 125 of 125 pass (counted by the save of 13 December, 07:49: the run of the tests in that save) |
 | Pub list audit: two independent readings of the transcription agree on every WC2 pub taken from it | Yes, all 113 (re-run 3 December). The 106 pubs of other districts are outside this audit: 104 read once from the transcription, 2 from the printed page. 78 of the 106 have been found on the printed street pages; the other 28 came in on 3 December with the wider map, on streets not yet read. |
 | Pubs on the streets read so far: sign and number agree with the printed page | 189 of the 192 found so far (one is printed under its owner's name, not its sign; two have no number in the pack or on the page). The other 28 pubs in the pack came in on 3 December with the wider map and are on streets not yet read. |
 | Door positions: a sample of 30, each within 25 metres of its true door, or inside its outline for a building over 50 metres across | **Not met: 25 of 30** in a second blind check on 3 December, with a fresh sample of 30 drawn from all 1,384 places, most of them now shops (`docs/position_check.md`). The first, on 1 December, had 23 of 30. Of the 23 doors in the new sample that were placed from the printed page, 18 were within 25 metres. One of the five misses (the Bath House, 96 Dean street, 412 metres) I believe to be the reference's mistake, not the pack's: Google Places puts it at the wrong end of Dean street, against both the printed page and today's map. The other four are at rebuilt places: Centre Point, the north end of Charing Cross road, and modern blocks on Long acre and High Holborn. |
@@ -295,6 +295,15 @@ December: "Instead, mention when something is genuine"); and **a check** listing
 do not hold. Days 1 and 2 keep the three parts they were written with, which marked what was invented. It names
 no model, so the blind test's two diaries can be read blind. If the diary's call fails, the day is still saved and
 `tools/diary.py` writes it later. Dry-run with a stand-in; the real entry needs the `Living Worlds` environment.
+
+**His dashboard (13 December, ledger job 24):** one page, his private artifact "Living Worlds dashboard"
+(https://claude.ai/artifact/C1SdyDbV8GsLcSQVUd3Jwq), made to look like something picked up in 1927: a registry's personal file on 1927 Gus, his days as pasted
+press cuttings, and the nightly run and the judge on posters in the Underground's manner, live, with buttons to run,
+pause or switch them on; what waits for him; each saved day's purse, cost, his own marks and what was genuine, with links to the
+diary and the account; the ledger; the judge's last report; and every chat the ledger names, with a link. What each
+part of the look rests on is in `docs/dashboard.md`. It shows
+none of his diary's or his thoughts' words. Brought up to date when he says "Refresh the dashboard" to a Living
+Worlds chat (`docs/dashboard.md`).
 
 **One day at a time (10 December, ledger job 10, the tool):** `python tools/night.py MODEL FOLDER` runs one day and
 saves it. The first night 1927 Gus arrives at six on New Year's Eve and the run goes to the end of 1 January; every

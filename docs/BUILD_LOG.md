@@ -323,6 +323,8 @@ Added 6 December with the first job in the ledger (`docs/serving.md`).
 | 63 | The list Gus reads names each person he speaks to and nothing more, and his mind is told what someone does only while they are at work. | Gus, 12 December: "It should say what the job is of the person he's talking to." | Wherever a person appears in what Gus reads, say what they do, as the pack has it, marked genuine where it is (Gus, 13 December: "mention when something is genuine"); in what a mind is shown, only what could be seen of it. |
 | 64 | His mind said the same words about itself aloud, thought after thought, and read as a machine showing its instructions. | Gus, 12 December: "it just comes across robotic." | When a mind keeps repeating the same words about how it goes about things, read the whole run's thoughts for it before showing a diary, and take the wording to Gus: `mind.md` is his, and is changed only with his yes to the exact words. |
 | 65 | The nightly task's prompt told it to attach its two repos with add_repo. A session a scheduled task starts has no add_repo and no connectors, so its first night (13 December, 03:17) found nothing to run and did nothing. | Found by me on 13 December, reading that night's session when Gus asked to "check last night". | A scheduled task's repos are attached on the task's own page (claude.ai/code/routines/ID, Repositories), which clones them side by side into `/home/user` before it starts; its prompt checks they are there and stops if not. Try a new task with "Run now" before its first night. |
+| 66 | The dashboard was called "in the 1927 style" and rested on nothing checked: a font of 2011 whose own notes say it "suggests" the 1920s, a sunburst clock of my own, colours by eye. One part had a real link to 1927 (Futura, through a free lookalike), and that was luck. | Gus, 13 December: "what were your reference points for this styling being from 1927?" | Anything shown to Gus as of the period, a look as much as a fact of the world, names what it rests on, looked up, and says plainly what is chosen by eye; it is checked before it is shown, not after he asks. |
+| 67 | A scratch folder for drafts had its `docs` as a link into the repo's own `docs`, so the dashboard's notes, written "outside" the repo, were in its working tree; `tools/save.py` commits everything, and drafts of `docs/dashboard.md` went into job 23's save and job 24's take-save, before job 24's work was meant to go in (rule 11). Nothing private was in them. | Found by this chat, 13 December, 07:49, when `git status` showed the file as changed, not new. | A draft folder holds copies, never links into the repo. Before every save, read `git status --short` and account for each file in it against the job being saved. |
 
 ---
 
@@ -921,3 +923,23 @@ with the key (day 3, tonight, will be the first); prices are not marked genuine,
 not say which price in the pack it used, and adding that would change the log. **Found, not fixed (ledger job 25):**
 ten places in the pack carry "(placeholder)" in their names, and his mind is shown names as they are
 (`lw/brainslot.py`), which a man in 1927 could not have seen (rule 4).
+
+**13 December, 07:13 to 07:49 (handed to the save).** Ledger job 24, Gus's dashboard, in the same chat; built in a scratch
+folder while job 23 was in hand, to go in only after job 24's take was saved (rule 11). Its notes page did not wait:
+the scratch folder's `docs` was a link into the repo's, so drafts of `docs/dashboard.md` went in with job 23's save
+and job 24's take-save (trap 67; found by this chat, not by Gus; nothing private in them). `tools/dashboard.py`
+reads the ledger, `docs/FOR_GUS.md`, the judge's latest report and, from the store, each day's date, purse, calls,
+cost and what was genuine, and the feedback loop's counts; it never copies a diary's, an account's, a thought's or
+`mind.md`'s words, and refuses to write inside this repo. `viewer/dashboard.html` is the page. Its first look (an Art
+Deco poster: Jost, Limelight, a sunburst clock) was made from memory; Gus asked what it rested on and it rested on
+nothing checked (trap 66). On his word ("go with A", the Underground's posters and the newspapers of the time, and
+"Mi5 or Mi6 case files") it became a registry's personal file on 1927 Gus, with his days as press cuttings and
+tonight's runs on posters; `docs/dashboard.md` gives the source of each part, and what is chosen by eye. Johnston's
+lettering (Metropolitan Line, an open revival) is fetched into a cache outside the repo and inlined, never committed;
+no real office's name or crest is used. Its "Tonight" posters ask Gus's Claude Code Remote
+connector live (`list_triggers`; `fire_trigger` behind a second press; `update_trigger` to pause or switch on), the
+three tools declared on the artifact. Published as his private artifact `5924532a-a852-4dca-9c09-eaae1ce811c0`. **Rule 10:** no behaviour added to
+the world. **Checked:** two tests with a stand-in store (figures in, words out; refused inside the repo); the tool on
+the real store; the page at 1280 pixels light and 400 dark (no script errors, no sideways scroll). **Not checked:** the
+live cards and their buttons inside claude.ai (only the page can ask for his connector, when he opens it); whether
+every Living Worlds chat has the artifact tools to refresh it.

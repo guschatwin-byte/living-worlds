@@ -4,7 +4,7 @@ One page, worst first. Whoever stops a job for you writes the question here with
 (in any chat), your words are written back here and into `docs/gus_feedback.md`. The same page is in the project
 as `claude/living-worlds-for-gus.md`.
 
-Last brought up to date: 13 December 2026, 07:13, by the chat that mended the nightly task (job 23).
+Last brought up to date: 13 December 2026, 07:49, by the chat that mended the nightly task (job 24).
 
 ## 1. Needs your word
 
@@ -254,6 +254,7 @@ A job is done when the bars pass (your answer of 6 December). This is the list o
 
 | Saved | What to look at | Where |
 |---|---|---|
+| 13 December | Your dashboard: tonight's runs (live, with buttons), what waits for you, his days, the work, the judge and the chats, in the 1927 style. Say "Refresh the dashboard" to a Living Worlds chat to bring it up to date. | [Living Worlds dashboard](https://claude.ai/artifact/C1SdyDbV8GsLcSQVUd3Jwq) |
 | 13 December | ✦ marks what is genuine, with what says so; nothing is marked invented. In his diary from day 3 (tonight's), under the entry and beside the lines it rests on; on the page, on a person's or a place's card. Days 1 and 2 stay as they were written. | `living-worlds-gus`, `days/day-03/diary.md` tomorrow; the page: [WC2, January 1927](https://claude.ai/artifact/VNNZ3uTqRZVeaJS21YpUCV) |
 | 6 December, 19:50 | Standing rule 2 with the exception in your final words: one paragraph | `CLAUDE.md`, rule 2 |
 | 6 December, 19:40 | The two faults mended. Move the clock to 12:30 and to 16:45 on 1 January, or to any hour of Friday 7 January: the shops and pubs have someone in them, and the dining rooms have customers. Tap a shopkeeper or an assistant: their day now says when they had dinner and tea, and whether they waited for the other to come back. | The page: [WC2, January 1927](https://claude.ai/artifact/VNNZ3uTqRZVeaJS21YpUCV) |
@@ -304,7 +305,8 @@ no tool in a chat can add one to a task already made, so only Gus can, on his ow
 
 ## 5. Your latest answers, written back
 
-- **13 December, about 06:51.** "Remove the rule where it says what is invented as that is the majority of stuff that happens in the simulation. Instead, mention when something is genuine - this is more interesting." Done (job 23): standing rule 2 says so, and the store's grades are unchanged (section 3). And a dashboard "in the 1927 theme", linked to the chats: job 24.
+- **13 December, later that morning.** The dashboard's look: you asked what it rested on (nothing checked: trap 66), then "go with A", the Underground's posters and the newspapers of the time, and "Mi5 or Mi6 case files". Built as a personal file on 1927 Gus, with no real office's name or crest (job 24, section 3).
+- **13 December, about 06:51.** "Remove the rule where it says what is invented as that is the majority of stuff that happens in the simulation. Instead, mention when something is genuine - this is more interesting." Done (job 23): standing rule 2 says so, and the store's grades are unchanged (section 3). And a dashboard "in the 1927 theme", linked to the chats: done (job 24), [Living Worlds dashboard](https://claude.ai/artifact/C1SdyDbV8GsLcSQVUd3Jwq).
 - **13 December, 06:20 to 06:31.** The nightly task made again (Sonnet 5.5, a fresh session each night), the first one paused; you attached both repos on its page and ran it by hand: day 2 is in `living-worlds-gus` (`days/day-02/`), and day 3 runs tonight at 03:17. Its step 1 now says the repos are already there (trap 65).
 - **12 December, 23:17.** "Instead then, we should have a feedback loop, where i give my feedback on what Gus did on each day, so that over time 1927 Gus gets closer aligned with what i would do given XYZ scenario - build that in." Built: job 22 (section 1). Read as in place of the personality test you floated at 23:10.
 - **12 December, about 23:00.** The blind test (job 14): "Overall i preferred A's version": A was Sonnet 5.5, B Opus 5.5. Run A cost $0.62 (59 calls) and B $0.50 (26 calls), by the pack's prices. A is day 1 of the rehearsal and the nightly task is made (section 1). Your points on money, streets, firms, who people are, leaving the district, "context", asking for work and the list under the diary: in your words in `docs/gus_feedback.md`; jobs 20 and 21.

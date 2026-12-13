@@ -169,13 +169,16 @@ typed them.
 |---|---|
 | What is invented | "Remove the rule where it says what is invented as that is the majority of stuff that happens in the simulation. Instead, mention when something is genuine - this is more interesting." |
 | A dashboard | "Create a dashboard where i can see all the stuff i need to see regarding the simulation and link it to the various chats so i can action and view things in a more user friendly way. Stylise the dashboard so it fits with the 1927 theme" |
+| Its look: a question, later that morning | "what were your reference points for this styling being from 1927?" |
+| Its look: his choice | "Yeah go with A, you should take inspiration from te london underground posters of the time as well as from newpapers of the time. This dashboard should make me feel like im picking something up from 1927 but still have the functionality i need" |
+| Its look: one more | "You could also look at Mi5 or Mi6 case files as they have a unique and appropriate feel to them" |
 
 My reading: "the rule" is standing rule 2's "shown as invented". What changes is what he reads, not the store: every
 line in it still has its source and grade (rule 1, which is not weakened). In his diary, his account of the day and the
 map page, what is genuine (a place from a source, a name, trade and address from the directory, a line the directory
 prints) is marked ✦ with what says so, and nothing is marked invented. Days 1 and 2 are not rewritten (a day he has
 read is never changed, his rule of 6 December as `docs/FOR_GUS.md` gives it); the diary shows the change from day 3.
-The dashboard is job 24.
+The dashboard is job 24. His question was answered plainly: the first look rested on nothing checked (trap 66). A was "London's own 1927 look" (the Underground's lettering and posters), put to him with B (the 1927 directory) and C (as it was). I read the case files as the look of a registry's personal file, with no real office's name or crest, so that the page cannot pass for a real organisation's document (`docs/dashboard.md`).
 
 ### 12 December, 23:10 and 23:17: a personality test, then a feedback loop (job 22)
 

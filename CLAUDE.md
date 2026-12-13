@@ -96,6 +96,9 @@ plainly what is verified, what is your inference, and what you are unsure of.
   `.claude/agents/` the steps of a job a scheduled run does (the empty job is the first). `tools/save.py`
   the only way a job is saved; `.github/workflows/bars.yml` has GitHub run the same bars on every save.
 - `docs/STATUS.md` the current state, written for Gus. `docs/verification_queue.md` the work list.
+- Gus's dashboard: `tools/dashboard.py` builds it from `viewer/dashboard.html`, the docs and the store's figures (never
+  its words), to a path outside the repo, and it is published over his private artifact. When he says "Refresh the
+  dashboard", follow `docs/dashboard.md`.
 - `docs/BUILD_LOG.md` how a district is built: the playbook, the traps, and the dated log (rule 9).
 - `tools/helpers/` the small scripts for reading the directory and checking the placing (see its README).
   They have this workspace's folders written into them.

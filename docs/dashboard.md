@@ -6,7 +6,7 @@ fits with the 1927 theme".
 
 ## What it is
 
-One page, published as Gus's own private artifact: **"Living Worlds dashboard"**, slug `SLUG` (it is private to him
+One page, published as Gus's own private artifact: **"Living Worlds dashboard"**, slug `5924532a-a852-4dca-9c09-eaae1ce811c0`, at https://claude.ai/artifact/C1SdyDbV8GsLcSQVUd3Jwq (it is private to him
 until he shares it; nobody else can open it). It is built by `tools/dashboard.py`
 from the template `viewer/dashboard.html`. Gus, 13 December: "go with A, you should take inspiration from te london
 underground posters of the time as well as from newpapers of the time. This dashboard should make me feel like im
@@ -55,7 +55,7 @@ written into this repo: the tool refuses a path inside it, because it holds figu
 Any chat with both repos side by side and the artifact tools:
 
 1. `python tools/dashboard.py ../living-worlds-gus SCRATCH/dashboard/index.html` (any folder outside this repo).
-2. Publish that file over the artifact: `publish_files` with slug `SLUG`, the live version as `base_version` (from
+2. Publish that file over the artifact: `publish_files` with slug `5924532a-a852-4dca-9c09-eaae1ce811c0`, the live version as `base_version` (from
    `get_artifact`), and the file served as `index.html`. Its connector permission (Claude Code Remote:
    `list_triggers`, `fire_trigger`, `update_trigger`) is kept from one version to the next.
 3. Tell Gus in one line that it is up to date, and give him the link.
