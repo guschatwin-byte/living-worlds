@@ -325,6 +325,7 @@ Added 6 December with the first job in the ledger (`docs/serving.md`).
 | 65 | The nightly task's prompt told it to attach its two repos with add_repo. A session a scheduled task starts has no add_repo and no connectors, so its first night (13 December, 03:17) found nothing to run and did nothing. | Found by me on 13 December, reading that night's session when Gus asked to "check last night". | A scheduled task's repos are attached on the task's own page (claude.ai/code/routines/ID, Repositories), which clones them side by side into `/home/user` before it starts; its prompt checks they are there and stops if not. Try a new task with "Run now" before its first night. |
 | 66 | The dashboard was called "in the 1927 style" and rested on nothing checked: a font of 2011 whose own notes say it "suggests" the 1920s, a sunburst clock of my own, colours by eye. One part had a real link to 1927 (Futura, through a free lookalike), and that was luck. | Gus, 13 December: "what were your reference points for this styling being from 1927?" | Anything shown to Gus as of the period, a look as much as a fact of the world, names what it rests on, looked up, and says plainly what is chosen by eye; it is checked before it is shown, not after he asks. |
 | 67 | A scratch folder for drafts had its `docs` as a link into the repo's own `docs`, so the dashboard's notes, written "outside" the repo, were in its working tree; `tools/save.py` commits everything, and drafts of `docs/dashboard.md` went into job 23's save and job 24's take-save, before job 24's work was meant to go in (rule 11). Nothing private was in them. | Found by this chat, 13 December, 07:49, when `git status` showed the file as changed, not new. | A draft folder holds copies, never links into the repo. Before every save, read `git status --short` and account for each file in it against the job being saved. |
+| 68 | What Gus read was full of the build's workings: his diary carried a note on how it was written, what it rests on and a check; his dashboard carried jobs, chats, costs, the judge and the sources of its own look; his page of questions carried job numbers and "Checked against"; and each chat's report to him listed what was verified and what was not, because the opening of `CLAUDE.md` asked for it. | Gus, 13 December, 08:14: "There's too much informationgiven to me across this project ... Any checks or rules are for your own reference and not something i need to be aware of". | What Gus sees, and what a chat says to him, is 1927 Gus's story and what needs him; checks, rules and how the build works stay in the repo unless he asks (the opening of `CLAUDE.md`). Before anything is shown or said to him: does it tell the story, or need him? If neither, it stays out. |
 
 ---
 
@@ -943,3 +944,22 @@ the world. **Checked:** two tests with a stand-in store (figures in, words out; 
 the real store; the page at 1280 pixels light and 400 dark (no script errors, no sideways scroll). **Not checked:** the
 live cards and their buttons inside claude.ai (only the page can ask for his connector, when he opens it); whether
 every Living Worlds chat has the artifact tools to refresh it.
+
+**13 December, 08:15 to 08:50 (handed to the save).** Ledger job 26, at Gus's word of 08:14 (trap 68), in the same
+chat. His words are in `docs/gus_feedback.md`; the opening of `CLAUDE.md` now says what he sees and how a chat writes
+to him, rule 10 no longer asks the report to Gus to say how both sides were checked, and rule 11 asks for a plain line
+in the "In short" list of `docs/FOR_GUS.md` for anything that waits for him. His diary (`lw/diary.py`): from day 3 the
+file he reads is the date, the entry and what was genuine, with the source by its first words; what it rests on and
+its check go to `day-NN-diary-basis.md` beside it, which the nightly copies into the store as `diary-basis.md`; either
+file already there stops a second writing. His dashboard (`tools/dashboard.py`, `viewer/dashboard.html`): rebuilt as
+his file (the day, his pocket, where he was last seen, the latest diary in full, earlier pages, the next day's
+poster, live) with a slip only when the "In short" list has something; the jobs, chats, costs, judge, minutes and the
+look's sources are gone from it (the sources stay in `docs/dashboard.md`). It now carries the diary's entries, which
+it did not before: the page is his private artifact only, and the tool still refuses a path inside the repo. The draft
+was made in a copy of the repo with no links into it (trap 67). **Rule 10:** no behaviour added to the world.
+**Checked:** the two diary tests and the two dashboard tests on the working copy (a day in each diary form; nothing
+of the build on the page; nothing of the store but the entry and the figures); the page from the real store at 1280
+pixels light and 400 light and dark (no script errors, no sideways scroll; the diary's lines sit on the ruled lines).
+The first save went red (124 of 125): the nightly test lists the files a saved day holds, and the basis was not in it; only the diary and dashboard tests had been run on the copy. Mended, and that test run alone before the second save. **Not checked:** a real diary in the new form (the first is day 3, tonight); the poster inside claude.ai. **Found:**
+the nightly run's task has no connectors, so it cannot refresh the dashboard itself; the page is brought up to date
+by a chat that has the artifact tools.

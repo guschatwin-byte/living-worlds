@@ -4,9 +4,16 @@ One page, worst first. Whoever stops a job for you writes the question here with
 (in any chat), your words are written back here and into `docs/gus_feedback.md`. The same page is in the project
 as `claude/living-worlds-for-gus.md`.
 
-Last brought up to date: 13 December 2026, 07:49, by the chat that mended the nightly task (job 24).
+Last brought up to date: 13 December 2026, 08:50, by the chat that mended the nightly task (job 26).
 
 ## 1. Needs your word
+
+**In short** (the lines his dashboard shows him: one plain line for each thing that needs him, in the words of his story, no job numbers, no rules; kept up to date with what is below):
+
+- Three lines for 1927 Gus's mind wait for your yes: on context, on asking for work, and on his manner.
+- Three choices about his world: what happens when he leaves the district, how he can ask for work, and what he can see and know.
+- Your second test needs something in 1927 London to bet on.
+- Star signs: you wanted to talk them through.
 
 **The feedback loop (job 22, your words of 23:17): three lines for his mind wait for your yes.** From now on, each
 morning: read his diary, then tell your Living Worlds chat what was you and what wasn't, any way you like. It keeps
@@ -305,6 +312,7 @@ no tool in a chat can add one to a task already made, so only Gus can, on his ow
 
 ## 5. Your latest answers, written back
 
+- **13 December, 08:14.** "all i see is actionable or helps tell the story": your diary is now the entry and what was genuine, nothing else; your dashboard is his file (the day, his pocket, where he was last seen, his diary, earlier pages, when the next day is written), with a slip only when your word is wanted (the list above); and chats write to you that way (job 26).
 - **13 December, later that morning.** The dashboard's look: you asked what it rested on (nothing checked: trap 66), then "go with A", the Underground's posters and the newspapers of the time, and "Mi5 or Mi6 case files". Built as a personal file on 1927 Gus, with no real office's name or crest (job 24, section 3).
 - **13 December, about 06:51.** "Remove the rule where it says what is invented as that is the majority of stuff that happens in the simulation. Instead, mention when something is genuine - this is more interesting." Done (job 23): standing rule 2 says so, and the store's grades are unchanged (section 3). And a dashboard "in the 1927 theme", linked to the chats: done (job 24), [Living Worlds dashboard](https://claude.ai/artifact/C1SdyDbV8GsLcSQVUd3Jwq).
 - **13 December, 06:20 to 06:31.** The nightly task made again (Sonnet 5.5, a fresh session each night), the first one paused; you attached both repos on its page and ran it by hand: day 2 is in `living-worlds-gus` (`days/day-02/`), and day 3 runs tonight at 03:17. Its step 1 now says the repos are already there (trap 65).

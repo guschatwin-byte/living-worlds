@@ -1,8 +1,14 @@
 # Rules for any Claude session working in this repo
 
 This is Gus's simulator of London one hundred years ago. He does not write
-code. Explain things to him in plain English, British spelling, and say
-plainly what is verified, what is your inference, and what you are unsure of.
+code. What he sees is 1927 Gus's story and what needs him, and nothing else (his
+ruling of 13 December 2026: "Any checks or rules are for your own reference and not
+something i need to be aware of"). Write to him briefly, in plain English and British
+spelling: what happened in the world, what needs his word (the question and its
+options, in a line or two), or that what he asked for is done. Checks, rules, grades,
+tests, saves and how the build works stay in the repo (save messages, the build log,
+the judge's reports) unless he asks for them. Never tell him something is done or true
+that is not; where something he must decide is uncertain, say so in a few words.
 
 ## Standing rules
 
@@ -69,12 +75,13 @@ plainly what is verified, what is your inference, and what you are unsure of.
    and queue it. Both sides come from the same rules and seeded dice (rule 3), with
    their figures in the pack and graded (rule 5). Balance means what the sources
    support, not an even split, and nothing is staged to even things up (rule 2).
-   The build-log entry and the report to Gus say how this was checked.
+   The build-log entry says how this was checked (not the report to Gus: his ruling of 13 December).
 11. **Read the ledger first.** Gus's yes of 6 December 2026. Before anything else, read `docs/LEDGER.md`. If a
    job there is in hand and it is not yours, stop and change nothing. Otherwise take the next waiting job in
    Gus's order, mark it in hand with who you are and the time, and write its state again at every hand-over and
    when it is saved. Save with `python tools/save.py`, which runs the bars of rule 7 and refuses on a red one.
-   Whatever waits for Gus goes on `docs/FOR_GUS.md`, with options; his answers are written back there and, in
+   Whatever waits for Gus goes on `docs/FOR_GUS.md`, with options, and as one plain line in the "In short" list at the
+   top of its section 1, which is all his dashboard shows him; his answers are written back there and, in
    his words, into `docs/gus_feedback.md`.
 12. **Every piece of work is checked against the rules, and shows it.** Gus's yes of 10 December 2026, after a
    question was put to him that rule 10 had already answered: "every decision that you make should be based on
@@ -96,9 +103,11 @@ plainly what is verified, what is your inference, and what you are unsure of.
   `.claude/agents/` the steps of a job a scheduled run does (the empty job is the first). `tools/save.py`
   the only way a job is saved; `.github/workflows/bars.yml` has GitHub run the same bars on every save.
 - `docs/STATUS.md` the current state, written for Gus. `docs/verification_queue.md` the work list.
-- Gus's dashboard: `tools/dashboard.py` builds it from `viewer/dashboard.html`, the docs and the store's figures (never
-  its words), to a path outside the repo, and it is published over his private artifact. When he says "Refresh the
-  dashboard", follow `docs/dashboard.md`.
+- Gus's dashboard: `tools/dashboard.py` builds it from `viewer/dashboard.html`, the store (his diary's entries, his
+  purse, where he was last seen, what was genuine, Gus's marks; never the diary's basis, his thoughts, the account,
+  `mind.md` or Gus's feedback words) and the "In short" list of `docs/FOR_GUS.md`, to a path outside the repo, and it is
+  published over his private artifact. It shows nothing of the build. When he says "Refresh the dashboard", follow
+  `docs/dashboard.md`.
 - `docs/BUILD_LOG.md` how a district is built: the playbook, the traps, and the dated log (rule 9).
 - `tools/helpers/` the small scripts for reading the directory and checking the placing (see its README).
   They have this workspace's folders written into them.

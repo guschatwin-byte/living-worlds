@@ -5,15 +5,14 @@ always (Gus, 8 December) and, below it, his day as he lived it, from the log and
 where he went, what he paid, what he was thinking at the time, what he said and what was said to him. It is told to
 add no happening, person, place, price or words that are not there; how he felt about it is his.
 
-The file Gus reads, `day-NN-diary.md`, marks what is genuine, not what is invented (Gus, 13 December 2026: "Remove
-the rule where it says what is invented as that is the majority of stuff that happens in the simulation. Instead,
-mention when something is genuine - this is more interesting."). A genuine place is marked with the source that names
-it, or as not yet checked against one; a real person's name, trade and address with the source that names them.
-Anything unmarked is invented (standing rule 2, as Gus ruled on 13 December). It has four parts:
-1. The entry, in his voice, written by his mind; the happenings in it are in the log.
-2. What was genuine: each genuine place he was at and each real person he dealt with that day, once each.
-3. What it rests on: the day from the log, a line marked where a genuine place or person is in it.
-4. A check: any name of a person or place in the entry that is not in his days so far is listed. None should be.
+The file Gus reads, `day-NN-diary.md`, is the story and nothing else (Gus, 13 December 2026: "all i see is
+actionable or helps tell the story ... Dont over explain or show me checks and balances"): the date, his entry, and
+under it each genuine place he was at and real person he dealt with that day, marked with what says so (his ruling of
+13 December: "mention when something is genuine - this is more interesting"). Anything unmarked is the simulation's
+(standing rule 2). What the entry rests on is the builder's, in a file beside it, `day-NN-diary-basis.md`:
+1. What it rests on: the day from the log, a line marked where a genuine place or person is in it.
+2. A check: any name of a person or place in the entry that is not in his days so far is listed. None should be.
+3. Whether the entry was cut off.
 
 A diary is written once and never again (like the words of those he talks to): a file already there is refused. It
 names no model, so the two diaries of the blind test (job 14) can be read without knowing which is which.
@@ -87,13 +86,37 @@ def marked(store, world, eng, gus, t0: int, t1: int) -> list[str]:
     return out
 
 
-def genuine_today(store, world, eng, gus, t0: int, t1: int) -> list[str]:
-    """Each genuine place he was at and each real person he dealt with between t0 and t1, once each, in order."""
+def plain_why(why: str) -> str:
+    """What says a thing is genuine, as Gus reads it under the entry: the source by its first words only (the
+    builder's file has it whole)."""
+    if why.startswith("genuine place, not yet checked"):
+        return "a real place (not yet checked)"
+    short = lambda title: "the " + title.split(", ")[0] if title.startswith("Post Office") else title.split(", ")[0]
+    if why.startswith("genuine place: "):
+        return "a real place, named in " + short(why[len("genuine place: "):])
+    if why.startswith("genuine name, trade and address: "):
+        return "a real person, named in " + short(why[len("genuine name, trade and address: "):])
+    return why
+
+
+def basis_of(path: str) -> str:
+    """The builder's file beside a diary: what it rests on and its check."""
+    return path[:-3] + "-basis.md" if path.endswith(".md") else path + "-basis"
+
+
+def genuine_pairs(store, world, eng, gus, t0: int, t1: int) -> list[tuple[str, str]]:
+    """Each genuine place he was at and each real person he dealt with between t0 and t1, once each, in order:
+    (name, what says so)."""
     seen = {}
     for t, kind, actor, place, d in events_of(store, gus.id, t0, t1):
         for name, why in _genuine_in(world, eng, kind, actor, place, d):
             seen.setdefault(name, why)
-    return [f"{GENUINE} {name}: {why}" for name, why in seen.items()]
+    return list(seen.items())
+
+
+def genuine_today(store, world, eng, gus, t0: int, t1: int) -> list[str]:
+    """The same, as the builder's list: "✦ name: what says so"."""
+    return [f"{GENUINE} {name}: {why}" for name, why in genuine_pairs(store, world, eng, gus, t0, t1)]
 
 
 def as_lived(store, world, eng, gus, t0: int, t1: int) -> list[str]:
@@ -182,30 +205,48 @@ def diarist_for(world, model: str):
     return ClaudeDiarist(model, prices_for(world, model), max_tokens=int(world.number("diary.reply_tokens")))
 
 
+def long_date(date: str) -> str:
+    """"Sun 2 Jan 1927" -> "Sunday 2 January 1927"."""
+    from datetime import datetime
+    try:
+        return datetime.strptime(date, "%a %d %b %Y").strftime("%A %-d %B %Y")
+    except ValueError:
+        return date
+
+
 def write_diary(store, world, eng, gus, t0: int, t1: int, path: str, diarist, standing: str) -> dict:
-    """Write his diary for t0 to t1 to `path`, once. Returns what the call cost."""
-    if os.path.exists(path):
-        raise FileExistsError(f"{path} is already written; a diary is never written again")
+    """Write his diary for t0 to t1 to `path`, and what it rests on beside it, once. Returns what the call cost."""
+    basis = basis_of(path)
+    for p in (path, basis):
+        if os.path.exists(p):
+            raise FileExistsError(f"{p} is already written; a diary is never written again")
     date = fmt(t1 - 1)[:-6]
     lived = as_lived(store, world, eng, gus, t0, t1)
     got = diarist.write(standing, date, lived)
     entry = got["entry"]
     stray = names_not_his(world, eng, gus, store, entry, t1)
-    parts = [f"# His diary: {date}", "",
-             f"*Written by his own mind at the end of the day, from the day's log. {GENUINE} marks what is genuine.*", ""]
-    if got.get("unfinished"):
-        parts += [f"*The entry was not finished ({got['unfinished']}).*", ""]
-    parts += [entry, "", "## What was genuine", ""]
-    parts += ([f"- {x}" for x in genuine_today(store, world, eng, gus, t0, t1)]
-              or ["None of the places he was at or the people he dealt with today is marked genuine."])
-    parts += ["", "## What it rests on", "",
-              "Each line is from the log. Prices are the pack's, each with its grade in the verification queue.", ""]
-    parts += [f"- {x}" for x in marked(store, world, eng, gus, t0, t1)]
-    parts += ["", "## The check", ""]
-    parts += (["Every name of a person or place in the entry is in his days so far."] if not stray else
-              ["Names in the entry that the log of his days does not hold (rule 3). He may have passed them (what he "
-               "passes is not logged), a word may match a name by chance, or the entry has invented them:"]
-              + [f"- {n}" for n in stray])
+    pairs = genuine_pairs(store, world, eng, gus, t0, t1)
+    genuine = [f"{GENUINE} {name}: {why}" for name, why in pairs]
+    parts = [f"# {long_date(date)}", "", entry.strip()]
+    if pairs:
+        parts += ["", "---", ""]
+        parts += [f"{GENUINE} {name}: {plain_why(why)}  " for name, why in pairs]
     with open(path, "w", encoding="utf-8") as f:
-        f.write("\n".join(parts) + "\n")
-    return {"cost_usd": got["cost_usd"], "usage": got["usage"], "stray": stray}
+        f.write("\n".join(parts).rstrip() + "\n")
+    rest = [f"# What his diary of {date} rests on", "",
+            f"For the builder, not for Gus: his diary is `{os.path.basename(path)}`.", ""]
+    if got.get("unfinished"):
+        rest += [f"The entry was not finished ({got['unfinished']}).", ""]
+    rest += ["## What was genuine", ""]
+    rest += ([f"- {x}" for x in genuine] or ["None of the places he was at or the people he dealt with is marked genuine."])
+    rest += ["", "## What it rests on", "",
+             "Each line is from the log. Prices are the pack's, each with its grade in the verification queue.", ""]
+    rest += [f"- {x}" for x in marked(store, world, eng, gus, t0, t1)]
+    rest += ["", "## The check", ""]
+    rest += (["Every name of a person or place in the entry is in his days so far."] if not stray else
+             ["Names in the entry that the log of his days does not hold (rule 3). He may have passed them (what he "
+              "passes is not logged), a word may match a name by chance, or the entry has invented them:"]
+             + [f"- {n}" for n in stray])
+    with open(basis, "w", encoding="utf-8") as f:
+        f.write("\n".join(rest) + "\n")
+    return {"cost_usd": got["cost_usd"], "usage": got["usage"], "stray": stray, "basis": basis}

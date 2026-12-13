@@ -7,7 +7,7 @@ live in a private git repository of their own (the store), and each night this t
 1. reads the latest whole save from the store's `saves` branch and unpacks it;
 2. runs the next day with `tools/night.py` (his mind, the author, his diary);
 3. adds the day's history to the store's `main` branch, in `days/day-NN/`: every event and payment of that day
-   (`history.jsonl.gz`), his diary (`diary.md`), the plain account with what the minds cost (`account.txt`), and the
+   (`history.jsonl.gz`), his diary (`diary.md`) and what it rests on (`diary-basis.md`), the plain account with what the minds cost (`account.txt`), and the
    day's fingerprints (`day.json`). History is only ever added to: a day already there is never written again;
 4. replaces the `saves` branch with the last few whole saves (three unless told otherwise), packed, in a single commit
    with no history, so the store does not grow by a whole world every night;
@@ -94,7 +94,8 @@ def write_history(store: str, work: str, day: int) -> str:
     db.close()
     with gzip.open(os.path.join(folder, "history.jsonl.gz"), "wt", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
-    for src, dst in ((base + "-diary.md", "diary.md"), (base + ".txt", "account.txt"), (base + ".json", "day.json")):
+    for src, dst in ((base + "-diary.md", "diary.md"), (base + "-diary-basis.md", "diary-basis.md"),
+                     (base + ".txt", "account.txt"), (base + ".json", "day.json")):
         if os.path.exists(src):
             shutil.copy(src, os.path.join(folder, dst))
     git(store, "add", os.path.join("days", f"day-{day:02d}"))
@@ -163,7 +164,8 @@ def seed(folder: str, store: str, keep: int, do_push: bool) -> tuple[int, str]:
     try:
         for part in PARTS:
             shutil.copy(os.path.join(folder, f"day-01{part}"), work)
-        for src, dst in (("diary.md", "day-01-diary.md"), ("account.txt", "day-01.txt")):
+        for src, dst in (("diary.md", "day-01-diary.md"), ("diary-basis.md", "day-01-diary-basis.md"),
+                         ("account.txt", "day-01.txt")):
             if os.path.exists(os.path.join(folder, src)):
                 shutil.copy(os.path.join(folder, src), os.path.join(work, dst))
         write_history(store, work, 1)

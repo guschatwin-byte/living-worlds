@@ -160,6 +160,21 @@ None of the three files' contents goes into this repo, which is public.
 So each of those answers is a leak of hindsight, and allowing a hunch (option C on his page) is out. What the mind is
 told to do about it is his to write: `mind.md` is his file.
 
+### 13 December, 08:14: what he sees is the story, not the build (job 26)
+
+Typed in the chat that mended the nightly task, after the dashboard was published and he had asked how to put it on
+his phone's home screen ("i want to add this as an app on my phone home screen, set theat up or walk me through how to
+do it"); his words as he typed them:
+
+> There's too much informationgiven to me across this project. I only need to know what is absolutely necessary. Any checks or rules are for your own reference and not something i need to be aware of. You need to ensure that all i see is actionable or helps tell the story of whats going on in the simulation or how i can help. I dont want to have to read through stuff that is explaining processes that a building the simulation, i want to follow along as its unfolding as if the story is presenting itself to me. Dont over explain or show me checks and balances, i want to be immersed in the 'reality' of this 1927 life that Gus is experiencing as if i have transported myself back in time and am having to work out the world around this other version of myself. When i need to help you with the build or i want to make some changes, i will let you know or you can give me a heads up that you need my attention, but you should focus on creating the most immersive experience for me and the 1927 version of myself
+
+How it is read: what Gus sees (his diary, his dashboard, and what a chat says to him) is 1927 Gus's story and what
+needs him, and nothing else. Checks, rules, grades, tests, saves and how the build works are the builder's: they stay
+in the repo (save messages, the build log, the judge's reports), and a chat tells him of them only if he asks. The
+genuine marks stay: he asked for them as part of the story ("this is more interesting"). When his word is wanted, a
+chat or the dashboard gives him a heads-up in a line, with the options. It is written into the opening of
+`CLAUDE.md`, and his diary and dashboard were made over to it (job 26).
+
 ### 13 December, about 06:51: mark what is genuine (job 23), and a dashboard (job 24)
 
 Typed in the chat that mended the nightly task, after he had been pointed to day 2's diary and account; his words as he

@@ -1574,26 +1574,36 @@ def _gus_day_with_stand_ins():
     return store, world, eng, gus
 
 
-def test_his_diary_is_written_once_from_his_day_with_what_is_genuine_marked(tmp_path):
+def test_his_diary_is_the_story_with_what_is_genuine_marked_and_its_basis_beside_it(tmp_path):
     """Gus, 6 December: "I read his day as a diary the next morning". The diary is written from the log by his own
-    mind, once; what it rests on is listed line by line, and what is genuine is marked, not what is invented (Gus, 13
-    December); it names no model, so the blind test can be read blind; and a name in the entry that his days do not
-    hold is shown."""
+    mind, once. What Gus reads is the story only (Gus, 13 December: "Dont over explain or show me checks and
+    balances"): the date, the entry, and what was genuine, marked with what says so (Gus, 13 December). What it rests
+    on, line by line, and the check of its names are in the builder's file beside it. It names no model, so the
+    blind test can be read blind; and a name in the entry that his days do not hold is shown to the builder."""
     from lw import diary
     store, world, eng, gus = _gus_day_with_stand_ins()
     path = tmp_path / "day-01-diary.md"
     got = diary.write_diary(store, world, eng, gus, eng.t0, DAY, str(path), diary.StandInDiarist(), "STAND-IN")
-    text = path.read_text()
-    assert text.startswith("# His diary: Sat 1 Jan 1927") and "## What it rests on" in text and "## The check" in text
-    assert "## What was genuine" in text and "Fri 31 Dec 1926 18:00" in text
-    assert "invented" not in text and "his mind's" not in text and "(placeholder)" not in text
+    text, basis = path.read_text(), (tmp_path / "day-01-diary-basis.md").read_text()
+    assert got["basis"] == str(tmp_path / "day-01-diary-basis.md")
+    assert text.startswith("# Saturday 1 January 1927\n")
+    for builders in ("## ", "rests on", "The check", "the log", "grade", "invented", "his mind's", "(placeholder)", "simulation"):
+        assert builders not in text.split("\n", 1)[1], builders
+    pairs = diary.genuine_pairs(store, world, eng, gus, eng.t0, DAY)
+    assert pairs and all(f"{diary.GENUINE} {n}: {diary.plain_why(w)}" in text for n, w in pairs)   # each once, under the entry
+    assert all(diary.plain_why(w).startswith("a real ") for _, w in pairs)
+    assert basis.startswith("# What his diary of Sat 1 Jan 1927 rests on") and "## What it rests on" in basis
+    assert "## The check" in basis and "## What was genuine" in basis and "Fri 31 Dec 1926 18:00" in basis
     genuine = diary.genuine_today(store, world, eng, gus, eng.t0, DAY)
-    assert genuine and all(f"- {x}" in text for x in genuine)          # each genuine thing listed once, at the top
-    assert all(x.startswith(diary.GENUINE + " ") and ": genuine " in x for x in genuine)
-    rests = text.split("## What it rests on")[1].split("## The check")[0]
+    assert all(f"- {x}" in basis for x in genuine) and all(": genuine " in x for x in genuine)
+    rests = basis.split("## What it rests on")[1].split("## The check")[0]
     assert sum(diary.GENUINE in x for x in rests.splitlines()) >= len(genuine)   # and beside its lines in the log
-    assert "claude" not in text.lower() and "opus" not in text.lower() and "sonnet" not in text.lower()
-    assert got["stray"] == [] and "Every name of a person or place in the entry is in his days so far." in text
+    for t in (text, basis):
+        assert "claude" not in t.lower() and "opus" not in t.lower() and "sonnet" not in t.lower()
+    assert got["stray"] == [] and "Every name of a person or place in the entry is in his days so far." in basis
+    with pytest.raises(FileExistsError):
+        diary.write_diary(store, world, eng, gus, eng.t0, DAY, str(path), diary.StandInDiarist(), "STAND-IN")
+    path.unlink()                                       # the basis alone also stops a second writing
     with pytest.raises(FileExistsError):
         diary.write_diary(store, world, eng, gus, eng.t0, DAY, str(path), diary.StandInDiarist(), "STAND-IN")
     lived = diary.as_lived(store, world, eng, gus, eng.t0, DAY)
@@ -1772,7 +1782,7 @@ def test_the_nightly_run_keeps_every_days_history_and_only_the_last_whole_saves(
     subprocess.run(["git", "clone", "-q", str(remote), str(last)], check=True, env=env)
     for day in (1, 2, 3):
         folder = last / "days" / f"day-{day:02d}"
-        assert {p.name for p in folder.iterdir()} == {"history.jsonl.gz", "diary.md", "account.txt", "day.json"}
+        assert {p.name for p in folder.iterdir()} == {"history.jsonl.gz", "diary.md", "diary-basis.md", "account.txt", "day.json"}
         rows = gzip.open(folder / "history.jsonl.gz", "rt").read().splitlines()
         events = [json.loads(x)["event"] for x in rows if '"event"' in x[:10]]
         low = (day - 1) * DAY if day > 1 else -DAY          # day 1 begins on New Year's Eve

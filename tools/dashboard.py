@@ -1,22 +1,25 @@
-"""Gus's dashboard of the simulation (ledger job 24; Gus, 13 December 2026: "Create a dashboard where i can see all
-the stuff i need to see regarding the simulation and link it to the various chats so i can action and view things in
-a more user friendly way. Stylise the dashboard so it fits with the 1927 theme").
+"""Gus's dashboard: 1927 Gus's file (ledger jobs 24 and 26).
+
+Gus, 13 December 2026: "Create a dashboard where i can see all the stuff i need to see regarding the simulation and
+link it to the various chats"; then, the same morning: "all i see is actionable or helps tell the story of whats going
+on in the simulation or how i can help ... i want to follow along as its unfolding as if the story is presenting
+itself to me ... When i need to help you with the build or i want to make some changes, i will let you know or you can
+give me a heads up that you need my attention".
 
     python tools/dashboard.py ../living-worlds-gus /tmp/dashboard/index.html
 
-It reads this repo (the ledger, the page of what waits for Gus, the judge's reports) and the private store beside it
-(each saved day's date, purse, what the minds cost and what was genuine; the feedback loop's counts), and writes one
-page from `viewer/dashboard.html`. The page is published as Gus's private artifact (docs/dashboard.md says which, and
-how to bring it up to date). Its scheduled-task cards are live: the page asks his Claude Code Remote connector itself.
+It reads, from the private store beside this repo, each saved day's date, his diary's entry and what was genuine,
+what he had in his purse at the end of the day and the last place he was seen; and the marks Gus has given his days.
+From this repo it reads only the short list of what needs Gus (the "In short" list at the top of section 1 of
+`docs/FOR_GUS.md`) and the link to his Living Worlds chat. Nothing of the build is shown.
 
-What it never copies from the store: his diary's or his account's words, his thoughts, `mind.md`, or the words of his
-feedback (the store is private: his thoughts and diary can name his family). It links to them on GitHub instead.
-Nothing it writes goes into this repo (trap 55): the output path must be outside it.
+What it never copies from the store: the diary's basis, his thoughts, the account, `mind.md`, or the words of Gus's
+feedback. The page carries his diary, so it is published only as Gus's own private artifact and is never written into
+this repo (trap 55): the output path must be outside it.
 """
 from __future__ import annotations
 
 import base64
-import html
 import json
 import os
 import re
@@ -29,11 +32,10 @@ from datetime import datetime, timedelta, timezone
 _HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:] = [p for p in sys.path if os.path.abspath(p or os.getcwd()) != _HERE]   # trap 30
 REPO = os.path.dirname(_HERE)
-OWNER = "guschatwin-byte"
-ENGINE_URL = f"https://github.com/{OWNER}/living-worlds/blob/main/"
-STORE_URL = f"https://github.com/{OWNER}/living-worlds-gus/blob/main/"
-GENUINE = "\u2726"
-# The posters' lettering: Metropolitan Line, an open revival (SIL OFL 1.1) of Edward Johnston's Underground lettering
+sys.path.insert(0, REPO)
+from lw.diary import GENUINE, long_date, plain_why  # noqa: E402
+
+# The poster's lettering: Metropolitan Line, an open revival (SIL OFL 1.1) of Edward Johnston's Underground lettering
 # of 1916. It is fetched once into a cache outside this repo, never committed (downloaded material stays out), and
 # inlined into the page; without it the page falls back to Gill Sans or the system's sans.
 FONT_REPO = "https://github.com/googlefonts/railway-sans"
@@ -49,11 +51,6 @@ def now_london() -> datetime:
         return datetime.now(timezone.utc)
 
 
-def head(folder: str) -> str:
-    r = subprocess.run(["git", "-C", folder, "rev-parse", "--short", "HEAD"], capture_output=True, text=True)
-    return r.stdout.strip() or "unknown"
-
-
 def plain(md: str) -> str:
     """Markdown to plain words: no emphasis marks, code marks or links."""
     md = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", md)
@@ -62,53 +59,62 @@ def plain(md: str) -> str:
     return re.sub(r"\s+", " ", md).strip()
 
 
-def shorten(text: str, most: int = 260) -> str:
-    """The first sentences of `text`, up to about `most` characters."""
-    if len(text) <= most:
-        return text
-    cut = text[:most]
-    end = cut.rfind(". ")
-    return (cut[:end + 1] if end > most // 3 else cut.rsplit(" ", 1)[0] + " ...").strip()
+# ---- the private store: his days --------------------------------------------------------------------------------
+
+def entry_of(diary: str) -> str:
+    """His entry and nothing else: no heading, no note above it, nothing below it (the genuine list, or, in the
+    diaries written before 13 December, what it rests on)."""
+    body = []
+    for i, row in enumerate(diary.split("\n")):
+        if i == 0 and row.startswith("# "):
+            continue
+        if row.startswith("## ") or row.strip() == "---":
+            break
+        if not any(b.strip() for b in body) and re.fullmatch(r"\*[^*].*[^*]\*", row.strip()):
+            continue                                    # the old note above the entry
+        body.append(row)
+    return "\n".join(body).strip()
 
 
-# ---- the private store: the saved days and the feedback loop --------------------------------------------------
-
-def _long_date(short: str) -> str:
-    try:
-        return datetime.strptime(short, "%a %d %b %Y").strftime("%A %-d %B %Y")
-    except ValueError:
-        return short
-
-
-def _genuine_of(diary: str) -> list[dict]:
-    """What was genuine in a day, from its diary: the list a diary has had since 13 December, or, for the days
-    written before, the marks it then gave ("real place", "real name, trade and address")."""
-    if "## What was genuine" in diary:
-        part = diary.split("## What was genuine", 1)[1].split("\n## ", 1)[0]
-        out = []
-        for row in part.splitlines():
-            m = re.match(r"- " + GENUINE + r" (.+?): (genuine .+)$", row.strip())
-            if m:
+def genuine_of(diary: str) -> list[dict]:
+    """What was genuine in a day, as his diary marks it under the entry; for the diaries written before 13 December,
+    from the marks they gave in what it rests on."""
+    out, seen = [], set()
+    if "\n---\n" in diary:
+        for row in diary.split("\n---\n", 1)[1].splitlines():
+            m = re.match(GENUINE + r" (.+?): (a real .+?)\s*$", row.strip())
+            if m and m.group(1) not in seen:
+                seen.add(m.group(1))
                 out.append({"name": m.group(1), "why": m.group(2)})
         return out
-    seen = {}
-    rests = diary.split("## What it rests on", 1)[-1]
-    for row in rests.splitlines():
+    for row in diary.split("## What it rests on", 1)[-1].splitlines() if "## What it rests on" in diary else []:
         m = re.search(r"\[(real [^\]]*)\]\s*$", row)
         if not m:
             continue
         why = m.group(1).split("; all else")[0].replace("real place", "genuine place").replace("real name", "genuine name")
         body = row[:m.start()]
-        name = None
         for pat in (r"\d\d:\d\d  at (.+?)\s*$", r"\d\d:\d\d  he says to (.+?): ", r"\d\d:\d\d  (.+?) answers",
                     r"\d\d:\d\d  (.+?) gives no answer"):
             g = re.search(pat, body)
             if g:
-                name = g.group(1)
+                name = g.group(1).replace(" (placeholder)", "")
+                if name not in seen:
+                    seen.add(name)
+                    out.append({"name": name, "why": plain_why(why.replace(", not yet checked against a source",
+                                                                          ", not yet checked"))})
                 break
-        if name:
-            seen.setdefault(name.replace(" (placeholder)", ""), why)
-    return [{"name": n, "why": w} for n, w in seen.items()]
+    return out
+
+
+def seen_of(account: str) -> str | None:
+    """The last place he was seen that day, from the plain account's "at" lines (never its thoughts)."""
+    last = None
+    for row in account.splitlines():
+        m = re.match(r"\w{3} \d{1,2} \w{3} \d{4} \d\d:\d\d  at (.+?)\s*$", row)
+        if m:
+            last = m.group(1).replace(" (placeholder)", "")
+    way = re.fullmatch(r"Out of the district by (.+)", last or "")
+    return f"Going out by {way.group(1)}" if way else last
 
 
 def days_of(store: str) -> list[dict]:
@@ -119,32 +125,23 @@ def days_of(store: str) -> list[dict]:
         if not m:
             continue
         folder = os.path.join(base, d)
-        diary = open(os.path.join(folder, "diary.md"), encoding="utf-8").read() if os.path.exists(os.path.join(folder, "diary.md")) else ""
-        account = open(os.path.join(folder, "account.txt"), encoding="utf-8").read() if os.path.exists(os.path.join(folder, "account.txt")) else ""
-        date = re.search(r"^# His diary: (.+)$", diary, re.M)
-        if not date:
-            date = re.search(r"^(\w{3} \d{1,2} \w{3} \d{4})", account.strip().splitlines()[-3] if account.strip() else "")
-        purse = re.search(r"Ends with (.+?) in his purse", account)
-        calls = re.search(r"Mind and author calls: (\d+); cost \$([\d.]+)", account)
+        read = lambda name: open(os.path.join(folder, name), encoding="utf-8").read() if os.path.exists(os.path.join(folder, name)) else ""
+        diary, account = read("diary.md"), read("account.txt")
+        date = re.search(r"^# (?:His diary: )?(.+)$", diary, re.M)
         short = date.group(1).strip() if date else ""
-        out.append({"n": int(m.group(1)), "date": short, "long": _long_date(short),
-                    "purse": purse.group(1) if purse else None,
-                    "calls": int(calls.group(1)) if calls else None, "cost": float(calls.group(2)) if calls else None,
-                    "genuine": _genuine_of(diary),
-                    "diary": STORE_URL + f"days/{d}/diary.md", "account": STORE_URL + f"days/{d}/account.txt"})
+        if not date and account.strip():
+            g = re.match(r"(\w{3} \d{1,2} \w{3} \d{4})", account.strip().splitlines()[0])
+            short = g.group(1) if g else ""
+        purse = re.search(r"Ends with (.+?) in his purse", account)
+        out.append({"n": int(m.group(1)), "long": long_date(short), "purse": purse.group(1) if purse else None,
+                    "seen": seen_of(account), "entry": entry_of(diary), "genuine": genuine_of(diary)})
     return out
 
 
-def feedback_of(store: str) -> dict:
-    """The feedback loop's counts only: how many lines wait for his yes, and his marks day by day."""
+def marks_of(store: str) -> list[dict]:
+    """The marks Gus has given his days (how many moments were him, partly, not him), never his words."""
     path = os.path.join(store, "feedback", "feedback.md")
-    if not os.path.exists(path):
-        return {"waiting": 0, "marks": [], "url": None}
-    text = open(path, encoding="utf-8").read()
-    waiting = 0
-    if "## Waiting for his yes" in text:
-        part = text.split("## Waiting for his yes", 1)[1].split("\n## ", 1)[0]
-        waiting = sum(1 for row in part.splitlines() if re.match(r"- \*\*D\d+\*\*", row.strip()))
+    text = open(path, encoding="utf-8").read() if os.path.exists(path) else ""
     marks = []
     if "## How close: his own marks, day by day" in text:
         part = text.split("## How close: his own marks, day by day", 1)[1].split("\n## ", 1)[0]
@@ -152,95 +149,35 @@ def feedback_of(store: str) -> dict:
             cells = [c.strip() for c in row.strip().strip("|").split("|")]
             if len(cells) == 5 and cells[0].isdigit():
                 n = [int(c) if c.isdigit() else 0 for c in cells[1:]]
-                marks.append({"day": int(cells[0]), "me": n[0], "partly": n[1], "not": n[2], "world": n[3]})
-    return {"waiting": waiting, "marks": marks, "url": STORE_URL + "feedback/feedback.md"}
+                marks.append({"day": int(cells[0]), "me": n[0], "partly": n[1], "not": n[2]})
+    return marks
 
 
-# ---- this repo: the ledger, what waits for Gus, the judge -----------------------------------------------------
+# ---- this repo: what needs Gus, and where to answer ---------------------------------------------------------------
 
-def jobs_of() -> list[dict]:
-    lines = open(os.path.join(REPO, "docs", "LEDGER.md"), encoding="utf-8").read().split("\n")
-    start = lines.index("## Jobs")
-    out = []
-    for row in lines[start:]:
-        if row.startswith("## ") and row != "## Jobs":
-            break
-        cells = [c.strip() for c in row.strip().strip("|").split("|")]
-        if len(cells) >= 7 and cells[0].isdigit():
-            who = re.sub(r"\s*\(claude\.ai/code/\w+\)", "", plain(cells[3]))     # the chat's link is under The chats
-            out.append({"n": int(cells[0]), "job": plain(cells[1]), "state": cells[2], "who": who,
-                        "since": cells[4], "note": shorten(plain(cells[6]), 220)})
-    return out
-
-
-def chats_of() -> list[dict]:
-    """Every chat the ledger names with a link, with the last line it wrote there."""
-    text = open(os.path.join(REPO, "docs", "LEDGER.md"), encoding="utf-8").read()
-    hand = text.split("## Hand-overs", 1)[-1]
-    chats = {}
-    for row in hand.splitlines():
-        m = re.match(r"- (\d{4}-\d\d-\d\d \d\d:\d\d), (.+?) \(claude\.ai/code/(session_\w+)\): (.+)$", row.strip())
-        if not m:
-            continue
-        when, who, sid, what = m.groups()
-        c = chats.setdefault(sid, {"names": [], "url": f"https://claude.ai/code/{sid}"})
-        name = re.sub(r"^the ", "", who).strip()
-        if name not in c["names"]:
-            c["names"].append(name)
-        c["last"], c["what"] = when, shorten(plain(what), 200)
-    out = [{"name": " · ".join(c["names"]), **{k: c[k] for k in ("url", "last", "what")}} for c in chats.values()]
-    return sorted(out, key=lambda c: c["last"], reverse=True)
-
-
-def waiting_of(jobs: list[dict]) -> dict:
-    """What waits for Gus, from section 1 of docs/FOR_GUS.md: the bold heads at its top, each with the start of what
-    it says; further down, only a head that names a job the ledger has with him; and the table's open rows."""
+def asks_of() -> list[str]:
+    """The "In short" list at the top of section 1 of docs/FOR_GUS.md: one plain line for each thing that needs him."""
     text = open(os.path.join(REPO, "docs", "FOR_GUS.md"), encoding="utf-8").read()
-    updated = re.search(r"^Last brought up to date: (.+?)\.?$", text, re.M)
     part = text.split("## 1. Needs your word", 1)[-1].split("\n## ", 1)[0]
-    cut = re.search(r"\n(?=\|\s*#\s*\||Items \d|### )", part)          # the top ends at the table or a sub-heading
-    top, rest = (part[:cut.start()], part[cut.start():]) if cut else (part, "")
-    with_gus = {j["n"] for j in jobs if j["state"] == "with Gus"}
-    items = []
-    for i, para in enumerate(re.split(r"\n\s*\n", top) + re.split(r"\n\s*\n", rest)):
-        para = para.strip()
-        m = re.match(r"\*\*(.+?)\*\*\s*(.*)$", para, re.S)
-        if not m:
-            continue
-        if para not in top:
-            named = {int(n) for n in re.findall(r"\bjob (\d+)", m.group(1))}
-            if not named & with_gus:
-                continue
-        items.append({"title": plain(m.group(1)).rstrip("."), "text": shorten(plain(m.group(2)))})
-    minor = []
-    for row in rest.splitlines():
-        cells = [c.strip() for c in row.strip().strip("|").split("|")]
-        if len(cells) == 4 and cells[0] and cells[0] != "#" and not set(cells[0]) <= {"-"}:
-            what = cells[1]
-            if what.startswith("**Done") or what.startswith("**Answered") or cells[2].startswith("Parked"):
-                continue
-            head = re.match(r"\*\*(.+?)\*\*", what)
-            minor.append({"title": plain(head.group(1) if head else what).rstrip("."), "options": plain(cells[2])})
-    guess = None
-    four = text.split("## 4.", 1)[-1].split("\n## ", 1)[0] if "## 4." in text else ""
-    g = re.search(r"Its guess at your remark: \"(.+?)\"", four)
-    if g:
-        guess = g.group(1)
-    return {"items": items, "minor": minor, "updated": updated.group(1) if updated else None,
-            "url": ENGINE_URL + "docs/FOR_GUS.md", "guess": guess}
+    if "**In short**" not in part:
+        return []
+    block = part.split("**In short**", 1)[1].split("\n\n", 2)
+    rows = "\n".join(block[:2]).splitlines()
+    return [plain(r.strip()[2:]) for r in rows if r.strip().startswith("- ")]
 
 
-def judge_of() -> dict | None:
-    folder = os.path.join(REPO, "reports", "judge")
-    names = sorted(n for n in os.listdir(folder) if re.fullmatch(r"\d{4}-\d\d-\d\d\.md", n)) if os.path.isdir(folder) else []
-    if not names:
-        return None
-    text = open(os.path.join(folder, names[-1]), encoding="utf-8").read()
-    table = text.split("| Save |", 1)[-1].split("\n\n", 1)[0]
-    rows = [r for r in table.splitlines() if r.startswith("| `")]
-    count = lambda word: sum(1 for r in rows if f"**{word}**" in r)
-    return {"date": names[-1][:-3], "saves": len(rows), "holds": count("holds"), "slips": count("slips"),
-            "unsure": count("cannot tell"), "url": ENGINE_URL + f"reports/judge/{names[-1]}"}
+def home_chat() -> str:
+    """His Living Worlds chat, as the ledger's hand-overs name it; else the chat that wrote there last."""
+    text = open(os.path.join(REPO, "docs", "LEDGER.md"), encoding="utf-8").read().split("## Hand-overs", 1)[-1]
+    last, home = None, None
+    for row in text.splitlines():
+        m = re.match(r"- \d{4}-\d\d-\d\d \d\d:\d\d, (.+?) \(claude\.ai/code/(session_\w+)\): ", row.strip())
+        if m:
+            last = m.group(2)
+            if re.search(r"living worlds chat", m.group(1), re.I):
+                home = m.group(2)
+    sid = home or last
+    return f"https://claude.ai/code/{sid}" if sid else "https://claude.ai/code"
 
 
 def johnston_css() -> str:
@@ -263,22 +200,18 @@ def johnston_css() -> str:
     return ('@font-face{font-family:Johnston;font-display:swap;'
             f'src:url(data:font/woff2;base64,{b64}) format("woff2")}}')
 
-
 def build(store: str) -> dict:
     days = days_of(store)
     nxt = None
-    if days and days[-1]["date"]:
+    if days and days[-1]["long"]:
         try:
-            nxt = (datetime.strptime(days[-1]["date"], "%a %d %b %Y") + timedelta(days=1)).strftime("%A %-d %B %Y")
+            nxt = (datetime.strptime(days[-1]["long"], "%A %d %B %Y") + timedelta(days=1)).strftime("%A %-d %B %Y")
         except ValueError:
             pass
     t = now_london()
-    jobs = jobs_of()
-    return {"built": t.strftime("%-d %B %Y, %H:%M"), "engine": head(REPO), "store": head(store),
-            "days": days, "next": nxt, "spent": round(sum(d["cost"] or 0 for d in days), 4),
-            "feedback": feedback_of(store), "waiting": waiting_of(jobs), "jobs": jobs, "chats": chats_of(),
-            "judge": judge_of(), "repos": {"engine": f"https://github.com/{OWNER}/living-worlds",
-                                           "store": f"https://github.com/{OWNER}/living-worlds-gus"}}
+    return {"built": t.strftime("%-d %B %Y, %H:%M"), "built_at": t.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "days": days, "next": nxt,
+            "marks": marks_of(store), "asks": asks_of(), "chat": home_chat()}
 
 
 def main() -> int:
@@ -287,18 +220,17 @@ def main() -> int:
         return 2
     store, out = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2])
     if out.startswith(REPO + os.sep):
-        print("refused: the page holds figures from the private store, so it is never written inside this repo")
+        print("refused: the page carries his diary from the private store, so it is never written inside this repo")
         return 1
     data = build(store)
     page = open(os.path.join(REPO, "viewer", "dashboard.html"), encoding="utf-8").read()
     blob = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
-    page = page.replace("__DATA__", blob).replace("__BUILT__", html.escape(data["built"])).replace("__JOHNSTON__", johnston_css())
+    page = page.replace("__DATA__", blob).replace("__JOHNSTON__", johnston_css())
     os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, "w", encoding="utf-8") as f:
         f.write(page)
     d = data["days"][-1] if data["days"] else {}
-    print(f"wrote {out}: {len(data['days'])} days (last {d.get('date')}), {len(data['jobs'])} jobs, "
-          f"{len(data['waiting']['items'])} waiting for Gus, {len(data['chats'])} chats")
+    print(f"wrote {out}: {len(data['days'])} days (last {d.get('long')}), {len(data['asks'])} things need Gus")
     return 0
 
 

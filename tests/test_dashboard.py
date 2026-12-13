@@ -1,4 +1,5 @@
-"""Gus's dashboard (ledger job 24): it reads the store's figures and never its words, and never writes into this repo."""
+"""Gus's dashboard (ledger jobs 24 and 26): his story and what needs him, nothing of the build; his diary's entry
+and nothing else from the store; never written into this repo."""
 import json
 import os
 import re
@@ -10,18 +11,30 @@ TOOL = os.path.join(REPO, "tools", "dashboard.py")
 
 
 def _store(root):
-    """A stand-in store with one day; the words that must never reach the page are marked SECRET."""
-    day = root / "days" / "day-01"
-    day.mkdir(parents=True)
-    (day / "diary.md").write_text(
+    """A stand-in store: day 1 in the diary's old form, day 2 in its form from 13 December. What must never reach
+    the page is marked SECRET."""
+    one, two = root / "days" / "day-01", root / "days" / "day-02"
+    one.mkdir(parents=True)
+    two.mkdir(parents=True)
+    (one / "diary.md").write_text(
         "# His diary: Sat 1 Jan 1927\n\n*Written by his own mind at the end of the day, from the day's log.*\n\n"
-        "SECRET-ENTRY words of his diary.\n\n## What was genuine\n\n"
-        "- ✦ The Coal Hole: genuine place: Post Office London Directory, 1927\n\n"
-        "## What it rests on\n\n- 18:00  at The Coal Hole  ✦ genuine place\n- 18:05  he thinks: SECRET-THOUGHT\n",
+        "**Sat 1 Jan 1927, night**\n\nFirst words of his diary.\n\n## What it rests on\n\n"
+        "- Sat 1 Jan 1927 18:00  at The Coal Hole  [real place, not yet checked against a source]\n"
+        "- Sat 1 Jan 1927 18:05  (thinking) SECRET-BASIS  [his mind's]\n\n## The check\n\nSECRET-CHECK\n",
         encoding="utf-8")
-    (day / "account.txt").write_text(
-        "Sat 1 Jan 1927\n18:05  he thinks: SECRET-THOUGHT\nEnds with 3s 4d in his purse.\n"
-        "Mind and author calls: 4; cost $0.0636\n", encoding="utf-8")
+    (one / "account.txt").write_text(
+        "Sat 1 Jan 1927 18:00  at The Coal Hole\nSat 1 Jan 1927 18:05  (thinking) SECRET-THOUGHT\n"
+        "Sat 1 Jan 1927 21:00  at Dining rooms, Strand (placeholder)\n\nEnds with 3s 4d in his purse.\n"
+        "Mind and author calls: 4; cost $0.0636; tokens {}.\n", encoding="utf-8")
+    (two / "diary.md").write_text(
+        "# Sunday 2 January 1927\n\nKnackered.\n\nThen Savoy Hill.\n\n---\n\n"
+        "✦ British Broadcasting Corporation, Savoy Hill: a real place, named in Post Office London Directory, 1927  \n",
+        encoding="utf-8")
+    (two / "diary-basis.md").write_text("# What his diary rests on\n\nSECRET-BASIS\n", encoding="utf-8")
+    (two / "account.txt").write_text(
+        "Sun 2 Jan 1927 09:36  at British Broadcasting Corporation, Savoy Hill\nSun 2 Jan 1927 09:40  (thinking) SECRET-THOUGHT\n"
+        "Sun 2 Jan 1927 09:41  at Out of the district by Waterloo Bridge\n\nEnds with 2s 4d in his purse.\n"
+        "Mind and author calls: 4; cost $0.0636; tokens {}.\n", encoding="utf-8")
     (root / "mind.md").write_text("SECRET-MIND\n", encoding="utf-8")
     fb = root / "feedback"
     fb.mkdir()
@@ -36,22 +49,31 @@ def _run(store, out):
     return subprocess.run([sys.executable, TOOL, str(store), str(out)], capture_output=True, text=True, cwd=REPO, env=env)
 
 
-def test_the_dashboard_has_the_days_figures_and_none_of_their_words(tmp_path):
+def test_the_dashboard_tells_his_story_and_shows_nothing_of_the_build(tmp_path):
     store = _store(tmp_path / "store")
     out = tmp_path / "page" / "index.html"
     r = _run(store, out)
     assert r.returncode == 0, r.stdout + r.stderr
     page = out.read_text(encoding="utf-8")
-    assert "SECRET" not in page                          # no diary, thought, mind.md or feedback words
+    assert "SECRET" not in page                          # no basis, check, thought, account, mind.md or feedback words
     data = json.loads(re.search(r'<script id="data" type="application/json">(.*?)</script>', page, re.S).group(1))
-    day = data["days"][0]
-    assert (day["n"], day["date"], day["purse"], day["calls"], day["cost"]) == (1, "Sat 1 Jan 1927", "3s 4d", 4, 0.0636)
-    assert day["genuine"] == [{"name": "The Coal Hole", "why": "genuine place: Post Office London Directory, 1927"}]
-    assert day["diary"].endswith("days/day-01/diary.md")  # linked, not copied
-    assert data["next"] == "Sunday 2 January 1927"
-    assert data["feedback"]["waiting"] == 1 and data["feedback"]["marks"][0]["me"] == 2
-    assert data["jobs"] and any(j["n"] == 24 for j in data["jobs"])
-    assert "__DATA__" not in page and "__BUILT__" not in page and "__JOHNSTON__" not in page
+    one, two = data["days"]
+    assert one["entry"] == "**Sat 1 Jan 1927, night**\n\nFirst words of his diary."      # the entry, no note above it
+    assert one["genuine"] == [{"name": "The Coal Hole", "why": "a real place (not yet checked)"}]
+    assert (one["long"], one["purse"], one["seen"]) == ("Saturday 1 January 1927", "3s 4d", "Dining rooms, Strand")
+    assert two["entry"] == "Knackered.\n\nThen Savoy Hill."
+    assert two["genuine"] == [{"name": "British Broadcasting Corporation, Savoy Hill",
+                               "why": "a real place, named in Post Office London Directory, 1927"}]
+    assert (two["long"], two["purse"], two["seen"]) == ("Sunday 2 January 1927", "2s 4d", "Going out by Waterloo Bridge")
+    assert data["next"] == "Monday 3 January 1927"
+    assert data["marks"] == [{"day": 1, "me": 2, "partly": 1, "not": 0}]
+    assert set(data) == {"built", "built_at", "days", "next", "marks", "asks", "chat"}   # nothing of the build
+    assert re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ", data["built_at"])
+    assert all(isinstance(a, str) and a and "job " not in a.lower() for a in data["asks"])
+    assert data["chat"].startswith("https://claude.ai/code")
+    for builders in ("ledger", "judge", "examiner", "cost", "$0.", "calls", "checked against", "rule "):
+        assert builders not in page.lower().split("<script id=\"data\"")[0], builders
+    assert "__DATA__" not in page and "__JOHNSTON__" not in page
 
 
 def test_the_dashboard_is_never_written_inside_this_repo(tmp_path):
