@@ -18,8 +18,8 @@ around this other self. Nothing of the build is on it: no jobs, chats, costs, ch
 |---|---|---|
 | The cover | The day he has reached, what is in his pocket at its end, where he was last seen | As built |
 | The slip | Only when Gus's word is wanted: the "In short" list at the top of section 1 of `docs/FOR_GUS.md`, and a link to his Living Worlds chat | As built |
-| His diary | The latest day's entry in full, on a ruled page; under it what was genuine (✦) with what says so; "Was this you?", with a copied start for his Living Worlds chat and his marks for that day if he has given any | As built |
-| Earlier pages | Each earlier day's entry and what was genuine, folded | As built |
+| His diary | The latest day's entry in full, as it would be: on what he has to write on (while he is skint, a torn scrap in pencil), in his hand; under it what was genuine (✦) on typed slips, with what says so; "Was this you?", with a copied start for his Living Worlds chat and his marks for that day if he has given any | As built |
+| Earlier pages | Each earlier day's scrap and what was genuine, folded | As built |
 | The poster | The next day, and when it is written (the nightly run's next time, from his scheduled tasks); "Write it now" (two presses), "Pause" or "Switch on"; a line if last night's run failed; and, once a run has ended since the page was made up, "A new day is in", with a link to his Living Worlds chat to ask for "Refresh the dashboard" | Live, through his Claude Code Remote connector (`list_triggers`, `fire_trigger`, `update_trigger`, declared on the artifact) |
 
 **What it carries from the store:** the entry of each diary (not what it rests on), his purse at the end of each day
@@ -27,6 +27,12 @@ and the last place he was at (from the plain account's "at" lines, never its tho
 the counts of Gus's marks. **Never:** the diary's basis, his thoughts, the account, `mind.md`, or the words of Gus's
 feedback. Because it carries his diary, which can name his family, it is published only as his own private artifact
 and never written into this repo: the tool refuses a path inside it (trap 55).
+
+**His hand:** the diary is set in Gus's own handwriting once the store has it as `hand/hand.woff2` (made from a
+sample he sends, letters written apart; kept in the private store only, never in this repo, since it is his hand).
+Until then it falls back to Reenie Beanie, a ready-made pencil hand, then Caveat. **The paper:** each day carries
+what he wrote on (`paper`); every day is a scrap until he owns a notebook in the world (ledger job 28), which a later
+job adds as another kind of sheet.
 
 **Keeping the slip true:** when something is added to or taken off section 1 of `docs/FOR_GUS.md`, its "In short"
 list is changed in the same save: one plain line each, in the words of the story, no job numbers, rules or checks.
@@ -49,6 +55,8 @@ Looked up on 13 December; ✦ where a source says so (trap 66).
   him "including press clippings in which the suspect's name appeared", on a cover with room for notes and minutes
   (a Cambridge dissertation on MI5's interwar files). No real office's name or crest is used: the page must not pass for a real
   organisation's document.
+- The diary's scrap (its colour, fold, torn edge and tilt) and the stand-in pencil hand are chosen by eye; what matters
+  is that it is his hand and what he has. Nothing is claimed about 1927 paper or pencils.
 - The typewriter face (**Special Elite**) copies two typewriters (the Smith Corona Special Elite and the Remington
   Noiseless), whose dates I have not checked; the paper colours, the ruled page with its red margin, and the clock are chosen by eye. A blackletter title was tried and left out: the free
   one is a German Fraktur of 1910, not the English letter British papers used.

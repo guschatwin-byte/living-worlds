@@ -160,6 +160,18 @@ None of the three files' contents goes into this repo, which is public.
 So each of those answers is a leak of hindsight, and allowing a hunch (option C on his page) is out. What the mind is
 told to do about it is his to write: `mind.md` is his file.
 
+### 13 December, 08:57: his diary as it would be (jobs 27 and 28)
+
+Typed in the same chat, after his dashboard was made over to the story; his words as he typed them:
+
+> His diary should look accurate. In his current state, it would be written in a rough scrap of paper in his handwriting, then as he makes his way we can make it more appropriate. If i give you a sample of my handwriting can you match it?
+
+How it is read: the diary on his dashboard looks like what 1927 Gus has to write on, in his hand: while he is skint,
+a torn scrap in pencil (job 27). His own hand is made from a sample of his handwriting, when he sends one, and kept in
+his private store; until then a ready-made pencil hand stands in. "As he makes his way" is read as: the paper changes
+only when something in the world gives him better, a notebook bought from one of the district's real stationers (job
+28, which needs the world to sell paper and pencils).
+
 ### 13 December, 08:14: what he sees is the story, not the build (job 26)
 
 Typed in the chat that mended the nightly task, after the dashboard was published and he had asked how to put it on

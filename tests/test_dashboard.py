@@ -65,6 +65,7 @@ def test_the_dashboard_tells_his_story_and_shows_nothing_of_the_build(tmp_path):
     assert two["genuine"] == [{"name": "British Broadcasting Corporation, Savoy Hill",
                                "why": "a real place, named in Post Office London Directory, 1927"}]
     assert (two["long"], two["purse"], two["seen"]) == ("Sunday 2 January 1927", "2s 4d", "Going out by Waterloo Bridge")
+    assert one["paper"] == two["paper"] == "scrap"                 # while he is skint: a scrap, in pencil
     assert data["next"] == "Monday 3 January 1927"
     assert data["marks"] == [{"day": 1, "me": 2, "partly": 1, "not": 0}]
     assert set(data) == {"built", "built_at", "days", "next", "marks", "asks", "chat"}   # nothing of the build
@@ -73,7 +74,17 @@ def test_the_dashboard_tells_his_story_and_shows_nothing_of_the_build(tmp_path):
     assert data["chat"].startswith("https://claude.ai/code")
     for builders in ("ledger", "judge", "examiner", "cost", "$0.", "calls", "checked against", "rule "):
         assert builders not in page.lower().split("<script id=\"data\"")[0], builders
-    assert "__DATA__" not in page and "__JOHNSTON__" not in page
+    assert "__DATA__" not in page and "__JOHNSTON__" not in page and "__HAND__" not in page
+    assert "font-family:'His hand'" not in page                  # no hand of his in the store yet
+
+
+def test_his_own_hand_is_used_when_the_store_has_it(tmp_path):
+    store = _store(tmp_path / "store")
+    (store / "hand").mkdir()
+    (store / "hand" / "hand.woff2").write_bytes(b"wOF2 stand-in")
+    out = tmp_path / "page" / "index.html"
+    assert _run(store, out).returncode == 0
+    assert "font-family:'His hand'" in out.read_text(encoding="utf-8")
 
 
 def test_the_dashboard_is_never_written_inside_this_repo(tmp_path):

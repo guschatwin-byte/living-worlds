@@ -963,3 +963,14 @@ pixels light and 400 light and dark (no script errors, no sideways scroll; the d
 The first save went red (124 of 125): the nightly test lists the files a saved day holds, and the basis was not in it; only the diary and dashboard tests had been run on the copy. Mended, and that test run alone before the second save. **Not checked:** a real diary in the new form (the first is day 3, tonight); the poster inside claude.ai. **Found:**
 the nightly run's task has no connectors, so it cannot refresh the dashboard itself; the page is brought up to date
 by a chat that has the artifact tools.
+
+**13 December, 09:07 to 09:24 (handed to the save).** Ledger job 27, at Gus's word of 08:57, in the same chat; job 28
+(the paper follows what he has) added and left waiting. The diary on his dashboard is now what 1927 Gus has to write
+on, in his hand: a torn scrap in pencil while he is skint (`paper` on each day, "scrap" for all until job 28), set in
+`hand/hand.woff2` from the store when there is one (Gus's own handwriting, to be made from a sample he sends; private,
+never in this repo), else Reenie Beanie, else Caveat. The genuine marks moved off the scrap onto typed slips beside
+it, since they are not his writing. On a phone the slip of what wants his word folds to one line, so the diary is on
+the first screen. No change to the world or to the diary file. **Rule 10:** no behaviour added. **Checked:** three
+dashboard tests (his hand used when the store has it, not otherwise; every day a scrap); the page from the real store
+at 1280 light and 400 light and dark (no script errors, no sideways scroll). **Not checked:** his own hand (no sample
+yet); how a font made from separate letters reads at length.

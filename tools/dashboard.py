@@ -134,7 +134,8 @@ def days_of(store: str) -> list[dict]:
             short = g.group(1) if g else ""
         purse = re.search(r"Ends with (.+?) in his purse", account)
         out.append({"n": int(m.group(1)), "long": long_date(short), "purse": purse.group(1) if purse else None,
-                    "seen": seen_of(account), "entry": entry_of(diary), "genuine": genuine_of(diary)})
+                    "seen": seen_of(account), "entry": entry_of(diary), "genuine": genuine_of(diary),
+                    "paper": "scrap"})       # what he writes on: a scrap until he owns a notebook (ledger job 28)
     return out
 
 
@@ -178,6 +179,17 @@ def home_chat() -> str:
                 home = m.group(2)
     sid = home or last
     return f"https://claude.ai/code/{sid}" if sid else "https://claude.ai/code"
+
+
+def hand_css(store: str) -> str:
+    """His own hand, if the store has it (`hand/hand.woff2`, made from a sample of Gus's handwriting): the
+    @font-face rule for the diary, inlined. It is kept in the private store only, never in this repo."""
+    path = os.path.join(store, "hand", "hand.woff2")
+    if not os.path.exists(path):
+        return ""
+    b64 = base64.b64encode(open(path, "rb").read()).decode("ascii")
+    return ("@font-face{font-family:'His hand';font-display:swap;"
+            f'src:url(data:font/woff2;base64,{b64}) format("woff2")}}')
 
 
 def johnston_css() -> str:
@@ -225,7 +237,7 @@ def main() -> int:
     data = build(store)
     page = open(os.path.join(REPO, "viewer", "dashboard.html"), encoding="utf-8").read()
     blob = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
-    page = page.replace("__DATA__", blob).replace("__JOHNSTON__", johnston_css())
+    page = page.replace("__DATA__", blob).replace("__JOHNSTON__", johnston_css()).replace("__HAND__", hand_css(store))
     os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, "w", encoding="utf-8") as f:
         f.write(page)
