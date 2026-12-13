@@ -95,10 +95,14 @@ The page declares a store (`db`) with two collections, both readable and writabl
 - `answers/<id>`: `{id, choice, note, at, sent}`, written by the page as he answers (his own words in `note`, typed or
   spoken); `sent` once "Send my answers to Claude" has gone.
 
-**Sending:** the button sends one message, with each answered question and his answer and words, through his Claude
-Code Remote connector (`send_message`, declared on the artifact) to his Living Worlds chat, the session
-`tools/dashboard.py` finds in the ledger's hand-overs. If that fails, the page says so and links the chat; his answers
-are saved either way.
+**Sending:** a page may not message a chat: the connector gives pages no `send_message` or `create_session`, whatever
+anyone's settings (its documentation; trap 71). So the button starts a scheduled task instead, "Living Worlds: Gus's
+answers" (`trig_019LJJAVmnLeHAWxvA3FnspU`), which never runs on its own and fires into his Living Worlds chat
+(`session_017gDuXwZKSM5t8wroC94qSj`) with a standing prompt to act on his answers (rule 13), the page's summary of
+them appended. The page finds it by name with `list_triggers` and starts it with `fire_trigger`, both already declared for
+the poster. If the task is missing or the call fails, the page says why and links the chat; his answers are saved
+either way. To send them to another chat, make the task again from that chat (`create_trigger` with no schedule, from the
+chat itself, the same name and prompt) and delete the old one.
 
 **Acting on them (any chat, rule 13):** `db_list` `answers` and `questions` on slug `5924532a-a852-4dca-9c09-eaae1ce811c0`;
 for each answer to an open question, write it back (his words into `docs/gus_feedback.md`, the answer onto
@@ -119,7 +123,7 @@ Any chat with both repos side by side and the artifact tools:
 1. `python tools/dashboard.py ../living-worlds-gus SCRATCH/dashboard/index.html` (any folder outside this repo).
 2. Publish it over the artifact, with `thumb.png`, which the tool writes beside it: `publish_files` with slug `5924532a-a852-4dca-9c09-eaae1ce811c0`, the live version as `base_version` (from
    `get_artifact`), the page served as `index.html` and the picture as `thumb.png`. Its declaration (Claude Code Remote:
-   `list_triggers`, `fire_trigger`, `update_trigger`, `send_message`; the store; dictation) and the store's questions and answers are kept from one version to the next.
+   `list_triggers`, `fire_trigger`, `update_trigger`; the store; dictation) and the store's questions and answers are kept from one version to the next.
 3. Tell Gus in one line that it is up to date, and give him the link.
 
 If the chat has no artifact tools, say so to Gus; do not publish the page anywhere else. The nightly run cannot do

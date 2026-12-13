@@ -328,6 +328,7 @@ Added 6 December with the first job in the ledger (`docs/serving.md`).
 | 68 | What Gus read was full of the build's workings: his diary carried a note on how it was written, what it rests on and a check; his dashboard carried jobs, chats, costs, the judge and the sources of its own look; his page of questions carried job numbers and "Checked against"; and each chat's report to him listed what was verified and what was not, because the opening of `CLAUDE.md` asked for it. | Gus, 13 December, 08:14: "There's too much informationgiven to me across this project ... Any checks or rules are for your own reference and not something i need to be aware of". | What Gus sees, and what a chat says to him, is 1927 Gus's story and what needs him; checks, rules and how the build works stay in the repo unless he asks (the opening of `CLAUDE.md`). Before anything is shown or said to him: does it tell the story, or need him? If neither, it stays out. |
 | 69 | I told Gus to add the "Claude Code Remote" connector to the nightly task on its page, as if he could; it is not among his connectors and the page does not offer it. | Gus, 12 December: "the connector you desccribe doesvnt exist". | Never tell Gus where to click on a page you have not seen: check first (his connectors with ListConnectors, the task with get_trigger, the ledger and his page for what another chat has done since) and say plainly what you could not check. The way that worked, the next morning in another chat: he attached both repos on the task's own page. |
 | 70 | What waited for Gus was spread over chats, his page and a separate form, in long messages with links, task ids and options he had to piece together. | Gus, 13 December: "Stop confusing me with too much information going across different chats. Super simple." | Everything that waits for Gus is a question on his dashboard, one decision each, tapped or spoken (standing rule 13); in a chat, a line or two at most. |
+| 71 | His dashboard's "Send my answers to Claude" was built on the connector's `send_message`, which no page is given; it failed the first time he pressed it, and the page hid why. | Gus, 13 December: "it couldnt send to the chat. find out why before we go through them". | Before a page uses a capability, read what `describe_capabilities` says of it for that capability, and build only on the tools it says a page gets; a page shows the error's own words when a call fails. |
 
 ---
 
@@ -1017,3 +1018,12 @@ read (trap 69); the dashboard tests.
 **Not checked:** the store, the Speak button and the send inside claude.ai and on his phone (the dictation
 documentation says it is offered in a Chromium browser and the desktop app, so on a phone the keyboard's microphone is
 the way); whether a message sent from the page reaches the chat.
+
+**13 December, 14:59 to 15:13 (handed to the save).** Ledger job 32, at Gus's word: the dashboard's Send button. A page
+is given no `send_message` (the connector's documentation, which I had not read: trap 71), so his first send failed;
+his twelve answers were saved. The button now starts a scheduled task, "Living Worlds: Gus's answers", made from this
+chat with no schedule: it fires into this chat with a standing prompt to act on his answers under rule 13, with the
+page's summary appended. Republished, and `send_message` taken off the page's declaration. A failed send now shows the
+error's words. **Rule 10:** nothing added to the world. **Checked:** the dashboard tests; the page in a browser with a
+stand-in connector (Send lists his tasks, starts the right one with his answers, marks them sent, no script errors).
+**Not checked:** a press of the button in his app, and the chat waking.
