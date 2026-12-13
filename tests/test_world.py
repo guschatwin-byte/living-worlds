@@ -1364,7 +1364,9 @@ def test_the_night_run_carries_his_days_on_one_after_another(tmp_path):
     one, two = (folder / "day-01.txt").read_text(), (folder / "day-02.txt").read_text()
     assert "Fri 31 Dec 1926 18:00" in one and "arrived at Charing Cross" in one and "Sun 2 Jan" not in one
     assert two.startswith("Sun 2 Jan 1927") and "(thinking)" in two
-    assert "(their words invented)" in one + two and "in his purse" in two
+    assert "in his purse" in two
+    # Gus, 13 December: what he reads marks what is genuine, not what is invented
+    assert "invented" not in one + two and "(placeholder)" not in one + two
 
 
 # ---- 1927 Gus's mind (lw/mind.py; ledger job 2) ----
@@ -1572,24 +1574,30 @@ def _gus_day_with_stand_ins():
     return store, world, eng, gus
 
 
-def test_his_diary_is_written_once_from_his_day_with_real_and_invented_marked(tmp_path):
+def test_his_diary_is_written_once_from_his_day_with_what_is_genuine_marked(tmp_path):
     """Gus, 6 December: "I read his day as a diary the next morning". The diary is written from the log by his own
-    mind, once; what it rests on is listed line by line with what is real and what is invented; it names no model,
-    so the blind test can be read blind; and a name in the entry that his days do not hold is shown."""
+    mind, once; what it rests on is listed line by line, and what is genuine is marked, not what is invented (Gus, 13
+    December); it names no model, so the blind test can be read blind; and a name in the entry that his days do not
+    hold is shown."""
     from lw import diary
     store, world, eng, gus = _gus_day_with_stand_ins()
     path = tmp_path / "day-01-diary.md"
     got = diary.write_diary(store, world, eng, gus, eng.t0, DAY, str(path), diary.StandInDiarist(), "STAND-IN")
     text = path.read_text()
     assert text.startswith("# His diary: Sat 1 Jan 1927") and "## What it rests on" in text and "## The check" in text
-    assert "[his mind's]" in text and "their words invented" in text and "Fri 31 Dec 1926 18:00" in text
-    assert ("real place" in text or "invented place" in text) and ("real name" in text or "invented person" in text)
+    assert "## What was genuine" in text and "Fri 31 Dec 1926 18:00" in text
+    assert "invented" not in text and "his mind's" not in text and "(placeholder)" not in text
+    genuine = diary.genuine_today(store, world, eng, gus, eng.t0, DAY)
+    assert genuine and all(f"- {x}" in text for x in genuine)          # each genuine thing listed once, at the top
+    assert all(x.startswith(diary.GENUINE + " ") and ": genuine " in x for x in genuine)
+    rests = text.split("## What it rests on")[1].split("## The check")[0]
+    assert sum(diary.GENUINE in x for x in rests.splitlines()) >= len(genuine)   # and beside its lines in the log
     assert "claude" not in text.lower() and "opus" not in text.lower() and "sonnet" not in text.lower()
     assert got["stray"] == [] and "Every name of a person or place in the entry is in his days so far." in text
     with pytest.raises(FileExistsError):
         diary.write_diary(store, world, eng, gus, eng.t0, DAY, str(path), diary.StandInDiarist(), "STAND-IN")
     lived = diary.as_lived(store, world, eng, gus, eng.t0, DAY)
-    assert lived and not any("invented" in x or "[" in x for x in lived)
+    assert lived and not any("invented" in x or "[" in x or diary.GENUINE in x for x in lived)
     been = {world.premises[r[0]].name for r in store.db.execute("SELECT place FROM event WHERE actor = ?", (gus.id,)) if r[0] in world.premises}
     never = next(p.name for p in world.premises.values() if p.type == "theatre" and p.name not in been)
     assert diary.names_not_his(world, eng, gus, store, f"I went to the {never}, then to {sorted(been)[0]}.", DAY) == [never]

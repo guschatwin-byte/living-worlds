@@ -96,7 +96,7 @@ h2 { font: 700 14px/1.2 var(--font-display); margin: 0 0 8px; letter-spacing: 0.
 .pill { display: inline-block; font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 999px;
   border: 1px solid var(--ink); vertical-align: 1px; }
 .pill.documented { background: var(--ink); color: var(--panel); }
-.pill.synthetic, .pill.approximate { border-style: dashed; color: var(--muted); border-color: var(--muted); }
+.pill.unverified, .pill.lore, .pill.approximate { border-style: dashed; }
 table { border-collapse: collapse; width: 100%; font-size: 12.5px; font-variant-numeric: tabular-nums; }
 td { padding: 2px 0; vertical-align: top; }
 td.t { color: var(--muted); white-space: nowrap; padding-right: 10px; width: 1%; }
@@ -165,9 +165,9 @@ td.amt { text-align: right; white-space: nowrap; padding-left: 8px; }
       <h2>What is real here</h2>
       <ul id="real"></ul>
       <div class="legend">
-        <span><i class="mk full"></i>from a period record</span>
-        <span><i class="mk"></i>not yet checked</span>
-        <span><i class="mk faint"></i>placeholder</span>
+        <span><i class="mk full"></i>&#x2726; genuine, from a period record</span>
+        <span><i class="mk"></i>&#x2726; genuine, not yet checked</span>
+        <span><i class="mk faint"></i>the simulation&rsquo;s own</span>
       </div>
       <p class="note" id="checks"></p>
     </section>
@@ -194,8 +194,9 @@ td.amt { text-align: right; white-space: nowrap; padding-left: 8px; }
     station: "Railway station", tube_station: "Underground station", office: "Offices",
     broadcaster: "Broadcaster", press: "Printing works", shop: "Shop", small_shop: "Shop or trade", dining_rooms: "Eating place", museum: "Gallery", gateway: "Way out of the district",
     square: "Open public place", beyond: "Way out of the map, for the night" };
-  var GRADE_NAME = { documented: "From a period record", unverified: "Not yet checked", synthetic: "Placeholder",
-    approximate: "Estimated", testimony: "Testimony", lore: "Lore" };
+  // Gus, 13 December 2026: "mention when something is genuine". A placeholder gets no pill: unmarked is the simulation's.
+  var GRADE_NAME = { documented: "\u2726 Genuine: from a period record", unverified: "\u2726 Genuine, not yet checked",
+    approximate: "\u2726 Genuine, read at second hand", testimony: "\u2726 Genuine: from testimony", lore: "\u2726 Genuine, not yet checked" };
   var FLOOR_NAME = ["Street level", "First floor", "Second floor", "Third floor", "Fourth floor", "Fifth floor", "Sixth floor"];
   var POSITION_NAME = {
     "same place today": "The same place stands here today (modern map)",
@@ -441,18 +442,18 @@ td.amt { text-align: right; white-space: nowrap; padding-left: 8px; }
   }
   function cap(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
   var LEANING = ["steady", "sociable", "fond of drink", "careful with money", "devout", "home-loving", "neighbourly"], LEVEL = ["low", "middling", "high"];
-  function character(p) {            // six leanings drawn by dice: invented, and shown as invented
+  function character(p) {            // six leanings drawn by dice: the simulation's, so unmarked (Gus, 13 December)
     if (!p.le) return "";
     var bits = [];
     for (var k = 0; k < LEANING.length; k++) bits.push(LEANING[k] + " " + LEVEL[+p.le.charAt(k)]);
     var house = p.hh ? '<h2 style="margin-top:12px">Household</h2><p>' + esc(cap(p.hh)) + '.</p><p class="note">' +
-      (p.hp ? "The directory prints \u201c" + esc(p.hp) + "\u201d before the name; the rest is invented."
-            : "Invented: drawn by dice from the proportions of the 1921 census, not a fact about this person.") +
-      " The others in the household are counted, not simulated.</p>" : "";
+      (p.hp ? "\u2726 Genuine: the directory prints \u201c" + esc(p.hp) + "\u201d before the name. "
+            : "Drawn by dice from the proportions of the 1921 census. ") +
+      "The others in the household are counted, not simulated.</p>" : "";
     if (p.sa) house += '<h2 style="margin-top:12px">Every week</h2><p>' + esc(p.sa.join("; ")) +
-      '.</p><p class="note">Invented: a standing arrangement drawn by dice. Whether it is kept each week depends on the two of them.</p>';
+      '.</p><p class="note">A standing arrangement drawn by dice. Whether it is kept each week depends on the two of them.</p>';
     return house + '<h2 style="margin-top:12px">Character</h2><p>' + esc(bits.join("; ")) +
-      '.</p><p class="note">Invented: drawn by dice, not a fact about this person. It decides how they weigh an evening out against staying in, and how well they get up.</p>';
+      '.</p><p class="note">Drawn by dice. It decides how they weigh an evening out against staying in, and how well they get up.</p>';
   }
   function pick(kind, i) { sel = { kind: kind, i: i }; card(); draw(); }
   window.__pick = pick;
@@ -465,11 +466,10 @@ td.amt { text-align: right; white-space: nowrap; padding-left: 8px; }
     if (sel.kind === "person") {
       var p = people[sel.i], d = p.d[day.key], seg = segAt(sel.i, T);
       html += "<h3>" + esc(p.n) + "</h3>" + (p.rn
-        ? '<span class="pill documented">Real person, named in the 1927 directory</span>' +
-          '<p class="note">Only the name and the house come from the directory. Age, wage, home and everything this person does here are invented.</p>'
-        : (p.v ? '<span class="pill synthetic">Invented visitor</span>' +
-            '<p class="note">Comes into the district for one night: ' + esc(p.v) + '. No report gives a number of people, so how many visitors there are is a guess.</p>'
-          : '<span class="pill synthetic">Invented person</span>'));
+        ? '<span class="pill documented">\u2726 Genuine: named in the 1927 directory</span>' +
+          '<p class="note">The name, the trade and the house are from the directory. Age, wage, home and what this person does here are the simulation\u2019s.</p>'
+        : (p.v ? '<p class="note">A visitor, in the district for one night: ' + esc(p.v) + '. No report gives a number of people, so how many visitors there are is a guess.</p>'
+          : ""));
       html += '<dl class="kv"><dt>Age</dt><dd>' + p.a + "</dd><dt>Work</dt><dd>" + esc(p.j) +
         (p.e >= 0 ? ', <button class="linkish" data-pick="place:' + p.e + '">' + esc(places[p.e].n) + "</button>" : "") +
         "</dd><dt>Home</dt><dd>" + (places[p.h].t === "gateway" ? "Beyond the district" :
@@ -491,7 +491,7 @@ td.amt { text-align: right; white-space: nowrap; padding-left: 8px; }
         d.n.forEach(function (n) {
           html += '<tr><td class="t">' + hhmm(n[0] - day.t0) + "</td><td>" + esc(cap(n[1])) + "</td></tr>";
         });
-        html += '</table><p class="note">Invented, like everything a person does here. The reasons come from the engine itself: what the person was wanting, who asked them, and what the night before left behind.</p>';
+        html += '</table><p class="note">The reasons come from the engine itself: what the person was wanting, who asked them, and what the night before left behind.</p>';
       }
       if (d.m.length) {
         html += '<h2 style="margin-top:12px">Money today</h2><table>';
@@ -507,7 +507,7 @@ td.amt { text-align: right; white-space: nowrap; padding-left: 8px; }
         var s2 = segAt(i, T);
         if (s2 && s2[2] !== 2 && s2[3] === sel.i) inside.push(i);
       }
-      html += "<h3>" + esc(pl.n) + '</h3><span class="pill ' + pl.g + '">' + (GRADE_NAME[pl.g] || pl.g) + "</span>";
+      html += "<h3>" + esc(pl.n) + "</h3>" + (GRADE_NAME[pl.g] ? '<span class="pill ' + pl.g + '">' + GRADE_NAME[pl.g] + "</span>" : "");
       html += '<dl class="kv"><dt>Kind</dt><dd>' + (TYPE_NAME[pl.t] || pl.t) + (pl.tr ? ": " + esc(pl.tr) : "") + "</dd>" +
         (pl.a ? "<dt>Address</dt><dd>" + esc(pl.a) + "</dd>" : "") +
         (pl.fl ? "<dt>Floor</dt><dd>" + (pl.lv ? FLOOR_NAME[pl.lv] || "Upstairs" : "Upstairs") + " (a rule of thumb, not a record)" +
@@ -539,7 +539,7 @@ td.amt { text-align: right; white-space: nowrap; padding-left: 8px; }
       "<strong>" + ((g.documented || 0) - pubs) + " other places</strong> rest on a checked source.",
       "<strong>" + (g.unverified || 0) + " places</strong> are here on general knowledge and wait to be checked.",
       "<strong>" + (g.synthetic || 0) + " places</strong> are placeholders, mostly cheap dining rooms and rooms to let.",
-      "<strong>" + realPeople + " publicans, shopkeepers and dining-room keepers</strong> are the people the 1927 directory names. Only their names, trades and addresses are real; their lives here are invented. <strong>The other " + (residents - realPeople) + " people</strong> who live or work here are invented outright.",
+      "<strong>" + realPeople + " publicans, shopkeepers and dining-room keepers</strong> are the people the 1927 directory names. Their names, trades and addresses are genuine, and marked \u2726 on their cards; their lives here are the simulation\u2019s. <strong>The other " + (residents - realPeople) + " people</strong> who live or work here are the simulation\u2019s own.",
       "<strong>" + (people.length - residents) + " visitors</strong> come in for New Year's Eve: hotel guests, and crowds in Trafalgar Square, Piccadilly Circus and on the way to St Paul's. Reports of other years describe such crowds; the one report of this night speaks of St Paul's. Every number of people and every clock time is a guess.",
       "<strong>The streets</strong> come from a modern survey, not yet reconciled with a 1927 map.",
       "<strong>" + fromMap + " doors</strong> are placed from the modern map or the printed 1927 directory. <strong>" + fromMemory + "</strong> are still placed from memory and can be 50 to 150 metres out.",

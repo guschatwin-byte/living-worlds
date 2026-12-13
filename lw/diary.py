@@ -5,12 +5,15 @@ always (Gus, 8 December) and, below it, his day as he lived it, from the log and
 where he went, what he paid, what he was thinking at the time, what he said and what was said to him. It is told to
 add no happening, person, place, price or words that are not there; how he felt about it is his.
 
-The file Gus reads, `day-NN-diary.md`, has three parts, so that what is real and what is invented is marked:
-1. The entry, in his voice. All of its writing is invented by his mind; the happenings in it are in the log.
-2. What it rests on: the day from the log, each line marked. A place is real (with the source that names it), real
-   but not yet checked, or invented; a person is real (their name, trade and address from a source, everything else
-   invented) or invented; what anyone says to him is invented; his thoughts and his words are his mind's.
-3. A check: any name of a person or place in the entry that is not in his days so far is listed. None should be.
+The file Gus reads, `day-NN-diary.md`, marks what is genuine, not what is invented (Gus, 13 December 2026: "Remove
+the rule where it says what is invented as that is the majority of stuff that happens in the simulation. Instead,
+mention when something is genuine - this is more interesting."). A genuine place is marked with the source that names
+it, or as not yet checked against one; a real person's name, trade and address with the source that names them.
+Anything unmarked is invented (standing rule 2, as Gus ruled on 13 December). It has four parts:
+1. The entry, in his voice, written by his mind; the happenings in it are in the log.
+2. What was genuine: each genuine place he was at and each real person he dealt with that day, once each.
+3. What it rests on: the day from the log, a line marked where a genuine place or person is in it.
+4. A check: any name of a person or place in the entry that is not in his days so far is listed. None should be.
 
 A diary is written once and never again (like the words of those he talks to): a file already there is refused. It
 names no model, so the two diaries of the blind test (job 14) can be read without knowing which is which.
@@ -38,43 +41,59 @@ def _source_title(world, source_id: str) -> str:
     return row[0] if row else source_id
 
 
-def place_mark(world, pid: str) -> str:
+GENUINE = "\u2726"      # the mark Gus reads beside what is genuine (a four-pointed star)
+
+
+def genuine_place(world, pid: str) -> str | None:
+    """What says a place is genuine, or None for an invented place or a way off the map."""
     p = world.premises[pid]
-    if p.type in ("gateway", "beyond"):
-        return "a way off the map: a device of the simulation"
-    if p.grade == "synthetic" or p.source == "placeholder":
-        return "invented place"
+    if p.type in ("gateway", "beyond") or p.grade == "synthetic" or p.source == "placeholder":
+        return None
     if p.grade in ("unverified", "lore"):
-        return "real place, not yet checked against a source"
-    return f"real place: {_source_title(world, p.source)}"
+        return "genuine place, not yet checked against a source"
+    return f"genuine place: {_source_title(world, p.source)}"
 
 
-def person_mark(world, b) -> str:
+def genuine_person(world, b) -> str | None:
+    """What says a person's name, trade and address are genuine, or None for an invented person."""
     if b.named_in:
-        return f"real name, trade and address: {_source_title(world, b.named_in)}; all else about them invented"
-    return "invented person"
+        return f"genuine name, trade and address: {_source_title(world, b.named_in)}"
+    return None
+
+
+def _genuine_in(world, eng, kind: str, actor: str, place, d: dict) -> list[tuple[str, str]]:
+    """The genuine places and people in one event of his: (name, what says so)."""
+    found = []
+    if kind == "said" and d.get("to") in eng.agents:
+        b = eng.agents[d["to"]]
+        found.append((b.name, genuine_person(world, b)))
+    elif kind in ("replied", "no_reply", "no_words") and actor in eng.agents:
+        b = eng.agents[actor]
+        found.append((b.name, genuine_person(world, b)))
+    elif kind == "arrive" and place in world.premises:
+        found.append((world.premises[place].name, genuine_place(world, place)))
+    return [(name, why) for name, why in found if why]
 
 
 def marked(store, world, eng, gus, t0: int, t1: int) -> list[str]:
-    """The day from the log, each line with what it rests on."""
+    """The day from the log, a line marked where a genuine place or person is in it."""
     out = []
     for t, kind, actor, place, d in events_of(store, gus.id, t0, t1):
         text = line(world, eng, t, kind, actor, place, d)
         if not text:
             continue
-        marks = []
-        if kind == "mind_choice":
-            marks.append("his mind's")
-        elif kind == "said":
-            marks += ["his words, his mind's", person_mark(world, eng.agents[d["to"]])]
-        elif kind in ("replied", "no_reply", "no_words"):
-            marks.append(person_mark(world, eng.agents[actor]))
-            if kind == "replied":
-                marks.append("their words invented")
-        elif kind == "arrive" and place in world.premises:
-            marks.append(place_mark(world, place))
-        out.append(text + (f"  [{'; '.join(marks)}]" if marks else ""))
+        marks = [why for _, why in _genuine_in(world, eng, kind, actor, place, d)]
+        out.append(text + (f"  {GENUINE} {'; '.join(marks)}" if marks else ""))
     return out
+
+
+def genuine_today(store, world, eng, gus, t0: int, t1: int) -> list[str]:
+    """Each genuine place he was at and each real person he dealt with between t0 and t1, once each, in order."""
+    seen = {}
+    for t, kind, actor, place, d in events_of(store, gus.id, t0, t1):
+        for name, why in _genuine_in(world, eng, kind, actor, place, d):
+            seen.setdefault(name, why)
+    return [f"{GENUINE} {name}: {why}" for name, why in seen.items()]
 
 
 def as_lived(store, world, eng, gus, t0: int, t1: int) -> list[str]:
@@ -173,11 +192,13 @@ def write_diary(store, world, eng, gus, t0: int, t1: int, path: str, diarist, st
     entry = got["entry"]
     stray = names_not_his(world, eng, gus, store, entry, t1)
     parts = [f"# His diary: {date}", "",
-             "*Written by his own mind at the end of the day, from the day's log. The writing is invented; every "
-             "happening in it should be in the log, listed below with what each line rests on.*", ""]
+             f"*Written by his own mind at the end of the day, from the day's log. {GENUINE} marks what is genuine.*", ""]
     if got.get("unfinished"):
         parts += [f"*The entry was not finished ({got['unfinished']}).*", ""]
-    parts += [entry, "", "## What it rests on", "",
+    parts += [entry, "", "## What was genuine", ""]
+    parts += ([f"- {x}" for x in genuine_today(store, world, eng, gus, t0, t1)]
+              or ["None of the places he was at or the people he dealt with today is marked genuine."])
+    parts += ["", "## What it rests on", "",
               "Each line is from the log. Prices are the pack's, each with its grade in the verification queue.", ""]
     parts += [f"- {x}" for x in marked(store, world, eng, gus, t0, t1)]
     parts += ["", "## The check", ""]

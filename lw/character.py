@@ -7,7 +7,8 @@ then choose, favouring the stronger. Every figure is the pack's (`leaning.`, `wa
 modelling choice with no source, and every choice logs its main reasons.
 
 Nothing here is a fact about anybody. A leaning drawn for one of the real people the directory names is
-invented like the rest of what they do (Gus's decision of 4 December 2026) and is shown as invented.
+invented like the rest of what they do (Gus's decision of 4 December 2026), graded so, and left unmarked in what Gus
+reads, where only what is genuine is marked (his ruling of 13 December 2026).
 """
 from __future__ import annotations
 

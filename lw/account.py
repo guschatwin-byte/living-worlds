@@ -1,8 +1,10 @@
 """A plain account of 1927 Gus's day, written from the log and from nothing else (standing rule 3).
 
 Every line is something the log holds: where he went, what he paid, what he was thinking (his mind's own words,
-logged as `mind_choice`), what he said, and what was said to him (marked invented, as it is). It is what a night's
-run leaves behind for checking, and the material his diary (ledger job 11) is written from.
+logged as `mind_choice`), what he said, and what was said to him. It is what a night's run leaves behind for checking,
+and the material his diary (ledger job 11) is written from. By Gus's ruling of 13 December 2026, what he reads marks
+what is genuine, not what is invented (lw/diary.py), so neither the words said to him nor a place's "(placeholder)"
+is labelled here: anything his diary does not mark genuine is invented (standing rule 2).
 """
 from __future__ import annotations
 
@@ -11,6 +13,8 @@ import json
 from . import money
 from .clock import fmt
 from .record import NOTABLE, SEEN_IN_A_DAY, in_words
+
+PLACEHOLDER = " (placeholder)"     # the pack's word on a place it invented to stand in for one not yet read
 
 
 def events_of(store, gus_id: str, t0: int, t1: int):
@@ -25,8 +29,11 @@ def events_of(store, gus_id: str, t0: int, t1: int):
 
 def line(world, eng, t: int, kind: str, actor: str, place: str | None, d: dict, for_him: bool = False) -> str | None:
     """One event in plain words, or None for one that says nothing on its own (setting off on a walk). `for_him`
-    leaves out what only Gus is told (that the words were invented, rule 2), for his own mind writing his diary."""
+    is for his own mind writing his diary: it leaves out what only Gus is told (that no words are written for a real
+    public figure, rule 2) and keeps the place names exactly as his mind has been shown them."""
     where = world.premises[place].name if place in world.premises else ""
+    if not for_him and where.endswith(PLACEHOLDER):          # Gus's ruling of 13 December: the invented goes unlabelled
+        where = where[:-len(PLACEHOLDER)]
     if place in world.premises and world.premises[place].type in ("gateway", "beyond"):
         from .brainslot import _way_name
         where = _way_name(where)
@@ -37,7 +44,7 @@ def line(world, eng, t: int, kind: str, actor: str, place: str | None, d: dict, 
     if kind == "said":
         return f"{fmt(t)}  he says to {eng.agents[d['to']].name}: \"{d['words']}\""
     if kind == "replied":
-        return f"{fmt(t)}  {who} answers" + ("" if for_him else " (their words invented)") + f": \"{d['words']}\""
+        return f"{fmt(t)}  {who} answers: \"{d['words']}\""
     if kind == "no_reply":
         return f"{fmt(t)}  {who} gives no answer that could be read"
     if kind == "no_words":

@@ -9,9 +9,10 @@ it, after the blind test (job 14) has picked the model of his mind and that day 
 ## What it needs
 
 - **Gus's `Living Worlds` environment.** The key for his mind (`LIVING_WORLDS_API_KEY`) is set there and nowhere else.
-- **The Claude Code Remote connector, added on the task's page.** A scheduled run starts in a fresh session with no
-  repos on its disk; it attaches them with that connector's `add_repo`. The judge's first night (11 December, 02:17)
-  had no connector, ran twelve seconds and filed nothing.
+- **The two repos, attached on the task's own page** (Repositories). A session a scheduled task starts has no
+  `add_repo` and no connectors (trap 65); repos attached on the page are cloned side by side into `/home/user` before
+  it starts. Gus attached them on 13 December. The task is `trig_01QfoVTrVbwXnrBemKEy2bVn` (made again that morning,
+  Sonnet 5.5, a fresh session each night); the first one, `trig_01LnrpGVNQ1ArfJxEpGoB4d8`, is paused.
 - **Two repos side by side:** `living-worlds` (the engine, read) and `living-worlds-gus` (push), which holds `mind.md`
   and is also the store of saved days. It must stay private: his thoughts and diary can name his family. If main
   there moves while a night is running (a change to `mind.md`, say), the push is refused and that night's day is
@@ -28,16 +29,16 @@ at `days/day-NN/diary.md` in `living-worlds-gus`, on GitHub.
 
 ## The prompt (made with `MODEL`, the blind test's pick, filled in)
 
-Made on 12 December by the Living Worlds chat, after Gus picked A in the blind test (job 14): `MODEL` is
+Step 1 changed on 13 December (trap 65); the rest is as made. Made on 12 December by the Living Worlds chat, after Gus picked A in the blind test (job 14): `MODEL` is
 `claude-sonnet-5-5`, and the task itself runs on Sonnet 5.5, as he chose. One change from job 19's words: a bare
 `sleep 240` in the foreground is refused in these sessions, so the run waits with a loop that ends within ten minutes.
 
 > You are the nightly run of Gus's simulator Living Worlds (GitHub owner `guschatwin-byte`). Gus does not write code
 > and is asleep. You run one command and report; you build nothing and change nothing else.
 >
-> 1. Attach two repos with the add_repo tool, once each, and clone each into the same folder, side by side, as it
->    tells you: `living-worlds` (read) and `living-worlds-gus` (push). If either is refused, change nothing, say
->    exactly what was refused, and end.
+> 1. The two repos `living-worlds` and `living-worlds-gus` are already on this machine, side by side in the same
+>    folder (usually `/home/user`); do not attach or clone anything. If either is missing, change nothing, say
+>    exactly which is missing, and end.
 > 2. In `living-worlds`, run `pip install -r requirements.txt` if PyYAML is missing.
 > 3. In `living-worlds`, run this as a background task, with the longest timeout the tool allows (two hours), because a
 >    command in the foreground is stopped at ten minutes:

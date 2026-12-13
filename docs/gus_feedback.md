@@ -160,6 +160,23 @@ None of the three files' contents goes into this repo, which is public.
 So each of those answers is a leak of hindsight, and allowing a hunch (option C on his page) is out. What the mind is
 told to do about it is his to write: `mind.md` is his file.
 
+### 13 December, about 06:51: mark what is genuine (job 23), and a dashboard (job 24)
+
+Typed in the chat that mended the nightly task, after he had been pointed to day 2's diary and account; his words as he
+typed them.
+
+| On | His words |
+|---|---|
+| What is invented | "Remove the rule where it says what is invented as that is the majority of stuff that happens in the simulation. Instead, mention when something is genuine - this is more interesting." |
+| A dashboard | "Create a dashboard where i can see all the stuff i need to see regarding the simulation and link it to the various chats so i can action and view things in a more user friendly way. Stylise the dashboard so it fits with the 1927 theme" |
+
+My reading: "the rule" is standing rule 2's "shown as invented". What changes is what he reads, not the store: every
+line in it still has its source and grade (rule 1, which is not weakened). In his diary, his account of the day and the
+map page, what is genuine (a place from a source, a name, trade and address from the directory, a line the directory
+prints) is marked ✦ with what says so, and nothing is marked invented. Days 1 and 2 are not rewritten (a day he has
+read is never changed, his rule of 6 December as `docs/FOR_GUS.md` gives it); the diary shows the change from day 3.
+The dashboard is job 24.
+
 ### 12 December, 23:10 and 23:17: a personality test, then a feedback loop (job 22)
 
 Typed in a chat in the Living Worlds project, after the blind test; his words as he typed them.

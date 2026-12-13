@@ -115,7 +115,7 @@ Thirty simulated days and the evening before them, 4,325 people and 1,700 visito
 | Same seed gives the same history | Yes |
 | A different seed gives a different history | Yes |
 | Rule violations in 30 days | 0 |
-| Automated tests | 116 of 116 pass |
+| Automated tests | 123 of 123 pass (counted by the save of 13 December, 07:13: the run of the tests in that save) |
 | Pub list audit: two independent readings of the transcription agree on every WC2 pub taken from it | Yes, all 113 (re-run 3 December). The 106 pubs of other districts are outside this audit: 104 read once from the transcription, 2 from the printed page. 78 of the 106 have been found on the printed street pages; the other 28 came in on 3 December with the wider map, on streets not yet read. |
 | Pubs on the streets read so far: sign and number agree with the printed page | 189 of the 192 found so far (one is printed under its owner's name, not its sign; two have no number in the pack or on the page). The other 28 pubs in the pack came in on 3 December with the wider map and are on streets not yet read. |
 | Door positions: a sample of 30, each within 25 metres of its true door, or inside its outline for a building over 50 metres across | **Not met: 25 of 30** in a second blind check on 3 December, with a fresh sample of 30 drawn from all 1,384 places, most of them now shops (`docs/position_check.md`). The first, on 1 December, had 23 of 30. Of the 23 doors in the new sample that were placed from the printed page, 18 were within 25 metres. One of the five misses (the Bath House, 96 Dean street, 412 metres) I believe to be the reference's mistake, not the pack's: Google Places puts it at the wrong end of Dean street, against both the printed page and today's map. The other four are at rebuilt places: Centre Point, the north end of Charing Cross road, and modern blocks on Long acre and High Holborn. |
@@ -288,10 +288,11 @@ unchanged (the thirty-day soak's fingerprint is the same).
 **His diary (10 December, ledger job 11):** at the end of each day his own mind writes his diary: the same model
 as decides for him, given `mind.md` whole and his day as he lived it, from the log and nothing else, and told to add
 no happening, person, place, price or words that are not there (`lw/diary.py`). The night's run writes it beside the
-saved day as `day-NN-diary.md`, once, never again. It has three parts: the entry in his voice; **what it rests on**,
-the day from the log with every line marked (a place real with its source, real but not yet checked, or invented; a
-person's name, trade and address real with its source, or the person invented; what anyone says to him invented;
-his thoughts and words his mind's); and **a check** listing any name in the entry that his days do not hold. It names
+saved day as `day-NN-diary.md`, once, never again. From day 3 it has four parts: the entry in his voice; **what was
+genuine**, a short list of the genuine places he was at and the genuine people he dealt with, each with what says so;
+**what it rests on**, the day from the log with ✦ beside what is genuine and nothing marked invented (Gus, 13
+December: "Instead, mention when something is genuine"); and **a check** listing any name in the entry that his days
+do not hold. Days 1 and 2 keep the three parts they were written with, which marked what was invented. It names
 no model, so the blind test's two diaries can be read blind. If the diary's call fails, the day is still saved and
 `tools/diary.py` writes it later. Dry-run with a stand-in; the real entry needs the `Living Worlds` environment.
 

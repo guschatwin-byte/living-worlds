@@ -14,7 +14,10 @@ plainly what is verified, what is your inference, and what you are unsure of.
    people the sources name (licensees, shopkeepers, occupiers), not invented
    stand-ins. A name, trade and address read from a source are graded from that
    source. Everything else about such a person (age, habits, wages, what they say
-   and do) is invented and must be graded `synthetic` and shown as invented. Do not
+   and do) is invented and must be graded `synthetic`. In what Gus reads (his diary, his account of the day, the
+   map page), only what is genuine is marked, with what says so (✦), and anything unmarked is the simulation's: his
+   ruling of 13 December 2026, in place of "shown as invented": "Instead, mention when something is genuine - this
+   is more interesting." The grades in the store are unchanged (rule 1). Do not
    stage scenes; people do what the simulation makes of them. Real public figures
    may only do what the historical record says they did. Never invent words or
    actions for them. Where the sources name nobody, invented people still fill in.
@@ -23,8 +26,8 @@ plainly what is verified, what is your inference, and what you are unsure of.
    first became known after 1 January 1927 is in the simulation like anyone else until the first thing they are
    known for. That takes in people alive on that day with nothing yet known of them, people born after it, and
    people alive today. Until then, their character is matched as closely as it can be to what is known of them,
-   and what they do is whatever the simulation makes of it: all of it invented, graded `synthetic` and shown as
-   invented. For anyone alive today one limit holds whatever the dice bring: no crime, cruelty, scandal or
+   and what they do is whatever the simulation makes of it: all of it invented and graded `synthetic`, and left
+   unmarked like the rest. For anyone alive today one limit holds whatever the dice bring: no crime, cruelty, scandal or
    sexual matter is attached to their name, and no words or thoughts are written for them. The limit on sexual
    matter covers anyone while they are a child in the world, living or dead, real or invented. From the first
    thing they are known for, they do only what the record says, as any real public figure does. So that each of
