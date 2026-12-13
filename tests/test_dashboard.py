@@ -108,7 +108,7 @@ def test_his_questions_are_asked_and_sent_from_the_page_and_nothing_private_is_b
     assert r.returncode == 0, r.stdout + r.stderr
     page = out.read_text(encoding="utf-8")
     for hook in ("collection('questions')", "'answers/' + id", "claude.use('dictation')", "'fire_trigger', {trigger_id: t.id, text}", 'Living Worlds: Gus\'s answers',
-                 "Send my answers to Claude", "use the microphone on your keyboard"):
+                 "Send my answers to Claude", "use the microphone on your keyboard", "(none tapped: see his words)"):
         assert hook in page, hook
     data = json.loads(re.search(r'<script id="data" type="application/json">(.*?)</script>', page, re.S).group(1))
     assert "questions" not in data and "answers" not in data

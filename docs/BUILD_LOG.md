@@ -329,6 +329,7 @@ Added 6 December with the first job in the ledger (`docs/serving.md`).
 | 69 | I told Gus to add the "Claude Code Remote" connector to the nightly task on its page, as if he could; it is not among his connectors and the page does not offer it. | Gus, 12 December: "the connector you desccribe doesvnt exist". | Never tell Gus where to click on a page you have not seen: check first (his connectors with ListConnectors, the task with get_trigger, the ledger and his page for what another chat has done since) and say plainly what you could not check. The way that worked, the next morning in another chat: he attached both repos on the task's own page. |
 | 70 | What waited for Gus was spread over chats, his page and a separate form, in long messages with links, task ids and options he had to piece together. | Gus, 13 December: "Stop confusing me with too much information going across different chats. Super simple." | Everything that waits for Gus is a question on his dashboard, one decision each, tapped or spoken (standing rule 13); in a chat, a line or two at most. |
 | 71 | His dashboard's "Send my answers to Claude" was built on the connector's `send_message`, which no page is given; it failed the first time he pressed it, and the page hid why. | Gus, 13 December: "it couldnt send to the chat. find out why before we go through them". | Before a page uses a capability, read what `describe_capabilities` says of it for that capability, and build only on the tools it says a page gets; a page shows the error's own words when a call fails. |
+| 72 | A question on his dashboard used the builder's word: "If a job dies half-way". He had to ask what it meant. | Gus, 13 December, on his dashboard: "What do you mean by a job dying?" | A question on his dashboard says what a thing is in his words before asking about it: no ledger, job, session or rule words unexplained (rule 13). |
 
 ---
 
@@ -1027,3 +1028,17 @@ page's summary appended. Republished, and `send_message` taken off the page's de
 error's words. **Rule 10:** nothing added to the world. **Checked:** the dashboard tests; the page in a browser with a
 stand-in connector (Send lists his tasks, starts the right one with his answers, marks them sent, no script errors).
 **Not checked:** a press of the button in his app, and the chat waking.
+
+**13 December, 16:02 to 16:17 (handed to the save).** Ledger job 33: his first answers from his dashboard, sent at
+15:48 (the page marked them sent, which it does only once the task has started; the wake had not reached this chat by
+the time I began, so I read them from the store). Two lines for his mind put in on his yes (A1, A2), one drafted again
+with his change (D4) and asked on the dashboard; the check (2 of 3 moments his way, 67%, against 50% for the days,
+$0.05) and test 1 (his hindsight holds: he did not know the unlisted things and called his guesses guesses; on his list,
+no more precise than the list; $0.04; he opened nearly every answer with "Ha", for his feedback). Leaving and work
+settled as A (jobs 34 and 35); his age kept in the private store (`person.md`, job 36), never here; betting after
+go-live; star signs A and B (job 16 asks whether to build now); the repo stays public. Four follow-ups on his
+dashboard: D4, my reading of his words on what he is shown, the stuck job asked again in plain words (trap 72), and
+star signs now or later. The page now counts and sends an answer given in words alone (two of his were left behind).
+**Rule 10:** nothing added to the world yet; jobs 34 and 35 must each build both sides (a bed found or not; taken on
+or turned away). **Checked:** the dashboard tests; the page with a stand-in connector; the store's answers and
+questions after writing. **Not checked:** the chat waking from his Send.

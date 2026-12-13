@@ -4,7 +4,7 @@ One page, worst first. Whoever stops a job for you writes the question here with
 (in any chat), your words are written back here and into `docs/gus_feedback.md`. The same page is in the project
 as `claude/living-worlds-for-gus.md`.
 
-Last brought up to date: 13 December 2026, 14:22, by the blind-test chat (job 31).
+Last brought up to date: 13 December 2026, 16:17, by the blind-test chat (job 33).
 
 ## 1. Needs your word
 
@@ -12,12 +12,30 @@ Last brought up to date: 13 December 2026, 14:22, by the blind-test chat (job 31
 question on your dashboard, to tap or say; "Send my answers to Claude" sends them to your Living Worlds chat, which acts
 on them and marks each one done there. This page stays the record, with what each was checked against.
 
+**Your answers of 13 December, 14:47 to 14:56, sent from your dashboard at 15:48** (your words: `docs/gus_feedback.md`).
+- The three lines for his mind: yes to two, now in `mind.md`, so 1927 Gus has them from tonight's run; the third you
+  changed, and it is drafted again with your change for your yes (D4; the words are kept in `living-worlds-gus`, trap
+  55). The check: of the 3 moments asked again, 2 now go your way (67%; the days themselves, 50%), $0.05; test 1, his
+  hindsight, still holds ($0.04).
+- (a) Leaving the district: A, now job 34. (b) Work offered in words: A, now job 35. (c) What he is shown: your words
+  are kept; my reading of them is asked on your dashboard.
+- Betting (your test 2): after go-live.
+- Star signs: the size as proposed (A); the signs may move the district's shares (B). Whether to build them before
+  go-live is asked on your dashboard (job 16).
+- His age: answered, and kept in `living-worlds-gus` (`person.md`), not here, since this repo is public; job 36 reads
+  it from there.
+- A stuck job: you asked what it means; answered on your dashboard, with the question again.
+- This repo stays public.
+*Checked against:* standing rule 13 (asked and acted on from the dashboard) and rule 11 (written back here and in
+`docs/gus_feedback.md`); trap 55 (his birthday and the words of his mind kept in the private repo); the feedback loop's
+steps (`docs/feedback_loop.md`: a line goes in only on his yes to its exact words; check and test 1 after).
+
 **In short** (the lines his dashboard shows him: one plain line for each thing that needs him, in the words of his story, no job numbers, no rules; kept up to date with what is below):
 
-- Three lines for 1927 Gus's mind wait for your yes: on context, on asking for work, and on his manner.
-- Three choices about his world: what happens when he leaves the district, how he can ask for work, and what he can see and know.
-- Your second test needs something in 1927 London to bet on.
-- Star signs: you wanted to talk them through.
+- A reworded line for his mind waits for your yes.
+- What he is shown: is my reading of your words right?
+- Star signs: build them before go-live?
+- A stuck job: keep it that only you unstick it?
 
 **The feedback loop (job 22, your words of 23:17): three lines for his mind wait for your yes.** From now on, each
 morning: read his diary, then tell your Living Worlds chat what was you and what wasn't, any way you like. It keeps
@@ -323,6 +341,7 @@ no tool in a chat can add one to a task already made, so only Gus can, on his ow
 - **13 December, 08:14.** "all i see is actionable or helps tell the story": your diary is now the entry and what was genuine, nothing else; your dashboard is his file (the day, his pocket, where he was last seen, his diary, earlier pages, when the next day is written), with a slip only when your word is wanted (the list above); and chats write to you that way (job 26).
 - **13 December, later that morning.** The dashboard's look: you asked what it rested on (nothing checked: trap 66), then "go with A", the Underground's posters and the newspapers of the time, and "Mi5 or Mi6 case files". Built as a personal file on 1927 Gus, with no real office's name or crest (job 24, section 3).
 - **13 December, about 06:51.** "Remove the rule where it says what is invented as that is the majority of stuff that happens in the simulation. Instead, mention when something is genuine - this is more interesting." Done (job 23): standing rule 2 says so, and the store's grades are unchanged (section 3). And a dashboard "in the 1927 theme", linked to the chats: done (job 24), [Living Worlds dashboard](https://claude.ai/artifact/C1SdyDbV8GsLcSQVUd3Jwq).
+- **13 December, 15:48.** Your answers from your dashboard, acted on (section 1): two lines in his mind, one redrafted; leaving and work settled as A (jobs 34 and 35); betting after go-live; star signs A and B; your age kept privately (job 36); the repo stays public.
 - **13 December, 06:20 to 06:31.** The nightly task made again (Sonnet 5.5, a fresh session each night), the first one paused; you attached both repos on its page and ran it by hand: day 2 is in `living-worlds-gus` (`days/day-02/`), and day 3 runs tonight at 03:17. Its step 1 now says the repos are already there (trap 65).
 - **12 December, 23:17.** "Instead then, we should have a feedback loop, where i give my feedback on what Gus did on each day, so that over time 1927 Gus gets closer aligned with what i would do given XYZ scenario - build that in." Built: job 22 (section 1). Read as in place of the personality test you floated at 23:10.
 - **12 December, about 23:00.** The blind test (job 14): "Overall i preferred A's version": A was Sonnet 5.5, B Opus 5.5. Run A cost $0.62 (59 calls) and B $0.50 (26 calls), by the pack's prices. A is day 1 of the rehearsal and the nightly task is made (section 1). Your points on money, streets, firms, who people are, leaving the district, "context", asking for work and the list under the diary: in your words in `docs/gus_feedback.md`; jobs 20 and 21.

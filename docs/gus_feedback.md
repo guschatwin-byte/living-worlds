@@ -160,6 +160,25 @@ None of the three files' contents goes into this repo, which is public.
 So each of those answers is a leak of hindsight, and allowing a hunch (option C on his page) is out. What the mind is
 told to do about it is his to write: `mind.md` is his file.
 
+### 13 December, 14:47 to 14:56, sent 15:48: his first answers from his dashboard (job 33)
+
+| Question | His answer | His words |
+|---|---|---|
+| Two lines for his mind (D1, D3) | Yes, as they are | |
+| A third line (D2) | Yes, with his changes | Kept with the new draft (D4) in `living-worlds-gus` (trap 55) |
+| Leaving the district | A: it costs what it would | |
+| Work offered in words | A: make it real | |
+| What he is shown | (none tapped) | "He should be shown the world the same as anyone else in the simulation. But he can't understand what he's being shown more than what I wouldn't understand if someone showed me today. I'll give feedback whenever he appears to have understood something that I wouldn't and this will help build an accurate portrayal." |
+| Betting | After go-live | "It's a good feature that can help Gus get ahead and make a name, but it's not essential for the start" |
+| Star signs: how strongly | A: as proposed | |
+| Star signs: the district's shares | B: let them move | |
+| His age | Yes, an age | Kept in `living-worlds-gus` (`person.md`), not here: this repo is public |
+| A stuck job | (none tapped) | "What do you mean by a job dying?" |
+| The repo | Keep it public | |
+
+My reading: what he is shown is option C (as now, his mind and his feedback limiting what he understands); asked back
+on his dashboard before it is built. "A job dying" was my jargon: asked again in plain words.
+
 ### 13 December, about 14:00: one place for his answers (job 31)
 
 | On | His words |

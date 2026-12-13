@@ -326,7 +326,7 @@ let qdb = null, dict = null, micAt = null, Qs = [], As = {};
 const cards = {}, saveT = {}, chainQ = {};
 const optText = (q, v) => ((q.opts || []).find(o => o.v === v) || {}).t || '';
 const qStatus = q => { const a = As[q.id] || {};
-  return !a.choice ? 'Waiting for you.' : a.sent ? 'Sent to Claude.' : 'Saved. Send it when you are ready.'; };
+  return !(a.choice || a.note) ? 'Waiting for you.' : a.sent ? 'Sent to Claude.' : 'Saved. Send it when you are ready.'; };
 function qCard(q) {
   const el = document.createElement('div'); el.className = 'q'; el.dataset.id = q.id;
   el.innerHTML = `<h4></h4>${(q.opts || []).map(o => `<label><input type="radio" name="q-${esc(q.id)}" value="${esc(o.v)}"><span>${esc(o.t)}${o.pick ? '<span class="pick">my pick</span>' : ''}</span></label>${o.more || o.copy ? `<div class="extra" data-for="${esc(o.v)}">${esc(o.more || '')}${o.copy ? `<div class="btns"><button type="button" data-copy="${esc(o.copy)}">Copy</button></div>` : ''}</div>` : ''}`).join('')}
@@ -365,14 +365,15 @@ function qPatch() {
     const ta = c.querySelector('textarea'); if (document.activeElement !== ta && !ta.value && a.note) ta.value = a.note;
     c.querySelector('.st').textContent = qStatus(q);
   }
-  const left = open.filter(q => !(As[q.id] || {}).choice).length;
+  const said = q => { const a = As[q.id] || {}; return !!(a.choice || (a.note || '').trim()); };
+  const left = open.filter(q => !said(q)).length;
   $('qcount').textContent = !open.length ? 'nothing now' : left ? `${left} of ${open.length} to answer` : 'all answered';
   $('qdone').innerHTML = done.length ? `<h4>Settled</h4><ul>${done.map(q => `<li><b>${esc(q.q)}</b><br>You said: ${esc(optText(q, (As[q.id] || {}).choice) || (As[q.id] || {}).choice || '')}${q.done ? `<br>Done: ${esc(q.done)}` : ''}</li>`).join('')}</ul>` : '';
   qFoot();
 }
 function qFoot() {
   const b = $('qsend'); if (!b) return;
-  const n = Qs.filter(q => q.state !== 'done' && (As[q.id] || {}).choice && !(As[q.id] || {}).sent).length;
+  const n = Qs.filter(q => q.state !== 'done' && ((As[q.id] || {}).choice || ((As[q.id] || {}).note || '').trim()) && !(As[q.id] || {}).sent).length;
   b.disabled = !n; b.textContent = n ? `Send my answers to Claude (${n})` : 'Send my answers to Claude';
 }
 document.addEventListener('change', e => {
@@ -399,10 +400,10 @@ document.addEventListener('click', e => {
 document.addEventListener('click', async e => {
   const b = e.target.closest('#qsend'); if (!b) return;
   const msg = $('asks').querySelector('.msg');
-  const ready = Qs.filter(q => q.state !== 'done' && (As[q.id] || {}).choice && !(As[q.id] || {}).sent);
+  const ready = Qs.filter(q => q.state !== 'done' && ((As[q.id] || {}).choice || ((As[q.id] || {}).note || '').trim()) && !(As[q.id] || {}).sent);
   if (!ready.length) return;
   const text = 'Gus has answered on his Living Worlds dashboard (artifact 5924532a-a852-4dca-9c09-eaae1ce811c0). Act on these as his word, as CLAUDE.md rule 13 says, then mark each question done there.\n\n' +
-    ready.map(q => { const a = As[q.id]; return `- ${q.id}: ${q.q}\n  His answer: ${optText(q, a.choice) || a.choice}${a.note ? `\n  His words: ${a.note}` : ''}`; }).join('\n');
+    ready.map(q => { const a = As[q.id]; return `- ${q.id}: ${q.q}\n  His answer: ${optText(q, a.choice) || a.choice || '(none tapped: see his words)'}${a.note ? `\n  His words: ${a.note}` : ''}`; }).join('\n');
   b.disabled = true; msg.textContent = 'Sending…';
   let sent = false, fail = '';
   try { const mm = window.claude && claude.use ? await claude.use('mcp') : null;
