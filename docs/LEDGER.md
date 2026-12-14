@@ -194,3 +194,4 @@ Newest last. One line each: London time, who, what.
 - 2026-12-13 16:47, the blind-test chat (claude.ai/code/session_017gDuXwZKSM5t8wroC94qSj): job 37 is now saved. Send counts only a confirmed start, keeps the reply, else asks him to type 'sent'. Why 15:48 failed: not yet known.
 - 2026-12-13 17:39, the blind-test chat (claude.ai/code/session_017gDuXwZKSM5t8wroC94qSj): took job 38.
 - 2026-12-13 17:53, the blind-test chat (claude.ai/code/session_017gDuXwZKSM5t8wroC94qSj): job 38 is now saved. A feedback box under the day on his dashboard, typed or spoken, sent to his Living Worlds chat; rule 13 and the feedback loop name it.
+- 2026-12-14 02:25, the judge: 23 saves read; 4 slips (all new); report reports/judge/2026-12-14.md
