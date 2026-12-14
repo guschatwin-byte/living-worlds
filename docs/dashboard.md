@@ -139,8 +139,8 @@ this itself: its scheduled task carries no connectors. A morning task to wake a 
 tried on 13 December and refused by the session's permission check. On 14 December Gus found his dashboard had not
 changed after day 3 was saved (trap 73), and it was tried again (job 39): "Living Worlds: refresh the dashboard
 each morning", 04:17 London, waking the blind-test chat (claude.ai/code/session_017gDuXwZKSM5t8wroC94qSj). It was
-refused again and put to Gus to allow. Whether it exists is shown by `list_triggers`; until it does, any chat that
-Gus talks to after a run brings the page up to date first, without being asked.
+refused again and put to Gus, who allowed it at 13:31: it is `trig_01TxHiLPaHNT13YR3gvQjK8C`, first due at 04:17 on
+15 December. Any chat that Gus talks to after a run still checks the page is up to date first, without being asked.
 
 ## Checked and not checked
 
