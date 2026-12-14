@@ -104,7 +104,9 @@ that is not; where something he must decide is uncertain, say so in a few words.
    chat, after reading the ledger, reads the dashboard's `answers` and his `feedback` on each day (`db_list`), and a chat woken by the dashboard's
    "Send my answers to Claude" does so first: each answer not yet acted on is Gus's word. Write it back (rule 11: his
    words into `docs/gus_feedback.md`, the answer onto `docs/FOR_GUS.md`), do what it settles (taking a job on the
-   ledger if it is work), and mark the question done on the dashboard with one plain line of what was done.
+   ledger if it is work), and mark the question done on the dashboard with one plain line of what was done. A chat
+   with the artifact tools that finds a day in his store newer than his dashboard shows brings the page up to date
+   first (`docs/dashboard.md`, "Bringing it up to date"), without being asked (trap 73).
 
 ## Layout
 

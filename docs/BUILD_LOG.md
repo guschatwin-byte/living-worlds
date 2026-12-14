@@ -330,6 +330,7 @@ Added 6 December with the first job in the ledger (`docs/serving.md`).
 | 70 | What waited for Gus was spread over chats, his page and a separate form, in long messages with links, task ids and options he had to piece together. | Gus, 13 December: "Stop confusing me with too much information going across different chats. Super simple." | Everything that waits for Gus is a question on his dashboard, one decision each, tapped or spoken (standing rule 13); in a chat, a line or two at most. |
 | 71 | His dashboard's "Send my answers to Claude" was built on the connector's `send_message`, which no page is given; it failed the first time he pressed it, and the page hid why. | Gus, 13 December: "it couldnt send to the chat. find out why before we go through them". | Before a page uses a capability, read what `describe_capabilities` says of it for that capability, and build only on the tools it says a page gets; a page shows the error's own words when a call fails. |
 | 72 | A question on his dashboard used the builder's word: "If a job dies half-way". He had to ask what it meant. | Gus, 13 December, on his dashboard: "What do you mean by a job dying?" | A question on his dashboard says what a thing is in his words before asking about it: no ledger, job, session or rule words unexplained (rule 13). |
+| 73 | The evening before, I told Gus: "In the morning, open your dashboard to read day 3", without checking how the page gets a new day. `docs/dashboard.md` already said the nightly run cannot bring it up to date and a chat with the artifact tools must. He opened it and saw nothing new, though day 3 had been saved at 03:19. | Gus, 14 December: "did it happen? My app hasnt updated with anything?" | Before telling Gus where something will appear, check what puts it there (the page's own doc) and whether anything does it without a chat. A step that still needs a chat is made to happen by itself (job 39), or done before he looks; it is never left for him to find missing. |
 
 ---
 
@@ -1062,3 +1063,12 @@ with a stand-in store and connector (his words saved, sent with the day named, t
 the questions unharmed); a read of his saved words that fails no longer stops the rest. **Not checked:** the box in his
 app; a send arriving here on its own (job 37).
 
+**14 December, 12:29 to 12:45 (handed to the save).** Ledger job 39, from Gus's question: the nightly run had
+saved day 3 at 03:19 (13 calls, $0.1486, pushed), but his dashboard showed nothing new, because the days are built
+into the page and only a chat with the artifact tools can bring it up to date. Brought up to date at 12:29 (version
+1797251343-f257). Trap 73. A morning task to do it by itself ("Living Worlds: refresh the dashboard each morning",
+04:17 London, waking the blind-test chat, which has the artifact tools) was refused again by the session's permission
+check and put to Gus to allow; whether it exists is shown by `list_triggers`. **Rule 10:** nothing added to the world.
+**Checked:** the nightly task's last run and its own report; the store has day 3; the page built (3 days, last Monday
+3 January 1927) and published; his dashboard's store has no new answers or feedback. **Not checked:** the page in his
+app after the refresh.

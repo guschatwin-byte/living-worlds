@@ -160,6 +160,12 @@ None of the three files' contents goes into this repo, which is public.
 So each of those answers is a leak of hindsight, and allowing a hunch (option C on his page) is out. What the mind is
 told to do about it is his to write: `mind.md` is his file.
 
+### 14 December: his dashboard had not changed after the night's run (job 39)
+
+"did it happen? My app hasnt updated with anything?" Day 3 had been saved at 03:19; the page needed a chat to
+bring it up to date, and I had told him the evening before that it would be there. Brought up to date; trap 73;
+a morning task to do it by itself put to him to allow.
+
 ### 13 December, about 17:00: where his feedback on each day goes (job 38)
 
 "Okay, so when i read the diary each day, where i can i input my feedback that will ensure that overtime 1927 Gus
