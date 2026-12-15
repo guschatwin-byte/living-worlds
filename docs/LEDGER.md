@@ -78,6 +78,7 @@ The states: **waiting** (not started), **in hand** (someone is on it), **with Gu
 | 39 | His dashboard brings itself up to date each morning after the nightly run, without his asking (trap 73) | saved |  | 14 Dec, 13:31 |  | The page brought up to date by hand (12:29) and trap 73 written; the morning task that does it by itself waits on Gus allowing it. Gus allowed the morning task (13:31): trig_01TxHiLPaHNT13YR3gvQjK8C, 04:17 London each day, first on 15 December; not yet seen to run. |
 | 40 | Act on Gus's answers and his day-3 feedback of 14 December, from his dashboard | saved |  | 15 Dec, 04:32 |  | Acted on at 04:17 (morning task): his answers settled jobs 16, 21 and 41; three lines for his mind wait for him to allow them in this chat; one reworded without the years for his yes. The page's sends did not run the task. |
 | 41 | Stuck work: a job left in hand with nothing saved for a day may be carried on by another chat (Gus, on his dashboard, 14 December 21:18); rule 11, the ledger's rules and tools/ledger.py to agree | waiting |  | 15 Dec, 04:32 |  |  |
+| 42 | Gus allowed the three lines of 14 December into his mind (15 December): the check, test 1, and his dashboard and FOR_GUS brought up to date | in hand | the blind-test chat (claude.ai/code/session_017gDuXwZKSM5t8wroC94qSj) | 15 Dec, 08:10 |  |  |
 
 **Gus's order, 6 December, about 20:45:** 7 (rotas), 2 (his mind), 8 (arriving), 9 (talk), 10 (one day at a time),
 11 (his diary), 12 (the edges), 13 (dress rehearsal, aimed for 23 December). Go-live on 1 January is his option A
@@ -206,3 +207,4 @@ Newest last. One line each: London time, who, what.
 - 2026-12-15 04:32, a session: job 16 is now waiting. 15 Dec: Gus, on his dashboard (14 Dec 21:18): build them before go-live. Size A, signs may move the shares B (13 Dec). Both sides (rule 10).
 - 2026-12-15 04:32, a session: job 21 is now saved. 15 Dec: (c) settled by his yes on his dashboard (14 Dec 21:18): he is shown the world as now; his mind and his feedback limit what he understands. Nothing to build; (a) and (b) are jobs 34 and 35.
 - 2026-12-15 04:32, the blind-test chat (claude.ai/code/session_017gDuXwZKSM5t8wroC94qSj), woken by the morning refresh: job 40 is now saved. Acted on at 04:17 (morning task): his answers settled jobs 16, 21 and 41; three lines for his mind wait for him to allow them in this chat; one reworded without the years for his yes. The page's sends did not run the task.
+- 2026-12-15 08:10, the blind-test chat (claude.ai/code/session_017gDuXwZKSM5t8wroC94qSj): took job 42.
