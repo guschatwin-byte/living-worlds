@@ -109,7 +109,11 @@ the poster. The page counts a send as gone only when the reply names the session
 the reply (`reply`) on each answer; otherwise, and when the task is missing or the call fails, it says so and asks him
 to type "sent" in the chat. His answers are saved either way. On 13 December his first send (15:48) was marked sent but
 never reached the chat, while a start from the chat itself arrived in 8 seconds (job 37): why is not yet known, and the
-kept reply is how the next send will show it. Until a send from the page is seen to arrive, he types "sent". To send them to another chat, make the task again from that chat (`create_trigger` with no schedule, from the
+kept reply is how the next send will show it. Until a send from the page is seen to arrive, he types "sent".
+On 14 December (21:05, his feedback on day 3; 21:18, his answers) the page kept a reply naming the task, so it
+counted them as sent, yet nothing reached the chat and the task's last run stayed at 13 December, 16:32 (the chat's
+own test). So a reply naming the task is not proof the task ran (job 40). The morning task (04:17) reads the store
+every day (rule 13), so nothing he sends waits longer than the next morning. To send them to another chat, make the task again from that chat (`create_trigger` with no schedule, from the
 chat itself, the same name and prompt) and delete the old one.
 
 **Acting on them (any chat, rule 13):** `db_list` `answers` and `questions` on slug `5924532a-a852-4dca-9c09-eaae1ce811c0`;

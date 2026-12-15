@@ -4,13 +4,32 @@ One page, worst first. Whoever stops a job for you writes the question here with
 (in any chat), your words are written back here and into `docs/gus_feedback.md`. The same page is in the project
 as `claude/living-worlds-for-gus.md`.
 
-Last brought up to date: 13 December 2026, 16:17, by the blind-test chat (job 33).
+Last brought up to date: 15 December 2026, 04:32, by the blind-test chat (job 40).
 
 ## 1. Needs your word
 
 **Answer on your dashboard** (your words of 13 December; standing rule 13). Everything in this section is also a
 question on your dashboard, to tap or say; "Send my answers to Claude" sends them to your Living Worlds chat, which acts
 on them and marks each one done there. This page stays the record, with what each was checked against.
+
+**Your answers and feedback of 14 December, sent from your dashboard at 21:05 and 21:18** (they did not reach the
+chat that evening; the morning refresh found them at 04:17 on 15 December; your words: `docs/gus_feedback.md`).
+- Lines for his mind: yes to four. Three (the reworded line on asking for work, and two from your day-3 feedback:
+  his diary as where he talks things through, and doing what those watching would find interesting) are ready, and go
+  in when you allow it in your Living Worlds chat: this chat's permission check holds back putting a line into his
+  mind on a yes read from the dashboard while you are away. The fourth named the years, which a line for his mind
+  never does (standing rule 4; the tool refuses it); it is reworded without them, for your yes (D7). The words are
+  kept in `living-worlds-gus` (trap 55).
+- What he is shown: yes to my reading. He is shown the world as now; his mind and your feedback limit what he
+  understands. Nothing to build (job 21, part (c)).
+- Star signs: build them before go-live. Job 16 is queued to build, both sides (rule 10).
+- Stuck work: a chat may carry it on after a day with nothing saved. Queued as job 41; rule 11 stands as it is
+  until that is built.
+- Your feedback on day 3: kept in your words in `living-worlds-gus` (F12), with the moments of days 2 to 4.
+*Checked against:* standing rule 13 (asked and acted on from the dashboard) and rule 11 (written back here and in
+`docs/gus_feedback.md`, work queued on the ledger); trap 55 (the lines and his feedback words kept in the private
+repo); the feedback loop (`docs/feedback_loop.md`: a line goes in only on his yes to its exact words; the tool refused
+the years under rule 4); rule 10 (star signs build both sides).
 
 **Your answers of 13 December, 14:47 to 14:56, sent from your dashboard at 15:48** (your words: `docs/gus_feedback.md`).
 - The three lines for his mind: yes to two, now in `mind.md`, so 1927 Gus has them from tonight's run; the third you
@@ -32,10 +51,8 @@ steps (`docs/feedback_loop.md`: a line goes in only on his yes to its exact word
 
 **In short** (the lines his dashboard shows him: one plain line for each thing that needs him, in the words of his story, no job numbers, no rules; kept up to date with what is below):
 
-- A reworded line for his mind waits for your yes.
-- What he is shown: is my reading of your words right?
-- Star signs: build them before go-live?
-- A stuck job: keep it that only you unstick it?
+- Three lines for his mind that you said yes to: allow them when your Living Worlds chat asks.
+- A line for his mind, reworded without the years, waits for your yes.
 
 **The feedback loop (job 22, your words of 23:17): three lines for his mind wait for your yes.** From now on, each
 morning: read his diary, then say what was you and what wasn't, any way you like, in the box under the day on your
@@ -339,6 +356,12 @@ no tool in a chat can add one to a task already made, so only Gus can, on his ow
 
 ## 5. Your latest answers, written back
 
+- **14 December, 21:05 and 21:18.** Your answers and day-3 feedback from your dashboard, acted on at 04:17 the next
+  morning (section 1): four lines for his mind said yes to (three wait for you to allow them, one reworded without
+  the years); what he is shown settled; star signs to be built before go-live (job 16); stuck work may be carried on
+  after a day (job 41).
+- **14 December.** "did it happen? My app hasnt updated with anything?": day 3 had been saved at
+  03:19; your dashboard was brought up to date, and from 15 December a morning task does it at 04:17 (job 39).
 - **13 December, 13:25.** "Include a currency conversion": his pocket on the cover now says about what it is in today's money, every sum in his diary has today's money beside it, and a ready reckoner gives the coins (job 30).
 - **13 December, 10:22 and 10:37.** The home-screen button showed a plain picture, and Settings had no "add": you were walked through the Shortcuts app instead (job 29).
 - **13 December, 09:31.** "Go with 3": the logo is the scrap, "Gus" in pencil; you have the picture for your home-screen button, and it is your page's picture too (job 29).

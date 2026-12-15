@@ -160,6 +160,20 @@ None of the three files' contents goes into this repo, which is public.
 So each of those answers is a leak of hindsight, and allowing a hunch (option C on his page) is out. What the mind is
 told to do about it is his to write: `mind.md` is his file.
 
+### 14 December, 21:05 and 21:18: his answers and day-3 feedback from his dashboard (job 40)
+
+| The question | His answer |
+|---|---|
+| The line on asking for work, with his change put in (D4) | Yes, put it in as it is |
+| Two lines from his day-3 feedback (on the dashboard as d5 and d7) | Yes to both, as they are |
+| A line from his day-3 feedback that named the years (d6) | Yes; refused by the tool (rule 4: it names a year), reworded without them for his yes |
+| What he is shown: everything as now, his mind and his feedback limiting what he understands | "Yes, that's it" |
+| Star signs: build them before go-live? | "Yes, build them now" |
+| Stuck work | "No, a chat may unstick it after a day with no progress saved" |
+
+His feedback on day 3 and the words of the lines are kept in `living-worlds-gus` (F12; trap 55). The page's sends
+did not reach his chat; the morning refresh found them at 04:17 on 15 December (`docs/dashboard.md`, "Sending").
+
 ### 14 December: his dashboard had not changed after the night's run (job 39)
 
 "did it happen? My app hasnt updated with anything?" Day 3 had been saved at 03:19; the page needed a chat to

@@ -1072,3 +1072,18 @@ check and put to Gus to allow; whether it exists is shown by `list_triggers`. **
 **Checked:** the nightly task's last run and its own report; the store has day 3; the page built (3 days, last Monday
 3 January 1927) and published; his dashboard's store has no new answers or feedback. **Not checked:** the page in his
 app after the refresh.
+
+**15 December, 04:19 to 04:32 (handed to the save).** Ledger job 40, found by the morning task's first run (04:17):
+Gus's day-3 feedback (21:05) and answers (21:18) of 14 December, sent from his dashboard, had not reached the chat.
+The page kept a reply naming the task both times, yet the task's last run was still the chat's own test of 13
+December, 16:32: a reply naming the task is not proof that it ran. Someone outside this chat wrote three lines from
+his feedback onto the dashboard at 21:05:52 (d5 to d7); no chat's save holds them, and who wrote them is not known.
+Done: the moments of days 2 to 4 kept in his store (day 2 not exact: day 1's whole save is gone); his day-3 words
+kept as F12; the three lines drafted word for word (D5, D6; the one naming the years refused by the tool under rule
+4 and drafted again without them as D7, put to him on the dashboard as d6b). Putting D4 to D6 into `mind.md` on his
+dashboard yes was refused by this session's permission check while he was away; it waits for him to allow it in this
+chat. His other answers: what he is shown settled as now (job 21, part (c), nothing to build); star signs to be
+built before go-live (job 16 waiting); stuck work may be carried on after a day with nothing saved (job 41, waiting;
+rule 11 unchanged until then). **Rule 10:** nothing added to the world. **Checked:** the dashboard's store against
+the task's last run; the drafts in `feedback/feedback.md`; the questions marked done. **Not checked:** why the page's
+sends do not run the task; the lines in his mind (not yet in).
