@@ -120,6 +120,9 @@ chat itself, the same name and prompt) and delete the old one.
 for each answer to an open question, write it back (his words into `docs/gus_feedback.md`, the answer onto
 `docs/FOR_GUS.md`), do what it settles, then `db_write` `merge` on `questions/<id>` with `state: "done"`, `done` (one
 plain line of what was done) and `done_at` (the time, from the clock). The page shows it under "Settled".
+Putting a line into his mind on a yes read from the dashboard can be held by the chat's own permission check (15
+December, job 40): do the rest, leave the `apply` as the chat's last step so Gus is asked to allow it there, and
+mark those questions done only once the lines are in (job 42).
 
 **Speaking:** the page declares `dictation`. The documentation says it is offered in a Chromium browser and in the
 desktop app's main window, not in the phone app; where it is not offered the Speak button is not shown and a line tells

@@ -1087,3 +1087,11 @@ built before go-live (job 16 waiting); stuck work may be carried on after a day 
 rule 11 unchanged until then). **Rule 10:** nothing added to the world. **Checked:** the dashboard's store against
 the task's last run; the drafts in `feedback/feedback.md`; the questions marked done. **Not checked:** why the page's
 sends do not run the task; the lines in his mind (not yet in).
+
+**15 December, 08:10 to 08:24 (handed to the save).** Ledger job 42. Gus allowed, in this chat, the `apply` that
+the permission check had held at 04:30 and 05:31: D4, D5 and D6 are A3 to A5 in `mind.md` (D2, never applied, stays
+listed: `strike` takes out only applied lines; D4 replaced it). The check: 2 of 3 moments his way (67%; the days, 50%),
+$0.0546; test 1, his hindsight, holds (every answer not on his list declines; those on it no more precise than the
+list), $0.0399. His store saved and pushed (0e5c8f1), clean for tonight's run. The three questions marked done on his
+dashboard; FOR_GUS's "In short" list down to one line, and the dashboard rebuilt from it. **Rule 10:** nothing added
+to the world. **Not checked:** how the lines change a day: that is tonight's run and his feedback on it.

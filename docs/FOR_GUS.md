@@ -4,7 +4,7 @@ One page, worst first. Whoever stops a job for you writes the question here with
 (in any chat), your words are written back here and into `docs/gus_feedback.md`. The same page is in the project
 as `claude/living-worlds-for-gus.md`.
 
-Last brought up to date: 15 December 2026, 04:32, by the blind-test chat (job 40).
+Last brought up to date: 15 December 2026, 08:24, by the blind-test chat (job 42).
 
 ## 1. Needs your word
 
@@ -15,9 +15,10 @@ on them and marks each one done there. This page stays the record, with what eac
 **Your answers and feedback of 14 December, sent from your dashboard at 21:05 and 21:18** (they did not reach the
 chat that evening; the morning refresh found them at 04:17 on 15 December; your words: `docs/gus_feedback.md`).
 - Lines for his mind: yes to four. Three (the reworded line on asking for work, and two from your day-3 feedback:
-  his diary as where he talks things through, and doing what those watching would find interesting) are ready, and go
-  in when you allow it in your Living Worlds chat: this chat's permission check holds back putting a line into his
-  mind on a yes read from the dashboard while you are away. The fourth named the years, which a line for his mind
+  his diary as where he talks things through, and doing what those watching would find interesting) went in at 08:10
+  on 15 December, when you allowed it in your Living Worlds chat (its permission check holds back a line read from
+  the dashboard until you allow it there), so 1927 Gus has them from tonight's run. The check: of the 3 moments asked
+  again, 2 go your way (67%; the days themselves, 50%), $0.05; test 1, his hindsight, still holds ($0.04). The fourth named the years, which a line for his mind
   never does (standing rule 4; the tool refuses it); it is reworded without them, for your yes (D7). The words are
   kept in `living-worlds-gus` (trap 55).
 - What he is shown: yes to my reading. He is shown the world as now; his mind and your feedback limit what he
@@ -51,7 +52,6 @@ steps (`docs/feedback_loop.md`: a line goes in only on his yes to its exact word
 
 **In short** (the lines his dashboard shows him: one plain line for each thing that needs him, in the words of his story, no job numbers, no rules; kept up to date with what is below):
 
-- Three lines for his mind that you said yes to: allow them when your Living Worlds chat asks.
 - A line for his mind, reworded without the years, waits for your yes.
 
 **The feedback loop (job 22, your words of 23:17): three lines for his mind wait for your yes.** From now on, each
@@ -356,6 +356,8 @@ no tool in a chat can add one to a task already made, so only Gus can, on his ow
 
 ## 5. Your latest answers, written back
 
+- **15 December, 08:10.** You allowed the three lines of 14 December into his mind: they are in from tonight's run
+  (section 1; job 42).
 - **14 December, 21:05 and 21:18.** Your answers and day-3 feedback from your dashboard, acted on at 04:17 the next
   morning (section 1): four lines for his mind said yes to (three wait for you to allow them, one reworded without
   the years); what he is shown settled; star signs to be built before go-live (job 16); stuck work may be carried on
