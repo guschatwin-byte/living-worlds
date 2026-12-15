@@ -199,3 +199,4 @@ Newest last. One line each: London time, who, what.
 - 2026-12-14 12:29, the blind-test chat (claude.ai/code/session_017gDuXwZKSM5t8wroC94qSj): took job 39.
 - 2026-12-14 12:45, the blind-test chat (claude.ai/code/session_017gDuXwZKSM5t8wroC94qSj): job 39 is now with Gus. The page brought up to date by hand (12:29) and trap 73 written; the morning task that does it by itself waits on Gus allowing it.
 - 2026-12-14 13:31, the blind-test chat (claude.ai/code/session_017gDuXwZKSM5t8wroC94qSj): job 39 is now saved. Gus allowed the morning task (13:31): trig_01TxHiLPaHNT13YR3gvQjK8C, 04:17 London each day, first on 15 December; not yet seen to run.
+- 2026-12-15 02:20, the judge: 4 saves read; 3 slips (all new); report reports/judge/2026-12-15.md
