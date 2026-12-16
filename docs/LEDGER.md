@@ -79,6 +79,7 @@ The states: **waiting** (not started), **in hand** (someone is on it), **with Gu
 | 40 | Act on Gus's answers and his day-3 feedback of 14 December, from his dashboard | saved |  | 15 Dec, 04:32 |  | Acted on at 04:17 (morning task): his answers settled jobs 16, 21 and 41; three lines for his mind wait for him to allow them in this chat; one reworded without the years for his yes. The page's sends did not run the task. |
 | 41 | Stuck work: a job left in hand with nothing saved for a day may be carried on by another chat (Gus, on his dashboard, 14 December 21:18); rule 11, the ledger's rules and tools/ledger.py to agree | waiting |  | 15 Dec, 04:32 |  |  |
 | 42 | Gus allowed the three lines of 14 December into his mind (15 December): the check, test 1, and his dashboard and FOR_GUS brought up to date | saved |  | 15 Dec, 08:24 |  | The three lines are A3 to A5 in his mind from tonight's run; the check 2 of 3 his way; test 1 holds; his dashboard and FOR_GUS brought up to date. |
+| 43 | Gus's yes of 15 December 06:43 to the line reworded without the years: into his mind, the check, test 1, and his dashboard and FOR_GUS brought up to date | in hand | the blind-test chat (claude.ai/code/session_017gDuXwZKSM5t8wroC94qSj), woken by the morning refresh | 16 Dec, 04:18 |  |  |
 
 **Gus's order, 6 December, about 20:45:** 7 (rotas), 2 (his mind), 8 (arriving), 9 (talk), 10 (one day at a time),
 11 (his diary), 12 (the edges), 13 (dress rehearsal, aimed for 23 December). Go-live on 1 January is his option A
@@ -210,3 +211,4 @@ Newest last. One line each: London time, who, what.
 - 2026-12-15 08:10, the blind-test chat (claude.ai/code/session_017gDuXwZKSM5t8wroC94qSj): took job 42.
 - 2026-12-15 08:24, the blind-test chat (claude.ai/code/session_017gDuXwZKSM5t8wroC94qSj): job 42 is now saved. The three lines are A3 to A5 in his mind from tonight's run; the check 2 of 3 his way; test 1 holds; his dashboard and FOR_GUS brought up to date.
 - 2026-12-16 02:23, the judge: 5 saves read; 3 slips (all new); report reports/judge/2026-12-16.md
+- 2026-12-16 04:18, the blind-test chat (claude.ai/code/session_017gDuXwZKSM5t8wroC94qSj), woken by the morning refresh: took job 43.
