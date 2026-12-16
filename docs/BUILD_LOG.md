@@ -331,6 +331,7 @@ Added 6 December with the first job in the ledger (`docs/serving.md`).
 | 71 | His dashboard's "Send my answers to Claude" was built on the connector's `send_message`, which no page is given; it failed the first time he pressed it, and the page hid why. | Gus, 13 December: "it couldnt send to the chat. find out why before we go through them". | Before a page uses a capability, read what `describe_capabilities` says of it for that capability, and build only on the tools it says a page gets; a page shows the error's own words when a call fails. |
 | 72 | A question on his dashboard used the builder's word: "If a job dies half-way". He had to ask what it meant. | Gus, 13 December, on his dashboard: "What do you mean by a job dying?" | A question on his dashboard says what a thing is in his words before asking about it: no ledger, job, session or rule words unexplained (rule 13). |
 | 73 | The evening before, I told Gus: "In the morning, open your dashboard to read day 3", without checking how the page gets a new day. `docs/dashboard.md` already said the nightly run cannot bring it up to date and a chat with the artifact tools must. He opened it and saw nothing new, though day 3 had been saved at 03:19. | Gus, 14 December: "did it happen? My app hasnt updated with anything?" | Before telling Gus where something will appear, check what puts it there (the page's own doc) and whether anything does it without a chat. A step that still needs a chat is made to happen by itself (job 39), or done before he looks; it is never left for him to find missing. |
+| 74 | At 08:10 on 15 December I put three lines into his mind on his allow without reading his dashboard's answers again; his yes to a fourth, given at 06:43 that morning, waited a day for the next morning refresh. Nothing was lost, and it reached his mind a night later than it could have. | Found by this chat, 16 December, 04:18, on the morning refresh. | Before acting on his dashboard, read its `answers` again at that moment, not only when the chat woke (rule 13); the morning refresh is a backstop, not the only read. |
 
 ---
 
@@ -1095,3 +1096,11 @@ $0.0546; test 1, his hindsight, holds (every answer not on his list declines; th
 list), $0.0399. His store saved and pushed (0e5c8f1), clean for tonight's run. The three questions marked done on his
 dashboard; FOR_GUS's "In short" list down to one line, and the dashboard rebuilt from it. **Rule 10:** nothing added
 to the world. **Not checked:** how the lines change a day: that is tonight's run and his feedback on it.
+
+**16 December, 04:18 to 04:31 (handed to the save).** Ledger job 43, found by the morning refresh (day 5 put on his
+dashboard at 04:17): Gus's yes to D7, the line reworded without the years, given on his dashboard at 06:43 on 15
+December. The page again kept a reply naming the task, and the task's last run is still 13 December, 16:32. D7 is A6
+in `mind.md`. This time the `apply` was not held by the permission check. The check: 2 of 3 moments his way, 1 partly
+(83%; the days, 50%), $0.0577; test 1 holds, $0.0383. The question marked done; none is open. Trap 74: at 08:10 on
+15 December the answers were not read again before acting, so this yes waited a day. His store is saved after 05:30
+(the save is refused from 03:00), before tonight's run. **Rule 10:** nothing added to the world.

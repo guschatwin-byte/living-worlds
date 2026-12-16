@@ -113,7 +113,8 @@ kept reply is how the next send will show it. Until a send from the page is seen
 On 14 December (21:05, his feedback on day 3; 21:18, his answers) the page kept a reply naming the task, so it
 counted them as sent, yet nothing reached the chat and the task's last run stayed at 13 December, 16:32 (the chat's
 own test). So a reply naming the task is not proof the task ran (job 40). The morning task (04:17) reads the store
-every day (rule 13), so nothing he sends waits longer than the next morning. To send them to another chat, make the task again from that chat (`create_trigger` with no schedule, from the
+every day (rule 13), so nothing he sends waits longer than the next morning. His yes of 15 December, 06:43, went
+the same way: a reply naming the task kept, no run, found by the morning refresh of 16 December (job 43). To send them to another chat, make the task again from that chat (`create_trigger` with no schedule, from the
 chat itself, the same name and prompt) and delete the old one.
 
 **Acting on them (any chat, rule 13):** `db_list` `answers` and `questions` on slug `5924532a-a852-4dca-9c09-eaae1ce811c0`;
@@ -122,7 +123,8 @@ for each answer to an open question, write it back (his words into `docs/gus_fee
 plain line of what was done) and `done_at` (the time, from the clock). The page shows it under "Settled".
 Putting a line into his mind on a yes read from the dashboard can be held by the chat's own permission check (15
 December, job 40): do the rest, leave the `apply` as the chat's last step so Gus is asked to allow it there, and
-mark those questions done only once the lines are in (job 42).
+mark those questions done only once the lines are in (job 42). Read `answers` again at the moment you act, not only
+when the chat wakes: an answer given in between is otherwise missed (trap 74).
 
 **Speaking:** the page declares `dictation`. The documentation says it is offered in a Chromium browser and in the
 desktop app's main window, not in the phone app; where it is not offered the Speak button is not shown and a line tells

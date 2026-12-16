@@ -160,6 +160,11 @@ None of the three files' contents goes into this repo, which is public.
 So each of those answers is a leak of hindsight, and allowing a hunch (option C on his page) is out. What the mind is
 told to do about it is his to write: `mind.md` is his file.
 
+### 15 December, 06:43: his yes to the line reworded without the years (job 43)
+
+"Yes, put it in as it is" (on his dashboard, d6b; the line is D7, kept in `living-worlds-gus`, trap 55). It did not
+reach his chat; the morning refresh found it at 04:17 on 16 December.
+
 ### 14 December, 21:05 and 21:18: his answers and day-3 feedback from his dashboard (job 40)
 
 | The question | His answer |

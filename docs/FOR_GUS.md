@@ -4,13 +4,20 @@ One page, worst first. Whoever stops a job for you writes the question here with
 (in any chat), your words are written back here and into `docs/gus_feedback.md`. The same page is in the project
 as `claude/living-worlds-for-gus.md`.
 
-Last brought up to date: 15 December 2026, 08:24, by the blind-test chat (job 42).
+Last brought up to date: 16 December 2026, 04:31, by the blind-test chat (job 43).
 
 ## 1. Needs your word
 
 **Answer on your dashboard** (your words of 13 December; standing rule 13). Everything in this section is also a
 question on your dashboard, to tap or say; "Send my answers to Claude" sends them to your Living Worlds chat, which acts
 on them and marks each one done there. This page stays the record, with what each was checked against.
+
+**Your answer of 15 December, 06:43, from your dashboard** (it did not reach the chat; the morning refresh found it
+at 04:17 on 16 December). Yes to the line reworded without the years (D7): in his mind at 04:18 on 16 December, so
+1927 Gus has it from that night's run. The check: of the 3 moments asked again, 2 go your way and 1 partly (83%;
+the days themselves, 50%), $0.06; test 1, his hindsight, still holds ($0.04).
+*Checked against:* rule 13 and rule 11 (acted on and written back); the feedback loop (his yes to the exact words;
+the check and test 1 after); trap 55 (the line's words kept in `living-worlds-gus`).
 
 **Your answers and feedback of 14 December, sent from your dashboard at 21:05 and 21:18** (they did not reach the
 chat that evening; the morning refresh found them at 04:17 on 15 December; your words: `docs/gus_feedback.md`).
@@ -52,7 +59,6 @@ steps (`docs/feedback_loop.md`: a line goes in only on his yes to its exact word
 
 **In short** (the lines his dashboard shows him: one plain line for each thing that needs him, in the words of his story, no job numbers, no rules; kept up to date with what is below):
 
-- A line for his mind, reworded without the years, waits for your yes.
 
 **The feedback loop (job 22, your words of 23:17): three lines for his mind wait for your yes.** From now on, each
 morning: read his diary, then say what was you and what wasn't, any way you like, in the box under the day on your
@@ -358,6 +364,8 @@ no tool in a chat can add one to a task already made, so only Gus can, on his ow
 
 ## 5. Your latest answers, written back
 
+- **15 December, 06:43.** Yes to the line reworded without the years: in his mind from the night of 16 December
+  (section 1; job 43).
 - **15 December, 08:10.** You allowed the three lines of 14 December into his mind: they are in from tonight's run
   (section 1; job 42).
 - **14 December, 21:05 and 21:18.** Your answers and day-3 feedback from your dashboard, acted on at 04:17 the next
