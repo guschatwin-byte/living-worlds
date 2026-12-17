@@ -4,7 +4,7 @@ One page, worst first. Whoever stops a job for you writes the question here with
 (in any chat), your words are written back here and into `docs/gus_feedback.md`. The same page is in the project
 as `claude/living-worlds-for-gus.md`.
 
-Last brought up to date: 17 December 2026, 22:57, by the blind-test chat (job 49).
+Last brought up to date: 17 December 2026, 23:12, by the blind-test chat (job 50).
 
 ## 1. Needs your word
 
@@ -366,6 +366,8 @@ no tool in a chat can add one to a task already made, so only Gus can, on his ow
 
 ## 5. Your latest answers, written back
 
+- **17 December.** "have a map that shows where Gus went that day, like a tracer that i can watch play out": on your
+  dashboard, under the diary: pick a day, press "Play the day", drag the slider, or tap a place (job 50).
 - **17 December.** "you dont need to display the settled answers, they're cluttering the app"; "the clock is also
   unecessary": both are off your dashboard (job 49).
 - **17 December, 17:33.** "Do job 35 now"; nights over the river not free, and a fare unless he walks; work offered

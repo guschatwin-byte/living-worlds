@@ -1,5 +1,6 @@
 """Gus's dashboard (ledger jobs 24 and 26): his story and what needs him, nothing of the build; his diary's entry
 and nothing else from the store; never written into this repo."""
+import gzip
 import json
 import os
 import re
@@ -35,6 +36,18 @@ def _store(root):
         "Sun 2 Jan 1927 09:36  at British Broadcasting Corporation, Savoy Hill\nSun 2 Jan 1927 09:40  (thinking) SECRET-THOUGHT\n"
         "Sun 2 Jan 1927 09:41  at Out of the district by Waterloo Bridge\n\nEnds with 2s 4d in his purse.\n"
         "Mind and author calls: 4; cost $0.0636; tokens {}.\n", encoding="utf-8")
+    gate, bbc = "gateway-home-beyond-the-district-via-waterloo-bridge", "broadcaster-british-broadcasting-corporation-savoy-hill"
+    rows = [("gus-1927", "came_back", gate, 2010, {"by": "Waterloo Bridge"}),     # day 2: where he went, and one thought
+            ("gus-1927", "depart", gate, 2012, {"to": bbc, "minutes": 4}),
+            ("gus-1927", "arrive", bbc, 2016, {}),
+            ("gus-1927", "mind_choice", bbc, 2020, {"thought": "SECRET-THOUGHT"}),
+            ("gus-1927", "depart", bbc, 2021, {"to": gate, "minutes": 4}),
+            ("gus-1927", "arrive", gate, 2025, {}),
+            ("someone-else", "arrive", bbc, 2879, {})]
+    with gzip.open(two / "history.jsonl.gz", "wt", encoding="utf-8") as f:
+        for seq, (actor, kind, place, t, data) in enumerate(rows):
+            f.write(json.dumps({"event": {"actor": actor, "data": json.dumps(data), "kind": kind, "place": place,
+                                          "seq": seq, "t": t}}) + "\n")
     (root / "mind.md").write_text("SECRET-MIND\n", encoding="utf-8")
     fb = root / "feedback"
     fb.mkdir()
@@ -68,7 +81,7 @@ def test_the_dashboard_tells_his_story_and_shows_nothing_of_the_build(tmp_path):
     assert one["paper"] == two["paper"] == "scrap"                 # while he is skint: a scrap, in pencil
     assert data["next"] == "Monday 3 January 1927"
     assert data["marks"] == [{"day": 1, "me": 2, "partly": 1, "not": 0}]
-    assert set(data) == {"built", "built_at", "days", "next", "marks", "asks", "chat", "today"}   # nothing of the build
+    assert set(data) == {"built", "built_at", "days", "next", "marks", "asks", "chat", "today", "map"}   # nothing of the build
     assert data["today"] == 68.0                                     # a 1927 pound in today's money, from the pack
     assert re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ", data["built_at"])
     assert all(isinstance(a, str) and a and "job " not in a.lower() for a in data["asks"])
@@ -116,3 +129,27 @@ def test_his_questions_are_asked_and_sent_from_the_page_and_nothing_private_is_b
     for gone in ("Settled", "qdone", "clockSvg", 'class="clock"'):
         assert gone not in page, gone
     assert "if (Qs.length) slip.hidden = true" in page
+
+
+def test_where_he_went_is_drawn_from_his_comings_and_goings_and_nothing_else(tmp_path):
+    """Job 50: the map. His stays and walks come from his departures and arrivals in the day's history; a day with
+    no history has no trail; his thoughts never reach the page."""
+    store = _store(tmp_path / "store")
+    out = tmp_path / "page" / "index.html"
+    r = _run(store, out)
+    assert r.returncode == 0, r.stdout + r.stderr
+    page = out.read_text(encoding="utf-8")
+    assert "SECRET" not in page
+    data = json.loads(re.search(r'<script id="data" type="application/json">(.*?)</script>', page, re.S).group(1))
+    one, two = data["days"]
+    assert "trail" not in one                                         # day 1 has no history in the stand-in store
+    tr = two["trail"]
+    assert [(p["n"], p["g"], p.get("off", False)) for p in tr["places"]] == [
+        ("Out of the district by Waterloo Bridge", False, True),
+        ("British Broadcasting Corporation, Savoy Hill", True, False)]   # ✦ only for what is genuine
+    assert [L.get("s") or L.get("w") for L in tr["legs"]] == [[2010, 2012], [2012, 2016], [2016, 2021], [2021, 2025], [2025, 2880]]
+    walks = [L for L in tr["legs"] if "w" in L]
+    assert all(len(L["pts"]) >= 2 and all(len(q) == 2 for q in L["pts"]) for L in walks)   # along the streets
+    assert (tr["from"], tr["to"]) == (2010, 2880)
+    assert data["map"]["d"].startswith("M") and data["map"]["labels"]
+    assert 'id="route"' in page and "Play the day" in page

@@ -1155,3 +1155,17 @@ settled answers, they're cluttering the app"; "the clock is also unecessary". Th
 open questions, and is hidden when none is open (and the store has questions); the "Settled" list and the clock on the
 poster are gone. Trap 78. **Rule 10:** nothing added to the world. **Checked:** the dashboard tests (a new check that
 neither is on the page); the page built and put over his dashboard. **Not checked:** the page in his app.
+
+**17 December, 22:57 to 23:12 (handed to the save).** Ledger job 50, from Gus's words: "have a map that shows where
+Gus went that day, like a tracer that i can watch play out so i can see where he was, where he hung out etc". His
+dashboard has "Where he went": `tools/dashboard.py` reads each day's `history.jsonl.gz` for 1927 Gus's departures,
+arrivals, goings beyond and comings back only (`trail_of`), turns them into stays and walks, and draws each walk by
+the engine's own route between the two doors (`world.street.route`), on the pack's streets (`streets_of`). The page
+plays the day compressed (a stay by the square root of its minutes, a walk by its minutes, each within bounds), with
+a slider and a tappable list of stops. Gateways are shown as "Out of the district by ..." and dashed. **Trap 55:**
+nothing of his thoughts, words or money is read; the page stays his private artifact. **Rule 2:** ✦ only for places
+graded genuine. **Rule 10:** nothing added to the world. **Checked:** a new test (a stand-in day with a thought
+marked secret, which must not reach the page; the stays and walks and their times; a day with no history has no
+map); the page built from his store and played in a browser at desktop and phone widths, every saved day, with no
+errors, after mending the phone layout (the stop rows overlapped and the place names piled up). **Not checked:** the
+page in his app; whether the compressed timing feels right to him.

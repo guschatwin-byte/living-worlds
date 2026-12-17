@@ -121,6 +121,33 @@ button[disabled]{opacity:.5;cursor:default}
 .poster button{border-color:#111}
 .poster .go{background:#111;color:var(--yellow)}
 
+/* where he went: his day on the map (job 50) */
+.route{padding:0 0 34px}
+.route h2{font:22px/1.2 "Special Elite","Courier New",monospace;margin:0 0 12px}
+.route .days{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.route .days button{font-size:14px;padding:8px 12px;min-height:44px}
+.route .days button[aria-pressed=true]{background:var(--buffink);color:var(--desk)}
+.mapbox{background:#f8f5ec;box-shadow:0 2px 0 rgba(0,0,0,.18);padding:6px;max-width:980px}
+#rmap{display:block;width:100%;height:auto;touch-action:manipulation}
+#rmap .st{fill:none;stroke:#9a8f78;stroke-width:1.2;vector-effect:non-scaling-stroke;stroke-linecap:round}
+#rmap .sn{fill:#7a6f5c;font-family:"Old Standard TT",Georgia,serif;font-style:italic}
+#rmap .tr{fill:none;stroke:#c8102e;stroke-width:3.5;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+#rmap .pl{fill:rgba(200,16,46,.16);stroke:#c8102e;stroke-width:1.5;vector-effect:non-scaling-stroke}
+#rmap .pl.off{stroke-dasharray:4 3}
+#rmap .pn{fill:#111;font-family:"Special Elite","Courier New",monospace;paint-order:stroke;stroke:#f8f5ec;stroke-linejoin:round}
+#rmap .me{fill:#111;stroke:#f8f5ec;stroke-width:2.5;vector-effect:non-scaling-stroke}
+.route .where{font:16px/1.4 "Special Elite","Courier New",monospace;margin:10px 0 0;min-height:2.8em;max-width:980px}
+.route .ctl{display:flex;gap:12px;align-items:center;margin-top:6px;max-width:980px}
+.route .ctl input{flex:1;accent-color:#c8102e;min-height:44px}
+.route .stops{list-style:none;margin:12px 0 0;padding:0;max-width:980px;display:grid;gap:6px}
+.route .stops button{width:100%;display:grid;grid-template-columns:auto 1fr auto;column-gap:12px;align-items:baseline;text-align:left;
+  border-width:1px;background:rgba(0,0,0,.05);font:15px/1.3 "Old Standard TT",Georgia,serif;min-height:44px;padding:8px 12px}
+.route .stops b{min-width:0}
+.route .stops button[aria-current=true]{border:2px solid #c8102e}
+.route .stops .tm{font-family:"Special Elite","Courier New",monospace;white-space:nowrap}
+.route .stops small{font-family:"Special Elite","Courier New",monospace;opacity:.8;white-space:nowrap;text-align:right}
+@media (max-width:560px){.route .stops button{grid-template-columns:1fr auto;row-gap:2px}.route .stops b{grid-column:1/-1;grid-row:2}}
+
 /* earlier pages */
 .earlier h2{font:22px/1.2 "Special Elite","Courier New",monospace;margin:0 0 12px}
 .earlier details{background:rgba(0,0,0,.06);margin:0 0 10px;border:1px solid rgba(0,0,0,.18)}
@@ -162,6 +189,7 @@ button[disabled]{opacity:.5;cursor:default}
     <article id="today" aria-label="His diary"></article>
     <div class="side"><aside class="poster" id="poster" aria-label="The next day"></aside><aside class="reckon" id="reckon" hidden></aside></div>
   </div>
+  <section class="route" id="route" hidden aria-label="Where he went"></section>
   <section class="earlier" id="earlier" hidden></section>
 </main>
 <script id="data" type="application/json">__DATA__</script>
@@ -256,6 +284,107 @@ document.addEventListener('click', async e => {
   try { await navigator.clipboard.writeText(b.dataset.copy); if (msg) msg.textContent = 'Copied. Paste it in the chat and carry on.'; }
   catch { if (msg) msg.textContent = 'Could not copy here. Start your message with: ' + b.dataset.copy; }
 });
+
+/* where he went: his day on the map, to watch play out (Gus, 17 December: "a map that shows where Gus went that day,
+   like a tracer that i can watch play out so i can see where he was, where he hung out etc"; job 50). From his
+   departures and arrivals in the day's history and the district's streets in the pack; nothing else. */
+const MAP = D.map, tracked = days.filter(d => d.trail && (d.trail.legs || []).length);
+if (MAP && tracked.length) {
+  const R = $('route'); R.hidden = false;
+  const hhmm = t => { const m = ((t % 1440) + 1440) % 1440; return String(Math.floor(m / 60)).padStart(2, '0') + '.' + String(m % 60).padStart(2, '0'); };
+  const span = m => m < 60 ? `${m} min` : m % 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${m / 60} h`;
+  const nm = p => (p.g ? '✦ ' : '') + p.n;
+  const NS = 'http://www.w3.org/2000/svg';
+  R.innerHTML = `<h2>Where he went</h2>
+    <div class="days" role="group" aria-label="Which day">${tracked.map(d => `<button type="button" data-day="${d.n}">${esc(String(d.long || '').replace(/ \d{4}$/, ''))}</button>`).join('')}</div>
+    <div class="mapbox"><svg id="rmap" role="img" aria-label="A map of the district's streets, with the way he went in red"></svg></div>
+    <p class="where" id="rnow" aria-live="polite"></p>
+    <div class="ctl"><button type="button" id="rplay">Play the day</button><input type="range" id="rpos" min="0" max="1000" value="1000" aria-label="Through the day"></div>
+    <ol class="stops" id="rstops"></ol>`;
+  let tr = null, plan = [], total = 0, P = 0, raf = 0, last = 0, box = null, ext = null, k = 1, miles = 0;
+  const along = (pts, f) => { let L = 0; const seg = [];
+    for (let i = 1; i < pts.length; i++) { const d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); seg.push(d); L += d; }
+    let want = f * L, i = 0; while (i < seg.length && want > seg[i]) { want -= seg[i]; i++; }
+    if (i >= seg.length) return {at: pts[pts.length - 1], upto: pts.slice()};
+    const g = seg[i] ? want / seg[i] : 0, a = pts[i], b = pts[i + 1], at = [a[0] + (b[0] - a[0]) * g, a[1] + (b[1] - a[1]) * g];
+    return {at, upto: pts.slice(0, i + 1).concat([at])}; };
+  function pick(n) {
+    tr = (tracked.find(d => d.n === n) || tracked[tracked.length - 1]).trail;
+    R.querySelectorAll('.days button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.day === n)));
+    plan = []; total = 0; miles = 0;
+    for (const L of tr.legs) {
+      const mins = L.s ? L.s[1] - L.s[0] : L.w[1] - L.w[0];
+      const dur = L.s ? Math.min(4, Math.max(0.7, Math.sqrt(mins) * 0.26)) : Math.min(5, Math.max(1.4, mins * 0.3));
+      if (L.pts) for (let i = 1; i < L.pts.length; i++) miles += Math.hypot(L.pts[i][0] - L.pts[i - 1][0], L.pts[i][1] - L.pts[i - 1][1]) / 1609.34;
+      plan.push({L, at: total, dur}); total += dur;
+    }
+    const xs = [], ys = [];
+    tr.places.forEach(p => { xs.push(p.xy[0]); ys.push(p.xy[1]); });
+    tr.legs.forEach(L => (L.pts || []).forEach(q => { xs.push(q[0]); ys.push(q[1]); }));
+    let x0 = Math.min(...xs) - 160, x1 = Math.max(...xs) + 160, y0 = Math.min(...ys) - 160, y1 = Math.max(...ys) + 160;
+    if (x1 - x0 < 900) { const c = (x0 + x1) / 2; x0 = c - 450; x1 = c + 450; }
+    ext = [x0, y0, x1, y1];
+    $('rstops').innerHTML = plan.map((s, i) => s.L.s ? `<li><button type="button" data-leg="${i}"><span class="tm">${hhmm(s.L.s[0])} to ${hhmm(s.L.s[1])}</span> <b>${esc(nm(tr.places[s.L.p]))}</b> <small>${span(s.L.s[1] - s.L.s[0])}</small></button></li>` : '').join('');
+    P = total; draw(); show();
+  }
+  function draw() {
+    const svg = $('rmap'), cw = svg.clientWidth || 640;
+    let [x0, y0, x1, y1] = ext;
+    const want = cw < 560 ? 1.05 : 1.45;                    /* wider than high, as a street plan is; squarer on a phone */
+    if ((x1 - x0) / (y1 - y0) < want) { const c = (x0 + x1) / 2, w = (y1 - y0) * want; x0 = c - w / 2; x1 = c + w / 2; }
+    else { const c = (y0 + y1) / 2, h = (x1 - x0) / want; y0 = c - h / 2; y1 = c + h / 2; }
+    box = [x0, y0, x1 - x0, y1 - y0]; svg.setAttribute('viewBox', box.join(' '));
+    k = box[2] / Math.max(280, cw);
+    const time = {}; tr.legs.forEach(L => { if (L.s) time[L.p] = (time[L.p] || 0) + L.s[1] - L.s[0]; });
+    const rad = i => Math.min(24, 5 + Math.sqrt(time[i] || 0) * 0.7) * k;
+    const fs = 13 * k, taken = [], tags = [];               /* name the places he spent longest at, where there is room */
+    Object.keys(time).sort((a, b) => time[b] - time[a]).map(Number).forEach(i => {
+      if (tags.length >= 3) return;
+      const p = tr.places[i], w = nm(p).length * fs * 0.62, h = fs * 1.25;
+      const x = Math.min(box[0] + box[2] - w / 2 - 4 * k, Math.max(box[0] + w / 2 + 4 * k, p.xy[0]));
+      for (const y of [p.xy[1] - rad(i) - 5 * k, p.xy[1] + rad(i) + fs + 3 * k]) {
+        const r = [x - w / 2, y - fs, x + w / 2, y - fs + h];
+        if (r[1] < box[1] || r[3] > box[1] + box[3]) continue;
+        if (taken.some(q => r[0] < q[2] && q[0] < r[2] && r[1] < q[3] && q[1] < r[3])) continue;
+        taken.push(r); tags.push(`<text class="pn" x="${x}" y="${y}" font-size="${fs}" stroke-width="${3 * k}" text-anchor="middle">${esc(nm(p))}</text>`); break;
+      }
+    });
+    svg.innerHTML = `<path class="st" d="${MAP.d}"/>` +
+      MAP.labels.map(([n, x, y, a]) => `<text class="sn" x="${x}" y="${y}" font-size="${11 * k}" text-anchor="middle" transform="rotate(${a} ${x} ${y})" dy="-3">${esc(n)}</text>`).join('') +
+      tr.places.map((p, i) => `<circle class="pl${p.off ? ' off' : ''}" cx="${p.xy[0]}" cy="${p.xy[1]}" r="${rad(i)}"/>`).join('') +
+      `<polyline class="tr" id="rtrail" points=""/>` +
+      tags.join('') +
+      `<circle class="me" id="rme" r="${7 * k}" cx="0" cy="0"/>`;
+  }
+  function show() {
+    let i = plan.findIndex(s => P < s.at + s.dur); if (i < 0) i = plan.length - 1;
+    const s = plan[i], f = Math.min(1, Math.max(0, (P - s.at) / s.dur)), L = s.L, done = P >= total;
+    const trail = [];
+    plan.slice(0, i).forEach(q => { if (q.L.pts) trail.push(...q.L.pts); });
+    let at, t, what;
+    if (L.s) { at = tr.places[L.p].xy; t = L.s[0] + f * (L.s[1] - L.s[0]); what = 'at ' + nm(tr.places[L.p]); }
+    else { const g = along(L.pts, f); at = g.at; trail.push(...g.upto); t = L.w[0] + f * (L.w[1] - L.w[0]); what = 'walking to ' + nm(tr.places[L.b]); }
+    $('rtrail').setAttribute('points', trail.map(q => q.map(v => Math.round(v)).join(',')).join(' '));
+    const me = $('rme'); me.setAttribute('cx', at[0]); me.setAttribute('cy', at[1]);
+    $('rnow').textContent = done ? `The whole day: ${tr.places.length} ${tr.places.length === 1 ? 'place' : 'places'}, and about ${miles < 0.95 ? (Math.round(miles * 10) / 10 || 0.1) : Math.round(miles * 10) / 10} ${miles >= 0.95 && miles < 1.05 ? 'mile' : 'miles'} on foot.` : `${hhmm(Math.round(t))}  ${what}`;
+    $('rpos').value = String(Math.round(P / total * 1000));
+    R.querySelectorAll('.stops button').forEach(b => b.setAttribute('aria-current', String(!done && +b.dataset.leg === i)));
+  }
+  const stop = () => { cancelAnimationFrame(raf); raf = 0; $('rplay').textContent = P >= total ? 'Play the day' : 'Carry on'; };
+  const step = now => { P = Math.min(total, P + (now - last) / 1000); last = now; show(); if (P >= total) stop(); else raf = requestAnimationFrame(step); };
+  $('rplay').addEventListener('click', () => {
+    if (raf) return stop();
+    if (P >= total) P = 0;
+    $('rplay').textContent = 'Pause'; last = performance.now(); raf = requestAnimationFrame(step);
+  });
+  $('rpos').addEventListener('input', e => { if (raf) stop(); P = +e.target.value / 1000 * total; show(); $('rplay').textContent = P >= total ? 'Play the day' : 'Carry on'; });
+  R.addEventListener('click', e => {
+    const d = e.target.closest('[data-day]'); if (d) { if (raf) stop(); pick(+d.dataset.day); $('rplay').textContent = 'Play the day'; return; }
+    const l = e.target.closest('[data-leg]'); if (l) { if (raf) stop(); P = plan[+l.dataset.leg].at; show(); $('rplay').textContent = 'Carry on'; }
+  });
+  let rt = 0; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (tr) { draw(); show(); } }, 200); });
+  pick(tracked[tracked.length - 1].n);
+}
 
 /* the poster: when the next day is written, live from his scheduled tasks */
 const NAME = 'Living Worlds: the nightly run', SERVER = 'Claude Code Remote';

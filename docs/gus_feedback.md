@@ -179,6 +179,11 @@ Not (5): a blind test with someone who knows him.
 "you dont need to display the settled answers, they're cluttering the app"; and "the clock is also unecessary".
 Done: a question leaves his dashboard once it is settled, and the clock is gone from the poster. Trap 78.
 
+### 17 December: a map of where he went (job 50)
+
+"instead, have a map that shows where Gus went that day, like a tracer that i can watch play out so i can see where he was,
+where he hung out etc". Done: "Where he went" on his dashboard, under the diary, for every saved day.
+
 ### 15 December, 06:43: his yes to the line reworded without the years (job 43)
 
 "Yes, put it in as it is" (on his dashboard, d6b; the line is D7, kept in `living-worlds-gus`, trap 55). It did not

@@ -9,7 +9,9 @@ give me a heads up that you need my attention".
     python tools/dashboard.py ../living-worlds-gus /tmp/dashboard/index.html
 
 It reads, from the private store beside this repo, each saved day's date, his diary's entry and what was genuine,
-what he had in his purse at the end of the day and the last place he was seen; and the marks Gus has given his days.
+what he had in his purse at the end of the day and the last place he was seen; where he went (his departures and
+arrivals in the day's history, drawn on the district's streets from the pack, job 50); and the marks Gus has given
+his days.
 From this repo it reads only the short list of what needs Gus (the "In short" list at the top of section 1 of
 `docs/FOR_GUS.md`) and the link to his Living Worlds chat. Nothing of the build is shown.
 
@@ -154,6 +156,123 @@ def marks_of(store: str) -> list[dict]:
     return marks
 
 
+# ---- where he went: his day on the map (ledger job 50) ------------------------------------------------------------
+# Gus, 17 December: "have a map that shows where Gus went that day, like a tracer that i can watch play out so i can
+# see where he was, where he hung out etc". It reads only his departures and arrivals in each day's history (and his
+# going out of the district for the night and coming back), and the district's streets and places from the pack:
+# never his thoughts, what he said, or anyone else's day.
+
+GENUINE_GRADES = ("documented", "unverified", "approximate", "testimony", "lore")     # marked ✦ (standing rule 2)
+GUS = "gus-1927"
+
+
+def _world():
+    from lw.build import build as build_world
+    store, world, _ = build_world()
+    centre = store.meta("pack")["centre"]
+    lat0, lon0 = centre["lat"], centre["lon"]
+    import math
+    k = math.cos(math.radians(lat0))
+    xy = lambda lat, lon: [round((lon - lon0) * 111320 * k), round(-(lat - lat0) * 110540)]    # metres; north up
+    return world, xy
+
+
+def streets_of(world, xy) -> dict:
+    """The district's streets as one drawing, and the names of the longest of them, to set along them."""
+    J = {j: xy(*ll) for j, ll in world.street.junctions.items()}
+    parts, length, longest = [], {}, {}
+    for a, b, name in world.street.segments:
+        (x1, y1), (x2, y2) = J[a], J[b]
+        parts.append(f"M{x1} {y1}L{x2} {y2}")
+        d = ((x2 - x1) ** 2 + (y2 - y1) ** 2) ** 0.5
+        if name:
+            length[name] = length.get(name, 0) + d
+            if d > longest.get(name, (0,))[0]:
+                longest[name] = (d, x1, y1, x2, y2)
+    labels = []
+    import math
+    for name in sorted(length, key=length.get, reverse=True)[:16]:
+        d, x1, y1, x2, y2 = longest[name]
+        if d < 90:
+            continue
+        ang = math.degrees(math.atan2(y2 - y1, x2 - x1))
+        if ang > 90:
+            ang -= 180
+        elif ang < -90:
+            ang += 180
+        labels.append([name, round((x1 + x2) / 2), round((y1 + y2) / 2), round(ang)])
+    xs = [p[0] for p in J.values()]
+    ys = [p[1] for p in J.values()]
+    return {"d": "".join(parts), "labels": labels, "box": [min(xs), min(ys), max(xs) - min(xs), max(ys) - min(ys)]}
+
+
+def place_name(p) -> str:
+    if p.type in ("gateway", "beyond"):
+        return "Out of the district by " + p.name.split(" via ")[-1]
+    return p.name.replace(" (placeholder)", "")
+
+
+def trail_of(path: str, world, xy) -> dict | None:
+    """His day as stays and walks, from the day's history: where he was, from when to when, and the streets he
+    walked between (the engine's own route between the two doors)."""
+    import gzip
+    if not os.path.exists(path):
+        return None
+    lo, hi, mine = None, None, []
+    with gzip.open(path, "rt", encoding="utf-8") as f:
+        for line in f:
+            row = json.loads(line)
+            e = row.get("event") or row.get("payment") or {}
+            t = e.get("t")
+            if t is not None:
+                lo = t if lo is None else min(lo, t)
+                hi = t if hi is None else max(hi, t)
+            if row.get("event") and e.get("actor") == GUS and e.get("kind") in ("depart", "arrive", "went_beyond", "came_back"):
+                data = e.get("data")
+                data = json.loads(data) if isinstance(data, str) and data.startswith("{") else (data or {})
+                mine.append((e["t"], e["kind"], e.get("place"), data))
+    if not mine:
+        return None
+    places, index = [], {}
+
+    def at(pid):
+        if pid not in world.premises:
+            return None
+        if pid not in index:
+            p = world.premises[pid]
+            index[pid] = len(places)
+            places.append({"n": place_name(p), "xy": xy(p.lat, p.lon), "g": p.grade in GENUINE_GRADES,
+                           **({"off": True} if p.type in ("gateway", "beyond") else {})})
+        return index[pid]
+
+    legs, here, since, walk = [], None, lo, None
+    for t, kind, pid, data in mine:
+        if kind == "depart":
+            if here is None:
+                here = pid
+            if at(here) is not None and t > since:
+                legs.append({"s": [since, t], "p": at(here)})
+            walk = (t, pid)
+        elif kind == "arrive":
+            if walk and at(walk[1]) is not None and at(pid) is not None:
+                a, b = world.premises[walk[1]], world.premises[pid]
+                pts = [xy(a.lat, a.lon)] + [xy(*world.street.junctions[j]) for j in world.street.route(a.junction, b.junction)] + [xy(b.lat, b.lon)]
+                slim = [pts[0]]
+                for q in pts[1:]:
+                    if q != slim[-1]:
+                        slim.append(q)
+                legs.append({"w": [walk[0], t], "a": at(walk[1]), "b": at(pid), "pts": slim})
+            here, since, walk = pid, t, None
+        elif kind == "came_back":
+            if here is None:
+                here, since = pid, lo
+        elif kind == "went_beyond":
+            here = pid
+    if here is not None and at(here) is not None and hi is not None and hi + 1 > since:
+        legs.append({"s": [since, hi + 1], "p": at(here)})
+    return {"from": lo, "to": hi + 1, "places": places, "legs": legs}
+
+
 # ---- this repo: what needs Gus, and where to answer ---------------------------------------------------------------
 
 def asks_of() -> list[str]:
@@ -222,6 +341,15 @@ def today_rate() -> float | None:
 
 def build(store: str) -> dict:
     days = days_of(store)
+    world = xy = None
+    for d in days:                                     # where he went each day (job 50)
+        path = os.path.join(store, "days", f"day-{d['n']:02d}", "history.jsonl.gz")
+        if os.path.exists(path):
+            if world is None:
+                world, xy = _world()
+            trail = trail_of(path, world, xy)
+            if trail:
+                d["trail"] = trail
     nxt = None
     if days and days[-1]["long"]:
         try:
@@ -231,7 +359,8 @@ def build(store: str) -> dict:
     t = now_london()
     return {"built": t.strftime("%-d %B %Y, %H:%M"), "built_at": t.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "days": days, "next": nxt,
-            "marks": marks_of(store), "asks": asks_of(), "chat": home_chat(), "today": today_rate()}
+            "marks": marks_of(store), "asks": asks_of(), "chat": home_chat(), "today": today_rate(),
+            "map": streets_of(world, xy) if world else None}
 
 
 def main() -> int:
