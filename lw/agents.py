@@ -60,6 +60,7 @@ class Agent:
     post: str | None = None       # the place of work they are serving at this minute, if any (kept by the engine)
     newcomer: dict | None = None  # 1927 Gus on arrival: where, when and with what (lw/arrival.py); None for everyone else
     bed_until: int | None = None  # for someone with no home, until when the bed they have paid for is theirs
+    taken_on: dict = field(default_factory=dict)  # work he has been given by asking, by place (lw/hiring.py): terms and next turn
 
     @property
     def employed(self) -> bool:

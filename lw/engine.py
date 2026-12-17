@@ -43,7 +43,7 @@ KEPT_OVERNIGHT = ("break_at", "no_food_until", "shift_begun", "break_shift", "br
 INTENT_NEEDS = {"move": ("to",), "eat": ("at", "meal"), "drink": ("at", "minutes"), "work": ("until",),
                 "sleep": ("until",), "idle": ("until",), "attend": ("at", "until"), "seek_work": ("at",),
                 "talk": ("to", "say"), "take_bed": ("at",), "arrange": ("with", "at", "when"), "ask_help": ("of",),
-                "draw": ("amount",), "go_beyond": ("by", "until")}
+                "draw": ("amount",), "go_beyond": ("by", "until"), "ask_for_work": ("to", "say")}
 WHOLE_MINUTES = ("until", "minutes", "when", "amount")
 # Gus, 8 December, the edges: "he cannot die before go-live; if the dice would kill him the run stops and asks Gus".
 # Nothing in the simulation yet kills anyone; the day it does, it logs one of these, and the run stops at once.
@@ -436,6 +436,9 @@ class Engine:
 
         if do == "work":
             casual = bool(intent.get("casual"))
+            if not casual and not a.employed and a.taken_on:      # a turn he was given by asking (lw/hiring.py)
+                from .hiring import start_turn
+                return start_turn(self, a, t, intent.get("until"))
             if not casual and (not a.employed or a.loc != a.employer):
                 return False
             if not casual and a.shift:
@@ -492,34 +495,27 @@ class Engine:
         if do == "draw":                             # take from what they have put by; nothing else happens
             return self._draw(a, t, int(intent["amount"]), str(intent.get("for", "a meal"))[:40])
 
-        if do == "go_beyond":                        # off the map, as people who live outside go (Gus, 8 December)
-            way, until = intent["by"], int(intent["until"])
-            if a.loc != way or w.premises[way].type not in ("gateway", "beyond") or until <= t:
-                return False
-            what = str(intent.get("what", ""))[:120]
-            self.note(t, "went_beyond", a, {"by": way, "until": until, **({"what": what} if what else {})})
-            self._begin(a, t, "away", way, until, what=what)
-            return True
+        if do == "go_beyond":                        # off the map, as people who live outside go (Gus, 8 December);
+            from .beyond import go                   # what it costs, and does to him, is lw/beyond.py's (job 34)
+            return go(self, a, intent, t)
 
         if do == "talk":                             # say something to someone here (lw/talk.py); their reply is the author's
-            from .talk import no_words, request as talk_request
             b, said = self.agents.get(intent.get("to")), str(intent.get("say", "")).strip()
-            if (b is None or b is a or b.loc != a.loc or b.act.get("kind") in ("sleep", "walk", "away") or not said
-                    or w.premises[a.loc].type in ("gateway", "beyond")):
+            if not self._can_talk(a, b, said):
                 return False
-            pair = tuple(sorted((a.id, b.id)))
-            req = talk_request(self, a, b, said, t)
-            self.talks.setdefault(pair, []).append({"t": t, "by": a.id, "name": a.name, "words": said[:600]})
-            self.note(t, "said", a, {"to": b.id, "words": said[:600]})
-            knows = getattr(self, "knows", None)
-            if knows is not None:                    # talking makes them acquainted
-                knows.setdefault(a.id, set()).add(b.id)
-                knows.setdefault(b.id, set()).add(a.id)
-            if no_words(b):                          # standing rule 2: no words for a public figure or anyone alive today
-                self.note(t, "no_words", b, {"to": a.id, "why": "standing rule 2"})
-            else:
-                self.pending["author:" + a.id] = req
-            self._begin(a, t, "idle", a.loc, t + int(w.number("talk.minutes")), why="talking", to=b.id)
+            self._talk(a, b, said, t)
+            return True
+
+        if do == "ask_for_work":                     # ask someone here for work: the referee decides (lw/hiring.py, job 35)
+            from .hiring import ask, begin_turn
+            b, said = self.agents.get(intent.get("to")), str(intent.get("say", "")).strip()
+            if not self._can_talk(a, b, said):
+                return False
+            out, what_happens, turn = ask(self, a, b, a.loc, t)
+            self.note(t, "asked_for_work", a, out)
+            self._talk(a, b, said, t, what_happens=what_happens)
+            if turn:                                 # set to it straight after a few words
+                a.plan = [{"do": "work", "until": turn[1]}]
             return True
 
         if do == "arrange":                          # ask someone they know to meet for a drink on a named evening
@@ -682,9 +678,9 @@ class Engine:
             self._begin(a, t, "attend", place, until, what=what)
             return True
 
-        if do == "seek_work":
+        if do == "seek_work":                        # the morning call-on at a market; anywhere else a man asks (ask_for_work)
             place = intent["at"]
-            if a.loc != place:
+            if a.loc != place or w.premises[place].type != "market":
                 return False
             a.flags["sought_work"] = True
             chance = w.number("chance.casual_work_market")
@@ -715,6 +711,9 @@ class Engine:
                 fare = w.amount("price.fare_return")
                 if self.balance(a.id) >= fare:
                     self.transfer(t, a.id, "pool:transport", fare, "fares home and back")
+        elif act["kind"] == "work" and act.get("hire"):
+            from .hiring import turn_done
+            turn_done(self, a, t)
         elif act["kind"] == "work" and act.get("casual"):
             pay = w.amount("wage.casual_day")
             self.transfer(t, f"biz:{a.loc}", a.id, pay, "casual day's pay")
@@ -729,7 +728,8 @@ class Engine:
         elif act["kind"] == "sleep" and not act.get("on") and self._getting_up(a, t):
             return                                  # the body had its say: they sleep on
         elif act["kind"] == "away":
-            self.note(t, "came_back", a, {"by": a.loc})
+            from .beyond import back
+            self.note(t, "came_back", a, back(self, a, t))
         if act["kind"] == "eat" and act.get("seat"):
             self._seated[act["place"]] -= 1
         a.act = {}
@@ -758,6 +758,30 @@ class Engine:
                 return
         self.note(t, "stuck", a, {})
         self._begin(a, t, "idle", a.loc, t + 30, why="could not decide")
+
+    def _can_talk(self, a: Agent, b, said: str) -> bool:
+        return not (b is None or b is a or b.loc != a.loc or b.act.get("kind") in ("sleep", "walk", "away") or not said
+                    or self.world.premises[a.loc].type in ("gateway", "beyond"))
+
+    def _talk(self, a: Agent, b: Agent, said: str, t: int, what_happens: str | None = None) -> None:
+        """He says something to someone here; the author is asked for their reply (lw/talk.py). `what_happens` is the
+        referee's ruling the reply must fit, where there is one (asking for work, lw/hiring.py)."""
+        from .talk import no_words, request as talk_request
+        pair = tuple(sorted((a.id, b.id)))
+        req = talk_request(self, a, b, said, t)
+        if what_happens:
+            req["what_happens"] = what_happens
+        self.talks.setdefault(pair, []).append({"t": t, "by": a.id, "name": a.name, "words": said[:600]})
+        self.note(t, "said", a, {"to": b.id, "words": said[:600]})
+        knows = getattr(self, "knows", None)
+        if knows is not None:                    # talking makes them acquainted
+            knows.setdefault(a.id, set()).add(b.id)
+            knows.setdefault(b.id, set()).add(a.id)
+        if no_words(b):                          # standing rule 2: no words for a public figure or anyone alive today
+            self.note(t, "no_words", b, {"to": a.id, "why": "standing rule 2"})
+        else:
+            self.pending["author:" + a.id] = req
+        self._begin(a, t, "idle", a.loc, t + int(self.world.number("talk.minutes")), why="talking", to=b.id)
 
     def regard(self, a_id: str, b_id: str) -> float:
         """What a thinks of b, 0 to 100: it starts middling, rises when b keeps their word and falls when they do not."""
@@ -944,7 +968,8 @@ class Engine:
         if missing:
             self.note(t, "refused", a, {"intent": do, "why": "missing " + ", ".join(missing)})
             return False
-        intent = {**intent, "do": do}
+        intent = {k: v for k, v in intent.items() if k != "casual"}      # casual pay is the referee's, never a mind's to claim
+        intent["do"] = do
         for k in WHOLE_MINUTES:
             if k in intent:
                 try:
@@ -956,7 +981,7 @@ class Engine:
             self.note(t, "refused", a, {"intent": do, "why": "that hour has passed"})
             return False
         for k in ("to", "at", "by"):
-            if k in intent and k in INTENT_NEEDS[do] and do not in ("talk",) and intent[k] not in self.world.premises:
+            if k in intent and k in INTENT_NEEDS[do] and do not in ("talk", "ask_for_work") and intent[k] not in self.world.premises:
                 self.note(t, "refused", a, {"intent": do, "why": f"no such place: {str(intent[k])[:40]}"})
                 return False
         if do == "eat" and str(intent["meal"]) not in self.world.c:
@@ -1022,6 +1047,8 @@ class Engine:
                     a.docked = 0
                     self._housekeeping(a, t)
                     self._getting_on(a, t)
+            from .hiring import payday as hired_payday
+            hired_payday(self, t)                     # those kept on by asking (lw/hiring.py)
             self.note(t, "payday", None, {})
         elif what == "rent":
             for a in self.agents.values():
@@ -1053,6 +1080,10 @@ class Engine:
                 self._end_empty(pid, t)
                 if not self._serving[pid]:
                     self._now_empty(pid, t)
+            from .hiring import missed
+            for a in self.agents.values():
+                if a.taken_on:                        # a turn agreed that went by without him (lw/hiring.py)
+                    missed(self, a, t)
             self._close_day(t)
             for a in self.agents.values():
                 a.flags = {k: v for k, v in a.flags.items() if k in KEPT_OVERNIGHT}

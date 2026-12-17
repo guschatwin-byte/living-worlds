@@ -38,7 +38,10 @@ AUTHOR_BRIEF = (
     "and what he has just said. Write only their reply, in their voice and the speech of their time, class and trade: "
     "a sentence to a few sentences. They know nothing of the future and nothing they could not know. Do not make up "
     "events, places or people beyond the reply itself. They make no promise in words: if he asks to meet, they may "
-    "say they would like to, or they will see; whether they come is decided elsewhere.\n"
+    "say they would like to, or they will see; whether they come is decided elsewhere. Nor do their words take a man on "
+    "for work: unless you are given 'what_happens', they offer him no work, no trial, no meal for work and no hour to "
+    "come back, though they may say who takes people on there. Where 'what_happens' is given, the world has decided "
+    "it: their reply must fit it exactly, giving any hour and pay it names, and add nothing to it.\n"
     "Answer with JSON only: {\"reply\": \"...\"}."
 )
 
@@ -97,7 +100,8 @@ class ClaudeAuthor:
         body = {"model": self.model, "max_tokens": self.max_tokens,
                 "system": [{"type": "text", "text": AUTHOR_BRIEF, "cache_control": {"type": "ephemeral"}}],
                 "messages": [{"role": "user", "content": json.dumps(
-                    {k: req[k] for k in ("listener_is", "before", "said_to_them")}, ensure_ascii=False)}]}
+                    {k: req[k] for k in ("listener_is", "before", "said_to_them", "what_happens") if k in req},
+                    ensure_ascii=False)}]}
         r = urllib.request.Request(API, data=json.dumps(body).encode(), method="POST", headers={
             "x-api-key": self.key, "anthropic-version": "2023-06-01", "content-type": "application/json"})
         try:

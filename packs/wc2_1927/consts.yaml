@@ -353,3 +353,61 @@ diary.reply_tokens: [6000, synthetic, character-engine, "How many tokens his dia
 talk.minutes: [5, synthetic, character-engine, "How long a few words with someone take (job 9). A guess."]
 talk.heard_minutes: [60, synthetic, character-engine, "How far back what was said to and by a person is shown to their own mind as heard (job 9). A guess."]
 
+
+# ------------------------------------------------- Asking for work (lw/hiring.py; ledger job 35, 17 December 2026).
+# Gus, 13 December, on his dashboard: "Make it real". Gus, 17 December: work that is offered for more than one day
+# carries on, and a man can work his way up, "depending on who he's working for and how charitable they are or how
+# good he is at the job". Who takes people on at each kind of place, the chance, the hours and the pay are guesses.
+# by: the jobs there that can take a man on. chance: the chance a man asking at a busy hour on an ordinary day gets
+# something, now or later. now: of those, the share set to work at once. busy: the hours (24-hour clock) when a pair
+# of hands is most wanted; a man told to come back is told to come at the start of one. hours: the length of a casual
+# turn. pay: for a turn. meal: a meal goes with it. task: what he is set to. ladder: what being kept on regular means
+# here, then the step up, each [what he is, the pack's wage for it].
+hire.dining_rooms: [{by: [dining_room_keeper], chance: 0.3, now: 0.4, busy: [[11, 14], [17, 20]], hours: 5, pay: "2s 6d", meal: true, task: "washing up and carrying", ladder: [[kitchen hand, wage.kitchen_porter], [cook, wage.cook]]}, synthetic, work-and-beyond]
+hire.cafe:         [{by: [cafe_cook], chance: 0.25, now: 0.4, busy: [[11, 14], [17, 20]], hours: 5, pay: "2s 6d", meal: true, task: "washing up and carrying", ladder: [[kitchen hand, wage.kitchen_porter], [cook, wage.cook]]}, synthetic, work-and-beyond, "A cafe in the pack has no keeper of its own: its cook stands for whoever takes a man on."]
+hire.restaurant:   [{by: [cook], chance: 0.25, now: 0.35, busy: [[11, 15], [18, 23]], hours: 6, pay: "3s", meal: true, task: "washing pots and plates", ladder: [[kitchen porter, wage.kitchen_porter], [cook, wage.cook]]}, synthetic, work-and-beyond, "The pack has no head chef: a cook stands for him."]
+hire.hotel:        [{by: [cook, hall_porter], chance: 0.25, now: 0.35, busy: [[7, 10], [12, 15], [18, 22]], hours: 6, pay: "3s 6d", meal: true, task: "pots in the kitchen, or carrying luggage and coal", ladder: [[kitchen porter, wage.kitchen_porter], [cook, wage.cook]]}, synthetic, work-and-beyond, "The pack has no head chef or head porter: a cook or a hall porter stands for them."]
+hire.corner_house: [{by: [cook], chance: 0.3, now: 0.35, busy: [[11, 15], [17, 21]], hours: 6, pay: "3s", meal: true, task: "washing up", ladder: [[kitchen porter, wage.kitchen_porter], [cook, wage.cook]]}, synthetic, work-and-beyond]
+hire.pub:          [{by: [publican], chance: 0.2, now: 0.5, busy: [[12, 15], [18, 22]], hours: 4, pay: "2s", meal: false, task: "collecting pots and washing glasses", ladder: [[potman, wage.potman], [barman, wage.barman]]}, synthetic, work-and-beyond]
+hire.small_shop:   [{by: [shopkeeper], chance: 0.1, now: 0.5, busy: [[9, 12], [15, 18]], hours: 4, pay: "1s 6d", meal: false, task: "carrying and running errands", ladder: [[shop porter, wage.messenger], [shop assistant, wage.shop_assistant]]}, synthetic, work-and-beyond]
+hire.lodging_house: [{by: [lodging_keeper], chance: 0.1, now: 0.5, busy: [[8, 12]], hours: 4, pay: "1s", meal: false, task: "scrubbing floors and making beds", ladder: [[deputy, wage.lodging_keeper]]}, synthetic, work-and-beyond]
+hire.theatre:      [{by: [stagehand], chance: 0.15, now: 0.3, busy: [[18, 23]], hours: 5, pay: "4s", meal: false, task: "shifting scenery", ladder: [[stagehand, wage.stagehand]]}, synthetic, work-and-beyond, "The pack has no stage manager: a stagehand stands for him."]
+hire.market:       [{by: [market_trader], chance: 0.35, now: 0.6, busy: [[4, 10]], hours: 6, pay: "6s", meal: false, task: "portering", ladder: [[market porter, wage.market_porter]]}, synthetic, work-and-beyond, "As wage.casual_day and chance.casual_work_market."]
+wage.potman:       ["25s", unverified, general-knowledge, "A potman's week, living out. A guess."]
+# How the dice lean. Every figure a guess.
+hire.quiet_hours:  [0.4, synthetic, work-and-beyond, "The chance outside the busy hours, as a share of the chance in them."]
+hire.shut:         [0.15, synthetic, work-and-beyond, "The chance while the place is shut (a keeper about the yard), as a share of the chance in busy hours."]
+hire.weekday:      [[1.0, 1.1, 1.0, 1.0, 1.2, 1.2, 0.3], synthetic, work-and-beyond, "Monday to Sunday: Tuesdays, Fridays and Saturdays busier, Sunday hardly anyone taken on."]
+hire.short_handed: [2.0, synthetic, work-and-beyond, "How much likelier he is to be taken on where one of the place's own people due at work is not there."]
+hire.asked_again:  [0.5, synthetic, work-and-beyond, "Each time he has already asked the same person that day, the chance is this share of what it was."]
+hire.tired:        [[80, 0.6], synthetic, work-and-beyond, "A man this tired (0 fresh, 100 dropping) looks it: the chance is this share."]
+hire.drink:        [[1.0, 0.5], synthetic, work-and-beyond, "A man with this many pints still telling on him: the chance is this share."]
+hire.come_back_least: [30, synthetic, work-and-beyond, "A man told to come back is told to come at least this many minutes later."]
+# After a turn of work: is he asked back? The keeper's character tells (neighbourly: kinder; steady: minds lateness).
+hire.asked_back:   [0.6, synthetic, work-and-beyond, "After a casual turn done properly, the chance he is told to come back the next day."]
+hire.regular_after: [3, synthetic, work-and-beyond, "Days running, done properly, before a keeper thinks of keeping him on regular."]
+hire.regular_chance: [0.35, synthetic, work-and-beyond, "The chance, each day after that, that he is kept on regular: his hours every day the place opens but Sunday, the ladder's first wage, paid on Friday."]
+hire.step_up_weeks: [4, synthetic, work-and-beyond, "Weeks running on regular without being late or missing a day before a step up is thought of."]
+hire.step_up_chance: [0.15, synthetic, work-and-beyond, "The chance on each payday after that of the ladder's next step. Higher than work.rise_chance: a keeper who has watched a man come up from the sink is likelier to move him on than to raise a settled hand."]
+hire.late_minutes: [15, synthetic, work-and-beyond, "Minutes after the hour agreed that count as late."]
+hire.early_minutes: [30, synthetic, work-and-beyond, "How early a man may start a turn he has been told to come for."]
+hire.late_counts: [0.4, synthetic, work-and-beyond, "How much a late start or leaving early takes off his chance of being asked back (as a share taken off)."]
+hire.missed_kept: [0.25, synthetic, work-and-beyond, "The chance a keeper still has him back after a turn he did not come for (casual); a regular is let go at the second missed day in a week, and docked a day at the first."]
+hire.slack: [0.03, synthetic, work-and-beyond, "The chance on each payday that trade is slack and a regular hand is let go, through no fault of his."]
+hire.done_well: [0.85, synthetic, work-and-beyond, "The chance a turn begun on time, not too tired and sober, is judged done properly. Tired or the worse for drink, less (hire.tired, hire.drink)."]
+
+# ------------------------------------------------- Nights beyond the district (lw/beyond.py; ledger job 34, 17 December 2026).
+# Gus, 13 December: "It costs what it would". Gus, 17 December: going over to Waterloo "definitely shouldn't be free",
+# and "unless he's walking, he should have to pay for travel". Where a man without a home could sleep across the river.
+# price: a night. walk: minutes on foot from the way out. ride: minutes by tram or bus. ways: the ways out it is reached by.
+# room: the chance there is a bed for a man arriving by each hour (24 and over: after midnight).
+beyond.lodging.salvation_army: [{name: "the Salvation Army shelter in Blackfriars Road", price: "7d", walk: 20, ride: 10, ways: [gateway-home-beyond-the-district-via-waterloo-bridge, gateway-home-beyond-the-district-via-the-embankment], room: [[20, 0.85], [22, 0.5], [24, 0.25], [30, 0.1]]}, unverified, orwell-1933, "Orwell: Salvation Army hostels sevenpence or eightpence. The shelter at 115B Blackfriars Road is workhouses.org.uk's. How fast it filled is a guess (Florence, day 5: 'they fill early')."]
+beyond.lodging.common_lambeth: [{name: "a common lodging house off the Waterloo Road", price: "9d", walk: 12, ride: 6, ways: [gateway-home-beyond-the-district-via-waterloo-bridge, gateway-home-beyond-the-district-via-the-embankment, gateway-home-beyond-the-district-via-charing-cross-station], room: [[22, 0.9], [24, 0.7], [30, 0.4]]}, unverified, orwell-1933, "Orwell: common lodging houses sevenpence to one and a penny. Which house is invented."]
+beyond.lodging.rowton_vauxhall: [{name: "Rowton House, Bondway, Vauxhall", price: "1s", walk: 40, ride: 15, ways: [gateway-home-beyond-the-district-via-waterloo-bridge, gateway-home-beyond-the-district-via-the-embankment], room: [[21, 0.9], [23, 0.7], [24, 0.5], [30, 0.2]]}, unverified, orwell-1933, "Orwell: the Rowton Houses a shilling, a cubicle to yourself. The Vauxhall house is workhouses.org.uk's."]
+beyond.lodging.rowton_kings_cross: [{name: "Rowton House, King's Cross Road", price: "1s", walk: 30, ride: 12, ways: [gateway-home-beyond-the-district-via-holborn, gateway-home-beyond-the-district-via-tottenham-court-road], room: [[21, 0.9], [23, 0.7], [24, 0.5], [30, 0.2]]}, unverified, orwell-1933, "Orwell's price; the King's Cross house, opened 1894, is Wikipedia's. Its street is from general knowledge."]
+beyond.lodging.common_soho_west: [{name: "a common lodging house west of Piccadilly", price: "9d", walk: 15, ride: 8, ways: [gateway-home-beyond-the-district-via-piccadilly-circus, gateway-home-beyond-the-district-via-leicester-square], room: [[22, 0.85], [24, 0.6], [30, 0.3]]}, unverified, orwell-1933, "Orwell's range. Which house is invented."]
+beyond.fare_each_way: ["2d", unverified, general-knowledge, "One way by tram, bus or Tube: half of price.fare_return."]
+beyond.day_walk:   [20, synthetic, work-and-beyond, "Minutes on foot each way for a trip beyond with no bed in it."]
+beyond.rough:      [{name: "on the Embankment", rest: 0.35}, unverified, orwell-1933, "With no bed: a bench on the Embankment. Orwell: the police may let a man sit the night but move him on if he sleeps. rest: how much of a night's sleep he gets. A guess."]
+beyond.night_hour: [2, synthetic, work-and-beyond, "A trip beyond that runs past this hour of the small hours is a night: he looks for a bed."]
+beyond.meal:       [price.coffee_stall, synthetic, work-and-beyond, "What a bite beyond the district costs, if he wants one: tea and something at a stall."]

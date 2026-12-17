@@ -366,6 +366,9 @@ no tool in a chat can add one to a task already made, so only Gus can, on his ow
 
 ## 5. Your latest answers, written back
 
+- **17 December, 17:33.** "Do job 35 now"; nights over the river not free, and a fare unless he walks; work offered
+  for more than a day carries on, and he can work his way up "depending on who he's working for and how charitable
+  they are or how good he is at the job". Built that evening (jobs 35 and 34): from the next night's run.
 - **15 December, 06:43.** Yes to the line reworded without the years: in his mind from the night of 16 December
   (section 1; job 43).
 - **15 December, 08:10.** You allowed the three lines of 14 December into his mind: they are in from tonight's run

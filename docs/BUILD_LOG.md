@@ -332,6 +332,8 @@ Added 6 December with the first job in the ledger (`docs/serving.md`).
 | 72 | A question on his dashboard used the builder's word: "If a job dies half-way". He had to ask what it meant. | Gus, 13 December, on his dashboard: "What do you mean by a job dying?" | A question on his dashboard says what a thing is in his words before asking about it: no ledger, job, session or rule words unexplained (rule 13). |
 | 73 | The evening before, I told Gus: "In the morning, open your dashboard to read day 3", without checking how the page gets a new day. `docs/dashboard.md` already said the nightly run cannot bring it up to date and a chat with the artifact tools must. He opened it and saw nothing new, though day 3 had been saved at 03:19. | Gus, 14 December: "did it happen? My app hasnt updated with anything?" | Before telling Gus where something will appear, check what puts it there (the page's own doc) and whether anything does it without a chat. A step that still needs a chat is made to happen by itself (job 39), or done before he looks; it is never left for him to find missing. |
 | 74 | At 08:10 on 15 December I put three lines into his mind on his allow without reading his dashboard's answers again; his yes to a fourth, given at 06:43 that morning, waited a day for the next morning refresh. Nothing was lost, and it reached his mind a night later than it could have. | Found by this chat, 16 December, 04:18, on the morning refresh. | Before acting on his dashboard, read its `answers` again at that moment, not only when the chat woke (rule 13); the morning refresh is a backstop, not the only read. |
+| 75 | Nights beyond the district were free and left his body as it was: on days 4 to 6 he went over Waterloo Bridge each night with no bed paid for, and came back at eight with the same money (1s 8d at night, 1s 8d next morning). | Gus, 17 December: "it definitely shouldn't be free. And unless he's walking, he should have to pay for travel." | "Not simulated" never means free or restful: anything a man would pay for or feel off the map is charged and told on his body, from the pack's figures (job 34, `lw/beyond.py`). |
+| 76 | The 6s on day 6 came from the market's morning call-on (a guessed 35% chance and a morning porter's pay), given to him in a dining room in the evening, because the referee never checked the place; the guide's "market id" was a note, not a check. His mind could also have claimed a casual day's pay anywhere by writing `"casual": true` into `work`. | Found by this chat on 17 December, answering Gus's question of how he got the money. | A note in the mind's guide is not a rule: the referee checks it. Fields that pay or decide (`casual`) are the referee's and are taken off any intent a mind sends (`Engine._try`). |
 
 ---
 
@@ -1104,3 +1106,34 @@ in `mind.md`. This time the `apply` was not held by the permission check. The ch
 (83%; the days, 50%), $0.0577; test 1 holds, $0.0383. The question marked done; none is open. Trap 74: at 08:10 on
 15 December the answers were not read again before acting, so this yes waited a day. His store is saved after 05:30
 (the save is refused from 03:00), before tonight's run. **Rule 10:** nothing added to the world.
+
+**17 December, 17:40 to 18:40 (handed to the save).** Ledger jobs 35 and 34, at Gus's word of 17:33 in his Living
+Worlds chat, after he asked how 1927 Gus got 6s on day 6. Job 35 (`lw/hiring.py`): a new step, `ask_for_work`, which
+the referee decides. Only the jobs the pack names under `hire.<kind of place>` take a man on (a keeper, a publican, a
+cook where the pack has no head chef); anyone else there says who does and whether they are in; someone who does not
+work there cannot. The keeper's seeded dice lean on the hour (busy, quiet, shut), the day, the place being short of one
+of its own, how often he has asked that person today, his tiredness and drink, the keeper's neighbourliness and regard;
+the answer is set to work now, told to come back at the start of the next busy spell, or no, and the author is told it
+(`what_happens`) and that plain talk offers no work (trap 60 closed). A turn given is his: `work` there from half an
+hour before its hour; paid at the end with a meal where the pack says; judged (on time, not done in, sober); asked back
+next day at the same hours or not; after days done properly, perhaps kept on regular at the ladder's first wage, paid
+Friday; weeks on regular may bring the next step; a missed turn noticed at midnight; a regular let go at the second
+missed day in a week or when trade is slack. Gus's words of 17:33 on carrying on and working up are what this follows.
+Also: `seek_work` only at a market (trap 76); `casual` taken off a mind's intents (trap 76). Job 34 (`lw/beyond.py`):
+going beyond is on foot unless his mind says `"travel": "fare"` (2d each way, walked if he cannot pay); a trip past 2am
+is a night: the beds the pack knows of beyond that way out, cheapest first, each taken if he can pay and the dice give
+a bed at the hour he arrives, else he sleeps rough on the Embankment with a third of a night's rest; a bite at a stall
+if asked; hunger and tiredness told on him on his return. Prices from Orwell (1933), graded unverified (new source
+`orwell-1933`); the rest guesses (new source `work-and-beyond`). A trip begun under the old rule (day 6's night) ends
+under it: the night he is in at the pick-up costs nothing, and the new rule holds from his next trip. Trap 75.
+**Rule 10:** wrong: turned down, sent to someone else, turned away for asking again and again, late and judged for it,
+not asked back, a turn missed and the work gone, docked, let go, slack trade, a full house, a fare he cannot pay, a
+night on a bench; right: taken on, fed, asked back, kept on regular, paid weekly, stepped up, a clean cubicle and a
+night's sleep. Both from the same dice; ten tests hold them (`tests/test_work_and_beyond.py`). **Checked:** the tests;
+three twelve-day runs with a scripted job-seeking mind on seeds 1927, 11 and 23 (8 to 11 turns taken on now, 11 to 13
+told to come back, 10 to 15 asked back, one kept on regular in two of them and paid on the Friday, no rule broken);
+day 7 run from day 6's whole save with the stand-in (it picks up, `taken_on` filled in, the old night ends as it
+began). **Not checked:** a real mind on it (tonight's run); illness from a night rough (no illness rule yet); the part of
+job 21 (a) that a place inside the district he names is reached by walking, not by leaving (not built); who really took
+a man on at a back door in 1927 and for what (every figure a guess or Orwell's of a few years later).
+

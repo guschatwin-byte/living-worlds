@@ -230,3 +230,23 @@
   url: https://therighttrader.com/inflation-calculator/uk/1927
   kind: secondary source drawing on official statistics
   note: 1 pound of 1927 is 68.06 pounds in September 2026 (ONS series D7BT). The Bank of England's calculator works the same way (the ONS composite price index to 1948, consumer prices after). in2013dollars, on the ONS composite index, gives 81.55. Read through a web search on 13 December 2026.
+
+- id: orwell-1933
+  title: "George Orwell, Down and Out in Paris and London (Gollancz, 1933), chapter 37, on beds for the homeless in London"
+  url: https://telelib.com/authors/O/OrwellGeorge/prose/DownandOut/downandout_37.html
+  kind: first-hand account, a few years after 1927
+  note: >-
+    Read through a web search on 17 December 2026. Orwell writes of London around 1929 to 1931: no bed outside a
+    charity under sevenpence a night; common lodging houses sevenpence to one and a penny; the Rowton Houses a
+    shilling, a cubicle to yourself; Salvation Army hostels sevenpence or eightpence. Two to four years later than
+    1927, so every figure resting on it is graded unverified. The Salvation Army shelter at 115B Blackfriars Road
+    and Rowton House, Bondway, Vauxhall, from workhouses.org.uk, read the same day.
+
+- id: work-and-beyond
+  title: "Figures chosen for asking for work and for nights beyond the district (ledger jobs 34 and 35)"
+  kind: modelling choices, no source
+  note: >-
+    Chosen 17 December 2026, when Gus asked for being taken on to go to the referee and for work that carries on
+    from day to day ("he'd be able to go back there the next day ... and then potentially work his way up"), and for
+    nights over the river to cost what they would. No source was read for how often a man asking at a back door
+    was taken on in 1927, what a casual hand was paid, or how fast he could rise. Each is a stand-in until one is.

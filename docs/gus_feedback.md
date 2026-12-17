@@ -308,6 +308,21 @@ prints) is marked ✦ with what says so, and nothing is marked invented. Days 1 
 read is never changed, his rule of 6 December as `docs/FOR_GUS.md` gives it); the diary shows the change from day 3.
 The dashboard is job 24. His question was answered plainly: the first look rested on nothing checked (trap 66). A was "London's own 1927 look" (the Underground's lettering and posters), put to him with B (the 1927 directory) and C (as it was). I read the case files as the look of a registry's personal file, with no real office's name or crest, so that the page cannot pass for a real organisation's document (`docs/dashboard.md`).
 
+### 17 December, 17:29 and 17:33: how he got money, work that carries on, nights beyond
+
+In his Living Worlds chat, by voice, after asking how 1927 Gus got 6s on day 6 when he could not work the days before.
+
+| On | His words |
+|---|---|
+| Job 35 | "Yeah, do job 35 now." |
+| Nights beyond | "When he goes across the bridge to Waterloo, it definitely shouldn't be free. And unless he's walking, he should have to pay for travel." |
+| Work that carries on | "As he's going around asking for work, he could actually get work now, and that job would persist ongoing. As long as the person offering the job offered him more than one day's work, he'd be able to go back there the next day and get a job, another day's work, and then potentially work his way up in there, depending on who he's working for and how charitable they are or how good he is at the job." |
+
+What his words settle, as I read them: job 35 now, and job 34 straight after it, both built that evening; work given
+by asking carries on from day to day and can lead to regular work and a step up, by the keeper's character (how
+neighbourly) and by how his turns go (on time, not done in, sober); a night beyond costs a bed or he sleeps rough, and
+riding costs the fare each way.
+
 ### 12 December, 23:10 and 23:17: a personality test, then a feedback loop (job 22)
 
 Typed in a chat in the Living Worlds project, after the blind test; his words as he typed them.

@@ -199,12 +199,16 @@ def did_in_words(world, eng, intents: list[dict]) -> str:
             out.append(f"wait until {until()}" + (f" ({i['why']})" if i.get("why") else ""))
         elif do == "seek_work":
             out.append(f"look for work at {n('at')}")
+        elif do == "ask_for_work":
+            out.append(f'ask {n("to")} for work: "{i.get("say", "")}"')
         elif do == "take_bed":
             out.append(f"take a bed at {n('at')}")
         elif do == "attend":
             out.append(f"{i.get('what', 'attend')} at {n('at')} until {until()}")
         elif do == "go_beyond":
-            out.append(f"leave the district by {_way(world, i.get('by'))} until {until()}" + (f" ({i['what']})" if i.get("what") else ""))
+            out.append(f"leave the district by {_way(world, i.get('by'))} until {until()}"
+                       + (" by tram or bus" if str(i.get("travel", "")).lower() in ("fare", "ride", "tram", "bus", "tube", "train") else "")
+                       + (f" ({i['what']})" if i.get("what") else ""))
         elif do == "arrange":
             out.append(f"arrange to meet {n('with')} at {n('at')} at {until('when')}")
         else:

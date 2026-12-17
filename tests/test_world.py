@@ -1696,29 +1696,28 @@ def test_a_step_refused_partway_is_put_back_to_his_mind_not_the_routine():
     assert [(r[0], json.loads(r[1])["intent"]) for r in last] == [(t + 10, "fly")]
 
 
-def test_he_can_go_beyond_the_district_and_come_back_and_nothing_is_simulated_there():
-    """The edge of the map, option A: he goes beyond the district as those who live outside do, for the time he
-    means to; nothing is simulated while he is gone (his hunger and tiredness stand still, he spends nothing); he
-    comes back by the same way; and the account says what he did there is not simulated."""
+def test_he_can_go_beyond_the_district_and_come_back_and_the_hours_tell_on_him():
+    """The edge of the map, option A, and job 34 (Gus, 17 December: "it definitely shouldn't be free"): he goes beyond
+    the district for the time he means to and comes back by the same way. A day trip on foot costs nothing, but the
+    hours pass on his body: he comes back hungrier."""
     from lw.account import lines_of
     store, world, eng, gus = _gus_waiting()
     req = eng.pending[gus.id]
     ways = req["ways_out_of_the_district"]
     assert ways and all(w["name"].startswith(("Out of the district by", "Fleet Street")) for w in ways)
+    assert all(w.get("fare_each_way") for w in ways)
     way = ways[0]["id"]
     t = req["t"]
     eng.submit(gus.id, [{"do": "move", "to": way}, {"do": "go_beyond", "by": way, "until": t + 6 * 60, "what": "to see a cousin in Camberwell"}])
     eng.run_until(t + 60)
     assert gus.act["kind"] == "away" and gus.loc == way
-    hunger, tired, purse = gus.hunger, gus.fatigue, eng.balance(gus.id)
-    eng.run_until(t + 6 * 60 - 1)
-    eng._needs(gus, t + 6 * 60 - 1)
-    assert (gus.hunger, gus.fatigue, eng.balance(gus.id)) == (hunger, tired, purse)
+    hunger, purse = gus.hunger, eng.balance(gus.id)
     eng.run_until(t + 6 * 60 + 1)
     assert gus.id in eng.pending and "came_back" in _kinds(eng, gus) and "went_beyond" in _kinds(eng, gus)
+    assert eng.balance(gus.id) == purse and gus.hunger > hunger
     eng.flush()
     text = "\n".join(lines_of(store, world, eng, gus, eng.t0, t + 6 * 60 + 1))
-    assert "what happened there is not simulated" in text and "Out of the district by" in text
+    assert "on foot" in text and "Out of the district by" in text and "not simulated" not in text
     assert eng.pending[gus.id]["people_here"] == []          # those at a way out are at home beyond it, out of sight
 
 

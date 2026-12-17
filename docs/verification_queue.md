@@ -4,7 +4,7 @@ Generated from the world database by `tools/queue.py`. Do not edit by hand.
 
 Premises: 1448. Documented 1379, not yet checked 51, placeholder 18.
 
-Rule constants: 281. Documented 10, not yet checked 161, stand-in 103.
+Rule constants: 321. Documented 10, not yet checked 169, stand-in 135.
 
 ## Premises to check: did it exist at this address in January 1927?
 
@@ -125,6 +125,7 @@ Rule constants: 281. Documented 10, not yet checked 161, stand-in 103.
 - [ ] `wage.musician` = "80s"
 - [ ] `wage.nippy` = "28s"
 - [ ] `wage.nurse` = "20s"  (Living in.)
+- [ ] `wage.potman` = "25s"  (A potman's week, living out. A guess.)
 - [ ] `wage.publican` = "80s"
 - [ ] `wage.railway_porter` = "46s"
 - [ ] `wage.sergeant` = "100s"
@@ -244,6 +245,9 @@ Rule constants: 281. Documented 10, not yet checked 161, stand-in 103.
 - [ ] `arrival.name`  (What the simulation calls him. What he tells people is his own affair (mind.md).)
 - [ ] `arrival.place`  (Gus, 8 December: "Charing Cross, 6pm New Year's Eve". The station's place in the pack is from general knowledge.)
 - [ ] `arrival.t`  (Six in the evening of 31 December 1926, when the run begins.)
+- [ ] `beyond.day_walk`  (Minutes on foot each way for a trip beyond with no bed in it.)
+- [ ] `beyond.meal`  (What a bite beyond the district costs, if he wants one: tea and something at a stall.)
+- [ ] `beyond.night_hour`  (A trip beyond that runs past this hour of the small hours is a night: he looks for a bed.)
 - [ ] `body.drink.wears_off_per_hour`  (How fast drink stops telling on a person, in pints an hour. Three pints are gone in seven and a half hours. A guess; how strong a pint of mild was in 1927 is not checked.)
 - [ ] `body.laid_up.chance`  (The chance that they then stay in bed. A guess.)
 - [ ] `body.laid_up.hours_least`  (The shortest they stay in bed. A guess.)
@@ -269,6 +273,35 @@ Rule constants: 281. Documented 10, not yet checked 161, stand-in 103.
 - [ ] `help.chance`  (The chance that a person of low, middling or high neighbourliness stands a meal to someone they know who cannot pay for one and asks. A guess.)
 - [ ] `help.lender_keeps_meals`  (Nobody lends who would be left with less than the price of this many plain meals. A guess.)
 - [ ] `help.meals`  (What is lent: the price of this many plain meals. It is owed, and paid back when money next comes in. A guess.)
+- [ ] `hire.asked_again`  (Each time he has already asked the same person that day, the chance is this share of what it was.)
+- [ ] `hire.asked_back`  (After a casual turn done properly, the chance he is told to come back the next day.)
+- [ ] `hire.cafe`  (A cafe in the pack has no keeper of its own: its cook stands for whoever takes a man on.)
+- [ ] `hire.come_back_least`  (A man told to come back is told to come at least this many minutes later.)
+- [ ] `hire.corner_house`
+- [ ] `hire.dining_rooms`
+- [ ] `hire.done_well`  (The chance a turn begun on time, not too tired and sober, is judged done properly. Tired or the worse for drink, less (hire.tired, hire.drink).)
+- [ ] `hire.drink`  (A man with this many pints still telling on him: the chance is this share.)
+- [ ] `hire.early_minutes`  (How early a man may start a turn he has been told to come for.)
+- [ ] `hire.hotel`  (The pack has no head chef or head porter: a cook or a hall porter stands for them.)
+- [ ] `hire.late_counts`  (How much a late start or leaving early takes off his chance of being asked back (as a share taken off).)
+- [ ] `hire.late_minutes`  (Minutes after the hour agreed that count as late.)
+- [ ] `hire.lodging_house`
+- [ ] `hire.market`  (As wage.casual_day and chance.casual_work_market.)
+- [ ] `hire.missed_kept`  (The chance a keeper still has him back after a turn he did not come for (casual); a regular is let go at the second missed day in a week, and docked a day at the first.)
+- [ ] `hire.pub`
+- [ ] `hire.quiet_hours`  (The chance outside the busy hours, as a share of the chance in them.)
+- [ ] `hire.regular_after`  (Days running, done properly, before a keeper thinks of keeping him on regular.)
+- [ ] `hire.regular_chance`  (The chance, each day after that, that he is kept on regular: his hours every day the place opens but Sunday, the ladder's first wage, paid on Friday.)
+- [ ] `hire.restaurant`  (The pack has no head chef: a cook stands for him.)
+- [ ] `hire.short_handed`  (How much likelier he is to be taken on where one of the place's own people due at work is not there.)
+- [ ] `hire.shut`  (The chance while the place is shut (a keeper about the yard), as a share of the chance in busy hours.)
+- [ ] `hire.slack`  (The chance on each payday that trade is slack and a regular hand is let go, through no fault of his.)
+- [ ] `hire.small_shop`
+- [ ] `hire.step_up_chance`  (The chance on each payday after that of the ladder's next step. Higher than work.rise_chance: a keeper who has watched a man come up from the sink is likelier to move him on than to raise a settled hand.)
+- [ ] `hire.step_up_weeks`  (Weeks running on regular without being late or missing a day before a step up is thought of.)
+- [ ] `hire.theatre`  (The pack has no stage manager: a stagehand stands for him.)
+- [ ] `hire.tired`  (A man this tired (0 fresh, 100 dropping) looks it: the chance is this share.)
+- [ ] `hire.weekday`  (Monday to Sunday: Tuesdays, Fridays and Saturdays busier, Sunday hardly anyone taken on.)
 - [ ] `hours.always`
 - [ ] `household.board_adjust`  (Added to it for low, middling or high home-lovingness. A guess.)
 - [ ] `household.board_share`  (The share of spare money a single person living with their parents gives their mother. A guess.)

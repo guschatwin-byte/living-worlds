@@ -64,7 +64,8 @@ def work_happens_at_work(eng, t: int) -> list[str]:
     out = []
     for a in eng.agents.values():
         act = a.act
-        if act.get("kind") == "work" and not act.get("casual") and act["place"] != a.employer:
+        if (act.get("kind") == "work" and not act.get("casual") and act["place"] != a.employer
+                and act.get("hire") not in a.taken_on):
             out.append(f"{a.id} is working somewhere other than their employer")
     return out
 

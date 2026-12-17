@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from .character import in_words as character_words
 from .household import in_words as household_words
+from .hiring import agreed_words
 from .promises import open_words, standing_words
 from .record import lately
 from . import money
@@ -25,17 +26,24 @@ INTENT_GUIDE = [
     {"do": "move", "to": "<premises id>"},
     {"do": "eat", "at": "<premises id you are in>", "meal": "<price key>"},
     {"do": "drink", "at": "<pub id you are in>", "minutes": 60},
-    {"do": "work", "until": "<minute>"},
+    {"do": "work", "until": "<minute>",
+     "note": "at your own place of work, or where you have been given a turn (see 'agreed'), from just before its hour"},
     {"do": "sleep", "until": "<minute>"},
     {"do": "idle", "until": "<minute>", "why": "<a few words>"},
-    {"do": "seek_work", "at": "<market id you are in>"},
+    {"do": "seek_work", "at": "<market id you are in>", "note": "the early-morning call-on for porters at a market"},
+    {"do": "ask_for_work", "to": "<id of someone here>", "say": "<what you say to them>",
+     "note": "they answer in their own words; whether you are set to work, told to come back, or turned away is the "
+             "world's, and only someone who takes people on there can say yes"},
     {"do": "talk", "to": "<id of someone here>", "say": "<what you say to them>",
      "note": "they answer in their own words; once you have talked they know you, and you can arrange to meet"},
     {"do": "take_bed", "at": "<id of a lodging house, hotel or rooms you are in>",
      "note": "pay for a bed for the night (rooms: the week); refused if there is no room or you cannot pay"},
     {"do": "attend", "at": "<premises id you are in>", "until": "<minute>", "what": "church | show | <what is going on here>"},
     {"do": "go_beyond", "by": "<id of a way out you are at>", "until": "<minute to be back>", "what": "<where and why, a few words>",
-     "note": "leave the district for a while; you come back by the same way at that minute; move to the way out first"},
+     "travel": "walk | fare", "eat": "true if you want a bite at a stall",
+     "note": "leave the district for a while; you come back by the same way at that minute; move to the way out first. "
+             "Walking is free; a tram, bus or Tube costs the fare each way. A night away means paying for a bed "
+             "if you can find one, or sleeping rough"},
 ]
 
 
@@ -92,7 +100,9 @@ def build_request(eng, a, t: int) -> dict:
                            "open": w.is_open(pid, t), **_prices(w, pid),
                            **({"upstairs": True} if p.attrs.get("floor") == "upstairs" else {})})
     nearby.sort(key=lambda n: (n["walk_minutes"], n["id"]))
-    ways_out = sorted(({"id": pid, "name": _way_name(p.name), "walk_minutes": w.walk_minutes(a.loc, pid)}
+    fare = money.fmt(money.parse(str(w.c["beyond.fare_each_way"]))) if "beyond.fare_each_way" in w.c else None
+    ways_out = sorted(({"id": pid, "name": _way_name(p.name), "walk_minutes": w.walk_minutes(a.loc, pid),
+                        **({"fare_each_way": fare} if fare else {})}
                        for pid, p in w.premises.items() if p.type in ("gateway", "beyond")),
                       key=lambda x: (x["walk_minutes"], x["id"]))
     centre_lat, centre_lon = here.lat, here.lon
@@ -117,6 +127,7 @@ def build_request(eng, a, t: int) -> dict:
             "purse": money.fmt(eng.balance(a.id)),
             "home": a.home if a.bed_until is None or a.bed_until > t else None,
             "employer": a.employer, "job": a.job,
+            **({"agreed": agreed_words(eng, a, t)} if a.taken_on else {}),
             **({"bed": ("paid for until " + fmt(a.bed_until)) if a.bed_until > t else "none for tonight"}
                if a.bed_until is not None else {}),
         },

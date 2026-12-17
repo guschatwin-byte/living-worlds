@@ -21,6 +21,11 @@ world first, minds later.
   the clock stops and the engine writes out only what that person could see:
   where they are, who is in the room, what is open nearby, what is in their
   purse. Built and tested with a stand-in; no AI is connected yet.
+- **Asking for work, and nights beyond (17 December, jobs 35 and 34):** 1927 Gus can ask someone for work, and
+  only whoever takes people on there can say yes, by seeded dice (now, come back at a set hour, or no). Work given
+  carries on: asked back the next day, perhaps kept on regular and paid on Friday, perhaps moved up. A night over the
+  river costs a bed (Orwell's prices, a few years later) or he sleeps rough; a tram or bus costs the fare each way.
+  `lw/hiring.py`, `lw/beyond.py`.
 - **The first district:** London WC2 on 1 January 1927. Covent Garden, the
   Strand, Seven Dials and the edge of Soho. 1,448 places, 4,325 people who live or work here, and 1,700
   invented visitors who come in for New Year's Eve. The district is the

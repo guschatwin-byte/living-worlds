@@ -20,9 +20,12 @@ NOTABLE = {"overslept", "laid_up", "late_for_work", "stayed_away", "docked", "we
            "casual_work_none", "casual_work_found", "attend",
            "ate_at_post", "kept_at_post", "found_full", "nobody_serving", "ate_with",
            "arrived", "took_bed", "no_room", "could_not_pay", "no_beds_here",
-           "went_beyond", "came_back", "thought_better"}
+           "went_beyond", "came_back", "thought_better",
+           "asked_for_work", "late_for_turn", "asked_back", "not_asked_back", "kept_on", "missed_turn", "let_go",
+           "paid_weekly", "stepped_up"}
 # Everyday things a person would not carry in mind for long, but which belong in the account of their day.
-SEEN_IN_A_DAY = {"pub_visit", "waited_for_cover", "carried_dinner", "tea_at_work"}
+SEEN_IN_A_DAY = {"pub_visit", "waited_for_cover", "carried_dinner", "tea_at_work",
+                 "began_turn", "turn_paid", "fed_at_work", "turn_judged"}
 
 
 def _why(cause: dict | None) -> str:
@@ -102,10 +105,69 @@ def in_words(item: dict) -> str:
     if kind == "no_beds_here":
         return "found they let no beds there"
     if kind == "went_beyond":
-        return (f"went out of the district until {fmt(d.get('until', 0))}" + (f" ({d['what']})" if d.get("what") else "")
-                + ": what happened there is not simulated")
+        how = (f"by tram or bus, {money.fmt(d['fare'])}" if d.get("fare")
+               else "on foot" + (" (could not pay the fare)" if d.get("walked") else ""))
+        out = f"went out of the district until {fmt(d.get('until', 0))}, {how}" + (f" ({d['what']})" if d.get("what") else "")
+        if d.get("ate"):
+            out += f"; a bite at a stall, {money.fmt(d['ate'])}"
+        if d.get("full"):
+            out += "; no room at " + ", ".join(d["full"])
+        if d.get("could_not_pay"):
+            out += "; could not pay for " + ", ".join(d["could_not_pay"])
+        if d.get("bed_price"):
+            out += f"; a bed at {d['slept']}, {money.fmt(d['bed_price'])}"
+        elif d.get("rough"):
+            out += f"; slept rough, {d['slept']}"
+        return out
     if kind == "came_back":
-        return "came back into the district"
+        out = "came back into the district"
+        if d.get("fare"):
+            out += f" by tram or bus, {money.fmt(d['fare'])}"
+        elif d.get("walked"):
+            out += " on foot (could not pay the fare)"
+        if d.get("slept") is not None and "hours_asleep" in d:
+            out += f", after about {d['hours_asleep']} hours' sleep"
+        return out
+    if kind == "asked_for_work":
+        o = d.get("outcome")
+        who = d.get("of", "them")
+        if o == "now":
+            return f"asked {who} for work and was taken on there and then, until {fmt(d.get('until', 0))[-5:]}"
+        if o == "come_back":
+            return f"asked {who} for work and was told to come back at {fmt(d.get('at', 0))}"
+        if o == "start":
+            return f"came for the turn agreed with {who}"
+        if o == "ask_the_keeper":
+            return f"asked {who} for work; it is not theirs to give" + (f" ({d['keeper']} takes people on)" if d.get("keeper") else "")
+        if o == "works_here":
+            return f"asked {who} for work, and works there already"
+        if o in ("not_theirs", "none_here"):
+            return f"asked {who} for work; nobody is taken on there by them"
+        return f"asked {who} for work and was turned down"
+    if kind == "began_turn":
+        return f"started work ({d.get('task', 'a turn')}) until {fmt(d.get('until', 0))[-5:]}"
+    if kind == "late_for_turn":
+        return f"{d.get('minutes')} minutes late for the turn at {d.get('at')}"
+    if kind == "turn_paid":
+        return f"paid {money.fmt(d.get('pay', 0))} for the turn"
+    if kind == "fed_at_work":
+        return "given a meal with the work"
+    if kind == "turn_judged":
+        return "the day's work " + ("passed" if d.get("well") else "was found wanting") + (f" ({', '.join(d['why'])})" if d.get("why") else "")
+    if kind == "asked_back":
+        return f"told to come back at {fmt(d.get('next', 0))}" + ("" if d.get("well") else ", though the work was found wanting")
+    if kind == "not_asked_back":
+        return f"told there was nothing more at {d.get('at')}" + (f" ({', '.join(d['why'])})" if d.get("why") else "")
+    if kind == "kept_on":
+        return f"kept on regular at {d.get('at')} as {d.get('as')}, {money.fmt(d.get('wage', 0))} a week"
+    if kind == "missed_turn":
+        return f"missed the turn at {d.get('at')}" + ("; still to come back" if d.get("kept") else "; the work is gone")
+    if kind == "let_go":
+        return f"let go at {d.get('at')} ({d.get('why')})"
+    if kind == "paid_weekly":
+        return f"paid {money.fmt(d.get('pay', 0))}, the week's wages at {d.get('at')}"
+    if kind == "stepped_up":
+        return f"moved up at {d.get('at')} to {d.get('as')}, {money.fmt(d.get('wage', 0))} a week"
     if kind == "thought_better":
         return ("thought better of another drink" if d.get("why") == "drunk and disorderly"
                 else f"thought better of it ({d.get('wanted')}): a constable would have stopped it")

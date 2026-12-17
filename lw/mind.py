@@ -110,8 +110,12 @@ class StandInMind:
         hungry = you["hunger"] in ("hungry", "famished")
         eat = [n for n in request["nearby"] if n["open"] and n["type"] in ("dining_rooms", "cafe", "coffee_stall")]
         workers = [p for p in request["people_here"] if p["doing"] == "work"]
-        if workers and not request.get("heard") and here["type"] in ("dining_rooms", "cafe", "pub"):
-            intents = [{"do": "talk", "to": workers[0]["id"], "say": "Evening. Is there any work going round here?"}]
+        turn = next((x for x in you.get("agreed", ()) if x["at"] == here["id"] and x.get("next_turn")), None)
+        if turn:
+            intents = [{"do": "work", "until": request["t"] + 5 * 60}]
+            thought = "Back for the work, as agreed."
+        elif workers and not request.get("heard") and here["type"] in ("dining_rooms", "cafe", "pub"):
+            intents = [{"do": "ask_for_work", "to": workers[0]["id"], "say": "Evening. Is there any work going round here?"}]
             thought = "Worth asking."
         elif hungry and eat:
             intents = [{"do": "move", "to": eat[0]["id"]}, {"do": "eat", "at": eat[0]["id"], "meal": "price.cafe_meal"}]
