@@ -4,7 +4,7 @@ Generated from the world database by `tools/queue.py`. Do not edit by hand.
 
 Premises: 1448. Documented 1379, not yet checked 51, placeholder 18.
 
-Rule constants: 321. Documented 10, not yet checked 169, stand-in 135.
+Rule constants: 322. Documented 10, not yet checked 169, stand-in 136.
 
 ## Premises to check: did it exist at this address in January 1927?
 
@@ -282,6 +282,7 @@ Rule constants: 321. Documented 10, not yet checked 169, stand-in 135.
 - [ ] `hire.done_well`  (The chance a turn begun on time, not too tired and sober, is judged done properly. Tired or the worse for drink, less (hire.tired, hire.drink).)
 - [ ] `hire.drink`  (A man with this many pints still telling on him: the chance is this share.)
 - [ ] `hire.early_minutes`  (How early a man may start a turn he has been told to come for.)
+- [ ] `hire.fetched`  (When the one asked cannot take a man on and the one who can is about the place but not out front, the chance they go and fetch him (job 45). Wrong side: half the time he is told the keeper is busy. Right side: he gets a hearing from the one who decides.)
 - [ ] `hire.hotel`  (The pack has no head chef or head porter: a cook or a hall porter stands for them.)
 - [ ] `hire.late_counts`  (How much a late start or leaving early takes off his chance of being asked back (as a share taken off).)
 - [ ] `hire.late_minutes`  (Minutes after the hour agreed that count as late.)

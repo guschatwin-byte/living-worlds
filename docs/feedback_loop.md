@@ -58,6 +58,21 @@ runs in his Living Worlds chat. STORE below is the clone of `living-worlds-gus`.
    line and the section it goes under, in the chat, never on a page of this repo (trap 55). **Only on his yes:**
    `python tools/feedback.py apply STORE --draft D1 --approved "Gus, 13 Dec 09:14: yes"`. If he changes the words,
    draft them again. If he says take one out later: `strike STORE A3 --approved "..."` (a reworded line goes back).
+4b. **Twin Lab 1927, both ways** (jobs 44 and 46; Gus, 17 December, 22:13). Twin Lab 1927 is his private artifact
+   `bbdece3e-f727-49fa-9c6d-be55cef20a06`; a chat with the artifact tools reads and writes its data as him
+   (`db_whoami` gives UID; everything is under `data/users/UID/lab/`).
+   - **From the lab:** `db_list` `data/users/UID/lab/forrun` (one document per twin, rewritten after every
+     situation he plays). Write its `examples` to `STORE/examples.md` whole, in place of what is there; the mind
+     reads it beside `mind.md` (job 44). Each line in its `confirmed` is a line he said yes to in the lab: draft it
+     (`--standing "his words"`, section by its sense) and apply it with `--approved "Gus, <its at>, confirmed in
+     Twin Lab 1927"`, unless `mind.md` already says it. Each line in `removed` is a line of `mind.md` he took out
+     in the lab: put it to him on his dashboard before striking anything.
+   - **Into the lab:** for each moment he marks *not me* or *partly*, `db_write` a document
+     `data/users/UID/lab/inbox/F<n>` (the case's id): `{at, from, area, title, place, cast, beats, ask, state, run,
+     ran}` in Twin Lab's scene form (`js/world1927.js` in the artifact: places shop, street, home, work, cafe,
+     transport; areas survive, work, edge, secret, risk, ambition, people, authority, family, feeling, daily,
+     knowledge), stopping at the moment he chose, with `ran` what 1927 Gus did. Only what 1927 Gus could see then
+     goes in the scene. The lab plays inbox moments first, two a day. F2 is the first (17 December).
 5. **Check it** (his Living Worlds chat): `python tools/feedback.py check STORE`, then test 1,
    `python tools/mind_check.py`, because a new line must not loosen his hindsight (10 December). The check costs about
    two cents a moment on Sonnet 5.5 (a guess from day 1's calls) and stops at $2 unless told otherwise

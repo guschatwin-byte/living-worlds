@@ -80,6 +80,11 @@ The states: **waiting** (not started), **in hand** (someone is on it), **with Gu
 | 41 | Stuck work: a job left in hand with nothing saved for a day may be carried on by another chat (Gus, on his dashboard, 14 December 21:18); rule 11, the ledger's rules and tools/ledger.py to agree | waiting |  | 15 Dec, 04:32 |  |  |
 | 42 | Gus allowed the three lines of 14 December into his mind (15 December): the check, test 1, and his dashboard and FOR_GUS brought up to date | saved |  | 15 Dec, 08:24 |  | The three lines are A3 to A5 in his mind from tonight's run; the check 2 of 3 his way; test 1 holds; his dashboard and FOR_GUS brought up to date. |
 | 43 | Gus's yes of 15 December 06:43 to the line reworded without the years: into his mind, the check, test 1, and his dashboard and FOR_GUS brought up to date | saved |  | 16 Dec, 04:31 |  | D7 is A6 in his mind from tonight's run; the check 2 of 3 his way, 1 partly; test 1 holds; none of his questions is open; trap 74. |
+| 44 | Twin Lab into his mind: the mind's standing part is mind.md and, when it exists, examples.md beside it (his own answers in Twin Lab 1927, framed as what he would do); the morning loop brings the lab's examples and confirmed lines across | saved |  | 17 Dec, 22:20 |  | Gus, 17 December 2026, 22:13, the Twin Lab chat: yes to letting the run's mind use his Twin Lab examples |
+| 45 | Why 1927 Gus waits: an audit of what teaches him to stand at doors, and the first fix (someone who cannot take a man on may fetch the one who can, if he is on the premises) | saved |  | 17 Dec, 22:20 |  | Gus, 17 December 2026, 22:13, the Twin Lab chat: act on it |
+| 46 | Run moments into Twin Lab: each morning, a choice he marks not me or partly is left in Twin Lab 1927's inbox as a situation to play | saved |  | 17 Dec, 22:20 |  | Gus, 17 December 2026, 22:13, the Twin Lab chat |
+| 47 | His edge needs verbs: buy and read a newspaper, sell or pawn something, place a bet, write and post a letter, call at an office to see someone (docs/why_he_waits.md, cause 3) | waiting |  | 17 Dec, 22:20 |  | Found by the audit of job 45, 17 December; both sides to be built with it (standing rule 10) |
+| 48 | A world wider than six minutes: what he is shown of places further off that a man would know of or ask about (docs/why_he_waits.md, cause 4) | waiting |  | 17 Dec, 22:20 |  | Found by the audit of job 45, 17 December |
 
 **Gus's order, 6 December, about 20:45:** 7 (rotas), 2 (his mind), 8 (arriving), 9 (talk), 10 (one day at a time),
 11 (his diary), 12 (the edges), 13 (dress rehearsal, aimed for 23 December). Go-live on 1 January is his option A
@@ -219,3 +224,11 @@ Newest last. One line each: London time, who, what.
 - 2026-12-17 18:10, the Living Worlds chat of 17 December (job 35, then 34, at Gus's word of 17:33): took job 34.
 - 2026-12-17 18:10, the Living Worlds chat of 17 December (job 35, then 34, at Gus's word of 17:33): job 34 is now saved.
 - 2026-12-17 18:10, the Living Worlds chat of 17 December (job 35, then 34, at Gus's word of 17:33): jobs 35 and 34 handed to the save together, at Gus's word of 17:33 ("do job 35 now", then nights beyond): asking for work goes to the referee and work carries on (lw/hiring.py); nights beyond cost a bed or a night rough, and a fare unless he walks (lw/beyond.py). Nothing is in hand.
+- 2026-12-17 22:16, the Twin Lab chat of 17 December (jobs 44, 45, 46 at Gus's word of 22:13): took job 44.
+- 2026-12-17 22:16, the Twin Lab chat of 17 December (jobs 44, 45, 46 at Gus's word of 22:13): taken ahead of job 16 at Gus's word of 22:13 in the Twin Lab chat: 'you can act on 1, 2, 3, 4'
+- 2026-12-17 22:20, the Twin Lab chat of 17 December (jobs 44, 45, 46 at Gus's word of 22:13): job 44 is now saved.
+- 2026-12-17 22:20, the Twin Lab chat of 17 December (jobs 44, 45, 46 at Gus's word of 22:13): took job 45.
+- 2026-12-17 22:20, the Twin Lab chat of 17 December (jobs 44, 45, 46 at Gus's word of 22:13): job 45 is now saved.
+- 2026-12-17 22:20, the Twin Lab chat of 17 December (jobs 44, 45, 46 at Gus's word of 22:13): took job 46.
+- 2026-12-17 22:20, the Twin Lab chat of 17 December (jobs 44, 45, 46 at Gus's word of 22:13): job 46 is now saved.
+- 2026-12-17 22:20, the Twin Lab chat of 17 December (jobs 44, 45, 46 at Gus's word of 22:13): jobs 44, 45 and 46 handed to the save together; 47 and 48 queued from the audit

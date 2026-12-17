@@ -334,6 +334,7 @@ Added 6 December with the first job in the ledger (`docs/serving.md`).
 | 74 | At 08:10 on 15 December I put three lines into his mind on his allow without reading his dashboard's answers again; his yes to a fourth, given at 06:43 that morning, waited a day for the next morning refresh. Nothing was lost, and it reached his mind a night later than it could have. | Found by this chat, 16 December, 04:18, on the morning refresh. | Before acting on his dashboard, read its `answers` again at that moment, not only when the chat woke (rule 13); the morning refresh is a backstop, not the only read. |
 | 75 | Nights beyond the district were free and left his body as it was: on days 4 to 6 he went over Waterloo Bridge each night with no bed paid for, and came back at eight with the same money (1s 8d at night, 1s 8d next morning). | Gus, 17 December: "it definitely shouldn't be free. And unless he's walking, he should have to pay for travel." | "Not simulated" never means free or restful: anything a man would pay for or feel off the map is charged and told on his body, from the pack's figures (job 34, `lw/beyond.py`). |
 | 76 | The 6s on day 6 came from the market's morning call-on (a guessed 35% chance and a morning porter's pay), given to him in a dining room in the evening, because the referee never checked the place; the guide's "market id" was a note, not a check. His mind could also have claimed a casual day's pay anywhere by writing `"casual": true` into `work`. | Found by this chat on 17 December, answering Gus's question of how he got the money. | A note in the mind's guide is not a rule: the referee checks it. Fields that pay or decide (`casual`) are the referee's and are taken off any intent a mind sends (`Engine._try`). |
+| 77 | His weakness, written into `mind.md` to be played, was read by the mind as a warning: all six diaries have him telling himself not to get ahead of himself, as a reason to hold back, while he stood at doors. | Gus, 17 December, 22:09: "we need to amend the weighting you're giving to this 'gets ahead of himself' comment. It's coming up in nearly every conversation." | A flaw in his mind says when it shows and how, never what to beware of; and the diaries are read for a trait turned into advice to himself, which plays as timidity. |
 
 ---
 
@@ -1137,3 +1138,13 @@ began). **Not checked:** a real mind on it (tonight's run); illness from a night
 job 21 (a) that a place inside the district he names is reached by walking, not by leaving (not built); who really took
 a man on at a back door in 1927 and for what (every figure a guess or Orwell's of a few years later).
 
+**17 December, 22:13 to 22:40.** Ledger jobs 44, 45 and 46, at Gus's word of 22:13 in the Twin Lab chat ("you can act
+on 1, 2, 3, 4 but not 5"), taken ahead of job 16 as he asked. Job 44: the mind's standing part is `mind.md` and, if it
+is there, `examples.md` beside it, his own answers in Twin Lab 1927 framed as what he would do (`lw/mind.py`; test
+added). Job 45: the audit `docs/why_he_waits.md`; the first fix lets someone who cannot take a man on fetch the one
+who can, when he is about the place (`hire.fetched`, a guess, both sides in its note and in the test). Jobs 47 and 48
+queued from the audit. Job 46: the morning loop leaves a moment he marks not me or partly in Twin Lab 1927's inbox
+(`docs/feedback_loop.md`, step 4b); F2 left there as the first. Trap 77 (his weakness read as a warning). Before
+this, at 22:12, his yes put A7 and A8 into `mind.md` through `tools/feedback.py`. Checked: the new tests and
+`tests/test_work_and_beyond.py`; the full bars run in the save. Not checked: a night run with the real mind since
+the change (the key is only in his Living Worlds environment).

@@ -80,6 +80,39 @@ def test_only_someone_who_takes_people_on_can_say_yes_and_the_others_say_who_doe
     assert gus.taken_on == {}
 
 
+def _keeper_in_the_back(eng, world, t):
+    """A dining room with its keeper about the place but not out front, and someone else at work there."""
+    pid, keeper = _keeper_at_work(eng, world, t)
+    others = [s for s in eng._staff[pid] if s.job != "dining_room_keeper" and s.loc == pid and s.act.get("kind") == "work"]
+    return pid, keeper, others
+
+
+@pytest.mark.parametrize("fetched", [1.0, 0.0])
+def test_a_keeper_in_the_back_may_be_fetched_and_then_answers_himself(monkeypatch, fetched):
+    """Job 45 (Gus, 17 December: why 1927 Gus waits at doors): the one asked cannot take him on, but the one who can
+    is on the premises, not out front. By the pack's dice they fetch him and he answers as if asked; or they say he
+    is busy. Both sides (standing rule 10): a hearing from the one who decides, or no hearing."""
+    store, world, eng, gus = _world_with_gus()
+    _sure(monkeypatch, world, now=True)
+    world.c["hire.fetched"] = fetched
+    pid, keeper, others = _keeper_in_the_back(eng, world, MONDAY_NOON + 10)
+    _gus_at(eng, gus, pid, MONDAY_NOON)
+    others = [s for s in eng._staff[pid] if s.job != "dining_room_keeper" and s.loc == pid and s.act.get("kind") == "work"]
+    if not others:
+        pytest.skip("nobody else at work there at that minute")
+    keeper.loc, keeper.act = pid, {"kind": "idle", "until": MONDAY_NOON + 60, "why": "at his book"}
+    eng.submit(gus.id, [{"do": "ask_for_work", "to": others[0].id, "say": "Any work going?"}])
+    req = eng.pending["author:" + gus.id]
+    (_, d), = _events(eng, gus, "asked_for_work")
+    if fetched:
+        assert d["fetched_by"] == others[0].name and d["of"] == keeper.name and d["outcome"] == "now"
+        assert "fetches " + keeper.name in req["what_happens"] and "take him on now" in req["what_happens"]
+        assert keeper.id in eng.knows.get(gus.id, set())
+    else:
+        assert d["outcome"] == "ask_the_keeper" and d["keeper_is"] == "here, busy in the back"
+        assert "will not fetch him" in req["what_happens"] and gus.taken_on == {}
+
+
 def test_plain_talk_never_takes_him_on():
     """The author is told that words alone offer no work, no trial and no hour to come back (trap 60)."""
     assert "unless you are given 'what_happens'" in AUTHOR_BRIEF and "no hour to come back" in AUTHOR_BRIEF

@@ -15,7 +15,9 @@ How it runs (standing rule 3: the mind says what he means to do; the referee dec
    takes people on decides by seeded dice: the chance is the pack's for that kind of place, leaning on the hour (busy,
    quiet or shut), the day of the week, whether the place is short of one of its own people just then, how many times
    he has asked that person today, how tired he looks and how much drink is on him, how neighbourly the keeper is,
-   and what the keeper already thinks of him. The answer is one of three: set to work now, told to come back at the
+   and what the keeper already thinks of him. If the one asked cannot take him on but the one who can is about the
+   place, not out front, they may go and fetch him (the pack's `hire.fetched`, job 45, Gus of 17 December: "act on
+   it"); then the keeper answers as if asked himself. The answer is one of three: set to work now, told to come back at the
    start of the next busy spell, or no. The author is told which, and writes words that fit it and promise no more.
 2. **Work.** A turn he has been given is his: he goes there at the hour and works (`work`), and is paid at the end
    with a meal where the pack says one goes with it. Late, or leaving early, is logged.
@@ -221,6 +223,25 @@ def ask(eng, a, b, pid: str, t: int) -> tuple[dict, str, list | None]:
                          "work, no trial and no time to come back."), None
         k = keepers[0]
         out["keeper"] = k.name
+        about = k.loc == pid and k.act.get("kind") not in ("sleep", "walk", "away")
+        if about and not _on_duty_here(eng, k, pid, t):
+            # job 45: the one who takes people on is on the premises but not out front (at his book, in the back).
+            # Whoever was asked may go and fetch him, by seeded dice; then he answers as if asked himself.
+            if eng._rng(a, salt=3512).random() < float(w.number("hire.fetched")):
+                knows = getattr(eng, "knows", None)
+                if knows is not None:
+                    knows.setdefault(a.id, set()).add(k.id)
+                    knows.setdefault(k.id, set()).add(a.id)
+                out2, said2, turn2 = ask(eng, a, k, pid, t)
+                out2.update(fetched_by=b.name, fetched_by_id=b.id, of=k.name, of_id=k.id)
+                return out2, (f"{b.name} goes and fetches {k.name}, the {(k.job or '').replace('_', ' ')}, who comes out "
+                              f"to him. Write a few words from {b.name} handing him over, then {k.name}'s answer. "
+                              + said2), turn2
+            out["keeper_is"] = "here, busy in the back"
+            return out, (f"They cannot take anyone on themselves. The one who does here is {k.name}, the "
+                         f"{(k.job or '').replace('_', ' ')}, who is about the place but busy, and they will not "
+                         "fetch him just now. They may say so. They offer him no work, no trial and no time to come back "
+                         "themselves."), None
         if _on_duty_here(eng, k, pid, t):
             where = "here now"
         else:

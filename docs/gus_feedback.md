@@ -160,6 +160,20 @@ None of the three files' contents goes into this repo, which is public.
 So each of those answers is a leak of hindsight, and allowing a hunch (option C on his page) is out. What the mind is
 told to do about it is his to write: `mind.md` is his file.
 
+### 17 December, 22:09 to 22:13: Twin Lab 1927, and his weakness weighted down (jobs 44, 45, 46)
+
+In the Twin Lab chat, after a fork of Twin Lab was made for 1927 Gus (`claude/living-worlds-twin-lab.md` in the
+project): "we need to amend the weighting you're giving to this 'gets ahead of himself' comment. It's coming up in
+nearly every conversation." All six diaries had him telling himself not to get ahead of himself, used as a reason
+to hold back. His yes (22:12) put two reworded lines into `mind.md` through the feedback loop (A7, A8, case F13):
+the weakness shows only after a run of real wins, only in what he does, and is never used as a reason to hold back.
+Then (22:13), of four ways to make Twin Lab work for 1927 Gus: "you can act on 1, 2, 3, 4 but not 5", that is:
+(1) the run's mind may use his Twin Lab answers as worked examples beside `mind.md` (job 44: this supersedes the
+"mind.md only" of 8 December for that one file, `examples.md`; `mind-notes.md` is still never given); (2) find and
+fix what teaches 1927 Gus to wait at doors (job 45); (3) each choice he marks *not me* or *partly* becomes a
+situation in Twin Lab 1927 (job 46); (4) situations there that run on from what he says (done in Twin Lab itself).
+Not (5): a blind test with someone who knows him.
+
 ### 15 December, 06:43: his yes to the line reworded without the years (job 43)
 
 "Yes, put it in as it is" (on his dashboard, d6b; the line is D7, kept in `living-worlds-gus`, trap 55). It did not

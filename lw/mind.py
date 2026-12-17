@@ -7,7 +7,10 @@ things and nothing else (standing rule 4):
    8 December: "give the mind `mind.md` only, the whole file, as the standing part of every call ... Never give it
    [mind-notes.md] to the mind." The file is read from the path in `LIVING_WORLDS_MIND_FILE`, or from
    `../living-worlds-gus/mind.md`; it is never copied into this repo, which is public. Any file not named `mind.md`
-   is refused.
+   is refused. Beside it, and only if it exists, `examples.md` from the same folder: Gus, 17 December 2026, 22:13
+   (ledger job 44), yes to letting the run's mind use his answers in Twin Lab 1927. It holds his own words about
+   what he would do in situations he was asked to picture, framed as that and never as things that happened, so it
+   tells the mind nothing about the world (standing rule 4). `mind-notes.md` is still never given.
 2. **The moment:** the request `build_request` wrote, which holds only what he could see.
 
 The mind answers with a few words of what he is thinking and a short list of intents. Both go into the log as a
@@ -44,13 +47,23 @@ class MindUnavailable(RuntimeError):
     """The mind could not be reached or refused the call (no key, no credit left, the service down)."""
 
 
+EXAMPLES = "examples.md"
+
+
 def standing_part(path: str | None = None) -> str:
-    """The whole of mind.md, and nothing else."""
+    """The whole of mind.md, then, if it is there beside it, the whole of examples.md (job 44), and nothing else."""
     path = path or os.environ.get(FILE_ENV) or DEFAULT_FILE
     if os.path.basename(path) != "mind.md":
         raise ValueError(f"only mind.md is given to the mind (Gus, 8 December 2026), not {os.path.basename(path)}")
     with open(path, encoding="utf-8") as f:
-        return f.read()
+        text = f.read()
+    ex = os.path.join(os.path.dirname(path), EXAMPLES)
+    if os.path.exists(ex):
+        with open(ex, encoding="utf-8") as f:
+            more = f.read().strip()
+        if more:
+            text = text.rstrip("\n") + "\n\n---\n\n" + more + "\n"
+    return text
 
 
 def _reply_json(text: str) -> dict:

@@ -382,6 +382,7 @@ hire.short_handed: [2.0, synthetic, work-and-beyond, "How much likelier he is to
 hire.asked_again:  [0.5, synthetic, work-and-beyond, "Each time he has already asked the same person that day, the chance is this share of what it was."]
 hire.tired:        [[80, 0.6], synthetic, work-and-beyond, "A man this tired (0 fresh, 100 dropping) looks it: the chance is this share."]
 hire.drink:        [[1.0, 0.5], synthetic, work-and-beyond, "A man with this many pints still telling on him: the chance is this share."]
+hire.fetched:      [0.5, synthetic, work-and-beyond, "When the one asked cannot take a man on and the one who can is about the place but not out front, the chance they go and fetch him (job 45). Wrong side: half the time he is told the keeper is busy. Right side: he gets a hearing from the one who decides."]
 hire.come_back_least: [30, synthetic, work-and-beyond, "A man told to come back is told to come at least this many minutes later."]
 # After a turn of work: is he asked back? The keeper's character tells (neighbourly: kinder; steady: minds lateness).
 hire.asked_back:   [0.6, synthetic, work-and-beyond, "After a casual turn done properly, the chance he is told to come back the next day."]

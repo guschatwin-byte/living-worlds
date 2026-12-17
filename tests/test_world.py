@@ -1382,6 +1382,19 @@ def test_the_mind_is_given_mind_md_whole_and_never_the_notes(tmp_path):
         mind.standing_part(str(tmp_path / "mind-notes.md"))
 
 
+def test_his_twin_lab_examples_go_with_mind_md_when_there_and_the_notes_never(tmp_path):
+    """Gus, 17 December 2026, 22:13 (job 44): the run's mind may use his Twin Lab answers. examples.md beside
+    mind.md is added after it; without it the standing part is mind.md alone; mind-notes.md is never added."""
+    from lw import mind
+    (tmp_path / "mind.md").write_text("STAND-IN STANDING PART\n")
+    (tmp_path / "mind-notes.md").write_text("never for the mind")
+    assert mind.standing_part(str(tmp_path / "mind.md")) == "STAND-IN STANDING PART\n"
+    (tmp_path / "examples.md").write_text("# How you would really handle moments like these\n- pictured\n")
+    got = mind.standing_part(str(tmp_path / "mind.md"))
+    assert got.startswith("STAND-IN STANDING PART\n") and "How you would really handle" in got
+    assert "never for the mind" not in got
+
+
 def test_a_person_with_an_outside_mind_lives_a_day_and_every_choice_is_logged(tmp_path):
     """A stand-in mind (no key, no cost) runs one person through New Year's Eve and 1 January. Every decision
     he owed was asked of the mind, logged as a `mind_choice` with its thought and cost, and handed to the referee;
