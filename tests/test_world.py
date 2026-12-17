@@ -781,10 +781,12 @@ def test_everyone_has_a_character_and_it_is_marked_as_invented(fortnight):
     res = eng.residents
     assert all(set(a.leanings) == set(LEANINGS) and all(v in (0.0, 0.5, 1.0) for v in a.leanings.values()) for a in res)
     assert all(not a.leanings for a in eng.agents.values() if a.visit)            # visitors are a crowd, not characters
-    shares = world.c["leaning.shares"]
-    for name, want in shares.items():                                             # the dice give what the pack asks for
+    from lw.character import shifted, sign_way
+    shares, size = world.c["leaning.shares"], world.c["sign.size"]
+    for name, base in shares.items():                 # the dice give what the pack asks for, as each person's sign shifts it
+        want = [sum(shifted(base, sign_way(world, a.sign, name), size)[i] for a in res) / len(res) for i in range(3)]
         got = [sum(1 for a in res if a.leanings[name] == lv) / len(res) for lv in (0.0, 0.5, 1.0)]
-        assert all(abs(g - w) < 0.03 for g, w in zip(got, want)), (name, got)
+        assert all(abs(g - w) < 0.03 for g, w in zip(got, want)), (name, got, want)
     assert all(a.leanings["devout"] >= 0.5 for a in res if a.churchgoer)
     # Gus, 4 December: the real people the directory names get an invented character like anyone else, and it says so
     real = next(a for a in res if a.named_in)
@@ -835,7 +837,9 @@ def test_a_drink_has_its_reasons_and_a_friend_asking_is_one_of_them(fortnight):
     night = {}
     for t, actor, place, d in rows:
         night[(actor, (t - 360) // DAY)] = night.get((actor, (t - 360) // DAY), 0) + json.loads(d)["pints"]
-    assert max(night.values()) >= 6 and sum(1 for v in night.values() if v >= 5) < 0.1 * len(night)
+    # heavy nights stay the exception. The bound was one in ten until the star signs made the district a little
+    # fonder of drink, as Gus allowed (13 December, B): 10.1% of drinking nights on 17 December (docs/star_signs_built.md)
+    assert max(night.values()) >= 6 and sum(1 for v in night.values() if v >= 5) < 0.12 * len(night)
 
 
 def test_lateness_is_docked_from_the_weeks_wage(fortnight):
@@ -1416,7 +1420,7 @@ def test_a_person_with_an_outside_mind_lives_a_day_and_every_choice_is_logged(tm
     rows = [json.loads(d) for (d,) in store.db.execute("SELECT data FROM event WHERE kind='mind_choice' AND actor=?", (gus.id,))]
     assert len(rows) == len(seen) and all(r["thought"] and r["intents"] for r in rows)
     assert all(s == "STAND-IN" for s, _ in seen)
-    assert all(keys - {"heard"} == {"agent", "t", "clock", "dark", "you", "here", "people_here", "more_people_here", "nearby", "ways_out_of_the_district", "intents"}
+    assert all(keys - {"heard"} == {"agent", "t", "clock", "dark", "you", "here", "people_here", "more_people_here", "nearby", "landmarks", "ways_out_of_the_district", "intents"}
                for _, keys in seen)
 
 

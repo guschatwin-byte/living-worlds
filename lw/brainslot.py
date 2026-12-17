@@ -34,6 +34,20 @@ INTENT_GUIDE = [
     {"do": "ask_for_work", "to": "<id of someone here>", "say": "<what you say to them>",
      "note": "they answer in their own words; whether you are set to work, told to come back, or turned away is the "
              "world's, and only someone who takes people on there can say yes"},
+    {"do": "ask_way", "to": "<id of someone here>", "for": "<a kind of place, a trade or a name: pawnbroker, newspaper office, ...>",
+     "say": "<what you say to them>",
+     "note": "someone of the district may know; what they tell you of, you know from then on (places_you_know)"},
+    {"do": "buy_paper", "at": "<id of a newsagent, tobacconist, stationer or station you are in>",
+     "note": "a penny; for today it shows who is advertising for a hand"},
+    {"do": "write_to", "at": "<id of a place that takes people on>", "say": "<your letter>",
+     "note": "paper and an envelope, and a stamp unless you are there to hand it in; you learn how it went only by "
+             "calling there and asking for work once it has been read, a day or more later"},
+    {"do": "pawn", "at": "<id of a pawnbroker you are in>", "what": "<one of the things on you>",
+     "note": "money lent on it now; it is gone until you redeem it, with interest"},
+    {"do": "redeem", "at": "<id of the pawnbroker>", "what": "<the thing>"},
+    {"do": "bet", "at": "<id of a public house you are in>", "stake": "<a sum, as 1s or 6d>", "on": "favourite | middling | outsider",
+     "note": "only where a man is taking bets (see 'here'); settled in the evening; collect there if it wins"},
+    {"do": "collect", "at": "<id of the public house where you placed the bet>"},
     {"do": "talk", "to": "<id of someone here>", "say": "<what you say to them>",
      "note": "they answer in their own words; once you have talked they know you, and you can arrange to meet"},
     {"do": "take_bed", "at": "<id of a lodging house, hotel or rooms you are in>",
@@ -75,6 +89,7 @@ def _prices(w, pid: str) -> dict:
 
 
 def build_request(eng, a, t: int) -> dict:
+    from . import edge
     w = eng.world
     here = w.premises[a.loc]
     knows = getattr(eng, "knows", {}).get(a.id, set())
@@ -128,16 +143,22 @@ def build_request(eng, a, t: int) -> dict:
             "home": a.home if a.bed_until is None or a.bed_until > t else None,
             "employer": a.employer, "job": a.job,
             **({"agreed": agreed_words(eng, a, t)} if a.taken_on else {}),
+            **({"things": edge.things_words(eng, a, t)} if (a.things or a.pawned) else {}),
+            **({"paper": paper} if (paper := edge.paper_words(eng, a, t)) else {}),
+            **({"letters": edge.letter_words(eng, a, t)} if a.letters else {}),
+            **({"bets": bets} if (bets := edge.bet_words(eng, a, t)) else {}),
+            **({"places_you_know": known} if (known := edge.known_words(eng, a, t)) else {}),
             **({"bed": ("paid for until " + fmt(a.bed_until)) if a.bed_until > t else "none for tonight"}
                if a.bed_until is not None else {}),
         },
         "here": {"id": here.id, "name": here.name, "type": here.type, "open": w.is_open(here.id, t), **_prices(w, here.id),
                  **({"upstairs": True} if here.attrs.get("floor") == "upstairs" else {}),
-                 **({"going_on": going_on} if going_on else {})},
+                 **({"going_on": going_on} if going_on else {}), **edge.here_words(eng, a, t)},
         **({"heard": heard} if (heard := _heard(eng, a, t)) else {}),
         "people_here": people[:12],
         "more_people_here": max(0, len(people) - 12),
         "nearby": nearby[:20],
+        **({"landmarks": edge.landmarks(eng, a)} if a.mind == "external" and "see.landmarks" in w.c else {}),
         "ways_out_of_the_district": ways_out,
         "intents": INTENT_GUIDE,
     }

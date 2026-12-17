@@ -28,7 +28,7 @@ import os
 import urllib.error
 import urllib.request
 
-from .character import in_words as character_words
+from .character import MONTH_NAMES, in_words as character_words
 from .clock import fmt
 
 AUTHOR_BRIEF = (
@@ -60,6 +60,8 @@ def who(eng, b, t: int) -> dict:
            "real": bool(b.named_in), "clock": fmt(t)}
     if b.leanings:
         out["character"] = character_words(b)
+    if b.birthday:                                   # they know their birthday; nobody in 1927 thinks about their sign
+        out["birthday"] = f"{b.birthday[1]} {MONTH_NAMES[b.birthday[0] - 1]}"
     if b.household:
         out["home_life"] = b.household.get("kind")
     return out

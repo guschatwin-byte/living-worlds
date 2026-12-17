@@ -22,7 +22,9 @@ NOTABLE = {"overslept", "laid_up", "late_for_work", "stayed_away", "docked", "we
            "arrived", "took_bed", "no_room", "could_not_pay", "no_beds_here",
            "went_beyond", "came_back", "thought_better",
            "asked_for_work", "late_for_turn", "asked_back", "not_asked_back", "kept_on", "missed_turn", "let_go",
-           "paid_weekly", "stepped_up"}
+           "paid_weekly", "stepped_up",
+           "birthday", "asked_the_way", "bought_paper", "wrote_letter", "pawned", "redeemed", "placed_bet", "bet_won", "bet_lost",
+           "runner_gone", "no_runner", "no_paper_here"}
 # Everyday things a person would not carry in mind for long, but which belong in the account of their day.
 SEEN_IN_A_DAY = {"pub_visit", "waited_for_cover", "carried_dinner", "tea_at_work",
                  "began_turn", "turn_paid", "fed_at_work", "turn_judged"}
@@ -128,9 +130,38 @@ def in_words(item: dict) -> str:
         if d.get("slept") is not None and "hours_asleep" in d:
             out += f", after about {d['hours_asleep']} hours' sleep"
         return out
+    # jobs 47 and 48 (lw/edge.py). Only what he knows: never how a letter went or a bet came out before he is told.
+    if kind == "birthday":
+        return "their birthday" + (f": {d['age']} today" if d.get("age") else "")
+    if kind == "asked_the_way":
+        o = d.get("outcome")
+        return (f"asked {d.get('of', 'someone')} where to find {d.get('for')}: "
+                + ("was told" if o == "told" else "they knew of none hereabouts" if o == "none_hereabouts" else "they did not know"))
+    if kind == "bought_paper":
+        return f"bought a newspaper ({len(d.get('wanted', ()))} places advertising for a hand)"
+    if kind == "wrote_letter":
+        return "wrote a letter and " + ("handed it in" if d.get("by_hand") else "posted it")
+    if kind == "pawned":
+        return f"pawned his {d.get('what')} for {money.fmt(d.get('loan', 0))}"
+    if kind == "redeemed":
+        return f"redeemed his {d.get('what')} for {money.fmt(d.get('price', 0))}"
+    if kind == "placed_bet":
+        return f"put {money.fmt(d.get('stake', 0))} on the {d.get('on')} at {d.get('to_one')} to 1"
+    if kind == "bet_won":
+        return f"collected {money.fmt(d.get('paid', 0))} from the runner"
+    if kind == "bet_lost":
+        return f"lost his {money.fmt(d.get('stake', 0))} bet"
+    if kind == "runner_gone":
+        return f"won, but the runner was not there to pay ({money.fmt(d.get('owed', 0))} owed)"
+    if kind == "no_runner":
+        return "wanted a bet: " + str(d.get("why", "nobody taking bets"))
+    if kind == "no_paper_here":
+        return "wanted a newspaper: none to be had there"
     if kind == "asked_for_work":
         o = d.get("outcome")
         who = d.get("of", "them")
+        if d.get("fetched_by"):
+            who = f"{who} (fetched by {d['fetched_by']})"
         if o == "now":
             return f"asked {who} for work and was taken on there and then, until {fmt(d.get('until', 0))[-5:]}"
         if o == "come_back":

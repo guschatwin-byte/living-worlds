@@ -184,6 +184,11 @@ Done: a question leaves his dashboard once it is settled, and the clock is gone 
 "instead, have a map that shows where Gus went that day, like a tracer that i can watch play out so i can see where he was,
 where he hung out etc". Done: "Where he went" on his dashboard, under the diary, for every saved day.
 
+### 17 December, 22:40: more for him to do, a wider district, then star signs (jobs 47, 48, 16)
+
+Asked whether the two causes of his waiting still open (no way to use an edge; a world six minutes wide) should go
+ahead of star signs: "yes do them now, then do star signs".
+
 ### 15 December, 06:43: his yes to the line reworded without the years (job 43)
 
 "Yes, put it in as it is" (on his dashboard, d6b; the line is D7, kept in `living-worlds-gus`, trap 55). It did not

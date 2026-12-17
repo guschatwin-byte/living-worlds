@@ -22,7 +22,7 @@ from .record import NOTABLE
 from . import money
 from .agents import Agent
 from .brain import RoutineBrain
-from .clock import DAY, day_index, minute_of_day, weekday
+from .clock import DAY, day_index, minute_of_day, weekday, to_datetime
 from .world import World
 
 EXTERNAL = "EXTERNAL"          # the rest of the economy, outside the district
@@ -43,7 +43,9 @@ KEPT_OVERNIGHT = ("break_at", "no_food_until", "shift_begun", "break_shift", "br
 INTENT_NEEDS = {"move": ("to",), "eat": ("at", "meal"), "drink": ("at", "minutes"), "work": ("until",),
                 "sleep": ("until",), "idle": ("until",), "attend": ("at", "until"), "seek_work": ("at",),
                 "talk": ("to", "say"), "take_bed": ("at",), "arrange": ("with", "at", "when"), "ask_help": ("of",),
-                "draw": ("amount",), "go_beyond": ("by", "until"), "ask_for_work": ("to", "say")}
+                "draw": ("amount",), "go_beyond": ("by", "until"), "ask_for_work": ("to", "say"),
+                "ask_way": ("to", "for"), "buy_paper": ("at",), "write_to": ("at", "say"), "pawn": ("at", "what"),
+                "redeem": ("at", "what"), "bet": ("at", "stake", "on"), "collect": ("at",)}
 WHOLE_MINUTES = ("until", "minutes", "when", "amount")
 # Gus, 8 December, the edges: "he cannot die before go-live; if the dice would kill him the run stops and asks Gus".
 # Nothing in the simulation yet kills anyone; the day it does, it logs one of these, and the run stops at once.
@@ -518,6 +520,32 @@ class Engine:
                 a.plan = [{"do": "work", "until": turn[1]}]
             return True
 
+        if do == "ask_way":                          # ask someone here where to find something (lw/edge.py, job 48)
+            from .edge import ask_way
+            b, what = self.agents.get(intent.get("to")), str(intent.get("for", "")).strip()
+            said = str(intent.get("say", "")).strip() or f"Excuse me, where would I find {what}?"
+            if not what or not self._can_talk(a, b, said):
+                return False
+            out, what_happens = ask_way(self, a, b, what, t)
+            self.note(t, "asked_the_way", a, out)
+            self._talk(a, b, said, t, what_happens=what_happens)
+            return True
+
+        if do in ("buy_paper", "write_to", "pawn", "redeem", "bet", "collect"):     # lw/edge.py, job 47
+            from . import edge
+            place = intent["at"]
+            if do == "buy_paper":
+                return edge.buy_paper(self, a, place, t)
+            if do == "write_to":
+                return edge.write_to(self, a, place, str(intent["say"]), t)
+            if do == "pawn":
+                return edge.pawn(self, a, place, str(intent["what"]), t)
+            if do == "redeem":
+                return edge.redeem(self, a, place, str(intent["what"]), t)
+            if do == "bet":
+                return edge.bet(self, a, place, str(intent["stake"]), str(intent["on"]), t)
+            return edge.collect(self, a, place, t)
+
         if do == "arrange":                          # ask someone they know to meet for a drink on a named evening
             a.flags["arranged"] = t
             b, place, when = self.agents.get(intent.get("with")), intent.get("at"), int(intent.get("when", 0))
@@ -981,7 +1009,7 @@ class Engine:
             self.note(t, "refused", a, {"intent": do, "why": "that hour has passed"})
             return False
         for k in ("to", "at", "by"):
-            if k in intent and k in INTENT_NEEDS[do] and do not in ("talk", "ask_for_work") and intent[k] not in self.world.premises:
+            if k in intent and k in INTENT_NEEDS[do] and do not in ("talk", "ask_for_work", "ask_way") and intent[k] not in self.world.premises:
                 self.note(t, "refused", a, {"intent": do, "why": f"no such place: {str(intent[k])[:40]}"})
                 return False
         if do == "eat" and str(intent["meal"]) not in self.world.c:
@@ -1085,8 +1113,13 @@ class Engine:
                 if a.taken_on:                        # a turn agreed that went by without him (lw/hiring.py)
                     missed(self, a, t)
             self._close_day(t)
+            today = to_datetime(t)
             for a in self.agents.values():
                 a.flags = {k: v for k, v in a.flags.items() if k in KEPT_OVERNIGHT}
+                if a.birthday and a.birthday == [today.month, today.day]:     # a year older today (job 16)
+                    if a.age is not None:
+                        a.age += 1
+                    self.note(t, "birthday", a, {"age": a.age})
             self._schedule_system(t)
 
     def _close_day(self, t: int) -> None:

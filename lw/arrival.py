@@ -28,6 +28,7 @@ def arrive(eng) -> Agent:
     gus = Agent(id="gus-1927", idx=max(a.idx for a in eng.agents.values()) + 1, name=str(w.c["arrival.name"]),
                 sex="m", age=None, home=place, mind="external")
     gus.newcomer = {"at": place, "t": int(w.number("arrival.t")), "cash": w.amount("arrival.cash")}
+    gus.things = list(w.c.get("arrival.things", ()))
     eng.agents[gus.id] = gus
     return gus
 

@@ -146,6 +146,14 @@ def chance(eng, a, b, pid: str, cfg: dict, t: int) -> tuple[float, list[str]]:
     if kind != 1.0:
         p *= kind
         why.append("a kind keeper" if kind > 1 else "a hard keeper")
+    from . import edge                                   # jobs 47: the paper, a letter, and how he looks
+    if edge.advertised_today(eng, a, pid, t):
+        p *= float(w.c["edge.paper"]["advertised_factor"])
+        why.append("they are advertising for a hand")
+    for factor, reason in (edge.letter_at_the_door(eng, a, pid, t), edge.looks_factor(eng, a)):
+        if reason:
+            p *= factor
+            why.append(reason)
     regard = eng.regard(b.id, a.id) / 50.0
     if abs(regard - 1.0) > 0.01:
         p *= regard

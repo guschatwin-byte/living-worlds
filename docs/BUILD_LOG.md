@@ -1169,3 +1169,23 @@ marked secret, which must not reach the page; the stays and walks and their time
 map); the page built from his store and played in a browser at desktop and phone widths, every saved day, with no
 errors, after mending the phone layout (the stop rows overlapped and the place names piled up). **Not checked:** the
 page in his app; whether the compressed timing feels right to him.
+
+**17 December, 22:40 to 23:25.** Ledger jobs 47 and 48, at Gus's word of 22:40 ("yes do them now, then do star
+signs"), ahead of job 16 as he said. `lw/edge.py`: asking the way, landmarks, a newspaper, a letter, the pawnbroker,
+a bet, and hire figures for offices, the BBC, a press and the big shops (`docs/edge.md` says what each rests on and
+both of its sides). Six new fields on a person, filled in empty for a saved day. Chosen without him: he has an
+overcoat (his one pledge); betting is not stopped until there are police. Checked: `tests/test_edge.py` (each thing
+both ways, and that his mind is never shown how a letter went or a bet came out before he is told); the full bars
+in the save. Not checked: any of it with the real mind; the stamp and the pawnbroker's interest against a source
+(both unverified, from memory); the status page's two counts were stale before this and are brought up to the
+queue's.
+
+**17 December, 23:25 to 18 December, 00:30.** Ledger job 16, star signs, at Gus's word of 22:40. A birthday by
+dice of its own for everyone made, its sign by the fixed dates, and the sign shifting the shares the leaning dice are
+read against (the dice themselves unchanged, so only people whose draw fell in the shifted band differ);
+`docs/star_signs_built.md` has the table and what it did to the district's shares. People turn a year older on their
+birthday. The old test that held the dice to the pack's shares now holds them to the shares as each sign shifts
+them. Checked: `tests/test_signs.py` (the dates, the same seed giving the same signs, a shy Leo and an outgoing
+Capricorn, every leaning pushed both ways, a real birthday moving nobody else's, the year added) and the full
+bars. Not checked: the traits against any source; whether births were evenly spread. A running world keeps its
+people as made: the signs begin with the next fresh start.

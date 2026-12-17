@@ -13,7 +13,7 @@ import re
 import random
 from collections import defaultdict
 
-from .character import draw_leanings
+from .character import draw_birthdays, draw_leanings
 from .household import draw_households
 from .promises import draw_standing
 from .agents import Agent
@@ -242,6 +242,8 @@ def populate(store: Store, world: World, seed: int = 1927) -> tuple[list[Agent],
                                "until": part["until"] - vr.randrange(0, part["leave_over"] + 1)}))
 
     # ---- character: lasting leanings, drawn with dice of their own (lw/character.py)
+    if "sign.dates" in world.c:                      # a birthday and its sign first: the sign shifts the leanings (job 16)
+        draw_birthdays(agents, world, seed)
     if "leaning.shares" in world.c:
         draw_leanings(agents, world, seed)
     if "household.married_men" in world.c:           # households, again with dice of their own (lw/household.py)

@@ -158,9 +158,7 @@ on 10 and 12 December as settled by his rules; it is not: rule 10's "balance mea
 good and bad, and no source puts the shares anywhere (`leaning.shares` in the pack is "a guess with nothing behind it
 yet"). Put back to him on 12 December (job 19), after the judge found it.
 
-## Not yet done
+## Built
 
-Nothing here is built. Before it is: Gus's word on how much a sign shifts a leaning, and on whether the signs may move
-the district's shares; the figures put in the pack with
-grades; the birthday drawn with seeded dice (standing rule 6); real birthdays read from a source where one exists;
-and tests that the same seed gives the same signs.
+Built on 17 December 2026 at the size Gus chose (13 December: as proposed, and the signs may move the district's
+shares). What was built, what it did to the district's shares and what it does not do: `docs/star_signs_built.md`.

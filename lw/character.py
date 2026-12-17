@@ -24,16 +24,80 @@ WANT_LEANING = {"company": "sociable", "amusement": None, "drink": "drink"}
 DAYS = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
 
 
+MONTH_NAMES = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
+               "November", "December")
+MONTH_DAYS = (31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31)
+
+
+def sign_of(month: int, day: int, dates: list) -> str:
+    """The sign a birthday falls under. `dates` is the pack's list of [sign, "MM-DD" its first day]."""
+    starts = sorted(((int(d[:2]), int(d[3:])), name) for name, d in dates)
+    under = [name for start, name in starts if start <= (month, day)]
+    return under[-1] if under else starts[-1][1]          # early January belongs to the sign that began in December
+
+
+def draw_birthdays(agents: list, world, seed: int) -> None:
+    """Give everyone who lives or works here a birthday and its sign (ledger job 16; Gus, 9 December 2026). A real
+    birthday the pack holds with its source is used (Gus: "If people have known real birthdays, then we should use
+    their real birthday"); everyone else's is drawn by dice of its own, any day of an ordinary year as likely as
+    another. 29 February is never drawn."""
+    r = random.Random(seed * 73 + 29)
+    dates, known = world.c["sign.dates"], world.c.get("sign.known_birthdays") or {}
+    for a in agents:
+        if a.visit is not None:
+            continue
+        n = r.randrange(365)                              # drawn for everyone, so a real birthday moves nobody else's
+        real = known.get(a.name) if a.named_in else None
+        if real:
+            month, day = int(real["born"][-5:-3]), int(real["born"][-2:])
+            a.born_from = str(real["source"])
+        else:
+            month = 0
+            while n >= MONTH_DAYS[month]:
+                n -= MONTH_DAYS[month]
+                month += 1
+            month, day = month + 1, n + 1
+        a.birthday, a.sign = [month, day], sign_of(month, day, dates)
+
+
+def shifted(sh: list, way: str | None, size: dict) -> list:
+    """The shares of low, middling and high for a leaning, as a sign shifts them. Gus, 10 December 2026: "it's more
+    likely they'd be outgoing, but it's not impossible to get a shy Leo". Up: high is `more` times as likely and low
+    `less` times; down, the reverse; middling takes up the rest."""
+    if way is None:
+        return list(sh)
+    low, mid, high = sh
+    if way == "up":
+        low, high = low * size["less"], high * size["more"]
+    else:
+        low, high = low * size["more"], high * size["less"]
+    over = low + high
+    if over > 1.0:
+        low, high = low / over, high / over
+    return [low, max(0.0, 1.0 - low - high), high]
+
+
+def sign_way(world, sign: str | None, leaning: str) -> str | None:
+    rule = (world.c.get("sign.leanings") or {}).get(sign) if sign else None
+    if not rule:
+        return None
+    return "up" if leaning in rule.get("up", ()) else "down" if leaning in rule.get("down", ()) else None
+
+
 def draw_leanings(agents: list, world, seed: int) -> None:
     """Give everyone who lives or works here their leanings. The dice are their own, so that adding
-    character changes nothing else about who a person is."""
+    character changes nothing else about who a person is. A person's sign, if they have one, shifts the shares the
+    dice are read against (job 16); the dice themselves are the same ones as before."""
     r = random.Random(seed * 71 + 13)
     shares, devout = world.c["leaning.shares"], world.c["leaning.devout"]
+    size = world.c.get("sign.size")
     for a in agents:
         if a.visit is not None:
             continue
         for name in LEANINGS:
             sh = devout["churchgoer" if a.churchgoer else "other"] if name == "devout" else shares[name]
+            if size and a.sign:
+                sh = shifted(sh, sign_way(world, a.sign, name), size)
             x = r.random()
             a.leanings[name] = 0.0 if x < sh[0] else (0.5 if x < sh[0] + sh[1] else 1.0)
         start = world.c["want.start"]

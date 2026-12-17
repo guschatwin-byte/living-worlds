@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-from .character import in_words as character_words
+from .character import MONTH_NAMES, in_words as character_words
 from .household import in_words as household_words
 
 
@@ -61,6 +61,15 @@ class Agent:
     newcomer: dict | None = None  # 1927 Gus on arrival: where, when and with what (lw/arrival.py); None for everyone else
     bed_until: int | None = None  # for someone with no home, until when the bed they have paid for is theirs
     taken_on: dict = field(default_factory=dict)  # work he has been given by asking, by place (lw/hiring.py): terms and next turn
+    birthday: list | None = None  # [month, day]: drawn by dice, or real where a source gives it (lw/character.py, job 16)
+    sign: str | None = None       # the star sign that birthday falls under; it shifted the odds of their leanings
+    born_from: str | None = None  # the source of a real birthday; None where the dice gave it
+    known_places: list = field(default_factory=list)  # places he has been told of or read of (lw/edge.py), newest last
+    paper: dict | None = None     # the newspaper he bought, and the day it is for (lw/edge.py)
+    letters: list = field(default_factory=list)   # letters he has written to places: when, and how each went (lw/edge.py)
+    things: list = field(default_factory=list)    # what he has on him that could be pledged (lw/edge.py)
+    pawned: list = field(default_factory=list)    # what he has in pawn: what, where, when, and what was lent
+    bets: list = field(default_factory=list)      # bets placed with a runner and not yet collected or lost
 
     @property
     def employed(self) -> bool:
@@ -72,6 +81,9 @@ class Agent:
                 "job": self.job, "employer": self.employer, "home": self.home,
                 "wage": self.wage, "rent": self.rent, "local_pub": self.local_pub,
                 "mind": self.mind,
+                **({"birthday": f"{self.birthday[1]} {MONTH_NAMES[self.birthday[0] - 1]}", "sign": self.sign,
+                    "birthday_is": ("from " + self.born_from) if self.born_from
+                    else "invented: drawn by dice, not a fact about this person"} if self.birthday else {}),
                 **({"leanings": character_words(self), "leanings_are": "invented: drawn by dice, not a fact about this person"}
                    if self.leanings else {}),
                 **({"household": household_words(self),

@@ -26,9 +26,11 @@ wait. This page is the audit, from the code and from days 1 to 6 as run. It says
 3. **Nothing to do with an edge.** The intents are move, eat, drink, work, sleep, idle, the market call-on, ask for
    work, talk, take a bed, attend, arrange and go beyond. There is no way to buy and read a newspaper, sell or pawn
    something, place a bet, write and post a letter, or call at an office to see someone. A man whose strength is
-   ideas and an edge has only a kitchen to ask at. *Queued (job 47).*
+   ideas and an edge has only a kitchen to ask at. *Fixed (job 47, 17 December; `docs/edge.md`)*: a paper, a
+   letter, the pawnbroker, a bet, and offices, the BBC, a press and the big shops to ask at.
 4. **A world six minutes wide.** He is shown only places within a six-minute walk (`nearby`, twenty at most), so the
-   newspapers, film companies, offices and markets a little further off never come into his head. *Queued (job 48).*
+   newspapers, film companies, offices and markets a little further off never come into his head. *Fixed (job 48)*: landmarks shown at any
+   distance, and he can ask the way to anything and knows it afterwards.
 5. **Waiting is a cheap move.** `idle` with a reason is always there, and with little else open it wins. This should
    ease once 2 to 4 are in; no rule should push him either way (standing rule 3).
 6. **Words that only deflect.** Before job 35 the author was told nobody may offer work, so everyone pointed at

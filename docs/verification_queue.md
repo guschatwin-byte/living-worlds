@@ -4,7 +4,7 @@ Generated from the world database by `tools/queue.py`. Do not edit by hand.
 
 Premises: 1448. Documented 1379, not yet checked 51, placeholder 18.
 
-Rule constants: 322. Documented 10, not yet checked 169, stand-in 136.
+Rule constants: 343. Documented 10, not yet checked 174, stand-in 152.
 
 ## Premises to check: did it exist at this address in January 1927?
 
@@ -90,11 +90,13 @@ Rule constants: 322. Documented 10, not yet checked 169, stand-in 136.
 - [ ] `price.lodging_bed` = "1s"  (The research doc gives 'about 1s' and marks it Unsure.)
 - [ ] `price.meal_home` = "4d"  (One plain meal cooked at home, per adult.)
 - [ ] `price.newspaper` = "1d"
+- [ ] `price.notepaper` = "1d"  (A sheet and an envelope. A guess.)
 - [ ] `price.pub_meal` = "1s"
 - [ ] `price.rent_room` = "7s"  (The research doc gives 'several shillings to over 10s' and marks it Unsure.)
 - [ ] `price.rent_tenement` = "9s"  (A week, block dwelling.)
 - [ ] `price.restaurant_meal` = "4s"
 - [ ] `price.staff_meal` = "2d"  (Stand-in for meals provided with a catering job.)
+- [ ] `price.stamp` = "1\u00bdd"  (The inland letter rate from 1923, from memory: to be read from a source.)
 - [ ] `price.teashop_meal` = "1s"
 - [ ] `price.theatre_gallery` = "1s"
 - [ ] `wage.attendant` = "50s"
@@ -245,6 +247,7 @@ Rule constants: 322. Documented 10, not yet checked 169, stand-in 136.
 - [ ] `arrival.name`  (What the simulation calls him. What he tells people is his own affair (mind.md).)
 - [ ] `arrival.place`  (Gus, 8 December: "Charing Cross, 6pm New Year's Eve". The station's place in the pack is from general knowledge.)
 - [ ] `arrival.t`  (Six in the evening of 31 December 1926, when the run begins.)
+- [ ] `arrival.things`  (Job 47. What he stands up in that could be pledged. Gus settled his money (five shillings), not his clothes: a man in London on 31 December has a coat. Nothing else is given him.)
 - [ ] `beyond.day_walk`  (Minutes on foot each way for a trip beyond with no bed in it.)
 - [ ] `beyond.meal`  (What a bite beyond the district costs, if he wants one: tea and something at a stall.)
 - [ ] `beyond.night_hour`  (A trip beyond that runs past this hour of the small hours is a night: he looks for a bed.)
@@ -268,6 +271,9 @@ Rule constants: 322. Documented 10, not yet checked 169, stand-in 136.
 - [ ] `choice.pub`  (What pulls a person to the pub of an evening (each want, the day of the week from Monday, a friend asking, a night such as New Year's Eve) and what holds them back (the cost to a thin purse, an early start, devoutness, and being a woman in 1927). Chosen so that the district makes about as many pub visits as before character was added, which was itself a guess.)
 - [ ] `choice.stay_in`  (The pull of staying in: the same for all, more for the home-loving, more when tired; more again with a family to go home to, and less for someone alone in lodgings. A guess.)
 - [ ] `diary.reply_tokens`  (How many tokens his diary may run to, its thinking included (job 11). A guess: a page of writing is about a thousand tokens, and the models think before they write. An entry that runs out is kept, marked unfinished.)
+- [ ] `edge.bet`  (Job 47. A bookmaker's runner in a public house: the chance one is about a given house on a given day but Sunday, his hours, the most he takes, the chance he is not there to pay, and for each kind of bet the price to one and the chance it wins (each a little under fair, so the bookmaker gains). No race or horse is named and none is a real result. All guesses. Cash betting off the course was unlawful; until there are police nobody is taken up (Gus, 8 December).)
+- [ ] `edge.letter`  (Job 47. A letter to a place that takes people on: the chance it is liked, or counts against him (the rest are never read); days until it is read; and what each does to his chance when he calls. All guesses.)
+- [ ] `edge.paper`  (Job 47. Where a paper is sold; how many places advertise for a hand in it each day, drawn by the day's dice from those that take people on; how long reading it takes; and how much likelier he is taken on at one of them that day. All guesses. Wrong side: a penny and twenty minutes for nothing. No news is in it: none has been read from a source.)
 - [ ] `edges.constable_stops`  (Gus, 8 December, the edges, his yes to option A: until there are police, the referee refuses anything a constable would stop, logs it, and the diary says he thought better of it. An intent of his whose name holds one of these words is refused so. The words are the builder's list.)
 - [ ] `edges.drunk_pints`  (Pints still telling on him (they wear off by the hour, body.drink.wears_off_per_hour) at which another drink is refused for him, as one a constable would have him up for drunk and disorderly after (Gus, 8 December). A guess. Only an outside mind is held to it: the routine people never drink so much.)
 - [ ] `help.chance`  (The chance that a person of low, middling or high neighbourliness stands a meal to someone they know who cannot pay for one and asks. A guess.)
@@ -275,6 +281,7 @@ Rule constants: 322. Documented 10, not yet checked 169, stand-in 136.
 - [ ] `help.meals`  (What is lent: the price of this many plain meals. It is owed, and paid back when money next comes in. A guess.)
 - [ ] `hire.asked_again`  (Each time he has already asked the same person that day, the chance is this share of what it was.)
 - [ ] `hire.asked_back`  (After a casual turn done properly, the chance he is told to come back the next day.)
+- [ ] `hire.broadcaster`  (Job 47. As hire.office: a clerk stands for the Staff department.)
 - [ ] `hire.cafe`  (A cafe in the pack has no keeper of its own: its cook stands for whoever takes a man on.)
 - [ ] `hire.come_back_least`  (A man told to come back is told to come at least this many minutes later.)
 - [ ] `hire.corner_house`
@@ -289,11 +296,14 @@ Rule constants: 322. Documented 10, not yet checked 169, stand-in 136.
 - [ ] `hire.lodging_house`
 - [ ] `hire.market`  (As wage.casual_day and chance.casual_work_market.)
 - [ ] `hire.missed_kept`  (The chance a keeper still has him back after a turn he did not come for (casual); a regular is let go at the second missed day in a week, and docked a day at the first.)
+- [ ] `hire.office`  (Job 47. The pack has no chief clerk: a clerk stands for him. A guess, set low: offices took few men off the street.)
+- [ ] `hire.press`  (Job 47. The pack has no overseer: a machine minder stands for him.)
 - [ ] `hire.pub`
 - [ ] `hire.quiet_hours`  (The chance outside the busy hours, as a share of the chance in them.)
 - [ ] `hire.regular_after`  (Days running, done properly, before a keeper thinks of keeping him on regular.)
 - [ ] `hire.regular_chance`  (The chance, each day after that, that he is kept on regular: his hours every day the place opens but Sunday, the ladder's first wage, paid on Friday.)
 - [ ] `hire.restaurant`  (The pack has no head chef: a cook stands for him.)
+- [ ] `hire.shop`  (Job 47. The pack has no shopwalker: a shop assistant stands for him.)
 - [ ] `hire.short_handed`  (How much likelier he is to be taken on where one of the place's own people due at work is not there.)
 - [ ] `hire.shut`  (The chance while the place is shut (a keeper about the yard), as a share of the chance in busy hours.)
 - [ ] `hire.slack`  (The chance on each payday that trade is slack and a regular hand is let go, through no fault of his.)
@@ -348,9 +358,17 @@ Rule constants: 322. Documented 10, not yet checked 169, stand-in 136.
 - [ ] `rota.turn_hours_most`  (The longest turn of work in a day, in hours: longer opening hours are cut into two or three turns. A guess.)
 - [ ] `save.draw_meals`  (Someone who cannot pay for a meal and has money put by draws the price of this many plain meals. A guess.)
 - [ ] `save.share`  (The share of what is spare on payday that a person of low, middling or high carefulness puts by. Spare is what is left after housekeeping, the week's rent and a fortnight of plain meals. A guess.)
+- [ ] `see.also`  (Job 48. Other words a man might ask by, and the pack's word for each.)
+- [ ] `see.known_most`  (The most places he has been told of that he is shown, newest kept.)
+- [ ] `see.knows`  (Job 48. The chance someone who lives or works in the district can tell him where a kind of place is. Wrong side: one in five cannot.)
+- [ ] `see.landmarks`  (Job 48. Kinds of place anyone on the street could find without asking.)
+- [ ] `see.landmarks_most`  (The most landmarks he is shown, nearest first.)
+- [ ] `see.told`  (How many places, nearest first, he is told of at one asking.)
 - [ ] `share.household_live_in`  (Lives in at work with board. Share of wages sent home or put by.)
 - [ ] `share.household_renter`  (Rents in the district. Share of wages left after own rent and food.)
 - [ ] `share.keep_commuter`  (Lives outside the district. Share of wages left after fares; covers rent, family and meals at home.)
+- [ ] `sign.known_birthdays`  (Real birthdays, by the person's name as the pack has it: {born: YYYY-MM-DD, source: where it was read}. Gus, 9 December 2026: a real birthday is used where one is known. None is known yet of anyone the directory names.)
+- [ ] `sign.size`  (How much a sign shifts a leaning. Gus, 13 December 2026: the size as proposed (A): up makes high half as likely again and low a third less likely; down the reverse. And (B) the signs may move the district's shares.)
 - [ ] `sim.start`  (A modelling choice. Friday 31 December 1926 was a payday; the cash people start with stands for that week's wages, so no wages are paid again that evening.)
 - [ ] `start.cash_unwaged`  (People without work start with up to this much.)
 - [ ] `start.cash_weeks_max`  (and this many weeks of what is left of their wage after housekeeping.)
