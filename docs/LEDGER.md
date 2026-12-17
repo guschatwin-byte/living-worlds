@@ -213,3 +213,4 @@ Newest last. One line each: London time, who, what.
 - 2026-12-16 02:23, the judge: 5 saves read; 3 slips (all new); report reports/judge/2026-12-16.md
 - 2026-12-16 04:18, the blind-test chat (claude.ai/code/session_017gDuXwZKSM5t8wroC94qSj), woken by the morning refresh: took job 43.
 - 2026-12-16 04:31, the blind-test chat (claude.ai/code/session_017gDuXwZKSM5t8wroC94qSj), woken by the morning refresh: job 43 is now saved. D7 is A6 in his mind from tonight's run; the check 2 of 3 his way, 1 partly; test 1 holds; none of his questions is open; trap 74.
+- 2026-12-17 02:24, the judge: 3 saves read; 4 slips (all new); report reports/judge/2026-12-17.md
