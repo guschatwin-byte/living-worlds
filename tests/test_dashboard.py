@@ -112,3 +112,7 @@ def test_his_questions_are_asked_and_sent_from_the_page_and_nothing_private_is_b
         assert hook in page, hook
     data = json.loads(re.search(r'<script id="data" type="application/json">(.*?)</script>', page, re.S).group(1))
     assert "questions" not in data and "answers" not in data
+    # Gus, 17 December: only what needs him; no settled answers, no clock (trap 78)
+    for gone in ("Settled", "qdone", "clockSvg", 'class="clock"'):
+        assert gone not in page, gone
+    assert "if (Qs.length) slip.hidden = true" in page

@@ -85,7 +85,8 @@ The states: **waiting** (not started), **in hand** (someone is on it), **with Gu
 | 46 | Run moments into Twin Lab: each morning, a choice he marks not me or partly is left in Twin Lab 1927's inbox as a situation to play | saved |  | 17 Dec, 22:20 |  | Gus, 17 December 2026, 22:13, the Twin Lab chat |
 | 47 | His edge needs verbs: buy and read a newspaper, sell or pawn something, place a bet, write and post a letter, call at an office to see someone (docs/why_he_waits.md, cause 3) | waiting |  | 17 Dec, 22:20 |  | Found by the audit of job 45, 17 December; both sides to be built with it (standing rule 10) |
 | 48 | A world wider than six minutes: what he is shown of places further off that a man would know of or ask about (docs/why_he_waits.md, cause 4) | waiting |  | 17 Dec, 22:20 |  | Found by the audit of job 45, 17 December |
-| 49 | His dashboard shows only what needs him: the settled answers and the clock taken off (Gus, 17 December) | in hand | the blind-test chat (claude.ai/code/session_017gDuXwZKSM5t8wroC94qSj) | 17 Dec, 22:42 |  |  |
+| 49 | His dashboard shows only what needs him: the settled answers and the clock taken off (Gus, 17 December) | saved |  | 17 Dec, 22:57 |  | The settled answers and the clock are off his dashboard; trap 78. |
+| 50 | A map of where 1927 Gus went each day on his dashboard, to watch play out: where he was, where he hung out (Gus, 17 December) | in hand | the blind-test chat (claude.ai/code/session_017gDuXwZKSM5t8wroC94qSj) | 17 Dec, 22:57 |  |  |
 
 **Gus's order, 6 December, about 20:45:** 7 (rotas), 2 (his mind), 8 (arriving), 9 (talk), 10 (one day at a time),
 11 (his diary), 12 (the edges), 13 (dress rehearsal, aimed for 23 December). Go-live on 1 January is his option A
@@ -234,3 +235,5 @@ Newest last. One line each: London time, who, what.
 - 2026-12-17 22:20, the Twin Lab chat of 17 December (jobs 44, 45, 46 at Gus's word of 22:13): job 46 is now saved.
 - 2026-12-17 22:20, the Twin Lab chat of 17 December (jobs 44, 45, 46 at Gus's word of 22:13): jobs 44, 45 and 46 handed to the save together; 47 and 48 queued from the audit
 - 2026-12-17 22:42, the blind-test chat (claude.ai/code/session_017gDuXwZKSM5t8wroC94qSj): took job 49.
+- 2026-12-17 22:57, the blind-test chat (claude.ai/code/session_017gDuXwZKSM5t8wroC94qSj): job 49 is now saved. The settled answers and the clock are off his dashboard; trap 78.
+- 2026-12-17 22:57, the blind-test chat (claude.ai/code/session_017gDuXwZKSM5t8wroC94qSj): took job 50.

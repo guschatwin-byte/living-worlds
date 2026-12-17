@@ -174,6 +174,11 @@ fix what teaches 1927 Gus to wait at doors (job 45); (3) each choice he marks *n
 situation in Twin Lab 1927 (job 46); (4) situations there that run on from what he says (done in Twin Lab itself).
 Not (5): a blind test with someone who knows him.
 
+### 17 December: only what needs him on his dashboard (job 49)
+
+"you dont need to display the settled answers, they're cluttering the app"; and "the clock is also unecessary".
+Done: a question leaves his dashboard once it is settled, and the clock is gone from the poster. Trap 78.
+
 ### 15 December, 06:43: his yes to the line reworded without the years (job 43)
 
 "Yes, put it in as it is" (on his dashboard, d6b; the line is D7, kept in `living-worlds-gus`, trap 55). It did not

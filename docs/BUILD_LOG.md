@@ -335,6 +335,7 @@ Added 6 December with the first job in the ledger (`docs/serving.md`).
 | 75 | Nights beyond the district were free and left his body as it was: on days 4 to 6 he went over Waterloo Bridge each night with no bed paid for, and came back at eight with the same money (1s 8d at night, 1s 8d next morning). | Gus, 17 December: "it definitely shouldn't be free. And unless he's walking, he should have to pay for travel." | "Not simulated" never means free or restful: anything a man would pay for or feel off the map is charged and told on his body, from the pack's figures (job 34, `lw/beyond.py`). |
 | 76 | The 6s on day 6 came from the market's morning call-on (a guessed 35% chance and a morning porter's pay), given to him in a dining room in the evening, because the referee never checked the place; the guide's "market id" was a note, not a check. His mind could also have claimed a casual day's pay anywhere by writing `"casual": true` into `work`. | Found by this chat on 17 December, answering Gus's question of how he got the money. | A note in the mind's guide is not a rule: the referee checks it. Fields that pay or decide (`casual`) are the referee's and are taken off any intent a mind sends (`Engine._try`). |
 | 77 | His weakness, written into `mind.md` to be played, was read by the mind as a warning: all six diaries have him telling himself not to get ahead of himself, as a reason to hold back, while he stood at doors. | Gus, 17 December, 22:09: "we need to amend the weighting you're giving to this 'gets ahead of himself' comment. It's coming up in nearly every conversation." | A flaw in his mind says when it shows and how, never what to beware of; and the diaries are read for a trait turned into advice to himself, which plays as timidity. |
+| 78 | His dashboard kept every settled question under "Settled", with what he said and what was done, and a clock on the poster: neither tells the story nor needs him, though job 26 and trap 68 had settled that is all he sees. | Gus, 17 December: "you dont need to display the settled answers, they're cluttering the app"; "the clock is also unecessary". | Before anything goes on his dashboard, ask of it what trap 68 asks: does it tell 1927 Gus's story or need him now? A settled question leaves the page; the record of it is `docs/FOR_GUS.md`. |
 
 ---
 
@@ -1148,3 +1149,9 @@ queued from the audit. Job 46: the morning loop leaves a moment he marks not me 
 this, at 22:12, his yes put A7 and A8 into `mind.md` through `tools/feedback.py`. Checked: the new tests and
 `tests/test_work_and_beyond.py`; the full bars run in the save. Not checked: a night run with the real mind since
 the change (the key is only in his Living Worlds environment).
+
+**17 December, 22:42 to 22:57 (handed to the save).** Ledger job 49, from Gus's words: "you dont need to display the
+settled answers, they're cluttering the app"; "the clock is also unecessary". The slip on his dashboard now shows only
+open questions, and is hidden when none is open (and the store has questions); the "Settled" list and the clock on the
+poster are gone. Trap 78. **Rule 10:** nothing added to the world. **Checked:** the dashboard tests (a new check that
+neither is on the page); the page built and put over his dashboard. **Not checked:** the page in his app.

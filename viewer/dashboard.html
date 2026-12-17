@@ -79,7 +79,6 @@ button[disabled]{opacity:.5;cursor:default}
 .q .extra{font-size:15px;margin:6px 0;padding:8px 10px;border:1px dashed var(--red);display:none;white-space:pre-wrap}
 .q .extra.on{display:block}
 .slip .hint{font-size:14px;opacity:.8;margin:8px 0 0}
-.slip .settled{margin-top:14px;font-size:15px}.slip .settled li{margin:6px 0}
 
 /* the desk: his diary, and the poster beside it */
 .desk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:28px;align-items:start;padding:26px 0 40px}
@@ -118,8 +117,6 @@ button[disabled]{opacity:.5;cursor:default}
 .poster .kick{font:20px/1.1 Johnston,"Gill Sans",sans-serif;margin:0}
 .poster h2{font:clamp(30px,3.4vw,38px)/1.02 Johnston,"Gill Sans",sans-serif;margin:8px 0 6px}
 .poster .when{font:22px/1.2 Johnston,"Gill Sans",sans-serif;margin:0 0 12px}
-.clock{width:min(220px,70%);margin:8px auto 4px}
-.clock svg{display:block;width:100%;height:auto}
 .poster .bar{height:10px;background:#c8102e;margin:14px -22px 0}
 .poster button{border-color:#111}
 .poster .go{background:#111;color:var(--yellow)}
@@ -265,19 +262,6 @@ const NAME = 'Living Worlds: the nightly run', SERVER = 'Claude Code Remote';
 const fmt = (iso, o) => new Intl.DateTimeFormat('en-GB', Object.assign({timeZone: TZ}, o)).format(new Date(iso));
 const hm = iso => fmt(iso, {hour: 'numeric', minute: '2-digit', hour12: false}).replace(':', '.');
 let nextRun = null, mcp = null, task = null, armed = false, note = '';
-function clockSvg() {
-  const parts = new Intl.DateTimeFormat('en-GB', {timeZone: TZ, hour: 'numeric', minute: 'numeric', hour12: false}).formatToParts(new Date());
-  const h = +parts.find(p => p.type === 'hour').value % 12, m = +parts.find(p => p.type === 'minute').value;
-  const hand = (deg, len, w, col) => { const a = (deg - 90) * Math.PI / 180;
-    return `<line x1="100" y1="100" x2="${100 + len * Math.cos(a)}" y2="${100 + len * Math.sin(a)}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`; };
-  let nums = '';
-  for (let i = 1; i <= 12; i++) { const a = i * 30 * Math.PI / 180;
-    nums += `<text x="${100 + 70 * Math.sin(a)}" y="${100 - 70 * Math.cos(a) + 7}" text-anchor="middle" font-family="Johnston,Gill Sans,sans-serif" font-size="19" fill="#111">${i}</text>`; }
-  let red = '';
-  if (nextRun) { const p = new Intl.DateTimeFormat('en-GB', {timeZone: TZ, hour: 'numeric', minute: 'numeric', hour12: false}).formatToParts(new Date(nextRun));
-    red = hand((+p.find(x => x.type === 'hour').value % 12 + +p.find(x => x.type === 'minute').value / 60) * 30, 84, 4, '#c8102e'); }
-  return `<svg viewBox="0 0 200 200" role="img" aria-label="London time${nextRun ? ', with a red hand at the hour the next day is written' : ''}"><circle cx="100" cy="100" r="96" fill="#111"/><circle cx="100" cy="100" r="89" fill="#f8f5ec"/>${nums}${red}${hand((h + m / 60) * 30, 46, 7, '#111')}${hand(m * 6, 66, 4.5, '#111')}<circle cx="100" cy="100" r="6" fill="#111"/></svg>`;
-}
 const whenWord = iso => { const day = fmt(iso, {dateStyle: 'short'}), today = fmt(new Date().toISOString(), {dateStyle: 'short'});
   const tmr = fmt(new Date(Date.now() + 864e5).toISOString(), {dateStyle: 'short'}), hour = +fmt(iso, {hour: 'numeric', hour12: false});
   return (day === today ? (hour < 6 ? 'tonight' : 'today') : day === tmr && hour < 6 ? 'tonight' : day === tmr ? 'tomorrow' : fmt(iso, {weekday: 'long'})) + ' at ' + hm(iso); };
@@ -289,14 +273,12 @@ function poster() {
   const when = running ? 'is being written now' : newer ? 'has been written' : task && !task.enabled ? 'waits: the nightly run is paused' : nextRun ? 'is written ' + whenWord(nextRun) : 'is written tonight';
   $('poster').innerHTML = `<p class="kick">${newer ? 'A new day is in' : 'The next day'}</p><h2>${esc(D.next || 'The first day')}</h2><p class="when">${esc(when)}</p>
     ${newer ? `<p>To read it here, say "Refresh the dashboard" in your Living Worlds chat.</p><div class="btns"><a class="btn" href="${url(chat)}">Open the chat</a></div>` : ''}
-    <div class="clock">${clockSvg()}</div>
     ${failed ? `<p class="msg warn">Last night's day was not written.${sid ? ` <a href="${url(sid)}">See why</a>` : ''}</p>` : ''}
     ${task ? `<div class="btns"><button type="button" class="go" data-act="run">${armed ? 'Press again to write it now' : 'Write it now'}</button>
       <button type="button" data-act="${task.enabled ? 'pause' : 'resume'}">${task.enabled ? 'Pause' : 'Switch on'}</button></div>` : ''}
     <p class="msg" aria-live="polite">${esc(note)}</p><div class="bar"></div>`;
 }
 poster();
-setInterval(() => { const c = document.querySelector('#poster .clock'); if (c) c.innerHTML = clockSvg(); }, 30000);
 const why = e => ({server_not_connected: 'Connect Claude Code Remote in claude.ai Settings, Connectors, to use these buttons.',
   needs_reauth: 'Reconnect Claude Code Remote in claude.ai Settings, Connectors.',
   approval_required: 'Allow this page to use Claude Code Remote when claude.ai asks.'}[e && e.code] || 'That did not go through. Try again in a minute.');
@@ -354,15 +336,16 @@ function qSave(id) {
 }
 function qPatch() {
   const open = Qs.filter(q => q.state !== 'done').sort((a, b) => (a.n || 0) - (b.n || 0));
-  const done = Qs.filter(q => q.state === 'done').sort((a, b) => String(b.done_at || '').localeCompare(String(a.done_at || ''))).slice(0, 12);
-  if (!open.length && !done.length) return;
   const slip = $('asks');
+  /* only what still needs him: a question a chat has marked done leaves the page (Gus, 17 December) */
+  if (!open.length) { if (Qs.length) slip.hidden = true; return; }
   if (!slip.dataset.live) {
     slip.dataset.live = '1'; slip.hidden = false; slip.open = true;
     slip.innerHTML = `<summary>Your word is wanted <small id="qcount"></small></summary><div id="qlist"></div>
       <p class="hint">${dict ? 'Tap Speak to answer out loud, or type.' : 'To speak instead of typing, tap a box and use the microphone on your keyboard.'}</p>
-      <div class="btns"><button type="button" id="qsend">Send my answers to Claude</button></div><p class="msg" aria-live="polite"></p><div class="settled" id="qdone"></div>`;
+      <div class="btns"><button type="button" id="qsend">Send my answers to Claude</button></div><p class="msg" aria-live="polite"></p>`;
   }
+  slip.hidden = false;
   const list = $('qlist');
   for (const id of Object.keys(cards)) if (!open.find(q => q.id === id)) { cards[id].remove(); delete cards[id]; }
   for (const q of open) {
@@ -375,8 +358,7 @@ function qPatch() {
   }
   const said = q => { const a = As[q.id] || {}; return !!(a.choice || (a.note || '').trim()); };
   const left = open.filter(q => !said(q)).length;
-  $('qcount').textContent = !open.length ? 'nothing now' : left ? `${left} of ${open.length} to answer` : 'all answered';
-  $('qdone').innerHTML = done.length ? `<h4>Settled</h4><ul>${done.map(q => `<li><b>${esc(q.q)}</b><br>You said: ${esc(optText(q, (As[q.id] || {}).choice) || (As[q.id] || {}).choice || '')}${q.done ? `<br>Done: ${esc(q.done)}` : ''}</li>`).join('')}</ul>` : '';
+  $('qcount').textContent = left ? `${left} of ${open.length} to answer` : 'all answered';
   qFoot();
 }
 function qFoot() {

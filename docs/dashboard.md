@@ -18,7 +18,7 @@ around this other self. Nothing of the build is on it: no jobs, chats, costs, ch
 | Part | What it shows | Live or as built |
 |---|---|---|
 | The cover | The day he has reached, what is in his pocket at its end (with about what it is in today's money), where he was last seen | As built |
-| The slip: his questions | Each thing that waits for him, as a card of answers to tap (the suggested one marked "my pick"), a box for his own words with a Speak button, and "Send my answers to Claude"; under it, "Settled": what he said and what was done. Without the store (outside claude.ai), the "In short" list of section 1 of `docs/FOR_GUS.md` and a link to his Living Worlds chat | Live, from the page's own store (below) |
+| The slip: his questions | Each thing that waits for him, as a card of answers to tap (the suggested one marked "my pick"), a box for his own words with a Speak button, and "Send my answers to Claude". Only what is still open is shown: once a chat marks a question done it leaves the page, and with none open the slip is hidden (Gus, 17 December: "you dont need to display the settled answers, they're cluttering the app"). Without the store (outside claude.ai), the "In short" list of section 1 of `docs/FOR_GUS.md` and a link to his Living Worlds chat | Live, from the page's own store (below) |
 | His diary | The latest day's entry in full, as it would be: on what he has to write on (while he is skint, a torn scrap in pencil), in his hand, every sum in it followed by about what it is in today's money in small red type ("≈£2.30"); under it what was genuine (✦) on typed slips, with what says so; "Was this you?", with a copied start for his Living Worlds chat and his marks for that day if he has given any | As built |
 | Earlier pages | Each earlier day's scrap and what was genuine, folded | As built |
 | The ready reckoner | Under the poster: a penny, sixpence, a shilling, half a crown and a pound in today's money, and how many pence to the shilling and shillings to the pound | As built (the rate is the pack's) |
@@ -76,7 +76,7 @@ Looked up on 13 December; ✦ where a source says so (trap 66).
 - The diary's scrap (its colour, fold, torn edge and tilt) and the stand-in pencil hand are chosen by eye; what matters
   is that it is his hand and what he has. Nothing is claimed about 1927 paper or pencils.
 - The typewriter face (**Special Elite**) copies two typewriters (the Smith Corona Special Elite and the Remington
-  Noiseless), whose dates I have not checked; the paper colours, the ruled page with its red margin, and the clock are chosen by eye. A blackletter title was tried and left out: the free
+  Noiseless), whose dates I have not checked; the paper colours, and the ruled page with its red margin are chosen by eye (a clock was taken off on 17 December: "the clock is also unecessary"). A blackletter title was tried and left out: the free
   one is a German Fraktur of 1910, not the English letter British papers used.
 
 ## Questions (job 31; standing rule 13)
@@ -120,7 +120,7 @@ chat itself, the same name and prompt) and delete the old one.
 **Acting on them (any chat, rule 13):** `db_list` `answers` and `questions` on slug `5924532a-a852-4dca-9c09-eaae1ce811c0`;
 for each answer to an open question, write it back (his words into `docs/gus_feedback.md`, the answer onto
 `docs/FOR_GUS.md`), do what it settles, then `db_write` `merge` on `questions/<id>` with `state: "done"`, `done` (one
-plain line of what was done) and `done_at` (the time, from the clock). The page shows it under "Settled".
+plain line of what was done) and `done_at` (the time, from the clock). It then leaves his page (job 49).
 Putting a line into his mind on a yes read from the dashboard can be held by the chat's own permission check (15
 December, job 40): do the rest, leave the `apply` as the chat's last step so Gus is asked to allow it there, and
 mark those questions done only once the lines are in (job 42). Read `answers` again at the moment you act, not only
