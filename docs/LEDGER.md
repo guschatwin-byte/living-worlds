@@ -245,3 +245,4 @@ Newest last. One line each: London time, who, what.
 - 2026-12-17 23:31, the Twin Lab chat of 17 December (jobs 47, 48, then 16, at Gus's word of 22:40): took job 16.
 - 2026-12-17 23:31, the Twin Lab chat of 17 December (jobs 47, 48, then 16, at Gus's word of 22:40): job 16 is now saved.
 - 2026-12-17 23:31, the Twin Lab chat of 17 December (jobs 47, 48, then 16, at Gus's word of 22:40): Gus, 22:40: 'yes do them now, then do star signs'. Jobs 47, 48 and 16 handed to one save: the first try at saving 47 and 48 was stopped because the blind-test chat had saved jobs 49 and 50 meanwhile (trap 25); this chat waited until nothing was in hand, brought those in, and saved the three together
+- 2026-12-18 02:26, the judge: 7 saves read; 8 slips (all new); report reports/judge/2026-12-18.md
