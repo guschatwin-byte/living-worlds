@@ -4,13 +4,27 @@ One page, worst first. Whoever stops a job for you writes the question here with
 (in any chat), your words are written back here and into `docs/gus_feedback.md`. The same page is in the project
 as `claude/living-worlds-for-gus.md`.
 
-Last brought up to date: 17 December 2026, 23:12, by the blind-test chat (job 50).
+Last brought up to date: 18 December 2026, 04:23, by the morning refresh (the blind-test chat).
 
 ## 1. Needs your word
 
 **Answer on your dashboard** (your words of 13 December; standing rule 13). Everything in this section is also a
 question on your dashboard, to tap or say; "Send my answers to Claude" sends them to your Living Worlds chat, which acts
 on them and marks each one done there. This page stays the record, with what each was checked against.
+
+**Last night's run did not happen (18 December, 03:19).** No day 7 was written and nothing was spent. The run
+stopped at its first call: the AI service answered 403, "Access restricted by network policy. Contact IT
+Administrator." The same key worked at 03:22 the night before. Just before 04:23 this morning a free test call with the key
+from another cloud machine was refused the same way, while a call with no key reached the service (and was asked for
+a key), so the machines' network is not the cause: the restriction is on the account the key was made on, which no
+chat can see or change. **Not known:** which setting it is, or why it changed between the two nights.
+Asked on your dashboard: (a) *my pick:* you lift it on the key's account, then a chat checks the key with a free
+call and writes the missed day at once; (b) you lift it and the run carries on tonight; (c) you are not sure where to
+look, and a chat helps you in your Living Worlds chat. Until it is lifted, each night's run stops the same way, costs
+nothing and changes nothing.
+*Checked against:* the morning refresh's step 3 (a failed run is put to you on your dashboard, with what will be
+done); rule 13 (one question there, in plain words, with "my pick", and here as the record); the nightly run's own
+rule not to retry; "Never print, copy or move" the key (it was used once in a test call, never shown).
 
 **Your answer of 15 December, 06:43, from your dashboard** (it did not reach the chat; the morning refresh found it
 at 04:17 on 16 December). Yes to the line reworded without the years (D7): in his mind at 04:18 on 16 December, so
@@ -58,6 +72,7 @@ the years under rule 4); rule 10 (star signs build both sides).
 steps (`docs/feedback_loop.md`: a line goes in only on his yes to its exact words; check and test 1 after).
 
 **In short** (the lines his dashboard shows him: one plain line for each thing that needs him, in the words of his story, no job numbers, no rules; kept up to date with what is below):
+- Last night's run didn't happen: the AI service turned away the key it runs on, and only the account the key was made on can lift that.
 
 
 **The feedback loop (job 22, your words of 23:17): three lines for his mind wait for your yes.** From now on, each
