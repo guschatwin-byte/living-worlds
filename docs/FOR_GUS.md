@@ -4,7 +4,7 @@ One page, worst first. Whoever stops a job for you writes the question here with
 (in any chat), your words are written back here and into `docs/gus_feedback.md`. The same page is in the project
 as `claude/living-worlds-for-gus.md`.
 
-Last brought up to date: 18 December 2026, 06:29, by the blind-test chat (job 51 put to you).
+Last brought up to date: 18 December 2026, 07:18, by the blind-test chat (day 7 written; job 51 put to you again).
 
 ## 1. Needs your word
 
@@ -25,6 +25,11 @@ private store, so his diary and thoughts stay private; you put the key into the 
 chat then tells you the one setting that allows it, and why it is not recommended. The same refusal stops the
 check on lines for his mind from any chat until this is settled. Until then each night's run stops the same way,
 costs nothing and changes nothing.
+**Then, at 07:15:** you said you had been signed out of Claude and had signed back in. A free test call with the key
+was then accepted (refused at 06:28). The missed day was written at once, as you asked ("Fix key then rerun"):
+day 7, $0.19, in your store. **Not known:** whether your signing in lifted it or something else did. Asked again,
+on your dashboard and in your chat: move the run to GitHub anyway, or (*my pick*) leave it where it is and move it
+only if a night fails again, which the morning refresh would tell you.
 *Checked against:* the guide for the cloud machines (read at 06:29, before this was put to you: run it outside
 cloud sessions; the setting only if you say it must stay there); rule 13 (one question, plain words, "my pick");
 rule 11 (job 51 on the ledger, with you); trap 55 (his store stays private: the run would live inside it);
@@ -76,7 +81,7 @@ the years under rule 4); rule 10 (star signs build both sides).
 steps (`docs/feedback_loop.md`: a line goes in only on his yes to its exact words; check and test 1 after).
 
 **In short** (the lines his dashboard shows him: one plain line for each thing that needs him, in the words of his story, no job numbers, no rules; kept up to date with what is below):
-- Last night's run didn't happen: Claude's cloud machines now turn away the key it runs on, so the run needs to move. Where to?
+- The nightly run works again and the missed day is written. Move it to GitHub anyway, or leave it unless it fails again?
 
 
 **The feedback loop (job 22, your words of 23:17): three lines for his mind wait for your yes.** From now on, each
@@ -387,6 +392,8 @@ no tool in a chat can add one to a task already made, so only Gus can, on his ow
 
 ## 5. Your latest answers, written back
 
+- **18 December, about 07:15.** "i think i just needed to sign into claude as it had signed me out. Is it better to
+  move to github anyway?": the key works again; day 7 written; whether to move it, put to you (job 51).
 - **18 December, morning.** "Fix key then rerun", in your chat, to the question of 04:23. The key's account was
   not the cause (corrected in section 1); the question is put again: where the run should move (job 51).
 - **17 December.** "have a map that shows where Gus went that day, like a tracer that i can watch play out": on your

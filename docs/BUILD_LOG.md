@@ -1200,3 +1200,11 @@ job 51 added, with him: move the run to GitHub inside his private store (my pick
 with the setting the guide names. **Checked:** a free call with the key from this cloud machine (403, at 06:28); a
 call with no key reaches the service (401), so no host is denied. **Not checked:** the key from anywhere outside a
 cloud session.
+
+**18 December, 07:15 to 07:18.** Gus said he had been signed out of Claude and had signed back in. The key
+was accepted at 07:15 (a free call), so the missed day was written here with the nightly run's own command, at his
+word ("Fix key then rerun"): day 7, 11 calls, $0.1947, pushed; its moments kept and his store saved. **Not known:**
+whether his sign-in lifted the refusal or something else did, so trap 79's lesson stands (read the guide first) but
+the guide's cause may not have been this one. Job 51 stays with him: move to GitHub anyway, or (my pick) only if a
+night fails again. **Not looked into:** the run's warning that the carried-on save starts with no birthday or star
+sign for anyone (new fields from jobs 16, 47 and 48 start empty).

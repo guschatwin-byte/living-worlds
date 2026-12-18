@@ -181,6 +181,9 @@ Done: a question leaves his dashboard once it is settled, and the clock is gone 
 
 ### 18 December, morning: the run that was refused (job 51)
 
+"i think i just needed to sign into claude as it had signed me out. Is it better to move to github anyway?"
+(about 07:15). The key was accepted again at 07:15 and the missed day written. Whether to move it: put to him.
+
 "Fix key then rerun" (his tap in his chat, on the question of 04:23). The cause given at 04:23 was wrong: the
 key's account was not the cause; Claude's cloud machines turn away a Claude Console key. Put to him again: where the
 run should move.
