@@ -4,7 +4,7 @@ One page, worst first. Whoever stops a job for you writes the question here with
 (in any chat), your words are written back here and into `docs/gus_feedback.md`. The same page is in the project
 as `claude/living-worlds-for-gus.md`.
 
-Last brought up to date: 18 December 2026, 07:18, by the blind-test chat (day 7 written; job 51 put to you again).
+Last brought up to date: 18 December 2026, 07:50, by the blind-test chat (your answer on job 51).
 
 ## 1. Needs your word
 
@@ -29,7 +29,8 @@ costs nothing and changes nothing.
 was then accepted (refused at 06:28). The missed day was written at once, as you asked ("Fix key then rerun"):
 day 7, $0.19, in your store. **Not known:** whether your signing in lifted it or something else did. Asked again,
 on your dashboard and in your chat: move the run to GitHub anyway, or (*my pick*) leave it where it is and move it
-only if a night fails again, which the morning refresh would tell you.
+only if a night fails again, which the morning refresh would tell you. **Your answer (07:50): "Leave it for now".**
+Job 51 is parked: it is taken only if a night is refused again.
 *Checked against:* the guide for the cloud machines (read at 06:29, before this was put to you: run it outside
 cloud sessions; the setting only if you say it must stay there); rule 13 (one question, plain words, "my pick");
 rule 11 (job 51 on the ledger, with you); trap 55 (his store stays private: the run would live inside it);
@@ -81,7 +82,6 @@ the years under rule 4); rule 10 (star signs build both sides).
 steps (`docs/feedback_loop.md`: a line goes in only on his yes to its exact words; check and test 1 after).
 
 **In short** (the lines his dashboard shows him: one plain line for each thing that needs him, in the words of his story, no job numbers, no rules; kept up to date with what is below):
-- The nightly run works again and the missed day is written. Move it to GitHub anyway, or leave it unless it fails again?
 
 
 **The feedback loop (job 22, your words of 23:17): three lines for his mind wait for your yes.** From now on, each
@@ -392,6 +392,8 @@ no tool in a chat can add one to a task already made, so only Gus can, on his ow
 
 ## 5. Your latest answers, written back
 
+- **18 December, 07:50.** "Leave it for now": the nightly run stays on Claude's machines; job 51 parked, to be
+  taken only if a night is refused again.
 - **18 December, about 07:15.** "i think i just needed to sign into claude as it had signed me out. Is it better to
   move to github anyway?": the key works again; day 7 written; whether to move it, put to you (job 51).
 - **18 December, morning.** "Fix key then rerun", in your chat, to the question of 04:23. The key's account was

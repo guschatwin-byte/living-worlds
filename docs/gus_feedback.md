@@ -181,6 +181,8 @@ Done: a question leaves his dashboard once it is settled, and the clock is gone 
 
 ### 18 December, morning: the run that was refused (job 51)
 
+"Leave it for now" (07:50), to moving the run to GitHub anyway: it stays where it is; job 51 parked.
+
 "i think i just needed to sign into claude as it had signed me out. Is it better to move to github anyway?"
 (about 07:15). The key was accepted again at 07:15 and the missed day written. Whether to move it: put to him.
 

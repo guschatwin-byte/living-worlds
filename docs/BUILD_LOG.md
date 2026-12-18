@@ -1208,3 +1208,7 @@ whether his sign-in lifted the refusal or something else did, so trap 79's lesso
 the guide's cause may not have been this one. Job 51 stays with him: move to GitHub anyway, or (my pick) only if a
 night fails again. **Not looked into:** the run's warning that the carried-on save starts with no birthday or star
 sign for anyone (new fields from jobs 16, 47 and 48 start empty).
+
+**18 December, 07:50 to 07:50.** Gus: "Leave it for now". The nightly run stays on Claude's machines; job 51 is
+parked, to be taken only if a night is refused again (the morning refresh would find it). His dashboard's question
+marked done; nothing else changed.
