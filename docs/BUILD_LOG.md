@@ -336,6 +336,7 @@ Added 6 December with the first job in the ledger (`docs/serving.md`).
 | 76 | The 6s on day 6 came from the market's morning call-on (a guessed 35% chance and a morning porter's pay), given to him in a dining room in the evening, because the referee never checked the place; the guide's "market id" was a note, not a check. His mind could also have claimed a casual day's pay anywhere by writing `"casual": true` into `work`. | Found by this chat on 17 December, answering Gus's question of how he got the money. | A note in the mind's guide is not a rule: the referee checks it. Fields that pay or decide (`casual`) are the referee's and are taken off any intent a mind sends (`Engine._try`). |
 | 77 | His weakness, written into `mind.md` to be played, was read by the mind as a warning: all six diaries have him telling himself not to get ahead of himself, as a reason to hold back, while he stood at doors. | Gus, 17 December, 22:09: "we need to amend the weighting you're giving to this 'gets ahead of himself' comment. It's coming up in nearly every conversation." | A flaw in his mind says when it shows and how, never what to beware of; and the diaries are read for a trait turned into advice to himself, which plays as timidity. |
 | 78 | His dashboard kept every settled question under "Settled", with what he said and what was done, and a clock on the poster: neither tells the story nor needs him, though job 26 and trap 68 had settled that is all he sees. | Gus, 17 December: "you dont need to display the settled answers, they're cluttering the app"; "the clock is also unecessary". | Before anything goes on his dashboard, ask of it what trap 68 asks: does it tell 1927 Gus's story or need him now? A settled question leaves the page; the record of it is `docs/FOR_GUS.md`. |
+| 79 | The nightly run of 18 December was refused by the AI service (403, "Access restricted by network policy"), and the morning refresh told Gus, on his dashboard and here, that the restriction was on the account the key was made on, and asked him to lift it there; he tapped to fix it. The guide for the cloud machines names that very answer: a cloud session refuses a key from another organisation, a Claude Console key included. | Found by this chat at 06:29, reading that guide after Gus's tap, before re-running. | When anything about the cloud machine or its network blocks the work, read its guide (`read_documentation`) before saying what the cause is; a refusal's own words ("Contact IT Administrator") are not a diagnosis. |
 
 ---
 
@@ -1189,3 +1190,13 @@ them. Checked: `tests/test_signs.py` (the dates, the same seed giving the same s
 Capricorn, every leaning pushed both ways, a real birthday moving nobody else's, the year added) and the full
 bars. Not checked: the traits against any source; whether births were evenly spread. A running world keeps its
 people as made: the signs begin with the next fresh start.
+
+**18 December, 04:22 to 06:29.** The morning refresh: no new day, because the nightly run was refused at its
+first call (403, "Access restricted by network policy"). The dashboard was rebuilt (six days) and a question put to
+Gus; his answers and feedback were read first (nothing new since 15 December). The question first named the key's
+account as the cause, which was wrong (trap 79): the guide for the cloud machines says a cloud session refuses a key
+from another organisation, a Claude Console key included. Corrected on his dashboard and in `docs/FOR_GUS.md`, and
+job 51 added, with him: move the run to GitHub inside his private store (my pick), or keep it on Claude's machines
+with the setting the guide names. **Checked:** a free call with the key from this cloud machine (403, at 06:28); a
+call with no key reaches the service (401), so no host is denied. **Not checked:** the key from anywhere outside a
+cloud session.

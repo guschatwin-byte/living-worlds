@@ -4,7 +4,7 @@ One page, worst first. Whoever stops a job for you writes the question here with
 (in any chat), your words are written back here and into `docs/gus_feedback.md`. The same page is in the project
 as `claude/living-worlds-for-gus.md`.
 
-Last brought up to date: 18 December 2026, 04:23, by the morning refresh (the blind-test chat).
+Last brought up to date: 18 December 2026, 06:29, by the blind-test chat (job 51 put to you).
 
 ## 1. Needs your word
 
@@ -12,19 +12,23 @@ Last brought up to date: 18 December 2026, 04:23, by the morning refresh (the bl
 question on your dashboard, to tap or say; "Send my answers to Claude" sends them to your Living Worlds chat, which acts
 on them and marks each one done there. This page stays the record, with what each was checked against.
 
-**Last night's run did not happen (18 December, 03:19).** No day 7 was written and nothing was spent. The run
-stopped at its first call: the AI service answered 403, "Access restricted by network policy. Contact IT
-Administrator." The same key worked at 03:22 the night before. Just before 04:23 this morning a free test call with the key
-from another cloud machine was refused the same way, while a call with no key reached the service (and was asked for
-a key), so the machines' network is not the cause: the restriction is on the account the key was made on, which no
-chat can see or change. **Not known:** which setting it is, or why it changed between the two nights.
-Asked on your dashboard: (a) *my pick:* you lift it on the key's account, then a chat checks the key with a free
-call and writes the missed day at once; (b) you lift it and the run carries on tonight; (c) you are not sure where to
-look, and a chat helps you in your Living Worlds chat. Until it is lifted, each night's run stops the same way, costs
-nothing and changes nothing.
-*Checked against:* the morning refresh's step 3 (a failed run is put to you on your dashboard, with what will be
-done); rule 13 (one question there, in plain words, with "my pick", and here as the record); the nightly run's own
-rule not to retry; "Never print, copy or move" the key (it was used once in a test call, never shown).
+**Last night's run did not happen (18 December, 03:19), and where it should run now (job 51).** No day 7 was
+written and nothing was spent. The run stopped at its first call: the AI service answered 403, "Access restricted
+by network policy. Contact IT Administrator." **Corrected at 06:29:** at 04:23 this page said the restriction was on
+the account the key was made on. That was wrong (trap 79). The guide for Claude's cloud machines names this very
+answer: a cloud session refuses an API key that belongs to another organisation than its own, and a Claude Console
+key counts as another organisation's, even your own. The nightly run lives on those machines, so it has to move.
+You tapped "Fix key then rerun" in your chat; a free test call at 06:28 was still refused, as it would be.
+Asked in your chat and on your dashboard: (a) *my pick:* GitHub runs it each night at the same hour, inside your
+private store, so his diary and thoughts stay private; you put the key into the store's settings on GitHub once
+(it never passes through a chat); a night takes about five minutes; (b) it has to stay on Claude's machines, and a
+chat then tells you the one setting that allows it, and why it is not recommended. The same refusal stops the
+check on lines for his mind from any chat until this is settled. Until then each night's run stops the same way,
+costs nothing and changes nothing.
+*Checked against:* the guide for the cloud machines (read at 06:29, before this was put to you: run it outside
+cloud sessions; the setting only if you say it must stay there); rule 13 (one question, plain words, "my pick");
+rule 11 (job 51 on the ledger, with you); trap 55 (his store stays private: the run would live inside it);
+"Never print, copy or move" the key (only you put it into GitHub); trap 37 (times from the clock).
 
 **Your answer of 15 December, 06:43, from your dashboard** (it did not reach the chat; the morning refresh found it
 at 04:17 on 16 December). Yes to the line reworded without the years (D7): in his mind at 04:18 on 16 December, so
@@ -72,7 +76,7 @@ the years under rule 4); rule 10 (star signs build both sides).
 steps (`docs/feedback_loop.md`: a line goes in only on his yes to its exact words; check and test 1 after).
 
 **In short** (the lines his dashboard shows him: one plain line for each thing that needs him, in the words of his story, no job numbers, no rules; kept up to date with what is below):
-- Last night's run didn't happen: the AI service turned away the key it runs on, and only the account the key was made on can lift that.
+- Last night's run didn't happen: Claude's cloud machines now turn away the key it runs on, so the run needs to move. Where to?
 
 
 **The feedback loop (job 22, your words of 23:17): three lines for his mind wait for your yes.** From now on, each
@@ -383,6 +387,8 @@ no tool in a chat can add one to a task already made, so only Gus can, on his ow
 
 ## 5. Your latest answers, written back
 
+- **18 December, morning.** "Fix key then rerun", in your chat, to the question of 04:23. The key's account was
+  not the cause (corrected in section 1); the question is put again: where the run should move (job 51).
 - **17 December.** "have a map that shows where Gus went that day, like a tracer that i can watch play out": on your
   dashboard, under the diary: pick a day, press "Play the day", drag the slider, or tap a place (job 50).
 - **17 December.** "you dont need to display the settled answers, they're cluttering the app"; "the clock is also

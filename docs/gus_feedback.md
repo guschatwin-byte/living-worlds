@@ -179,6 +179,12 @@ Not (5): a blind test with someone who knows him.
 "you dont need to display the settled answers, they're cluttering the app"; and "the clock is also unecessary".
 Done: a question leaves his dashboard once it is settled, and the clock is gone from the poster. Trap 78.
 
+### 18 December, morning: the run that was refused (job 51)
+
+"Fix key then rerun" (his tap in his chat, on the question of 04:23). The cause given at 04:23 was wrong: the
+key's account was not the cause; Claude's cloud machines turn away a Claude Console key. Put to him again: where the
+run should move.
+
 ### 17 December: a map of where he went (job 50)
 
 "instead, have a map that shows where Gus went that day, like a tracer that i can watch play out so i can see where he was,

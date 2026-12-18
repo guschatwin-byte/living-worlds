@@ -87,6 +87,7 @@ The states: **waiting** (not started), **in hand** (someone is on it), **with Gu
 | 48 | A world wider than six minutes: what he is shown of places further off that a man would know of or ask about (docs/why_he_waits.md, cause 4) | saved |  | 17 Dec, 23:31 |  | Found by the audit of job 45, 17 December |
 | 49 | His dashboard shows only what needs him: the settled answers and the clock taken off (Gus, 17 December) | saved |  | 17 Dec, 22:57 |  | The settled answers and the clock are off his dashboard; trap 78. |
 | 50 | A map of where 1927 Gus went each day on his dashboard, to watch play out: where he was, where he hung out (Gus, 17 December) | saved |  | 17 Dec, 23:12 |  | "Where he went" is on his dashboard: a map of each saved day's comings and goings, to play through, scrub or tap. |
+| 51 | Move the nightly run off Claude's cloud machines, which since 18 December turn away a Claude Console key: to GitHub, inside his private store, at the same hour (his choice first) | with Gus |  | 18 Dec, 06:29 |  | The run of 18 December was refused (403, network policy) and the guide for the cloud machines says why; FOR_GUS section 1. Asked in his chat and on his dashboard: to GitHub (my pick), or it has to stay on Claude's machines. |
 
 **Gus's order, 6 December, about 20:45:** 7 (rotas), 2 (his mind), 8 (arriving), 9 (talk), 10 (one day at a time),
 11 (his diary), 12 (the edges), 13 (dress rehearsal, aimed for 23 December). Go-live on 1 January is his option A
@@ -246,3 +247,4 @@ Newest last. One line each: London time, who, what.
 - 2026-12-17 23:31, the Twin Lab chat of 17 December (jobs 47, 48, then 16, at Gus's word of 22:40): job 16 is now saved.
 - 2026-12-17 23:31, the Twin Lab chat of 17 December (jobs 47, 48, then 16, at Gus's word of 22:40): Gus, 22:40: 'yes do them now, then do star signs'. Jobs 47, 48 and 16 handed to one save: the first try at saving 47 and 48 was stopped because the blind-test chat had saved jobs 49 and 50 meanwhile (trap 25); this chat waited until nothing was in hand, brought those in, and saved the three together
 - 2026-12-18 02:26, the judge: 7 saves read; 8 slips (all new); report reports/judge/2026-12-18.md
+- 2026-12-18 06:29, a session: job 51 is now with Gus. Asked in his chat and on his dashboard: to GitHub (my pick), or it has to stay on Claude's machines.
