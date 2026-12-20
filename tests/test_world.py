@@ -1700,6 +1700,26 @@ def test_a_time_his_mind_writes_as_the_clock_gives_it_is_read_as_that_minute():
     assert gus.act["kind"] == "idle" and gus.act["t1"] == now + 40 and not eng.violations
 
 
+def test_his_mind_and_the_author_never_see_the_word_placeholder():
+    """Ledger job 25: ten places in the pack carry "(placeholder)" in their names, which nobody in 1927 could see
+    (standing rule 4). Whatever his mind and the author are shown, and what his own mind writes his diary from, it is
+    not there."""
+    from lw import talk
+    from lw.account import line
+    from lw.brainslot import build_request
+    store, world, eng, gus = _gus_waiting()
+    ph = sorted(pid for pid, p in world.premises.items() if p.name.endswith(" (placeholder)"))
+    assert ph
+    t = eng.pending[gus.id]["t"]
+    gus.loc = ph[0]
+    req = build_request(eng, gus, t)
+    assert "(placeholder)" not in json.dumps(req)
+    assert req["here"]["name"] == world.premises[ph[0]].name.removesuffix(" (placeholder)")
+    b = next(x for x in eng.agents.values() if x.employer in ph and x.id != gus.id)
+    assert "(placeholder)" not in json.dumps(talk.request(eng, gus, b, "Evening.", t))
+    assert "(placeholder)" not in line(world, eng, t, "arrive", gus.id, ph[0], {}, for_him=True)
+
+
 def _gus_waiting(until_minute=None):
     """The world with 1927 Gus in it and the clock stopped at his first decision."""
     from lw.arrival import arrive

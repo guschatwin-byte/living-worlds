@@ -88,7 +88,27 @@ def _prices(w, pid: str) -> dict:
     return out
 
 
+PLACEHOLDER = " (placeholder)"     # the pack's word on a place it invented: nobody in 1927 could see it (job 25)
+
+
+def as_seen(x):
+    """What a mind is shown, with the pack's "(placeholder)" taken off every name in it (ledger job 25; standing rule
+    4): a man in 1927 sees "Dining rooms, Bedfordbury" over the door, never the builder's label."""
+    if isinstance(x, str):
+        return x.replace(PLACEHOLDER, "")
+    if isinstance(x, list):
+        return [as_seen(v) for v in x]
+    if isinstance(x, dict):
+        return {k: as_seen(v) for k, v in x.items()}
+    return x
+
+
 def build_request(eng, a, t: int) -> dict:
+    """Everything his mind is shown at a choice, as anyone there could see it."""
+    return as_seen(_request(eng, a, t))
+
+
+def _request(eng, a, t: int) -> dict:
     from . import edge
     w = eng.world
     here = w.premises[a.loc]

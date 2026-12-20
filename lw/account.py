@@ -43,9 +43,9 @@ def what_they_do(world, b) -> str:
 def line(world, eng, t: int, kind: str, actor: str, place: str | None, d: dict, for_him: bool = False) -> str | None:
     """One event in plain words, or None for one that says nothing on its own (setting off on a walk). `for_him`
     is for his own mind writing his diary: it leaves out what only Gus is told (that no words are written for a real
-    public figure, rule 2) and keeps the place names exactly as his mind has been shown them."""
+    public figure, rule 2); place names are as his mind was shown them, without the pack's "(placeholder)" (job 25)."""
     where = world.premises[place].name if place in world.premises else ""
-    if not for_him and where.endswith(PLACEHOLDER):          # Gus's ruling of 13 December: the invented goes unlabelled
+    if where.endswith(PLACEHOLDER):          # Gus's ruling of 13 December: the invented goes unlabelled; his mind never saw it (job 25)
         where = where[:-len(PLACEHOLDER)]
     if place in world.premises and world.premises[place].type in ("gateway", "beyond"):
         from .brainslot import _way_name

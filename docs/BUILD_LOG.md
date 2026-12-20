@@ -1254,3 +1254,12 @@ want or event is added: steps he meant now go ahead instead of being refused, an
 time, and one taken by the referee) and the dashboard test with a list; the full bars run in the save. **Not checked:**
 a night's run with the real mind since the change (the key is only in his Living Worlds environment), and the page on his
 phone.
+
+**20 December, 21:05 to 21:21 (handed to the save).** Ledger job 25, the next in Gus's order. Ten places in the pack carry
+"(placeholder)", and `lw/brainslot.py` handed his mind names as they were. Everything his mind is shown at a choice, and
+everything the author is shown for a reply, now has the label taken off every name (`as_seen`, over the whole request,
+so a name in his memory, his known places or a promise is caught as well as one nearby); what his own mind writes his
+diary from loses it too. The pack keeps the label, so the builder's lists and the verification queue still say what is
+invented. **Rule 10:** no behaviour added. **Checked:** a test with him standing in a placeholder place (his request,
+the author's request, and his diary's line), tried first on a copy of the repo; the full bars run in the save. **Not
+checked:** a night's run with the real mind since the change.

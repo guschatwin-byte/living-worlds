@@ -73,8 +73,9 @@ def request(eng, a, b, said: str, t: int) -> dict:
     pair = tuple(sorted((a.id, b.id)))
     before = [{"who": "they" if x["by"] == b.id else "he", "said": x["words"], "clock": fmt(x["t"])}
               for x in eng.talks.get(pair, [])[-12:]]
-    return {"t": t, "speaker": a.id, "listener": b.id, "listener_is": who(eng, b, t),
-            "before": before, "said_to_them": said[:600]}
+    from .brainslot import as_seen                 # the author sees no "(placeholder)" either (job 25)
+    return as_seen({"t": t, "speaker": a.id, "listener": b.id, "listener_is": who(eng, b, t),
+                    "before": before, "said_to_them": said[:600]})
 
 
 class StandInAuthor:
