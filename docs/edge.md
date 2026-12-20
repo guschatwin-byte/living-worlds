@@ -12,13 +12,16 @@ Gus, 17 December 2026, 22:40: "yes do them now", of the two causes `docs/why_he_
 | Write a letter (`write_to`) | Judged when sent, by dice: liked, not liked, or never read. He learns only by calling after it is read (one to three days) | All guesses. Day 3 of the run: he wrote to the BBC and nothing could come of it | Liked: three times likelier when he calls | Not liked: counts against him. Unread: his pennies gone |
 | Ask at an office, the BBC, a press, a big shop | `hire.office`, `.broadcaster`, `.press`, `.shop`: low chances, a clerk or the like standing for whoever took people on | Guesses; the pack has no chief clerk or overseer | An afternoon's work with a ladder to messenger and clerk | Usually no |
 | Pawn and redeem (`pawn`, `redeem`) | A pawnbroker in the pack (six, from the 1927 directory) lends on his overcoat; redeemed with a ticket and monthly interest | The loan is a guess. The interest is the Pawnbrokers Act 1872 from memory (unverified) | Shillings in hand the same hour | No coat: he looks it when asking for work (`shows_factor`), and must find more than he was lent to get it back |
+| Buy at a stationer's (`buy`, job 28) | Any of the district's seven stationers (all from the 1927 directory) sells a notebook (`price.notebook`, 2d) and a pencil (`price.pencil`, 1d), while it is open and someone is serving; one of each is enough | Gus, 13 December: his diary on a rough scrap, "then as he makes his way we can make it more appropriate". Both prices are guesses (unverified); which things are sold is the builder's choice | A book of his own: from that day his diary is kept in it, and his dashboard shows its ruled page | Pennies he may want for a bed or a meal; no stationer open, or nobody serving |
 | Bet (`bet`, `collect`) | A runner is in about half the public houses on a day but Sunday (dice by house and day); favourite, middling or outsider at the pack's prices, each a little under fair | All guesses. No race or horse is named: nothing is a real result | A win, paid that evening in the same house | A loss; or a win and no runner to pay (3 in 100) |
 
 ## What his mind is shown (standing rule 4)
 
 Only what he did, holds or was told: his things and what is in pawn; today's paper; his letters, with no answer until
 he has called and been told; his bets, with no result before six; the places he has been told of; the landmarks; and,
-where he stands, whether a paper is sold, a pawnbroker keeps the shop, or a man is taking bets. How a letter went
+where he stands, whether a paper is sold, a pawnbroker keeps the shop, a stationer has a notebook and a pencil (and
+their prices), or a man is taking bets. And what he writes his day down on each night: a scrap of paper, or his
+notebook once he has one (job 28). How a letter went
 and whether a bet won are decided when made (so the same seed gives the same history) and kept from him until then.
 
 ## Decided here, not by Gus, and why
@@ -30,8 +33,10 @@ and whether a bet won are decided when made (so the same seed gives the same his
 
 ## Not done
 
-- No news in the paper, and no racing results: both need sources.
+- No racing results: by Gus's word of 20 December there are none (the paper's news and football are job 57,
+  `docs/spine.md`).
 - Nobody but 1927 Gus does any of this; the district's people do not pawn, bet or write.
-- He cannot sell a thing outright, or buy anything but food, drink, a bed, a seat, a paper and a stamp.
+- He cannot sell a thing outright, or buy anything but food, drink, a bed, a seat, a paper, a stamp, a notebook and
+  a pencil. A pencil changes nothing yet: his diary is shown in pencil either way.
 - Not run with the real mind: the key is only in his Living Worlds environment. Whether he now waits less is for the
   first nights after this to show.

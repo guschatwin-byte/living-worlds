@@ -14,7 +14,7 @@ question on your dashboard, to tap or say; "Send my answers to Claude" sends the
 on them and marks each one done there. This page stays the record, with what each was checked against.
 
 **In short** (the lines his dashboard shows him: one plain line for each thing that needs him, in the words of his story, no job numbers, no rules; kept up to date with what is below):
-- Placing a bet is already in his world, though you said after go-live: keep it, or switch it off until 1 January?
+- You said he wouldn't bet on horses, knowing nothing about them, but he can still place a bet: take it out, or leave it for him to turn down?
 - Three new lines for his mind, from what you said on 20 December (his purpose, where he places his bets, the war he knows is coming): yes to each?
 - On 1 January, does he arrive afresh on New Year's Eve, with the rehearsal's days set aside?
 
@@ -37,9 +37,13 @@ feature that can help Gus get ahead and make a name, but it's not essential for 
 "yes do them now, then do star signs" to more things for him to do, placing a bet was built with the rest (job 47), so
 he could bet from the next day's run on. The question then did not name betting, so your yes did not clearly lift
 "After go-live". Options: (a) *my pick:* keep it in: it is built and tried, and it is one of his ways to get ahead;
-(b) switch it off until go-live on 1 January. On your dashboard.
-*Checked against:* your answers of 13 December and of 17 December, 22:40 (`docs/gus_feedback.md`); the judge's slip of
-18 December; rule 13 (one question, plain words, "my pick"). Not asked, as you have answered it: your age and a hint
+(b) switch it off until go-live on 1 January. **Asked again the same night:** at 20:09 you said "he wouldnt be
+betting on horses as he knows nothing about that", so my pick no longer holds. Options now: (a) *my pick:* take it out
+of what he can do; (b) leave it in, for him to turn down (a line for his mind saying he doesn't bet on horses is also
+waiting for your yes). On your dashboard.
+*Checked against:* your answers of 13 December and of 17 December, 22:40, and your words of 20 December, 20:09
+(`docs/gus_feedback.md`); the judge's slip of 18 December; rule 12 (the old pick went against your later words);
+rule 13 (one question, plain words, "my pick"). Not asked, as you have answered it: your age and a hint
 of your birthday, taken off this repo's pages on 20 December, are still in its old saved versions; on 12 December you
 said "Leave history" when words from your interview were found there, so the history is left as it is.
 
@@ -127,6 +131,7 @@ A job is done when the bars pass (your answer of 6 December). This is the list o
 
 | Saved | What to look at | Where |
 |---|---|---|
+| 20 December | His diary's paper: a scrap until he buys a notebook (tuppence) from one of the district's seven real stationers; from that day, a ruled page | Your dashboard |
 | 20 December | His diary from tonight: is it written to you, with a purpose? His paper: real news and football. From the second night, people about after the theatres and constables on their beats | His diary on your dashboard |
 | 20 December | Under each day's diary, from the day written tonight: who he spoke to and what each does, ✦ where they are real | Your dashboard |
 | 13 December | Your dashboard: tonight's runs (live, with buttons), what waits for you, his days, the work, the judge and the chats, in the 1927 style. Say "Refresh the dashboard" to a Living Worlds chat to bring it up to date. | [Living Worlds dashboard](https://claude.ai/artifact/C1SdyDbV8GsLcSQVUd3Jwq) |

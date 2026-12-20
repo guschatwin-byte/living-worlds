@@ -216,6 +216,8 @@ def did_in_words(world, eng, intents: list[dict]) -> str:
             out.append(f"leave the district by {_way(world, i.get('by'))} until {until()}"
                        + (" by tram or bus" if str(i.get("travel", "")).lower() in ("fare", "ride", "tram", "bus", "tube", "train") else "")
                        + (f" ({i['what']})" if i.get("what") else ""))
+        elif do == "buy":
+            out.append(f"buy a {i.get('what', '?')} at {n('at')}")
         elif do == "arrange":
             out.append(f"arrange to meet {n('with')} at {n('at')} at {until('when')}")
         else:

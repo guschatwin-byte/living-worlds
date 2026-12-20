@@ -45,7 +45,7 @@ INTENT_NEEDS = {"move": ("to",), "eat": ("at", "meal"), "drink": ("at", "minutes
                 "talk": ("to", "say"), "take_bed": ("at",), "arrange": ("with", "at", "when"), "ask_help": ("of",),
                 "draw": ("amount",), "go_beyond": ("by", "until"), "ask_for_work": ("to", "say"),
                 "ask_way": ("to", "for"), "buy_paper": ("at",), "write_to": ("at", "say"), "pawn": ("at", "what"),
-                "redeem": ("at", "what"), "bet": ("at", "stake", "on"), "collect": ("at",), "beat": ("at", "until")}
+                "redeem": ("at", "what"), "bet": ("at", "stake", "on"), "collect": ("at",), "beat": ("at", "until"), "buy": ("at", "what")}
 WHOLE_MINUTES = ("until", "minutes", "when", "amount")
 CLOCK_MINUTES = ("until", "when")           # read as a minute, or as a time the way the request's clock gives it
 # Gus, 8 December, the edges: "he cannot die before go-live; if the dice would kill him the run stops and asks Gus".
@@ -540,7 +540,7 @@ class Engine:
             self._talk(a, b, said, t, what_happens=what_happens)
             return True
 
-        if do in ("buy_paper", "write_to", "pawn", "redeem", "bet", "collect"):     # lw/edge.py, job 47
+        if do in ("buy_paper", "write_to", "pawn", "redeem", "bet", "collect", "buy"):     # lw/edge.py, jobs 47, 28
             from . import edge
             place = intent["at"]
             if do == "buy_paper":
@@ -551,6 +551,8 @@ class Engine:
                 return edge.pawn(self, a, place, str(intent["what"]), t)
             if do == "redeem":
                 return edge.redeem(self, a, place, str(intent["what"]), t)
+            if do == "buy":
+                return edge.buy(self, a, place, str(intent["what"]), t)
             if do == "bet":
                 return edge.bet(self, a, place, str(intent["stake"]), str(intent["on"]), t)
             return edge.collect(self, a, place, t)

@@ -19,6 +19,10 @@ What is here (`docs/edge.md` says what each rests on; every figure is the pack's
    not liked, worse; unread, nothing.
 4. **The pawnbroker** (`pawn`, `redeem`). What he stands up in can be pledged: money now, the thing gone until it is
    redeemed with interest, and a man without a coat in January looks it when he asks for work.
+6. **A stationer's** (`buy`, ledger job 28). Gus, 13 December: his diary "would be written in a rough scrap of paper
+   in his handwriting, then as he makes his way we can make it more appropriate." The district's stationers sell a
+   notebook and a pencil at the pack's prices; what he buys is his from then on (`Agent.things`), and from the day he
+   owns a notebook his diary is kept in it (his dashboard shows the page). His mind is told what he writes on.
 5. **A bet** (`bet`, `collect`) with a bookmaker's runner in a public house, if one is about that day. Unnamed
    runners in the afternoon's racing, at the pack's prices and chances, which favour the bookmaker. Settled at six;
    he collects in the same house; a runner may not be there to pay. Cash betting off the course was against the law
@@ -380,6 +384,45 @@ def bet_words(eng, a, t: int) -> list[dict]:
     return out
 
 
+# ---------------------------------------------------------------- a stationer's (ledger job 28)
+def stationer_sells(w, pid: str) -> list[str]:
+    """What the shop sells him to write with, if it is one of the district's stationers; else nothing."""
+    if "edge.stationer" not in w.c or pid not in w.premises:
+        return []
+    cfg, p = w.c["edge.stationer"], w.premises[pid]
+    return list(cfg["sells"]) if p.type == "small_shop" and _trade(p) in cfg["at_trades"] else []
+
+
+def buy(eng, a, place: str, what: str, t: int) -> bool:
+    w = eng.world
+    what = what.strip().lower()
+    sells = stationer_sells(w, place)
+    if a.loc != place or not sells or not w.is_open(place, t) or not eng.someone_serving(place):
+        eng.note(t, "refused", a, {"intent": "buy", "why": "no stationer open here"})
+        return False
+    if what not in sells:
+        eng.note(t, "refused", a, {"intent": "buy", "why": "a stationer here sells " + " and ".join(sells) + ", not that"})
+        return False
+    if what in a.things:
+        eng.note(t, "refused", a, {"intent": "buy", "why": f"he has a {what} on him already"})
+        return False
+    price = w.amount("price." + what)
+    if eng.balance(a.id) < price:
+        eng.note(t, "could_not_pay", a, {"wanted": f"a {what}", "price": price})
+        return False
+    eng.transfer(t, a.id, f"biz:{place}", price, f"a {what}")
+    a.things.append(what)
+    eng.note(t, "bought", a, {"what": what, "price": price})
+    eng._begin(a, t, "idle", a.loc, t + int(w.number("talk.minutes")), why="at the stationer's counter")
+    return True
+
+
+def diary_words(a) -> str:
+    """What he writes his day down on each night: a scrap of paper until he owns a notebook (job 28)."""
+    return ("each night you write your day down in your notebook" if "notebook" in a.things
+            else "each night you write your day down on a scrap of paper, having no notebook")
+
+
 def here_words(eng, a, t: int) -> dict:
     """What he can see is to be had where he stands."""
     w, out = eng.world, {}
@@ -390,6 +433,8 @@ def here_words(eng, a, t: int) -> dict:
         out["newspaper"] = money.fmt(w.amount("price.newspaper"))
     if is_pawnbroker(w, a.loc):
         out["pawnbroker"] = True
+    if (sells := stationer_sells(w, a.loc)) and w.is_open(a.loc, t):
+        out["stationer"] = {x: money.fmt(w.amount("price." + x)) for x in sells}
     if p.type == "pub" and w.is_open(a.loc, t) and runner_about(eng, a.loc, t):
         cfg = w.c["edge.bet"]
         out["a_man_taking_bets"] = {"until": hhmm(int(cfg["until_hour"]) * 60), "most": str(cfg["most"]),

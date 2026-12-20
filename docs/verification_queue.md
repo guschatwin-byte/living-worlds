@@ -4,7 +4,7 @@ Generated from the world database by `tools/queue.py`. Do not edit by hand.
 
 Premises: 1448. Documented 1379, not yet checked 51, placeholder 18.
 
-Rule constants: 410. Documented 10, not yet checked 174, stand-in 157.
+Rule constants: 413. Documented 10, not yet checked 176, stand-in 158.
 
 ## Premises to check: did it exist at this address in January 1927?
 
@@ -90,7 +90,9 @@ Rule constants: 410. Documented 10, not yet checked 174, stand-in 157.
 - [ ] `price.lodging_bed` = "1s"  (The research doc gives 'about 1s' and marks it Unsure.)
 - [ ] `price.meal_home` = "4d"  (One plain meal cooked at home, per adult.)
 - [ ] `price.newspaper` = "1d"
+- [ ] `price.notebook` = "2d"  (Job 28. A small notebook from a stationer, to keep his diary in. A guess: no stationer's price list of 1927 read.)
 - [ ] `price.notepaper` = "1d"  (A sheet and an envelope. A guess.)
+- [ ] `price.pencil` = "1d"  (Job 28. A lead pencil from a stationer. A guess: no price list of 1927 read.)
 - [ ] `price.pub_meal` = "1s"
 - [ ] `price.rent_room` = "7s"  (The research doc gives 'several shillings to over 10s' and marks it Unsure.)
 - [ ] `price.rent_tenement` = "9s"  (A week, block dwelling.)
@@ -277,6 +279,7 @@ Rule constants: 410. Documented 10, not yet checked 174, stand-in 157.
 - [ ] `edge.bet`  (Job 47. A bookmaker's runner in a public house: the chance one is about a given house on a given day but Sunday, his hours, the most he takes, the chance he is not there to pay, and for each kind of bet the price to one and the chance it wins (each a little under fair, so the bookmaker gains). No race or horse is named and none is a real result. All guesses. Cash betting off the course was unlawful; until there are police nobody is taken up (Gus, 8 December).)
 - [ ] `edge.letter`  (Job 47. A letter to a place that takes people on: the chance it is liked, or counts against him (the rest are never read); days until it is read; and what each does to his chance when he calls. All guesses.)
 - [ ] `edge.paper`  (Job 47. Where a paper is sold; how many places advertise for a hand in it each day, drawn by the day's dice from those that take people on; how long reading it takes; and how much likelier he is taken on at one of them that day. All guesses. Wrong side: a penny and twenty minutes for nothing. No news is in it: none has been read from a source.)
+- [ ] `edge.stationer`  (Job 28. Where he can buy something to write in, and what: the district's stationers, read from the 1927 directory, sell a notebook and a pencil, at price.notebook and price.pencil. Which things are sold is the builder's choice. Wrong side: pennies he may want for a bed or a meal. Right side: his diary has a book of its own.)
 - [ ] `edges.constable_stops`  (Gus, 8 December, the edges, his yes to option A: until there are police, the referee refuses anything a constable would stop, logs it, and the diary says he thought better of it. An intent of his whose name holds one of these words is refused so. The words are the builder's list.)
 - [ ] `edges.drunk_pints`  (Pints still telling on him (they wear off by the hour, body.drink.wears_off_per_hour) at which another drink is refused for him, as one a constable would have him up for drunk and disorderly after (Gus, 8 December). A guess. Only an outside mind is held to it: the routine people never drink so much.)
 - [ ] `help.chance`  (The chance that a person of low, middling or high neighbourliness stands a meal to someone they know who cannot pay for one and asks. A guess.)
