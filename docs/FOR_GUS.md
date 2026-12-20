@@ -275,6 +275,12 @@ shares anywhere (`leaning.shares` in the pack: "a guess with nothing behind it y
 
 ## 2. Choices of mine, for you to overrule
 
+- **Job 52 went ahead of job 20 (20 December, 19:55).** Ledger rule 2 lets a job go ahead of your order if the reason
+  is given here: the judge has reported seven nights running that your age and a hint of your birthday are in this
+  repo, which is public (trap 55: when you gave them on 13 December they were kept in your private store for that
+  reason, `docs/gus_feedback.md` line 246), and no job was waiting
+  to take them out. That could not wait behind five jobs. The rest of the judge's carried list goes in the same job,
+  as most of it is a line or two of the pages; what needs your word goes on your dashboard.
 - **Job 19 went ahead of job 14 (12 December, 15:51).** Ledger rule 2 lets a job go ahead of your order if the reason
   is given here: the judge cannot save as its file was written (trap 59), so tonight's 02:17 run would have lost its
   report too, and the nightly task, still to be made, had the same fault in its prompt. Job 14 runs only in your
