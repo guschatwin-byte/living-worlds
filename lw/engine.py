@@ -1137,7 +1137,7 @@ class Engine:
                 if a.birthday and a.birthday == [today.month, today.day]:     # a year older today (job 16)
                     if a.age is not None:
                         a.age += 1
-                    self.note(t, "birthday", a, {"age": a.age})
+                    self.note(t, "birthday", a, {} if a.mind == "external" else {"age": a.age})   # his age is not for his mind (job 36)
             self._schedule_system(t)
 
     def _close_day(self, t: int) -> None:

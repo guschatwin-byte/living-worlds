@@ -60,6 +60,34 @@ def draw_birthdays(agents: list, world, seed: int) -> None:
         a.birthday, a.sign = [month, day], sign_of(month, day, dates)
 
 
+def carry_signs_over(agents: list, world, seed: int) -> int:
+    """Star signs for a world made before job 16 (ledger job 53; Gus, 20 December 2026: "Star sign stuff should be
+    running now"). Everyone who lives or works here is given the birthday and sign a world made today gives them (the
+    same dice as draw_birthdays), and each of their leanings is read again from its own die with the sign's shift, as
+    draw_leanings reads it. A leaning is read again only where its die, read without a sign, gives what the person
+    has, so a character the dice do not account for is left alone. Their wants and all else about them stay as they
+    are. `agents` must be in the order the people-maker made them. Returns how many leanings changed."""
+    draw_birthdays(agents, world, seed)
+    size = world.c.get("sign.size")
+    if not size:
+        return 0
+    r = random.Random(seed * 71 + 13)                       # draw_leanings' own dice, in its own order
+    shares, devout = world.c["leaning.shares"], world.c["leaning.devout"]
+    changed = 0
+    for a in agents:
+        if a.visit is not None:
+            continue
+        for name in LEANINGS:
+            sh = devout["churchgoer" if a.churchgoer else "other"] if name == "devout" else shares[name]
+            x = r.random()
+            read = lambda s: 0.0 if x < s[0] else (0.5 if x < s[0] + s[1] else 1.0)   # noqa: E731
+            if a.sign and a.leanings.get(name) == read(sh):
+                now = read(shifted(sh, sign_way(world, a.sign, name), size))
+                changed += now != a.leanings[name]
+                a.leanings[name] = now
+    return changed
+
+
 def shifted(sh: list, way: str | None, size: dict) -> list:
     """The shares of low, middling and high for a leaning, as a sign shifts them. Gus, 10 December 2026: "it's more
     likely they'd be outgoing, but it's not impossible to get a shy Leo". Up: high is `more` times as likely and low

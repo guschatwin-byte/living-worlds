@@ -30,7 +30,7 @@ _HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:] = [p for p in sys.path if os.path.abspath(p or os.getcwd()) != _HERE]   # trap 30
 sys.path.insert(0, os.path.dirname(_HERE))
 
-from lw import aims, checkpoint, mind  # noqa: E402
+from lw import aims, checkpoint, mind, person  # noqa: E402
 from lw.account import write_account  # noqa: E402
 from lw.arrival import arrive  # noqa: E402
 from lw.build import build  # noqa: E402
@@ -40,7 +40,7 @@ from lw.diary import diarist_for, write_diary  # noqa: E402
 GUS = "gus-1927"
 
 
-def one_night(model: str, folder: str) -> tuple[int, str]:
+def one_night(model: str, folder: str, person_file: str = person.DEFAULT_FILE) -> tuple[int, str]:
     """Run the next day into `folder`. Returns (0, what was saved) or (1, why nothing was)."""
     if checkpoint.saved_days(folder):
         try:
@@ -54,6 +54,8 @@ def one_night(model: str, folder: str) -> tuple[int, str]:
     else:
         store, world, eng = build()
         gus, start = arrive(eng), eng.t0
+    if person.give(world, gus, start, person_file):     # job 36: from his private store; never printed or given to his mind
+        print("his birthday and age read from person.md in his private store (not shown here)")
     end = (start // DAY + 1) * DAY if start >= 0 else DAY
     his_mind, author, standing = mind.for_run(world, model)
     run = mind.run_with_mind(eng, end, his_mind, standing, author=author)

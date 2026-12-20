@@ -339,6 +339,7 @@ Added 6 December with the first job in the ledger (`docs/serving.md`).
 | 79 | The nightly run of 18 December was refused by the AI service (403, "Access restricted by network policy"), and the morning refresh told Gus, on his dashboard and here, that the restriction was on the account the key was made on, and asked him to lift it there; he tapped to fix it. The guide for the cloud machines names that very answer: a cloud session refuses a key from another organisation, a Claude Console key included. | Found by this chat at 06:29, reading that guide after Gus's tap, before re-running. | When anything about the cloud machine or its network blocks the work, read its guide (`read_documentation`) before saying what the cause is; a refusal's own words ("Contact IT Administrator") are not a diagnosis. |
 | 80 | The judge carried seventeen faults for up to seven nights, his age in the open ledger among them, and said each night that no job was waiting to mend them; every chat in that time read the ledger and his dashboard, and took or refreshed what they asked, but none read the judge's report. | Found by this chat on 20 December, reading the judge's report when Gus asked "any work need doing?" | A chat that takes the next job reads the judge's latest report first; a fault it carries with no job to mend it is queued on the ledger (or put to Gus, if it needs him) before the next job is taken. |
 | 81 | His diary was asked for "for nobody but yourself" from the day it was built (10 December), though Gus had said on 8 December that 1927 Gus knows Gus reads it, and again on 14 December that the diary connects him to himself in his own time. Lines went into his mind saying so, and the ask the builder wrote went on contradicting them every night. Nothing carried what he was working towards from one choice to the next either, so each choice was made by a man looking for his next meal. Gus, 20 December: "it reads like he is just some guy in 1927 that has no job". | **When Gus says who a piece of writing is for or what a person is about, read every ask the builder wrote for that mind, not only his mind's own page: an ask can undo a line.** His diary is written to Gus; he keeps a note of his plan that every choice is shown (`lw/aims.py`); a test holds that the diary's ask names Gus. |
+| 82 | Star signs, built on 17 December, shaped only a world made fresh. The builder chose that the running world keep its people as made, and wrote that in the build log and the signs' page, not among the choices for Gus to overrule; so nobody in the world he reads about had a sign. From 18 December the nightly run printed that people started with no birthday, and it was noted, not looked into. | Gus, 20 December: "Star sign stuff should be running now". | A change that shapes people when they are made says whether it reaches his running world. If it does not, either carry it over or put that on `docs/FOR_GUS.md` section 2 as a choice for him to overrule. A warning the run prints is looked into the day it is first seen, or queued on the ledger. |
 
 ---
 
@@ -1294,3 +1295,25 @@ nights on a copy of the saved day 9 with the stand-in mind (his note carried, th
 the station never left). **Not checked:** a night with the real mind (the key is only in his Living Worlds
 environment), so what he makes of his note, the news and the new ask is unseen; every news line was read once,
 through a page reader; no figure of the night against a source.
+
+**20 December, 21:44 to 22:05 (handed to the save).** Ledger jobs 53 and 36, ahead of job 28 at Gus's own request
+("Star sign stuff should be running now"; section 2 of `docs/FOR_GUS.md` says why). **Job 53:** the save the nightly run
+carries on from was made before star signs (job 16), and loading it gave everyone the empty default
+(`lw/checkpoint.py` `_fill_in`): nobody had a birthday or a sign. Now, when a save is picked up in which nobody who lives
+or works here has a birthday, each of them is given the birthday and sign a world made today gives them (the same dice
+as `draw_birthdays`), and each of their leanings is read again from its own die with the sign's shift, where it still
+holds the value the unshifted die gives (`lw/character.py` `carry_signs_over`). Wants are left as they are. It happens
+once: the next save carries the signs. What was filled in says so. Tried on day 9's whole save, unpacked into a scratch
+folder and deleted after (trap 61): the unshifted dice give back every one of the 30,275 saved leanings, so nothing
+since has moved them; all 4,325 people now have a birthday and a sign, all twelve signs among them; 4,021 leanings
+change, in about two people in three. That is put to Gus as a choice to overrule (section 2): people could instead have
+kept their characters and gained only birthdays. **Job 36:** his own birthday and age are read at run time from
+`person.md` in his private store (`lw/person.py`, called by `tools/night.py`), once, and never written into this repo;
+the run prints only that they were read. His mind is not given them (`person.md` says so), and on his birthday the
+log's note carries no age for an outside mind. What he gave tonight agrees with `person.md` (checked as yes or no,
+printing nothing). **Rule 10:** no behaviour, trait or want is added: the shifts are job 16's, whose two sides were set
+down then. **Rule 6:** the carry-over uses the seeded dice alone; the same save gives the same signs. **Checked:** two
+new tests (an old save takes the signs once, its wants kept and the same values a fresh world has; his birthday and
+age come from a stand-in file and are nowhere in his mind's request), tried first on a copy of the repo with the save,
+load and night tests; the full bars run in the save. Trap 82, from Gus's catch. **Not checked:** a night's run with
+the real mind since the change.

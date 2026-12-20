@@ -45,6 +45,13 @@ said "Leave history" when words from your interview were found there, so the his
 
 ## 2. Choices of mine, for you to overrule
 
+- **Everyone's character now takes their star sign into account, from day 10 (20 December).** The world 1927 Gus lives
+  in was made before star signs, so nobody in it had a birthday or a sign. Each person now has the ones a world made
+  today would give them, and for about two people in three, one or more of their leanings shifts with their sign, as
+  it would have if they had been made with it. I read "Star sign stuff should be running now" as wanting that. If
+  you would rather people kept their characters as they were and only gained birthdays, say so. *Checked against:*
+  your words of 20 December; how star signs were built (17 December, `docs/star_signs_built.md`); rule 6, the same
+  dice.
 - **His plan, his diary, the paper and the night (20 December, jobs 56 to 58).** He keeps a note of his plan, which
   his own mind writes each night and reads at every choice: my way of giving him the purpose you asked for. His
   diary is asked to tell you what it is like, where his plan stands and what is next. Which morning London read each
@@ -53,7 +60,8 @@ said "Leave history" when words from your interview were found there, so the his
   stall keepers are not built (they need the fresh start above). Say if you read any of it differently.
 - **Jobs 53 and 36 went ahead of job 28 (20 December, evening).** Your own request, as jobs 22 and 23 went: "Star sign
   stuff should be running now", with your birthday and age given again (kept in your private store only, trap 55).
-  The notebook (job 28) follows tonight, at your "Carry on tonight".
+  The notebook (job 28) was built the same night but not saved: another chat had already taken your live calls
+  (job 60), so it waits until that is saved.
 - **Job 52 went ahead of job 20 (20 December, 19:55).** Ledger rule 2 lets a job go ahead of your order if the reason
   is given here: the judge has reported seven nights running that your age and a hint of your birthday are in this
   repo, which is public (trap 55: when you gave them on 13 December they were kept in your private store for that

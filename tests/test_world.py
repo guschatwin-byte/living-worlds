@@ -1721,6 +1721,59 @@ def test_his_mind_and_the_author_never_see_the_word_placeholder():
     assert "(placeholder)" not in line(world, eng, t, "arrive", gus.id, ph[0], {}, for_him=True)
 
 
+def test_a_world_made_before_star_signs_takes_them_when_it_is_picked_up(tmp_path):
+    """Ledger job 53; Gus, 20 December: "Star sign stuff should be running now". His running world was made before
+    job 16, so its people had no birthday or sign. Picked up from a save made before them, everyone who lives or works
+    here has the birthday, the sign and the leanings a world made today gives them, from their own dice; their wants
+    stay as they were; and the load says so."""
+    import random
+    from lw import checkpoint
+    from lw.character import LEANINGS
+    store, world, eng = build()
+    made = [a for a in eng.agents.values() if a.visit is None]
+    today = {a.id: (a.birthday, a.sign, a.born_from, dict(a.leanings)) for a in made}
+    r = random.Random(eng.seed * 71 + 13)                 # the same people as they were made before job 16
+    shares, devout = world.c["leaning.shares"], world.c["leaning.devout"]
+    for a in made:
+        for name in LEANINGS:
+            sh = devout["churchgoer" if a.churchgoer else "other"] if name == "devout" else shares[name]
+            x = r.random()
+            a.leanings[name] = 0.0 if x < sh[0] else (0.5 if x < sh[0] + sh[1] else 1.0)
+        for f in ("birthday", "sign", "born_from"):
+            del a.__dict__[f]
+    assert sum(today[a.id][3] != a.leanings for a in made) > len(made) // 4      # the signs had moved many of them
+    eng.run_until(0)                                      # a day is saved at midnight
+    wants = {a.id: dict(a.wants) for a in made}
+    checkpoint.save(world, eng, str(tmp_path / "a"))
+    store2, world2, eng2 = checkpoint.load(str(tmp_path / "a"))
+    again = [eng2.agents[a.id] for a in made]
+    assert all((b.birthday, b.sign, b.born_from, b.leanings) == today[b.id] for b in again)
+    assert all(b.wants == wants[b.id] for b in again)
+    assert any("star signs" in x for x in eng2.carried_over["filled_in"])
+    checkpoint.save(world2, eng2, str(tmp_path / "b"))   # once: a world that has them is left alone
+    assert not any("star signs" in x for x in checkpoint.load(str(tmp_path / "b"))[2].carried_over["filled_in"])
+
+
+def test_his_birthday_and_age_come_from_his_private_file_and_are_not_given_to_his_mind(tmp_path):
+    """Ledger job 36: his birthday and age are read at run time from person.md in his private store, never written
+    here (trap 55); his request carries neither (person.md: not for his mind). A stand-in file is used here."""
+    from lw import person
+    from lw.brainslot import build_request
+    from lw.character import sign_of
+    f = tmp_path / "person.md"
+    f.write_text("- **Age and birthday.** A stand-in. So: born 2 March 1890, here for the test.\n", encoding="utf-8")
+    store, world, eng, gus = _gus_waiting()
+    assert gus.birthday is None and gus.age is None
+    assert person.born(str(tmp_path / "missing.md")) is None
+    assert person.give(world, gus, eng.t, str(f))
+    assert gus.birthday == [3, 2] and gus.age == 36 and gus.born_from == "gus-decisions"
+    assert gus.sign == sign_of(3, 2, world.c["sign.dates"])
+    assert not person.give(world, gus, eng.t, str(f))                 # once
+    req = build_request(eng, gus, eng.pending[gus.id]["t"])
+    assert not {"age", "birthday", "sign", "born"} & set(req["you"])
+    assert "1890" not in json.dumps(req) and gus.sign not in json.dumps(req)
+
+
 def _gus_waiting(until_minute=None):
     """The world with 1927 Gus in it and the clock stopped at his first decision."""
     from lw.arrival import arrive

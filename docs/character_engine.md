@@ -36,7 +36,8 @@ write every person outright, that is a different build; neither is started.
 **Still to come, in Gus's order of 20:16:** the first mind for a cast, and the author. Neither is started.
 
 **Star signs (job 16, built 17 December):** a person's birthday and sign shift the shares their seven leanings are
-drawn against when they are made; nothing else. `docs/star_signs_built.md`.
+drawn against when they are made; nothing else. `docs/star_signs_built.md`. From day 10 the running world has them
+too: a save made before them takes them when it is picked up, once (job 53).
 
 ### Stage one as built
 

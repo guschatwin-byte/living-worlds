@@ -17,6 +17,9 @@ A fix reaches the days after it this way (`load`):
 - The pack's figures, hours, sources and the names and grades of places are read from the pack as it is now, so a
   corrected price or opening hour holds from the next day on. People already made keep what they were made with
   (their wage, their home, their character, the turns on their rota): the people-maker is not run again.
+- One carry-over is written: a world made before star signs (job 16) is given them when it is next picked up
+  (job 53, Gus: "Star sign stuff should be running now"): everyone's birthday and sign as a world made today would
+  have them, and their character read again from their own dice with the sign's shift.
 - The map is the one thing a running world cannot take a fix to: if the pack's places, or what kind of place each
   is, differ from the saved day's, `load` refuses and says which, because people live and work in them. Carrying a
   world over to a changed map needs a carry-over written for it, or a fresh start; that is Gus's call.
@@ -183,6 +186,12 @@ def load(folder: str, day: int | None = None, pack: str = PACK, today: bool = Tr
             world.shifts.rules[name] = rule
     eng.world = world
     filled = _fill_in(eng, world)
+    made = [a for a in eng.agents.values() if a.visit is None and a.newcomer is None and a.mind != "external"]
+    if "sign.dates" in world.c and made and all(a.birthday is None for a in made):     # made before job 16 (job 53)
+        from .character import carry_signs_over
+        n = carry_signs_over(made, world, eng.seed)
+        filled.append(f"star signs: {len(made)} people given the birthday and sign a world made today gives them, "
+                      f"and {n} of their leanings read again with it (ledger job 53)")
     eng.read_pack()
     eng.carried_over = {"day": day, "filled_in": filled}
     return store, world, eng
