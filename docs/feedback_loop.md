@@ -78,7 +78,9 @@ runs in his Living Worlds chat. STORE below is the clone of `living-worlds-gus`.
    two cents a moment on Sonnet 5.5 (a guess from day 1's calls) and stops at $2 unless told otherwise
    (`--max-usd`, the builder's figure).
 6. **Save:** `python tools/feedback.py save STORE "what changed" --push`. Refused between 03:00 and 05:30, while the
-   nightly run pushes to the same branch.
+   nightly run pushes to the same branch. With live calls on (job 60) the live run pushes there every hour, a few
+   minutes after seven past: if the push is refused because main has moved, `git pull --rebase` in STORE and push
+   again (the live run writes only under `live/` and `days/`).
 7. **Tell him, in two lines:** what went into his mind, the share now against the days themselves, and what it cost.
    `python tools/feedback.py score STORE` prints both tables.
 

@@ -287,6 +287,15 @@ private `living-worlds-gus`; the blind test (job 14) picked Sonnet 5.5 for his m
 task is made ("Living Worlds: the nightly run", 03:17 London time, Sonnet 5.5, prompt in `docs/nightly_task.md`), and
 waits on Gus to add the Claude Code Remote connector to it (his page, section 1).
 
+**Live calls (20 December, ledger job 60).** Gus, 21:45 to 21:55: he decides what 1927 Gus does at the turning
+points, with 1927 Gus's own choice held back until he has; "the calls should land throughout the day as they happen";
+everything in one place. His day is now played through Gus's own day, an hour or so at a time
+(`python tools/live.py step MODEL STORE --push`), and closed at midnight as the nightly run closed one. At a turning
+point (three a day at most) the world stops: his own answer is sealed, the moment and three ways go to Gus's
+dashboard, and what Gus taps or says is what he sets out to do; unanswered for three hours, his own answer goes
+through. Both answers are kept in the log, and how often they agree is counted by area. Tried on the stand-ins only:
+no step has run with the real mind. `docs/live.md`.
+
 **The edges (10 December, ledger job 12), by Gus's four answers of 8 December.** *Off the map:* he is shown the ways
 out of the district and may go beyond by one for as long as he means to, as those who live outside do; nothing is
 simulated while he is gone (he spends nothing, and his hunger and tiredness stand still), he comes back by the same

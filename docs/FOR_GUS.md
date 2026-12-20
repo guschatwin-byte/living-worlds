@@ -81,6 +81,16 @@ said "Leave history" when words from your interview were found there, so the his
 
 Newest first. Each was made to keep work moving and is easy to change.
 
+- **Live calls (20 December, job 60), as I built your words of 21:45 to 21:55.** The world waits **three hours** of
+  your clock for your answer, then his own goes through: you were asked and did not say, so the figure is mine. A
+  call is made for asking for work, a letter, pawning, a bet, going beyond the district, a bed, arranging to meet, or
+  standing about for an hour or more in the daytime: my list. Three a day (your figure), at least two hours of his
+  day apart, one of each kind a day. A moment about his secret, his family or authority is not caught yet. When you
+  answer in your own words, his mind is told it is what he has made up his mind to do, and is not told it came from
+  you. Each moment you settle differently from his first thought is given to his mind from then on (the moment, his first thought, what he did), beside `mind.md` and your Twin Lab answers: that is how he comes to answer more like you, and it goes in without a yes to each, unlike a line of `mind.md`. Say if you want a yes first. Leaving a kind of choice to him is yours to say; nothing does it for you. The photograph on a call is one for
+  the kind of place, not made for the moment. Twin Lab 1927 is left as it is; your three taps a day are now his real
+  moments, on your dashboard. Until a first live day has run, nobody has seen what the three ways read like.
+
 - **The edges (10 December, job 12), your four answers as I built them.** While he is beyond the district his
   hunger and tiredness stand still and he spends nothing: "nothing is simulated while he is gone", read strictly.
   He comes back by the way he left. Nobody is to be seen or spoken to at a way out: those there are at home beyond

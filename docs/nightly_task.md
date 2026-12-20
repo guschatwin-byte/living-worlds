@@ -1,5 +1,10 @@
 # The nightly run: the scheduled task (ledger job 13)
 
+**From 20 December 2026 this task is the live run (ledger job 60, `docs/live.md`):** it runs every hour, at seven
+minutes past, and its step 3 runs `python tools/live.py step claude-sonnet-5-5 ../living-worlds-gus --push` in the
+place of `tools/nightly.py`, because Gus asked for his day to be played as it happens. Everything below is how it stood
+as the nightly run, and is what to go back to if live calls are switched off.
+
 Gus's answers of 11 December: it runs at 03:17 London time; every day's history is kept, and only the last few whole
 saves. Of 12 December: the days are kept in his private repo `living-worlds-gus` (history in `days/` on its main
 branch, the last few whole saves on its `saves` branch: three, my figure); the task runs on Sonnet 5.5; his Living Worlds chat makes

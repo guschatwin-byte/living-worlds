@@ -1,0 +1,114 @@
+# Live calls: his day is played as it happens, and Gus decides the turning points (ledger job 60)
+
+Gus, 20 December 2026, 21:45, in a project chat: "I'm wondering if we merge the digital twin work with the simulation
+and the decisions that 1927 Gus makes are run through as though they are twin builder scenarios. This way, I am
+dictating what actions the 1927 gus takes and then we see how the simulation evolves around him, based on the decisions
+i make. We can run the exercise of allowing 1927 Gus to make a decision as well, but we hold it back until i have made
+my own decision. The plan being, that over time my answer and thwe 1927 gus would get more alike until i decide that
+they are close enough that i can leave 1927 Gus to act without my interruption". At 21:52: "the calls should land
+throughout the day as they happen. This should go live as of now and the alignment resolution can be acheived ahead of
+the 1st January go live date." At 21:55: "make it so that everything runs on one platform. so i can answer whats
+needed. I can answer my actions for scenes and read 1927 Gus' diary".
+
+## What it does
+
+- **His day is played through Gus's own day.** The world's clock keeps to Gus's, one hundred years behind: the day
+  being played and the date it is played on are set in the store (`live/on.json`), and every hour or so
+  `tools/live.py step` plays the day on to the minute that matches now. At midnight the day is closed exactly as the
+  nightly run closed one: his note of his plan, the whole save, his diary, the day's history.
+- **At a turning point the world stops and asks Gus.** His mind decides as always (the same call, shown only what he
+  can see). That answer is sealed. His mind is then asked once more to put the moment in plain words and set out two
+  other ways he might honestly have gone, one more careful and one bolder. The three go to Gus's dashboard in an
+  order that does not give his own away, with what is in his pocket and how hungry and tired he is.
+- **Gus taps one, or says it his own way.** That is what 1927 Gus sets out to do; the referee still decides what
+  happens. If Gus has not answered when the wait runs out, the sealed answer goes through and the call is marked his.
+- **Everything else he decides himself,** as before: a day holds dozens of choices and Gus chose three taps a day.
+- **The log keeps both.** The choice is a `mind_choice` like any other, with `call` beside it: who decided, how,
+  whether it was what he would have done anyway, and his own sealed answer when it was not. How often the two agree
+  is counted from the closed calls, area by area, and shown on his dashboard.
+- **He learns from it.** Each call Gus settled differently from his sealed answer is kept for his mind in
+  `live/learnt.md` in the private store (the moment, his first thought, what he did; the newest twenty), and his mind
+  is given that file after `mind.md` and `examples.md` from his next choice on. It holds only his own days.
+- **Leaving it to him is Gus's call.** `left_to_him` in `live/on.json` lists the areas where no call is made any more.
+  Nothing puts an area there but Gus's word ("until i decide that they are close enough").
+
+## What counts as a turning point (the pack, `live.*`, all graded)
+
+| Figure | Now | Whose |
+|---|---|---|
+| Calls a day, at most | 3 | Gus ("three taps a day", 20 December) |
+| The wait before his own answer goes through | 3 hours of Gus's clock | The builder's; asked, and left to the builder |
+| Least time between calls | 2 hours of the world's clock | A guess |
+| Calls of one area a day | 1 | A guess |
+| A step's area and weight | asking for work, a letter, pawning, a bet, going beyond the district: 3; a bed, redeeming, arranging to meet, the market call-on: 2; talk, asking the way, a paper: 1 | Guesses |
+| Weight needed for a call | 2 | A guess |
+| Standing about | an hour or more, between seven in the morning and ten at night, counts as a call (area: waiting) | A guess, from his words on waiting at doors |
+
+The areas are work, money, risk, wider (beyond the district), people and waiting: as near to Twin Lab 1927's twelve as
+the world's steps can show. **Not caught:** a choice about his secret, his family or authority shows only in what he
+says, and nothing reads his words for it yet. If the world has fallen more than the wait behind Gus's clock (he
+answered late, or a step was missed), a turning point goes through without a call, so the day catches up.
+
+## Where everything is
+
+- `lw/live.py`: what a turning point is, when a call is due, the desk that opens and closes calls, the asks put to
+  his mind, the tape, the score. No clock, no dice.
+- `lw/mind.py`: `run_with_mind(..., desk=)`; `ways` and `told` on the mind and its stand-in.
+- `tools/live.py`: the step, Gus's answer, the switch, the board. Its top says what each file under `live/` in the
+  private store holds. Nothing of a call is ever written in this repo (trap 55).
+- **A day is not saved half-way.** Each step starts from the last whole save and plays the day again from its tape
+  (his choices and the words said to him so far), which costs nothing and is the same day to the last event
+  (standing rule 6; a test holds it). If the code or pack has changed since the day began and the tape no longer
+  plays back, the step runs from a copy of the commit the day began with, so a fix reaches the next day.
+
+## The two scheduled tasks
+
+1. **"Living Worlds: the nightly run"** (`trig_01QfoVTrVbwXnrBemKEy2bVn`; the name is kept because his dashboard finds
+   it by name). In his Living Worlds environment, which holds the key; Sonnet 5.5, a fresh session each time, as he
+   chose for the nightly run. From 20 December it runs every hour, at seven minutes past, and its command is
+   `python tools/live.py step claude-sonnet-5-5 ../living-worlds-gus --push`. It has no connectors, so it cannot reach
+   his dashboard: it leaves `live/board.json` in the store.
+2. **"Living Worlds: his calls"** (made 20 December from the project chat). Every hour at 27 minutes past, and at once
+   when Gus answers on his dashboard (the page starts it). It has the artifact tools and no key. It carries the board
+   to his dashboard (`calls` in the page's store), tells his phone when a new call has landed, carries his answers
+   (`replies`) back to the store with `python tools/live.py answer`, and then starts the first task so the world moves
+   on at once. Its prompt is below.
+
+So a call reaches Gus within about twenty minutes of the step that found it, and his answer moves the world on within
+a few minutes if the page's start goes through, within the hour if it does not.
+
+**A fresh start for go-live** (asked of Gus on 20 December, on his dashboard) is not built here: a step starts from
+the last whole save in the store, and only a store with no saves begins from his arrival.
+
+**If live calls are switched off** (`python tools/live.py off STORE --push`), the first task plays nothing, and the
+old command (`python tools/nightly.py claude-sonnet-5-5 ../living-worlds-gus --push`, once a night) is needed again.
+
+## On his dashboard (one place: Gus, 21:55)
+
+The call sits at the top of his dashboard, above his questions and his diary: a photograph for the kind of place, the
+moment, what is in his pocket (with today's money), the three ways, "None of these: say it your way" with Speak where
+the app offers it, and when he goes his own way if left. Once closed it is stamped YOU, HIM or BOTH, with what he
+would have done. Under it: how often he would have done as Gus did, by area. `docs/dashboard.md` has the store's
+shape. Twin Lab 1927 is left as it is; its practice scenes are no longer where the day's three taps go.
+
+## The carrier's prompt
+
+Kept on the task itself. In short: clone both repos; copy `live/board.json` into the dashboard's `calls` (each call
+under its id, the tally under `tally`), never touching `replies`; push a notice to his phone for a call not yet
+announced; for each reply to the call that is open, run `tools/live.py answer ... --push`; then start the first task
+and, a few minutes on, carry the board across once more.
+
+## Checked, and not checked
+
+**Checked (20 December):** the tests (`tests/test_live.py`, on the stand-ins): calls are off until switched on; a day
+does not begin early; a call keeps his own answer sealed, on the board too; a tap, his own words and an unanswered
+call each settle as they should and the log keeps both answers; three a day at most, spread over areas; a day played
+in a dozen steps plays back as one day, to the last event and payment; a call his mind cannot put in words goes
+through as his own, and words of Gus's that cannot be turned into steps are asked again until the wait runs out. The page with a stand-in store at phone
+width: the call, a tap, the answer written and the carrier started, no script errors.
+
+**Not checked:** a step with the real mind (the key is only in his Living Worlds environment): what the three ways
+read like, whether the careful and bold ways are really different courses, and what his own words turn into, are all
+unseen until the first live day. The two tasks working together. The page's start of the carrier inside claude.ai
+(his dashboard's other start, of his answers, has failed before: job 40). What a day costs: each call adds one call
+to his mind for the three ways, and one more when Gus answers in his own words.

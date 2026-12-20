@@ -4,7 +4,7 @@ Generated from the world database by `tools/queue.py`. Do not edit by hand.
 
 Premises: 1448. Documented 1379, not yet checked 51, placeholder 18.
 
-Rule constants: 410. Documented 10, not yet checked 174, stand-in 157.
+Rule constants: 419. Documented 10, not yet checked 174, stand-in 166.
 
 ## Premises to check: did it exist at this address in January 1927?
 
@@ -328,6 +328,15 @@ Rule constants: 410. Documented 10, not yet checked 174, stand-in 157.
 - [ ] `household.single_with_parents`  (The share of single people living beyond the district who live with their parents, by age; the rest are in lodgings. A guess.)
 - [ ] `leaning.devout`  (The same shares for devoutness, for those who go to church and those who do not. A guess.)
 - [ ] `leaning.shares`  (The share of people who are low, middling and high in each leaning. The same for men and women, young and old, and every trade: a guess with nothing behind it yet.)
+- [ ] `live.call_weight`  (How much a choice must weigh to be put to Gus (see live.weights). A guess.)
+- [ ] `live.calls_a_day`  (The most calls put to Gus in one day of the world. Gus, 20 December 2026: 'three taps a day' (chosen for Twin Lab 1927 that afternoon, kept for the live calls that took its place).)
+- [ ] `live.day_hours`  (The hours of the world's day in which a long wait counts as one (before and after, a man resting is not a turning point). A guess.)
+- [ ] `live.gap_minutes`  (The least time, in the world's minutes, between one call and the next, so three calls do not land in one hour. A guess.)
+- [ ] `live.learnt_kept`  (How many of the moments Gus settled differently from 1927 Gus's first thought his mind is given, the newest kept (live/learnt.md in his private store). A guess: enough to tell on how he chooses, short enough not to crowd his mind.)
+- [ ] `live.long_wait_minutes`  (Standing about for this long or longer in the daytime counts as a choice worth a call (area: waiting): Gus, 15 and 17 December, on 1927 Gus waiting at doors. A guess.)
+- [ ] `live.same_area_a_day`  (How many calls of one area a day (so the three are spread over different kinds of choice). A guess.)
+- [ ] `live.wait_minutes`  (How long the world waits for Gus's answer before 1927 Gus's own sealed answer goes through, in minutes of Gus's own clock. Three hours is the builder's figure: Gus was asked on 20 December and left it to the builder. His to change.)
+- [ ] `live.weights`  (What kind of choice each step is (its area) and how much it weighs when deciding whether to ask Gus. The areas follow the twelve of Twin Lab 1927 as far as the world's steps can show them. All guesses.)
 - [ ] `meal.back_within`  (A workmate who went for a meal less than this many minutes ago is taken to be coming back; after that the one left eats at their post. A guess.)
 - [ ] `meal.break_hunger`  (How hungry (0 just eaten, 100 starving) a person at work lets themselves get before stopping for a meal: somewhere between these, different for each person and each shift, so that a workplace does not all stop at once. It was 55 for everyone, in the code. A guess.)
 - [ ] `meal.carried`  (The chance that someone whose work gives no meal eats what they brought from home, by low, middling or high carefulness with money; more where there is someone at home to put it up. It costs what a meal at home costs. A guess: no source found for how many carried their dinner.)

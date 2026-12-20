@@ -160,6 +160,24 @@ None of the three files' contents goes into this repo, which is public.
 So each of those answers is a leak of hindsight, and allowing a hunch (option C on his page) is out. What the mind is
 told to do about it is his to write: `mind.md` is his file.
 
+### 20 December, 21:45 to 21:55: he decides the turning points; calls through the day; one place (job 60)
+
+In a project chat, thinking aloud: "I'm wondering if we merge the digital twin work with the simulation and the
+decisions that 1927 Gus makes are run through as though they are twin builder scenarios. This way, I am dictating what
+actions the 1927 gus takes and then we see how the simulation evolves around him, based on the decisions i make. We can
+run the exercise of allowing 1927 Gus to make a decision as well, but we hold it back until i have made my own
+decision. The plan being, that over time my answer and thwe 1927 gus would get more alike until i decide that they are
+close enough that i can leave 1927 Gus to act without my interruption". Asked three things (go live with it now or
+after 1 January; calls through the day or together in the morning; how long the world waits), at 21:52: "the calls
+should land throughout the day as they happen. This should go live as of now and the alignment resolution can be
+acheived ahead of the 1st January go live date." The wait he did not answer, so it is the builder's figure (three
+hours), his to change. At 21:55, while it was being built: "make it so that everything runs on one platform. so i
+can answer whats needed. I can answer my actions for scenes and read 1927 Gus' diary": the calls went onto his
+dashboard, with his questions and his diary, and not into Twin Lab 1927. Earlier that day, of Twin Lab 1927: the daily
+answers were "too much work for me to do daily"; he chose three taps a day with room for his own answer, a picture for
+every situation, photorealistic ("I want this to be immersive"). What this settles: he decides when 1927 Gus is left
+to act alone; nothing hands an area over without his word. `docs/live.md`.
+
 ### 20 December, 20:09: build 1, 2 and 3; no racing; a man from the future (jobs 56, 57, 58)
 
 In a project chat, to three things offered (the month's real weather, news and sport in his paper; London after

@@ -1317,3 +1317,43 @@ new tests (an old save takes the signs once, its wants kept and the same values 
 age come from a stand-in file and are nowhere in his mind's request), tried first on a copy of the repo with the save,
 load and night tests; the full bars run in the save. Trap 82, from Gus's catch. **Not checked:** a night's run with
 the real mind since the change.
+
+### 20 December 2026, 21:59 to 22:27 (handed to the save): live calls (job 60)
+
+Gus, 21:45 to 21:55, in a project chat (his words: `docs/gus_feedback.md`): his decisions drive 1927 Gus, with 1927
+Gus's own choice held back until he has made his; "the calls should land throughout the day as they happen. This
+should go live as of now"; "make it so that everything runs on one platform". His own request, so it went ahead of
+the waiting jobs.
+
+**What was built.** `lw/live.py` (what a turning point is, when a call is due, the desk, the two asks, the tape, the
+score), a `desk` in `lw/mind.py`'s run loop and `ways` and `told` on the mind and its stand-in, `tools/live.py` (the
+step, his answer, the switch, the board), the day's end shared with the nightly run (`tools/night.py` `close_day`),
+the calls at the top of his dashboard, ten graded lines in the pack under `live.`, `docs/live.md`. What Gus settles
+differently from his first thought is given to his mind from then on (`live/learnt.md` in the private store). The nightly task
+now runs the step every hour; a second task carries calls to his dashboard and his answers back.
+
+**The decision that shaped it: no half-saved day.** A whole save is 19 MB and the world is saved only at midnight.
+Rather than save mid-day every hour, each step starts from the last whole save and plays the day again from its tape
+(his choices and the words said to him). By rule 6 that is the same day, costs no calls, and takes about half a
+minute; a stand-in day played in a dozen steps then replays in one, the same to the last event and payment (a test).
+A day half-played is tied to the code it began with: if `lw/` or the pack changes and the tape no longer plays back,
+the step runs from a copy of the commit the day began with.
+
+**The limit that shaped it: no session has both the key and the artifact tools.** A scheduled task made by a Claude
+Code chat runs in his Living Worlds environment (the key) with no connectors; one made from a project chat has the
+artifact tools and no key; and no tool here lists environments. So there are two tasks and the private store is the
+post between them (`live/board.json` one way, `live/answers/` the other). The page starts the carrier when he
+answers, and the carrier starts the step.
+
+**Rule 10.** Nothing is added to the world: no behaviour, trait or event. The three ways put to Gus are his own, a
+more careful one and a bolder one, so both sides are offered every time.
+
+**Checked:** `tests/test_live.py` (seven tests, on the stand-ins); the bars; the page with a stand-in store at phone
+width (a call, a tap, his answer written, the carrier started, no script errors). **Not checked:** anything with the
+real mind (the key is only in his Living Worlds environment): what the three ways read like, what his own words turn
+into, what a call costs; the two tasks working together; the page starting the carrier inside claude.ai. A choice
+about his secret, his family or authority is not caught as a turning point: nothing reads his words for it.
+
+Lessons for the playbook: where a run must stop and wait for a person, keep the tape and replay it, not a half-saved
+world. Before designing a scheduled part, list which session holds which key and which tools: the split decided the
+design here more than anything in the engine did.

@@ -51,6 +51,39 @@ button[disabled]{opacity:.5;cursor:default}
 .stamp{position:absolute;right:max(4vw,16px);top:16px;font:700 18px/1 "Special Elite","Courier New",monospace;color:var(--red);
   border:3px solid var(--red);padding:6px 10px;transform:rotate(-6deg);opacity:.85}
 
+/* the wire: a moment where he stops and asks what you would do (live; three ways to tap, or your own words) */
+.wire{margin:26px 0 0;max-width:760px}
+.wire .tele{background:#17140f;color:#f3ead3;border-left:10px solid var(--red);box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.wire .tele img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#2b261d}
+.wire .in{padding:16px 20px 20px}
+.wire .kick{font:14px/1.2 "Special Elite","Courier New",monospace;letter-spacing:.08em;text-transform:uppercase;color:#ff8a7c;margin:0 0 8px}
+.wire h2{font:400 clamp(24px,4.4vw,32px)/1.12 "Special Elite","Courier New",monospace;margin:0 0 6px}
+.wire .when{font:15px/1.3 "Special Elite","Courier New",monospace;opacity:.8;margin:0 0 12px}
+.wire .sit{background:#f3ead3;color:#1f1c18;padding:12px 14px;font:18px/1.5 "Old Standard TT",Georgia,serif;margin:0 0 12px}
+.wire .chips{display:flex;flex-wrap:wrap;gap:6px 8px;margin:0 0 14px;padding:0;list-style:none;font:14px/1.2 "Special Elite","Courier New",monospace}
+.wire .chips li{border:1px solid rgba(243,234,211,.45);padding:5px 8px}
+.wire .chips .now{color:#ff8a7c;background:none;font-size:13px}
+.wire .way{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;font:18px/1.35 "Old Standard TT",Georgia,serif;
+  padding:13px 14px;margin:8px 0 0;border:2px solid rgba(243,234,211,.55);color:#f3ead3;background:transparent;min-height:52px}
+.wire .way b{font:15px/1.6 "Special Elite","Courier New",monospace;flex:none}
+.wire .way[aria-pressed=true]{background:#f3ead3;color:#17140f;border-color:#f3ead3}
+.wire .own{margin:12px 0 0}
+.wire .own summary{font:15px/1.3 "Special Elite","Courier New",monospace;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.wire .row{display:flex;gap:8px;align-items:flex-start}
+.wire textarea{flex:1;width:100%;font:17px/1.4 Georgia,serif;padding:10px;border:0;min-height:88px;resize:vertical;background:#fffdf0;color:#1a1a1a}
+.wire .mic{flex:none;min-width:44px;min-height:44px;padding:0 10px}
+.wire .mic[aria-pressed=true]{background:var(--red);color:#fff}
+.wire .go{background:var(--red);border-color:var(--red);color:#fff;font-size:17px;min-height:50px}
+.wire .st{font:14px/1.4 "Special Elite","Courier New",monospace;margin:12px 0 0;opacity:.9}
+.wire .past{background:var(--paper);color:var(--ink);padding:12px 16px 14px;margin:10px 0 0;position:relative;box-shadow:0 1px 0 rgba(0,0,0,.15)}
+.wire .past h3{font:400 19px/1.2 "Special Elite","Courier New",monospace;margin:0 0 4px;padding-right:86px}
+.wire .past p{margin:4px 0 0;font-size:16px}
+.wire .past .when{color:var(--faint);opacity:1;font-size:14px;margin:0 0 6px}
+.wire .ink{position:absolute;right:12px;top:10px;font:700 15px/1 "Special Elite","Courier New",monospace;color:var(--red);border:2px solid var(--red);padding:5px 8px;transform:rotate(-5deg)}
+.wire .tally{font:15px/1.5 "Special Elite","Courier New",monospace;margin:12px 0 0}
+.wire .earlier{margin:12px 0 0}
+.wire .earlier summary{font:15px/1.3 "Special Elite","Courier New",monospace;cursor:pointer;min-height:44px;display:flex;align-items:center}
+
 /* the slip when his word is wanted */
 .slip{background:#fff8d6;color:var(--ink);border-left:10px solid var(--red);padding:16px 20px 18px;margin:26px 0 0;
   box-shadow:0 2px 0 rgba(0,0,0,.15);max-width:760px}
@@ -186,6 +219,7 @@ button[disabled]{opacity:.5;cursor:default}
   <span class="stamp" aria-hidden="true">PRIVATE</span>
 </header>
 <main class="wrap">
+  <section class="wire" id="wire" hidden aria-label="He is waiting on your word"></section>
   <details class="slip" id="asks" hidden></details>
   <div class="desk">
     <article id="today" aria-label="His diary"></article>
@@ -394,7 +428,7 @@ if (MAP && tracked.length) {
 const NAME = 'Living Worlds: the nightly run', SERVER = 'Claude Code Remote';
 const fmt = (iso, o) => new Intl.DateTimeFormat('en-GB', Object.assign({timeZone: TZ}, o)).format(new Date(iso));
 const hm = iso => fmt(iso, {hour: 'numeric', minute: '2-digit', hour12: false}).replace(':', '.');
-let nextRun = null, mcp = null, task = null, armed = false, note = '';
+let nextRun = null, mcp = null, task = null, armed = false, note = '', LIVE = false;
 const whenWord = iso => { const day = fmt(iso, {dateStyle: 'short'}), today = fmt(new Date().toISOString(), {dateStyle: 'short'});
   const tmr = fmt(new Date(Date.now() + 864e5).toISOString(), {dateStyle: 'short'}), hour = +fmt(iso, {hour: 'numeric', hour12: false});
   return (day === today ? (hour < 6 ? 'tonight' : 'today') : day === tmr && hour < 6 ? 'tonight' : day === tmr ? 'tomorrow' : fmt(iso, {weekday: 'long'})) + ' at ' + hm(iso); };
@@ -403,11 +437,11 @@ function poster() {
   const running = task && task.last_run && /PENDING|RUNNING/.test(task.last_run.status || '');
   const sid = task && task.last_run && task.last_run.session_id ? 'https://claude.ai/code/' + String(task.last_run.session_id).replace(/^cse_/, 'session_') : null;
   const newer = task && task.last_run && /SUCCEEDED/.test(task.last_run.status || '') && D.built_at && new Date(task.last_run.fired_at) > new Date(D.built_at);
-  const when = running ? 'is being written now' : newer ? 'has been written' : task && !task.enabled ? 'waits: the nightly run is paused' : nextRun ? 'is written ' + whenWord(nextRun) : 'is written tonight';
-  $('poster').innerHTML = `<p class="kick">${newer ? 'A new day is in' : 'The next day'}</p><h2>${esc(D.next || 'The first day')}</h2><p class="when">${esc(when)}</p>
+  const when = LIVE ? (task && !task.enabled ? 'waits: his day is paused' : 'is being lived now, as your own day goes; his diary comes after midnight') : running ? 'is being written now' : newer ? 'has been written' : task && !task.enabled ? 'waits: the nightly run is paused' : nextRun ? 'is written ' + whenWord(nextRun) : 'is written tonight';
+  $('poster').innerHTML = `<p class="kick">${LIVE ? 'Today' : newer ? 'A new day is in' : 'The next day'}</p><h2>${esc(D.next || 'The first day')}</h2><p class="when">${esc(when)}</p>
     ${newer ? `<p>To read it here, say "Refresh the dashboard" in your Living Worlds chat.</p><div class="btns"><a class="btn" href="${url(chat)}">Open the chat</a></div>` : ''}
     ${failed ? `<p class="msg warn">Last night's day was not written.${sid ? ` <a href="${url(sid)}">See why</a>` : ''}</p>` : ''}
-    ${task ? `<div class="btns"><button type="button" class="go" data-act="run">${armed ? 'Press again to write it now' : 'Write it now'}</button>
+    ${task ? `<div class="btns"><button type="button" class="go" data-act="run">${armed ? (LIVE ? 'Press again to play it on' : 'Press again to write it now') : LIVE ? 'Play it on now' : 'Write it now'}</button>
       <button type="button" data-act="${task.enabled ? 'pause' : 'resume'}">${task.enabled ? 'Pause' : 'Switch on'}</button></div>` : ''}
     <p class="msg" aria-live="polite">${esc(note)}</p><div class="bar"></div>`;
 }
@@ -429,7 +463,7 @@ document.addEventListener('click', async e => {
   if (!b || !mcp || !task) return;
   const act = b.dataset.act;
   if (act === 'run' && !armed) {
-    armed = true; note = 'This plays the next day for real. Press again within ten seconds.'; poster();
+    armed = true; note = LIVE ? 'This plays his day on to this minute. Press again within ten seconds.' : 'This plays the next day for real. Press again within ten seconds.'; poster();
     setTimeout(() => { if (armed) { armed = false; note = ''; poster(); } }, 10000);
     return;
   }
@@ -437,7 +471,7 @@ document.addEventListener('click', async e => {
   try {
     if (act === 'run') await mcp.callTool(SERVER, 'fire_trigger', {trigger_id: task.id});
     else await mcp.callTool(SERVER, 'update_trigger', {trigger_id: task.id, enabled: act === 'resume'});
-    note = act === 'run' ? 'Begun. The day takes a while to play; come back later for his diary.' : act === 'pause' ? 'Paused.' : 'Switched on.';
+    note = act === 'run' ? (LIVE ? 'Begun. Give it a few minutes.' : 'Begun. The day takes a while to play; come back later for his diary.') : act === 'pause' ? 'Paused.' : 'Switched on.';
     await mcp.invalidate(SERVER, 'list_triggers').catch(() => {});
   } catch (err) { note = why(err); }
   poster();
@@ -514,8 +548,8 @@ document.addEventListener('click', e => {
   const m = e.target.closest('.mic'); if (!m || !dict) return;
   if (micAt && micAt.btn === m) { dict.stop().catch(() => {}); return; }
   if (micAt) dict.stop().catch(() => {});
-  micAt = {btn: m, ta: m.closest('.q, .you').querySelector('textarea')};
-  dict.start().catch(err => { const st = m.closest('.q, .you').querySelector('.st, .msg');
+  micAt = {btn: m, ta: m.closest('.q, .you, .own').querySelector('textarea')};
+  dict.start().catch(err => { const st = (m.closest('.q, .you') || m.closest('.in')).querySelector('.st, .msg');
     st.textContent = String(err && (err.code || err.message || err)).includes('not_granted') ? 'The microphone is off for this page. Type instead.' : 'Could not start listening. Try again, or type.';
     if (String(err && (err.code || err.message || err)).includes('not_granted')) document.querySelectorAll('.mic').forEach(b => b.remove());
     m.setAttribute('aria-pressed', 'false'); m.textContent = 'Speak'; micAt = null; });
@@ -550,6 +584,80 @@ document.addEventListener('click', async e => {
     msg.innerHTML = `${esc(fail || 'Could not send.')} Your answers are saved. <a href="${url(chat)}">Open your Living Worlds chat</a> and type "sent".`;
   }
   qPatch();
+});
+/* his calls (job 60): the moments he stops and asks Gus what he does. Live from the page's own store: `calls` is written
+   by the task that carries them from his world, `replies` by this page. While a call is open nothing here knows which
+   of the three ways is his own. */
+const CARRIER = 'Living Worlds: his calls';
+const PLACE = {station: 'transport', tube_station: 'transport', lodging_house: 'home', hotel: 'home', rooms: 'home', dining_rooms: 'cafe', cafe: 'cafe',
+  coffee_stall: 'cafe', pub: 'cafe', restaurant: 'cafe', corner_house: 'cafe', market: 'work', office: 'work', theatre: 'work', works: 'work', warehouse: 'work',
+  square: 'street', church: 'street', gateway: 'street', beyond: 'street'};
+const picOf = t => 'pics/' + (PLACE[t] || (/shop|agent|broker|seller|stationer|tobacconist|draper|grocer|baker|butcher|chemist/.test(t || '') ? 'shop' : 'street')) + '.webp';
+const AREA = {work: 'work', money: 'money', risk: 'risk', wider: 'going further afield', people: 'people', waiting: 'waiting about'};
+let Wires = [], Mine = {}, Tally = null, wSel = null, wKey = '', wNote = '';
+const wNew = (a, b) => String(b.created || '').localeCompare(String(a.created || ''));
+function wirePast(c) {
+  const r = c.result || {}, o = c.opts || [];
+  const ink = r.by === 'him' ? 'HIM' : r.same ? 'BOTH' : 'YOU';
+  const you = r.by === 'him' ? 'You did not answer in time, so he went his own way.' : r.words ? `You, in your own words: ${esc(r.words)}` : `You: ${esc(o[r.chose] || '')}`;
+  const him = r.by === 'him' ? `He: ${esc(o[r.his] || '')}` : r.same ? 'He would have done the same.' : `He would have: ${esc(o[r.his] || '')}`;
+  return `<div class="past"><span class="ink" aria-hidden="true">${ink}</span><h3>${esc(c.title || c.place || 'A moment')}</h3>
+    <p class="when">${esc(String(c.date || '').replace(/ \d{4}$/, ''))}, ${esc(c.clock || '')} · ${esc(c.place || '')}</p><p>${you}</p><p>${him}</p></div>`;
+}
+function wirePatch() {
+  const box = $('wire'); if (!box) return;
+  const open = Wires.filter(c => c.status === 'open').sort(wNew)[0];
+  const done = Wires.filter(c => c.status === 'closed').sort(wNew);
+  if (!open && !done.length) { box.hidden = true; return; }
+  box.hidden = false;
+  if (!box.dataset.live) { box.dataset.live = '1'; box.innerHTML = '<div id="wopen"></div><div id="wdone"></div>'; }
+  const mine = open && Mine[open.id];
+  const key = open ? open.id + '|' + (mine ? 'sent' : 'ask') : '';
+  if (key !== wKey) {
+    wKey = key; wSel = null; wNote = '';
+    const st = (open && open.state) || {};
+    $('wopen').innerHTML = !open ? '' : `<div class="tele"><img src="${picOf(open.place_type)}" alt="" onerror="this.remove()">
+      <div class="in"><p class="kick">${mine ? 'Your word is on its way to him' : 'He is waiting on you'}</p>
+      <h2>${esc(open.title || 'What would you do?')}</h2>
+      <p class="when">${esc(String(open.date || '').replace(/ \d{4}$/, ''))}, ${esc(open.clock || '')} · ${esc(open.place || '')}</p>
+      <p class="sit">${esc(open.situation || '')}</p>
+      <ul class="chips">${st.purse ? `<li>In his pocket: ${withToday('<span>' + esc(st.purse) + '</span>')}</li>` : ''}${st.hunger ? `<li>${esc(st.hunger)}</li>` : ''}${st.tiredness ? `<li>${esc(st.tiredness)}</li>` : ''}${st.bed ? `<li>Bed: ${esc(st.bed)}</li>` : ''}</ul>
+      ${mine ? `<p>${mine.words ? 'You said: ' + esc(mine.words) : 'You chose: ' + esc((open.opts || [])[mine.pick] || '')}</p>` : `
+      <div role="group" aria-label="What he does">${(open.opts || []).map((o, i) => `<button type="button" class="way" data-way="${i}" aria-pressed="false"><b>${'ABC'[i]}</b><span>${esc(o)}</span></button>`).join('')}</div>
+      <details class="own"><summary>None of these: say it your way</summary><div class="row"><textarea rows="3" placeholder="What would you do here?" aria-label="What you would do, in your own words"></textarea>${dict ? '<button type="button" class="mic" aria-pressed="false" aria-label="Speak instead of typing">Speak</button>' : ''}</div></details>
+      <div class="btns"><button type="button" class="go" id="wgo" disabled>That is what he does</button></div>`}
+      <p class="st" aria-live="polite"></p></div></div>`;
+  }
+  if (open) { const stEl = $('wopen').querySelector('.st');
+    stEl.textContent = wNote || (mine ? 'He acts on it within the hour. What came of it will be in his diary.'
+      : open.expires ? `If you leave it, he goes his own way at ${hm(open.expires)}.` : ''); }
+  const tally = Tally && Tally.areas ? Object.entries(Tally.areas).filter(([, v]) => v && v.of).map(([k, v]) => `${esc(AREA[k] || k)} ${v.same} of ${v.of}`).join(' · ') : '';
+  $('wdone').innerHTML = (done.length ? `<details class="earlier"${open ? '' : ' open'}><summary>Earlier moments (${done.length})</summary>${done.slice(0, 6).map(wirePast).join('')}</details>` : '')
+    + (tally ? `<p class="tally">How often he would have done as you did: ${tally}</p>` : '');
+}
+function wireReady() { const b = $('wgo'); if (!b) return; const ta = $('wopen').querySelector('textarea');
+  b.disabled = !(wSel !== null || (ta && ta.value.trim())); }
+document.addEventListener('click', e => {
+  const w = e.target.closest('.way'); if (!w) return;
+  wSel = wSel === +w.dataset.way ? null : +w.dataset.way;
+  $('wopen').querySelectorAll('.way').forEach(x => x.setAttribute('aria-pressed', String(+x.dataset.way === wSel)));
+  wireReady();
+});
+document.addEventListener('input', e => { if (e.target.closest && e.target.closest('#wopen') && e.target.tagName === 'TEXTAREA') wireReady(); });
+document.addEventListener('click', async e => {
+  const b = e.target.closest('#wgo'); if (!b || !qdb) return;
+  const open = Wires.filter(c => c.status === 'open').sort(wNew)[0]; if (!open) return;
+  const ta = $('wopen').querySelector('textarea'), words = ta ? ta.value.trim() : '';
+  const body = words ? {words} : wSel !== null ? {pick: wSel} : null; if (!body) return;
+  b.disabled = true; wNote = 'Sending…'; wirePatch();
+  try { await qdb.doc('replies/' + open.id).set(Object.assign({id: open.id, at: new Date().toISOString()}, body)); }
+  catch (err) { wNote = 'Not sent. Try again.'; b.disabled = false; wirePatch(); return; }
+  Mine[open.id] = body; wNote = ''; wirePatch();
+  try { const mm = window.claude && claude.use ? await claude.use('mcp') : null;        /* hurry it along; the hourly round takes it anyway */
+    if (mm) { const r = await mm.callTool(SERVER, 'list_triggers', {limit: 100});
+      const t = (((r && r.payload) || {}).data || []).find(x => x.name === CARRIER && x.enabled);
+      if (t) await mm.callTool(SERVER, 'fire_trigger', {trigger_id: t.id, text: 'Gus has answered ' + open.id + ' on his dashboard.'}); } }
+  catch (err) { /* it goes with the next round */ }
 });
 /* his feedback on the latest day (job 38): kept in the page's store, sent to his chat, which runs the feedback loop */
 async function fireToClaude(text) {
@@ -599,10 +707,15 @@ if (window.claude && claude.use) {
       micAt.btn.setAttribute('aria-pressed', String(on)); micAt.btn.textContent = on ? 'Stop' : 'Speak'; if (!on) micAt = null; });
     for (const c of Object.values(cards)) if (!c.querySelector('.mic')) c.querySelector('.row').insertAdjacentHTML('beforeend', '<button type="button" class="mic" aria-pressed="false" aria-label="Speak instead of typing">Speak</button>');
     const h = $('asks').querySelector('.hint'); if (h) h.textContent = 'Tap Speak to answer out loud, or type.';
+    if (!$('wopen') || !$('wopen').querySelector('textarea') || !$('wopen').querySelector('textarea').value) { wKey = ''; wirePatch(); }
     const fr = document.querySelector('.you .fbrow'); if (fr && !fr.querySelector('.mic')) { fr.insertAdjacentHTML('beforeend', '<button type="button" class="mic" aria-pressed="false" aria-label="Speak instead of typing">Speak</button>'); const fh = document.querySelector('.you .fbhint'); if (fh) fh.textContent = 'Tap Speak to say it out loud, or type.'; }
   }, () => {});
   claude.use('db').then(db => {
     qdb = db || null; if (!qdb) return;
+    qdb.collection('calls').onSnapshot(snap => { const all = snap.docs.map(d => Object.assign({id: d.id}, d.data()));
+      Tally = all.find(c => c.kind === 'tally') || null; Wires = all.filter(c => c.kind !== 'tally' && c.status);
+      const was = LIVE; LIVE = !!(Tally && Tally.on); wirePatch(); if (was !== LIVE) poster(); }, () => {});
+    qdb.collection('replies').onSnapshot(snap => { const m = {}; snap.docs.forEach(d => { m[d.id] = d.data() || {}; }); Mine = Object.assign({}, Mine, m); wirePatch(); }, () => {});
     qdb.collection('questions').onSnapshot(snap => { Qs = snap.docs.map(d => Object.assign({id: d.id}, d.data())).filter(q => q.id); qPatch(); }, () => {});
     qdb.collection('answers').onSnapshot(snap => { const fresh = {}; snap.docs.forEach(d => { const v = d.data() || {}, k = d.id || v.id; if (k) fresh[k] = Object.assign({}, v); });
       for (const id of Object.keys(fresh)) { const mine = As[id]; if (mine && saveT[id]) fresh[id].note = mine.note; }

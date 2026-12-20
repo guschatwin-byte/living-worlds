@@ -47,22 +47,31 @@ class MindUnavailable(RuntimeError):
     """The mind could not be reached or refused the call (no key, no credit left, the service down)."""
 
 
+class Unreadable(MindUnavailable):
+    """The mind answered, but not in a form that could be read (lw/live.py: the three ways, or Gus's own words)."""
+
+
 EXAMPLES = "examples.md"
+LEARNT = os.path.join("live", "learnt.md")       # job 60: the moments of his own days where Gus chose another way than
+                                                 # his first thought (tools/live.py writes it; lw/live.py `learnt`)
 
 
 def standing_part(path: str | None = None) -> str:
-    """The whole of mind.md, then, if it is there beside it, the whole of examples.md (job 44), and nothing else."""
+    """The whole of mind.md, then, if they are there beside it, the whole of examples.md (job 44) and of
+    live/learnt.md (job 60: Gus, 20 December 2026, "over time my answer and the 1927 gus would get more alike"), and
+    nothing else."""
     path = path or os.environ.get(FILE_ENV) or DEFAULT_FILE
     if os.path.basename(path) != "mind.md":
         raise ValueError(f"only mind.md is given to the mind (Gus, 8 December 2026), not {os.path.basename(path)}")
     with open(path, encoding="utf-8") as f:
         text = f.read()
-    ex = os.path.join(os.path.dirname(path), EXAMPLES)
-    if os.path.exists(ex):
-        with open(ex, encoding="utf-8") as f:
-            more = f.read().strip()
-        if more:
-            text = text.rstrip("\n") + "\n\n---\n\n" + more + "\n"
+    for beside in (EXAMPLES, LEARNT):
+        ex = os.path.join(os.path.dirname(path), beside)
+        if os.path.exists(ex):
+            with open(ex, encoding="utf-8") as f:
+                more = f.read().strip()
+            if more:
+                text = text.rstrip("\n") + "\n\n---\n\n" + more + "\n"
     return text
 
 
@@ -86,10 +95,12 @@ class ClaudeMind:
         if not self.key:
             raise MindUnavailable(f"no key: {KEY_ENV} is set only in Gus's Living Worlds cloud environment")
 
-    def decide(self, standing: str, request: dict) -> dict:
+    def _call(self, standing: str, content: str) -> tuple[str, str, dict]:
+        """One call: the standing part (cached) and what is put to him. Returns the reply's text, why it stopped, and
+        the tokens it used."""
         body = {"model": self.model, "max_tokens": self.max_tokens,
                 "system": [{"type": "text", "text": standing, "cache_control": {"type": "ephemeral"}}],
-                "messages": [{"role": "user", "content": HOW_TO_ANSWER + json.dumps(request, ensure_ascii=False)}]}
+                "messages": [{"role": "user", "content": content}]}
         req = urllib.request.Request(API, data=json.dumps(body).encode(), method="POST", headers={
             "x-api-key": self.key, "anthropic-version": "2023-06-01", "content-type": "application/json"})
         try:
@@ -100,17 +111,46 @@ class ClaudeMind:
         except urllib.error.URLError as e:
             raise MindUnavailable(f"the API could not be reached: {e.reason}") from None
         text = "".join(b.get("text", "") for b in resp.get("content", []) if b.get("type") == "text")
-        stop = resp.get("stop_reason", "")
+        u = resp.get("usage", {})
+        usage = {"in": u.get("input_tokens", 0), "out": u.get("output_tokens", 0),
+                 "cache_read": u.get("cache_read_input_tokens", 0), "cache_write": u.get("cache_creation_input_tokens", 0)}
+        return text, resp.get("stop_reason", ""), usage
+
+    def decide(self, standing: str, request: dict) -> dict:
+        text, stop, usage = self._call(standing, HOW_TO_ANSWER + json.dumps(request, ensure_ascii=False))
         try:
             reply = _reply_json(text)
         except (ValueError, json.JSONDecodeError) as e:
             why = "the reply ran out of room before it was finished" if stop == "max_tokens" else str(e)
             reply = {"thought": "", "intents": [], "unreadable": f"{why}: {text[:300]}"}
         reply["stop_reason"] = stop
-        u = resp.get("usage", {})
-        usage = {"in": u.get("input_tokens", 0), "out": u.get("output_tokens", 0),
-                 "cache_read": u.get("cache_read_input_tokens", 0), "cache_write": u.get("cache_creation_input_tokens", 0)}
         return {**reply, "model": self.model, "usage": usage, "cost_usd": cost(usage, self.prices)}
+
+    def ways(self, standing: str, request: dict, reply: dict) -> dict:
+        """The moment in plain words, and two other ways he might have gone, for a live call (lw/live.py). One call."""
+        from .live import WAYS_ASK, read_ways
+        text, stop, usage = self._call(standing, WAYS_ASK + json.dumps(
+            {"the_moment": request, "what_you_have_decided": {"thought": reply["thought"], "intents": reply["intents"]}},
+            ensure_ascii=False))
+        try:
+            out = read_ways(text)
+        except (ValueError, json.JSONDecodeError) as e:
+            raise Unreadable(f"the other ways could not be read ({e}; stopped: {stop}): {text[:200]}") from None
+        return {**out, "usage": usage, "cost_usd": cost(usage, self.prices)}
+
+    def told(self, standing: str, request: dict, words: str, reply: dict) -> dict:
+        """What Gus said he does at this moment, in his own words, turned into steps the world knows (lw/live.py)."""
+        from .live import TOLD_ASK
+        text, stop, usage = self._call(standing, TOLD_ASK + json.dumps(
+            {"the_moment": request, "what_you_have_made_up_your_mind_to_do": words,
+             "what_you_were_about_to_do_before": {"thought": reply["thought"], "intents": reply["intents"]}},
+            ensure_ascii=False))
+        try:
+            got = _reply_json(text)
+            raw = json.loads(text[text.find("{"):text.rfind("}") + 1])
+        except (ValueError, json.JSONDecodeError) as e:
+            raise Unreadable(f"his words could not be turned into steps ({e}; stopped: {stop}): {text[:200]}") from None
+        return {**got, "same": bool(raw.get("same")), "usage": usage, "cost_usd": cost(usage, self.prices)}
 
 
 class StandInMind:
@@ -152,6 +192,22 @@ class StandInMind:
                 "usage": {"in": 0, "out": 0, "cache_read": 0, "cache_write": 0}, "cost_usd": 0.0}
 
 
+    def ways(self, standing: str, request: dict, reply: dict) -> dict:
+        t, here = request["t"], request["here"]
+        near = [n for n in request["nearby"] if n["open"]]
+        bolder = ([{"do": "talk", "to": request["people_here"][0]["id"], "say": "Who runs this place?"}] if request["people_here"]
+                  else [{"do": "move", "to": near[0]["id"]}] if near else [{"do": "idle", "until": t + 5, "why": "nerving himself"}])
+        return {"title": f"At {here['name']}"[:60], "situation": f"You are at {here['name']}.", "own": "Do as he was going to.",
+                "safer": {"say": "Hold back and watch for half an hour.", "thought": "Better to watch a while.",
+                          "intents": [{"do": "idle", "until": t + 30, "why": "watching"}]},
+                "bolder": {"say": "Go straight at it.", "thought": "Nothing ventured.", "intents": bolder},
+                "usage": {"in": 0, "out": 0, "cache_read": 0, "cache_write": 0}, "cost_usd": 0.0}
+
+    def told(self, standing: str, request: dict, words: str, reply: dict) -> dict:
+        return {"thought": words[:200], "intents": [{"do": "idle", "until": request["t"] + 20, "why": words[:40]}],
+                "same": False, "usage": {"in": 0, "out": 0, "cache_read": 0, "cache_write": 0}, "cost_usd": 0.0}
+
+
 def cost(usage: dict, prices: dict) -> float:
     """Dollars for one call, from the pack's prices per million tokens."""
     return round(sum(usage.get(k, 0) * prices.get(k, 0.0) for k in ("in", "out", "cache_read", "cache_write")) / 1e6, 6)
@@ -180,12 +236,16 @@ def for_run(world, model: str):
     return ClaudeMind(model, prices, max_tokens=room), ClaudeAuthor(model, prices, max_tokens=room), standing_part()
 
 
-def run_with_mind(eng, until: int, mind, standing: str, author=None) -> dict:
+def run_with_mind(eng, until: int, mind, standing: str, author=None, desk=None) -> dict:
     """Run the world to `until`, sending every decision a person with an outside mind owes to `mind`, and every reply
     owed to them by someone they speak to, to `author` (lw/talk.py). Each answer is logged, then handed to the
-    referee. Stops, and says why, if the mind or the author cannot be reached or cannot be read."""
+    referee. Stops, and says why, if the mind or the author cannot be reached or cannot be read.
+
+    With a `desk` (lw/live.py, ledger job 60) a choice that is a turning point is put to Gus first: the run stops
+    there (`waiting` in what is returned) with nothing logged for that choice, and carries on from the same moment
+    once the desk has his answer or the wait has run out. What the desk settled is logged with the choice, as `call`."""
     calls, spent, usage = 0, 0.0, {"in": 0, "out": 0, "cache_read": 0, "cache_write": 0}
-    stopped = None
+    stopped, waiting = None, False
     while True:
         status = eng.run_until(until)
         if getattr(eng, "asks_gus", None):       # the edges (job 12): the run stops and asks Gus
@@ -211,13 +271,21 @@ def run_with_mind(eng, until: int, mind, standing: str, author=None) -> dict:
                 eng.submit_reply(aid, out)
                 continue
             try:
-                reply = mind.decide(standing, req)
+                reply = desk.held(req) if desk else None          # his own answer, sealed when the call was opened
+                if reply is None:
+                    reply = mind.decide(standing, req)
+                if desk and not reply.get("unreadable"):
+                    reply = desk.settle(req, reply, mind, standing)
+                    if reply is None:                             # a call is open: the world waits for Gus here
+                        waiting = True
+                        break
             except MindUnavailable as e:
                 stopped = str(e)
-                eng.note(req["t"], "mind_unavailable", eng.agents[aid], {"why": stopped[:300]})
+                if not desk:                                      # a live day is played again from its tape: no stray events
+                    eng.note(req["t"], "mind_unavailable", eng.agents[aid], {"why": stopped[:300]})
                 break
             calls += 1
-            spent += reply["cost_usd"]
+            spent += reply["cost_usd"] + (reply.get("call") or {}).get("cost_usd", 0.0)
             if reply.get("unreadable"):                  # the rules do not decide for him: the run stops and says why
                 stopped = "the mind's reply could not be read: " + reply["unreadable"][:200]
             for k in usage:
@@ -226,11 +294,12 @@ def run_with_mind(eng, until: int, mind, standing: str, author=None) -> dict:
                 "thought": reply["thought"], "intents": reply["intents"], "model": reply["model"],
                 "usage": reply["usage"], "cost_usd": reply["cost_usd"],
                 **({"stop_reason": reply["stop_reason"]} if reply.get("stop_reason") else {}),
-                **({"unreadable": reply["unreadable"]} if reply.get("unreadable") else {})})
+                **({"unreadable": reply["unreadable"]} if reply.get("unreadable") else {}),
+                **({"call": reply["call"]} if reply.get("call") else {})})
             if stopped:
                 break
             eng.submit(aid, reply["intents"])
-        if stopped:
+        if stopped or waiting:
             break
     eng.flush()
-    return {"calls": calls, "cost_usd": round(spent, 4), "usage": usage, "stopped": stopped, "t": eng.t}
+    return {"calls": calls, "cost_usd": round(spent, 4), "usage": usage, "stopped": stopped, "waiting": waiting, "t": eng.t}

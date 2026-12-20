@@ -18,6 +18,7 @@ around this other self. Nothing of the build is on it: no jobs, chats, costs, ch
 | Part | What it shows | Live or as built |
 |---|---|---|
 | The cover | The day he has reached, what is in his pocket at its end (with about what it is in today's money), where he was last seen | As built |
+| His calls | The moment he has stopped at and asks Gus about: a photograph for the kind of place, the moment in plain words, what is in his pocket, three ways to tap or his own words, and when he goes his own way if left; earlier moments stamped YOU, HIM or BOTH; how often he would have done as Gus did (job 60) | Live, from the page's own store (`calls`, `replies`) |
 | The slip: his questions | Each thing that waits for him, as a card of answers to tap (the suggested one marked "my pick"), a box for his own words with a Speak button, and "Send my answers to Claude". Only what is still open is shown: once a chat marks a question done it leaves the page, and with none open the slip is hidden (Gus, 17 December: "you dont need to display the settled answers, they're cluttering the app"). Without the store (outside claude.ai), the "In short" list of section 1 of `docs/FOR_GUS.md` and a link to his Living Worlds chat | Live, from the page's own store (below) |
 | His diary | The latest day's entry in full, as it would be: on what he has to write on (while he is skint, a torn scrap in pencil), in his hand, every sum in it followed by about what it is in today's money in small red type ("≈£2.30"); under it what was genuine (✦) on typed slips, with what says so, then who he spoke to and what each does (✦ where
 genuine; from the day written on 21 December, ledger job 20); "Was this you?", with a copied start for his Living Worlds chat and his marks for that day if he has given any | As built |
@@ -83,6 +84,25 @@ Looked up on 13 December; ✦ where a source says so (trap 66).
 - The typewriter face (**Special Elite**) copies two typewriters (the Smith Corona Special Elite and the Remington
   Noiseless), whose dates I have not checked; the paper colours, and the ruled page with its red margin are chosen by eye (a clock was taken off on 17 December: "the clock is also unecessary"). A blackletter title was tried and left out: the free
   one is a German Fraktur of 1910, not the English letter British papers used.
+
+## His calls (job 60; `docs/live.md`)
+
+Gus, 20 December 2026, 21:55: "make it so that everything runs on one platform. so i can answer whats needed. I can
+answer my actions for scenes and read 1927 Gus' diary". So the moments where 1927 Gus stops and asks him are at the
+top of this page, above his questions and his diary. Two more collections in the page's store, owner-only like the rest:
+
+- `calls/<id>`: a call as `tools/live.py` `card` makes it: `{id, day, n, date, clock, area, title, situation, place,
+  place_type, state: {purse, hunger, tiredness, bed?}, opts: [three ways], created, expires, status: "open" | "closed",
+  result?: {by: "you" | "him", how, chose, his, same, words?}}`. While it is open nothing in it says which way is his
+  own. `calls/tally`: `{kind: "tally", on, areas: {area: {same, of}}, left_to_him}`. Written by the task "Living
+  Worlds: his calls" from `live/board.json` in the private store, never by the page.
+- `replies/<id>`: `{id, pick: 0 | 1 | 2}` or `{id, words}`, with `at`: Gus's answer, written by the page, which then
+  starts that task by name (`fire_trigger`, already declared) so his answer is carried at once.
+
+The photograph is one for the kind of place (`pics/transport.webp`, `home`, `shop`, `cafe`, `street`, `work`), copied
+once from Twin Lab 1927's pictures into this artifact; a publish of the page keeps them. A picture made for each
+moment is not built. With live calls on (`calls/tally.on`), the poster says his day is being lived now and its first
+button plays the day on to this minute.
 
 ## Questions (job 31; standing rule 13)
 

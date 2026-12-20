@@ -61,6 +61,12 @@ def one_night(model: str, folder: str, person_file: str = person.DEFAULT_FILE) -
     run = mind.run_with_mind(eng, end, his_mind, standing, author=author)
     if run["stopped"]:
         return 1, f"STOPPED, nothing saved (${run['cost_usd']:.4f} spent): {run['stopped']}"
+    return 0, close_day(model, store, world, eng, gus, start, end, folder, run, standing)
+
+
+def close_day(model: str, store, world, eng, gus, start: int, end: int, folder: str, run: dict, standing: str) -> str:
+    """The end of a day that has been run: his note of his plan, the whole save, his diary and the plain account.
+    Shared by the nightly run and the live run (tools/live.py, job 60). Returns what was saved, in words."""
     writer = diarist_for(world, model)
     try:                                         # the note he keeps of his plan (lw/aims.py), before the day is saved,
         noted = aims.bring_up_to_date(eng, world, store, gus, start, end, writer, standing)   # so the save carries it
@@ -77,7 +83,7 @@ def one_night(model: str, folder: str, person_file: str = person.DEFAULT_FILE) -
     except mind.MindUnavailable as e:            # tools/diary.py writes it later from the saved day
         diary = f"; NO DIARY ({e}): run tools/diary.py {model} {folder} {end // DAY}"
     write_account(store, world, eng, gus, start, end, base + ".txt", run)
-    return 0, f"saved {base}: {run['calls']} calls, ${run['cost_usd']:.4f}{diary}{plan}"
+    return f"saved {base}: {run['calls']} calls, ${run['cost_usd']:.4f}{diary}{plan}"
 
 
 def main() -> int:

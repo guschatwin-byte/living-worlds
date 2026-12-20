@@ -98,9 +98,10 @@ class ReplayMind:
         d = c["data"]
         out = {"thought": d.get("thought", ""), "intents": d.get("intents", []), "model": d.get("model"),
                "usage": d.get("usage", {}), "cost_usd": d.get("cost_usd", 0.0)}
-        for k in ("stop_reason", "unreadable"):
+        for k in ("stop_reason", "unreadable", "call"):     # `call`: what a live call settled (lw/live.py, job 60)
             if d.get(k):
                 out[k] = d[k]
+        out["replayed"] = True
         return out
 
 
