@@ -105,6 +105,8 @@ button[disabled]{opacity:.5;cursor:default}
 .gen li{background:var(--paper);color:var(--ink);font:14.5px/1.4 "Special Elite","Courier New",monospace;padding:7px 12px;
   border-left:4px solid var(--red);width:fit-content;max-width:100%;box-shadow:0 1px 0 rgba(0,0,0,.15)}
 .gen b{font-weight:400;color:var(--red)}
+.gen b.plain{color:var(--ink)}
+.spokehead{margin-top:18px}
 .you{margin-top:22px;color:var(--buffink)}
 .you p{margin:0;font-size:16px;line-height:1.5}
 .marks{font:14px/1.4 "Special Elite","Courier New",monospace;opacity:.8;margin-top:8px}
@@ -209,6 +211,8 @@ const chat = D.chat || 'https://claude.ai/code';
 const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/(^|[^*])\*([^*\s][^*]*?)\*(?!\*)/g, '$1<i>$2</i>');
 const entry = t => withToday(String(t || '').split(/\n\s*\n/).map(p => p.trim()).filter(Boolean).map(p => `<p>${md(p).replace(/\n/g, '<br>')}</p>`).join(''));
 const genuine = d => (d.genuine || []).length ? `<ul class="gen">${d.genuine.map(g => `<li><b>✦ ${esc(g.name)}</b>: ${esc(g.why)}</li>`).join('')}</ul>` : '';
+/* who he spoke to and what each does (Gus: "It should say what the job is of the person he's talking to") */
+const spoke = d => (d.spoke || []).length ? `<p class="item spokehead">Who he spoke to</p><ul class="gen spoke">${d.spoke.map(s => `<li><b class="${s.g ? '' : 'plain'}">${s.g ? '✦ ' : ''}${esc(s.name)}</b>: ${esc(s.does)}</li>`).join('')}</ul>` : '';
 /* a torn edge along the top and bottom, the same for a day each time it is drawn */
 const torn = n => { let x = (n * 9301 + 49297) % 233280; const r = () => (x = (x * 9301 + 49297) % 233280) / 233280;
   const top = [], bot = []; for (let i = 0; i <= 24; i++) { const p = i * 100 / 24;
@@ -216,7 +220,7 @@ const torn = n => { let x = (n * 9301 + 49297) % 233280; const r = () => (x = (x
   return `clip-path:polygon(${top.concat(bot).join(',')})`; };
 const PAPER = {scrap: 'a scrap of paper, in pencil'};
 const sheet = d => `<p class="item">${esc(d.long)}: ${esc(PAPER[d.paper] || PAPER.scrap)}</p>
-  <div class="scrapwrap"><div class="scrap" style="${torn(d.n)}"><div class="entry">${entry(d.entry) || '<p>No entry for this day.</p>'}</div></div></div>${genuine(d)}`;
+  <div class="scrapwrap"><div class="scrap" style="${torn(d.n)}"><div class="entry">${entry(d.entry) || '<p>No entry for this day.</p>'}</div></div></div>${genuine(d)}${spoke(d)}`;
 
 /* his money in today's terms: a 1927 pound is D.today pounds now (from the pack) */
 const RATE = +D.today || 0;

@@ -29,7 +29,9 @@ def _store(root):
         "Mind and author calls: 4; cost $0.0636; tokens {}.\n", encoding="utf-8")
     (two / "diary.md").write_text(
         "# Sunday 2 January 1927\n\nKnackered.\n\nThen Savoy Hill.\n\n---\n\n"
-        "✦ British Broadcasting Corporation, Savoy Hill: a real place, named in Post Office London Directory, 1927  \n",
+        "✦ British Broadcasting Corporation, Savoy Hill: a real place, named in Post Office London Directory, 1927  \n"
+        "\nWho he spoke to:\n\n- Albert Pike: clerk at British Broadcasting Corporation, Savoy Hill\n"
+        "- ✦ A. Mansi: dining room keeper at A. Mansi, dining rooms\n",
         encoding="utf-8")
     (two / "diary-basis.md").write_text("# What his diary rests on\n\nSECRET-BASIS\n", encoding="utf-8")
     (two / "account.txt").write_text(
@@ -78,6 +80,10 @@ def test_the_dashboard_tells_his_story_and_shows_nothing_of_the_build(tmp_path):
     assert two["genuine"] == [{"name": "British Broadcasting Corporation, Savoy Hill",
                                "why": "a real place, named in Post Office London Directory, 1927"}]
     assert (two["long"], two["purse"], two["seen"]) == ("Sunday 2 January 1927", "2s 4d", "Going out by Waterloo Bridge")
+    assert one["spoke"] == []                                       # job 20: a diary written before it has no such list
+    assert two["spoke"] == [{"name": "Albert Pike", "does": "clerk at British Broadcasting Corporation, Savoy Hill", "g": False},
+                            {"name": "A. Mansi", "does": "dining room keeper at A. Mansi, dining rooms", "g": True}]
+    assert "Who he spoke to" in page
     assert one["paper"] == two["paper"] == "scrap"                 # while he is skint: a scrap, in pencil
     assert data["next"] == "Monday 3 January 1927"
     assert data["marks"] == [{"day": 1, "me": 2, "partly": 1, "not": 0}]

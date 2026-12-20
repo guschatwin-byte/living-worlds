@@ -27,6 +27,19 @@ def events_of(store, gus_id: str, t0: int, t1: int):
         yield t, kind, actor, place, json.loads(data)
 
 
+def what_they_do(world, b) -> str:
+    """What a person does, as the world has it (ledger job 20; Gus, 12 December: "It should say what the job is of the
+    person he's talking to"): their work and where, a visitor's occasion, or not in work. Genuine where the person is
+    (their trade and address are the source's); the simulation's otherwise, and left unmarked (standing rule 2)."""
+    if b.job:
+        job = b.job.replace("_", " ")
+        where = world.premises[b.employer].name.removesuffix(PLACEHOLDER) if b.employer in world.premises else ""
+        return f"{job} at {where}" if where else job
+    if b.visit:
+        return "a visitor" + (f", {b.visit['what']}" if b.visit.get("what") else "")
+    return "not in work"
+
+
 def line(world, eng, t: int, kind: str, actor: str, place: str | None, d: dict, for_him: bool = False) -> str | None:
     """One event in plain words, or None for one that says nothing on its own (setting off on a walk). `for_him`
     is for his own mind writing his diary: it leaves out what only Gus is told (that no words are written for a real
@@ -41,8 +54,11 @@ def line(world, eng, t: int, kind: str, actor: str, place: str | None, d: dict, 
     who = eng.agents[actor].name if actor in eng.agents else actor
     if kind == "mind_choice":
         return f"{fmt(t)}  (thinking) {d.get('thought', '')}"
+    if not for_him and kind in ("replied", "no_reply", "no_words") and actor in eng.agents:
+        who = f"{who} ({what_they_do(world, eng.agents[actor])})"      # Gus: "say what the job is" (job 20)
     if kind == "said":
-        return f"{fmt(t)}  he says to {eng.agents[d['to']].name}: \"{d['words']}\""
+        b = eng.agents[d["to"]]
+        return f"{fmt(t)}  he says to {b.name}" + ("" if for_him else f" ({what_they_do(world, b)})") + f": \"{d['words']}\""
     if kind == "replied":
         return f"{fmt(t)}  {who} answers: \"{d['words']}\""
     if kind == "no_reply":

@@ -1234,3 +1234,23 @@ go-live; keep it, or switch it off until 1 January. **Not mended, being past:** 
 December). **Rule 10:** nothing added to the world; the overcoat's grade and figure are unchanged. **Checked:** the new
 test passes and fails without the mend (the keys were missing); the dashboard still reads its "In short" list (one line);
 no figure of his age or birthday is left in the repo's files (searched). **Not checked:** the replay page in a browser.
+
+**20 December, 20:31 to 20:49 (handed to the save).** Ledger job 20, the next in Gus's order. **(a) What each person he
+speaks to does** (his words of 12 December; trap 63): his diary now lists under the entry, after what was genuine, each
+person he spoke to or who answered him, once, with what they do as the world has it (`lw/account.py` `what_they_do`:
+their work and where, a visitor's occasion, or not in work), ✦ where they are genuine; his dashboard shows it under the
+slips (`spoke_of`). The builder's lines and the plain account say it beside each name. What his own mind writes the entry
+from does not (rule 4: he knows what someone does only as he would). Days 1 to 9 are not changed (a day he has read is
+never written again), so the list starts with day 10. Tried on day 9's whole save, unpacked into a scratch folder and
+deleted after (trap 61): nine people, one genuine, each line short. **(b) A shorter list under his diary:** settled by
+job 26 (13 December): what he reads under the entry is what was genuine (nine lines on day 9), and the long list is the
+builder's file. Nothing built. **(c) A clock time where a minute is asked:** across days 1 to 9, 21 of his steps were refused
+as "until is not a number" and 6 as "that hour has passed" (counted from the store's histories). His mind wrote the time
+as the request's clock gives it (16 times), a bare time of day (5) or "t+N" (2). The referee now reads those
+(`lw/clock.py` `minute_from`: from the text and the minute alone, rule 6); anything else is still refused, and a time
+gone by is still "that hour has passed". The request says a time may be written so. **Rule 10:** no behaviour, trait,
+want or event is added: steps he meant now go ahead instead of being refused, and a meaningless time is still refused.
+**Checked:** two new tests (the list in his diary and the builder's lines but not in what his mind is given; each form of
+time, and one taken by the referee) and the dashboard test with a list; the full bars run in the save. **Not checked:**
+a night's run with the real mind since the change (the key is only in his Living Worlds environment), and the page on his
+phone.

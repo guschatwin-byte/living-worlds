@@ -1658,6 +1658,48 @@ def test_his_diary_is_asked_of_his_own_mind_with_mind_md_and_his_day_only(monkey
 
 # ---- the edges (ledger job 12; Gus, 8 December: "Yes, all four") ----
 
+def test_his_diary_lists_who_he_spoke_to_and_what_each_does(tmp_path):
+    """Ledger job 20; Gus, 12 December: "It should say what the job is of the person he's talking to." Under his entry,
+    each person he spoke to or who answered him, once, with what they do as the world has it, marked genuine where they
+    are; the builder's lines say it too; what his own mind writes the entry from does not (rule 4: he knows what
+    someone does only as he would)."""
+    from lw import diary
+    store, world, eng, gus = _gus_day_with_stand_ins()
+    spoke = diary.spoke_with(store, world, eng, gus, eng.t0, DAY)
+    assert spoke, "the stand-in day has talk in it"
+    assert len({n for n, _, _ in spoke}) == len(spoke)
+    path = tmp_path / "day-01-diary.md"
+    diary.write_diary(store, world, eng, gus, eng.t0, DAY, str(path), diary.StandInDiarist(), "STAND-IN")
+    under = path.read_text().split("\n" + diary.SPOKE + "\n", 1)[1]
+    for name, does, real in spoke:
+        assert f"- {diary.GENUINE + ' ' if real else ''}{name}: {does}" in under
+        assert does and "(placeholder)" not in does and "_" not in does
+    basis = (tmp_path / "day-01-diary-basis.md").read_text()
+    assert any(f"he says to {n} ({d}):" in basis for n, d, _ in spoke)
+    lived = diary.as_lived(store, world, eng, gus, eng.t0, DAY)
+    assert not any(f" ({d})" in x for x in lived for _, d, _ in spoke)
+
+
+def test_a_time_his_mind_writes_as_the_clock_gives_it_is_read_as_that_minute():
+    """Ledger job 20: steps of his were refused because his mind wrote "Sat 8 Jan 1927 11:00" or "11:00" where a minute
+    was asked. The referee reads a time as the request's clock gives it, a bare time of day, or "t+30"; anything else is
+    still refused, and a time gone by is still "that hour has passed"."""
+    from lw.clock import fmt, minute_from, tmin
+    t = tmin(1927, 1, 9, 9, 17)
+    assert minute_from(600, t) == 600 and minute_from("600", t) == 600 and minute_from(600.0, t) == 600
+    assert minute_from("Mon 10 Jan 1927 11:00", t) == minute_from("10 Jan 11:00", t) == tmin(1927, 1, 10, 11, 0)
+    assert minute_from("T+30min (Sun 9 Jan 1927 09:47)", t) == minute_from("t+30", t) == t + 30
+    assert minute_from("11:00", t) == tmin(1927, 1, 9, 11, 0) and minute_from(fmt(t + 90), t) == t + 90
+    assert minute_from("23:30", tmin(1926, 12, 31, 18, 0)) == tmin(1926, 12, 31, 23, 30)      # before 1 January too
+    for bad in ("soon", "", None, "25:00", "Mon 31 Feb 1927 11:00", True):
+        assert minute_from(bad, t) is None, bad
+    store, world, eng, gus = _gus_waiting()
+    now = eng.pending[gus.id]["t"]
+    eng.submit(gus.id, [{"do": "idle", "until": fmt(now + 40), "why": "waiting"}])
+    eng.flush()
+    assert gus.act["kind"] == "idle" and gus.act["t1"] == now + 40 and not eng.violations
+
+
 def _gus_waiting(until_minute=None):
     """The world with 1927 Gus in it and the clock stopped at his first decision."""
     from lw.arrival import arrive
@@ -1690,7 +1732,7 @@ def test_what_a_constable_would_stop_is_refused_and_the_mind_asked_again():
                      ({"do": "move"}, "missing to"),
                      ({"do": "idle", "until": t - 5}, "that hour has passed"),
                      ({"do": "move", "to": "nowhere-at-all"}, "no such place: nowhere-at-all"),
-                     ({"do": "idle", "until": "soon"}, "until is not a number")):
+                     ({"do": "idle", "until": "soon"}, "until is not a minute or a time")):
         eng.submit(gus.id, [bad])
         eng.flush()
         last = store.db.execute("SELECT data FROM event WHERE actor = ? AND kind = 'refused' ORDER BY seq DESC LIMIT 1", (gus.id,)).fetchone()

@@ -94,6 +94,7 @@ A job is done when the bars pass (your answer of 6 December). This is the list o
 
 | Saved | What to look at | Where |
 |---|---|---|
+| 20 December | Under each day's diary, from the day written tonight: who he spoke to and what each does, ✦ where they are real | Your dashboard |
 | 13 December | Your dashboard: tonight's runs (live, with buttons), what waits for you, his days, the work, the judge and the chats, in the 1927 style. Say "Refresh the dashboard" to a Living Worlds chat to bring it up to date. | [Living Worlds dashboard](https://claude.ai/artifact/C1SdyDbV8GsLcSQVUd3Jwq) |
 | 13 December | ✦ marks what is genuine, with what says so; nothing is marked invented. In his diary from day 3 (tonight's), under the entry and beside the lines it rests on; on the page, on a person's or a place's card. Days 1 and 2 stay as they were written. | `living-worlds-gus`, `days/day-03/diary.md` tomorrow; the page: [WC2, January 1927](https://claude.ai/artifact/VNNZ3uTqRZVeaJS21YpUCV) |
 | 6 December, 19:50 | Standing rule 2 with the exception in your final words: one paragraph | `CLAUDE.md`, rule 2 |

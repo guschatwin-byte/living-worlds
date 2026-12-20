@@ -25,7 +25,7 @@ import urllib.error
 import urllib.request
 import json
 
-from .account import events_of, line
+from .account import events_of, line, what_they_do
 from .clock import fmt
 
 ASK = ("It is the end of {date}. Before you sleep you write your diary, for nobody but yourself.\n"
@@ -41,6 +41,7 @@ def _source_title(world, source_id: str) -> str:
 
 
 GENUINE = "\u2726"      # the mark Gus reads beside what is genuine (a four-pointed star)
+SPOKE = "Who he spoke to:"   # the list under his entry of each person he spoke to and what they do (job 20)
 
 
 def genuine_place(world, pid: str) -> str | None:
@@ -72,6 +73,19 @@ def _genuine_in(world, eng, kind: str, actor: str, place, d: dict) -> list[tuple
     elif kind == "arrive" and place in world.premises:
         found.append((world.premises[place].name, genuine_place(world, place)))
     return [(name, why) for name, why in found if why]
+
+
+def spoke_with(store, world, eng, gus, t0: int, t1: int) -> list[tuple[str, str, bool]]:
+    """Everyone he spoke to or who answered him between t0 and t1, once each, in the order he met them: their name,
+    what they do (lw/account.py what_they_do) and whether they are genuine (ledger job 20)."""
+    out, seen = [], set()
+    for _t, kind, actor, _place, d in events_of(store, gus.id, t0, t1):
+        pid = d.get("to") if kind == "said" else actor if kind in ("replied", "no_reply", "no_words") else None
+        if pid in eng.agents and pid not in seen and pid != gus.id:
+            seen.add(pid)
+            b = eng.agents[pid]
+            out.append((b.name, what_they_do(world, b), bool(b.named_in)))
+    return out
 
 
 def marked(store, world, eng, gus, t0: int, t1: int) -> list[str]:
@@ -227,10 +241,14 @@ def write_diary(store, world, eng, gus, t0: int, t1: int, path: str, diarist, st
     stray = names_not_his(world, eng, gus, store, entry, t1)
     pairs = genuine_pairs(store, world, eng, gus, t0, t1)
     genuine = [f"{GENUINE} {name}: {why}" for name, why in pairs]
+    spoke = spoke_with(store, world, eng, gus, t0, t1)
     parts = [f"# {long_date(date)}", "", entry.strip()]
-    if pairs:
+    if pairs or spoke:
         parts += ["", "---", ""]
         parts += [f"{GENUINE} {name}: {plain_why(why)}  " for name, why in pairs]
+    if spoke:
+        parts += ["", SPOKE, ""]
+        parts += [f"- {GENUINE + ' ' if real else ''}{name}: {does}" for name, does, real in spoke]
     with open(path, "w", encoding="utf-8") as f:
         f.write("\n".join(parts).rstrip() + "\n")
     rest = [f"# What his diary of {date} rests on", "",

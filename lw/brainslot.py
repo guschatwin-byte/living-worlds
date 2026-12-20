@@ -21,15 +21,15 @@ from . import money
 from .clock import fmt, is_dark
 
 INTENT_GUIDE = [
-    {"do": "arrange", "with": "<id of someone you know>", "at": "<id of a public house>", "when": "<minute to meet>",
+    {"do": "arrange", "with": "<id of someone you know>", "at": "<id of a public house>", "when": "<minute to meet, or the time as 'clock' gives it>",
      "note": "they may or may not agree; if they do, being in that house at that hour keeps your word"},
     {"do": "move", "to": "<premises id>"},
     {"do": "eat", "at": "<premises id you are in>", "meal": "<price key>"},
     {"do": "drink", "at": "<pub id you are in>", "minutes": 60},
-    {"do": "work", "until": "<minute>",
+    {"do": "work", "until": "<minute, or the time as 'clock' gives it>",
      "note": "at your own place of work, or where you have been given a turn (see 'agreed'), from just before its hour"},
-    {"do": "sleep", "until": "<minute>"},
-    {"do": "idle", "until": "<minute>", "why": "<a few words>"},
+    {"do": "sleep", "until": "<minute, or the time as 'clock' gives it>"},
+    {"do": "idle", "until": "<minute, or the time as 'clock' gives it>", "why": "<a few words>"},
     {"do": "seek_work", "at": "<market id you are in>", "note": "the early-morning call-on for porters at a market"},
     {"do": "ask_for_work", "to": "<id of someone here>", "say": "<what you say to them>",
      "note": "they answer in their own words; whether you are set to work, told to come back, or turned away is the "
@@ -52,8 +52,8 @@ INTENT_GUIDE = [
      "note": "they answer in their own words; once you have talked they know you, and you can arrange to meet"},
     {"do": "take_bed", "at": "<id of a lodging house, hotel or rooms you are in>",
      "note": "pay for a bed for the night (rooms: the week); refused if there is no room or you cannot pay"},
-    {"do": "attend", "at": "<premises id you are in>", "until": "<minute>", "what": "church | show | <what is going on here>"},
-    {"do": "go_beyond", "by": "<id of a way out you are at>", "until": "<minute to be back>", "what": "<where and why, a few words>",
+    {"do": "attend", "at": "<premises id you are in>", "until": "<minute, or the time as 'clock' gives it>", "what": "church | show | <what is going on here>"},
+    {"do": "go_beyond", "by": "<id of a way out you are at>", "until": "<minute to be back, or the time as 'clock' gives it>", "what": "<where and why, a few words>",
      "travel": "walk | fare", "eat": "true if you want a bite at a stall",
      "note": "leave the district for a while; you come back by the same way at that minute; move to the way out first. "
              "Walking is free; a tram, bus or Tube costs the fare each way. A night away means paying for a bed "

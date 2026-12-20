@@ -7,6 +7,7 @@ hundred years behind the real calendar.
 from __future__ import annotations
 
 import math
+import re
 from datetime import date, datetime, timedelta
 
 EPOCH = datetime(1927, 1, 1, 0, 0)
@@ -25,6 +26,36 @@ def parse(text: str) -> int:
     """Minutes since the epoch for 'YYYY-MM-DD HH:MM'. A time before 1 January 1927 gives a negative number:
     the run may begin on the evening of 31 December 1926."""
     return int((datetime.strptime(text, "%Y-%m-%d %H:%M") - EPOCH).total_seconds() // 60)
+
+
+def minute_from(value, t: int) -> int | None:
+    """The minute a mind meant where a minute is asked (ledger job 20): a number; the time as the request's "clock"
+    gives it ("Mon 10 Jan 1927 11:00", the weekday and the year may be left off); a bare time of day ("11:00"),
+    taken as on the day of `t`; or "t+30", thirty minutes from `t`. None for anything else, which the referee refuses.
+    Read from the text and `t` alone, never from the wall clock (standing rule 6)."""
+    if isinstance(value, bool):
+        return None
+    if isinstance(value, (int, float)):
+        return int(value)
+    text = str(value).strip()
+    try:
+        return int(float(text))
+    except ValueError:
+        pass
+    m = re.search(r"\b(\d{1,2}) ([A-Z][a-z]{2})[a-z]*(?: (\d{4}))?,? (?:at )?(\d{1,2}):(\d{2})\b", text)
+    if m and m.group(2) in MONTHS:
+        year = int(m.group(3)) if m.group(3) else to_datetime(t).year
+        try:
+            return tmin(year, MONTHS.index(m.group(2)) + 1, int(m.group(1)), int(m.group(4)), int(m.group(5)))
+        except ValueError:
+            return None
+    m = re.fullmatch(r"[tT]\s*\+\s*(\d+)\s*(?:m|min|mins|minutes?)?", text)
+    if m:
+        return t + int(m.group(1))
+    m = re.fullmatch(r"(\d{1,2}):(\d{2})", text)
+    if m and int(m.group(1)) < 24 and int(m.group(2)) < 60:
+        return t - t % DAY + int(m.group(1)) * 60 + int(m.group(2))
+    return None
 
 
 def to_datetime(t: int) -> datetime:

@@ -119,6 +119,21 @@ def seen_of(account: str) -> str | None:
     return f"Going out by {way.group(1)}" if way else last
 
 
+def spoke_of(diary: str) -> list[dict]:
+    """Who he spoke to and what each does, as his diary lists it under the entry (ledger job 20; diaries written
+    before 21 December have no such list)."""
+    if "\n---\n" not in diary or "\nWho he spoke to:\n" not in diary:
+        return []
+    out = []
+    for row in diary.split("\nWho he spoke to:\n", 1)[1].splitlines():
+        m = re.match(r"- (" + GENUINE + r" )?(.+?): (.+?)\s*$", row.strip())
+        if m:
+            out.append({"name": m.group(2), "does": m.group(3), "g": bool(m.group(1))})
+        elif row.strip():
+            break
+    return out
+
+
 def days_of(store: str) -> list[dict]:
     out = []
     base = os.path.join(store, "days")
@@ -137,6 +152,7 @@ def days_of(store: str) -> list[dict]:
         purse = re.search(r"Ends with (.+?) in his purse", account)
         out.append({"n": int(m.group(1)), "long": long_date(short), "purse": purse.group(1) if purse else None,
                     "seen": seen_of(account), "entry": entry_of(diary), "genuine": genuine_of(diary),
+                    "spoke": spoke_of(diary),
                     "paper": "scrap"})       # what he writes on: a scrap until he owns a notebook (ledger job 28)
     return out
 

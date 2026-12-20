@@ -22,7 +22,7 @@ from .record import NOTABLE
 from . import money
 from .agents import Agent
 from .brain import RoutineBrain
-from .clock import DAY, day_index, minute_of_day, weekday, to_datetime
+from .clock import DAY, day_index, minute_of_day, minute_from, weekday, to_datetime
 from .world import World
 
 EXTERNAL = "EXTERNAL"          # the rest of the economy, outside the district
@@ -47,6 +47,7 @@ INTENT_NEEDS = {"move": ("to",), "eat": ("at", "meal"), "drink": ("at", "minutes
                 "ask_way": ("to", "for"), "buy_paper": ("at",), "write_to": ("at", "say"), "pawn": ("at", "what"),
                 "redeem": ("at", "what"), "bet": ("at", "stake", "on"), "collect": ("at",)}
 WHOLE_MINUTES = ("until", "minutes", "when", "amount")
+CLOCK_MINUTES = ("until", "when")           # read as a minute, or as a time the way the request's clock gives it
 # Gus, 8 December, the edges: "he cannot die before go-live; if the dice would kill him the run stops and asks Gus".
 # Nothing in the simulation yet kills anyone; the day it does, it logs one of these, and the run stops at once.
 DEATHS = ("died",)
@@ -1000,11 +1001,17 @@ class Engine:
         intent["do"] = do
         for k in WHOLE_MINUTES:
             if k in intent:
-                try:
-                    intent[k] = int(float(intent[k]))
-                except (TypeError, ValueError):
-                    self.note(t, "refused", a, {"intent": do, "why": f"{k} is not a number"})
+                if k in CLOCK_MINUTES:                  # a time of day his mind may write as the clock gives it (job 20)
+                    got = minute_from(intent[k], t)
+                else:
+                    try:
+                        got = int(float(intent[k]))
+                    except (TypeError, ValueError):
+                        got = None
+                if got is None:
+                    self.note(t, "refused", a, {"intent": do, "why": f"{k} is not " + ("a minute or a time" if k in CLOCK_MINUTES else "a number")})
                     return False
+                intent[k] = got
         if do in ("work", "sleep", "idle", "attend", "go_beyond") and intent["until"] <= t:
             self.note(t, "refused", a, {"intent": do, "why": "that hour has passed"})
             return False

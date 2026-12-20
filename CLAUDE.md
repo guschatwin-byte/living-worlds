@@ -118,7 +118,7 @@ that is not; where something he must decide is uncertain, say so in a few words.
   the only way a job is saved; `.github/workflows/bars.yml` has GitHub run the same bars on every save.
 - `docs/STATUS.md` the current state, written for Gus. `docs/verification_queue.md` the work list.
 - Gus's dashboard: `tools/dashboard.py` builds it from `viewer/dashboard.html`, the store (his diary's entries, his
-  purse, where he was last seen, where he went each day (places and times only), what was genuine, Gus's marks; never the diary's basis, his thoughts, the account,
+  purse, where he was last seen, where he went each day (places and times only), what was genuine, who he spoke to and what they do, Gus's marks; never the diary's basis, his thoughts, the account,
   `mind.md` or Gus's feedback words; his own handwriting, `hand/hand.woff2`, if the store has it) and the "In short" list
   of `docs/FOR_GUS.md`, to a path outside the repo, and it is
   published over his private artifact with `viewer/thumb.png`, its picture (the logo Gus chose, `viewer/logo.png`).
