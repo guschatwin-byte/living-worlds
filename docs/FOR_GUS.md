@@ -51,6 +51,9 @@ said "Leave history" when words from your interview were found there, so the his
   piece of news is my guess. The evening's crowd is the New Year's Eve visitors coming in again, about a thousand a
   night, far fewer than really came. Every figure of the crowd and of the constables' beats is my guess. Cabs and
   stall keepers are not built (they need the fresh start above). Say if you read any of it differently.
+- **Jobs 53 and 36 went ahead of job 28 (20 December, evening).** Your own request, as jobs 22 and 23 went: "Star sign
+  stuff should be running now", with your birthday and age given again (kept in your private store only, trap 55).
+  The notebook (job 28) follows tonight, at your "Carry on tonight".
 - **Job 52 went ahead of job 20 (20 December, 19:55).** Ledger rule 2 lets a job go ahead of your order if the reason
   is given here: the judge has reported seven nights running that your age and a hint of your birthday are in this
   repo, which is public (trap 55: when you gave them on 13 December they were kept in your private store for that

@@ -188,6 +188,13 @@ Not (5): a blind test with someone who knows him.
 "you dont need to display the settled answers, they're cluttering the app"; and "the clock is also unecessary".
 Done: a question leaves his dashboard once it is settled, and the clock is gone from the poster. Trap 78.
 
+### 20 December, evening: carry on tonight, and star signs running (jobs 53, 36 and 28)
+
+Asked whether to carry on with the waiting jobs that night: "Carry on tonight". Then: "Star sign stuff should be
+running now". In the same message he gave his birthday and his age again; they agree with what `person.md` in
+`living-worlds-gus` already held from 13 December, and are not written here (trap 55). Jobs 53 (star signs and
+birthdays in his running world) and 36 (his own birthday and age) went first, as his own request, then job 28.
+
 ### 18 December, morning: the run that was refused (job 51)
 
 "Leave it for now" (07:50), to moving the run to GitHub anyway: it stays where it is; job 51 parked.
