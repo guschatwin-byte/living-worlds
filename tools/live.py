@@ -21,8 +21,9 @@ this repo (trap 55: the calls hold his thoughts):
     live/answers/ID.json    Gus's answer to a call, as his dashboard gave it
     live/calls.jsonl        every call that has closed
     live/learnt.md          the moments Gus settled differently from 1927 Gus's first thought, as his mind is given them
+    live/now.json           the day being played, and where he is and what he is doing as of the last step
     live/board.json         what his dashboard shows: the open call without the sealed answer, the day's closed
-                            calls, and how often the two agreed, area by area
+                            calls, and `tally`: how often the two agreed, area by area, the day, and where he is now
 
 A day is not saved half-way. Each step starts from the last whole save and plays the day again from its tape, the
 choices and words so far handed back in order, which costs nothing and by standing rule 6 is the same day to the last
@@ -198,8 +199,38 @@ def board(store: str, now: dt.datetime | None = None) -> dict:
     closed = _lines(_path(store, "calls.jsonl"))
     open_call = _read(_path(store, "call.json"))
     cards = [card(c) for c in closed[-SHOWN:]] + ([card(open_call)] if open_call else [])
-    return {"on": bool(cfg.get("on")), "calls": cards,
-            "score": live.score(closed), "left_to_him": cfg.get("left_to_him", [])}
+    now_is = _read(_path(store, "now.json"), {})
+    anchor = cfg.get("anchor") or {}
+    day = now_is.get("day") or ({"n": anchor["day"], "date": _long_date((anchor["day"] - 1) * DAY), "played_on": anchor["date"]} if anchor else None)
+    score = live.score(closed)
+    tally = {"kind": "tally", "on": bool(cfg.get("on")), "areas": score, "left_to_him": cfg.get("left_to_him", []),
+             **({"day": day} if day else {}), **({"him": now_is["him"]} if now_is.get("him") else {})}
+    return {"on": bool(cfg.get("on")), "calls": cards, "score": score, "left_to_him": cfg.get("left_to_him", []), "tally": tally}
+
+
+DOING = {"sleep": "asleep", "work": "at work", "eat": "eating", "drink": "having a drink", "away": "out of the district"}
+
+
+def him_now(world, eng, gus, t: int, waiting: bool) -> dict:
+    """Where 1927 Gus is and what he is doing at the minute the step stopped, for the front of his dashboard: the
+    place, a few plain words, his purse. Never what he thinks or says."""
+    from lw import money
+    from lw.brainslot import _way_name, as_seen
+    act = gus.act or {}
+    kind = act.get("kind", "")
+    place = as_seen(_way_name(world.premises[gus.loc].name)) if gus.loc in world.premises else ""
+    if waiting:
+        doing = "waiting on your word"
+    elif kind == "walk":
+        to = act.get("place")
+        doing = "on his way" + (f" to {as_seen(_way_name(world.premises[to].name))}" if to in world.premises else "")
+    elif kind == "idle":
+        doing = "talking with someone" if act.get("why") == "talking" else "biding his time"
+    elif kind == "attend":
+        doing = f"at {act.get('what') or 'what is on'}"
+    else:
+        doing = DOING.get(kind, "about his day")
+    return {"clock": fmt(t)[-5:].replace(":", "."), "place": place, "doing": doing, "purse": money.fmt(eng.balance(gus.id))}
 
 
 # ---------------------------------------------------------------- one day, played on
@@ -305,6 +336,8 @@ def play(model: str, store: str, now: dt.datetime, cfg: dict, local: bool, keep:
                 f.write(json.dumps(e, ensure_ascii=False) + "\n")
         if not pin or pin.get("made_with") != made:
             _write(os.path.join(folder, "pin.json"), {"made_with": made, "commit": git(REPO, "rev-parse", "HEAD"), "at": _iso(now)})
+        _write(_path(store, "now.json"), {"day": {"n": day, "date": _long_date((day - 1) * DAY), "played_on": midnight.date().isoformat()},
+                                          "him": him_now(world, eng, gus, run["t"], bool(run["waiting"]))})
         said = []
         if desk.closed:
             with open(_path(store, "calls.jsonl"), "a", encoding="utf-8") as f:

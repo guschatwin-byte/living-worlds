@@ -160,6 +160,12 @@ None of the three files' contents goes into this repo, which is public.
 So each of those answers is a leak of hindsight, and allowing a hunch (option C on his page) is out. What the mind is
 told to do about it is his to write: `mind.md` is his file.
 
+### 20 December, 22:33: his dashboard should be something to show off (job 61)
+
+In the project chat, while job 60 was being saved: "also make the UI/UX more sophisticated and impressive - i want it
+to feel cool to use and impressive to show off". Read with his words of 17 December ("the clock is also unecessary"):
+the front leads with where 1927 Gus is and what he is doing, not with a clock. `docs/dashboard.md`, "The look".
+
 ### 20 December, 21:45 to 21:55: he decides the turning points; calls through the day; one place (job 60)
 
 In a project chat, thinking aloud: "I'm wondering if we merge the digital twin work with the simulation and the

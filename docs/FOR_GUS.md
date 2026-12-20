@@ -81,6 +81,11 @@ said "Leave history" when words from your interview were found there, so the his
 
 Newest first. Each was made to keep work moving and is easy to change.
 
+- **Your dashboard's look (20 December, job 61).** Dark at the top (the front and his calls), paper below (his diary
+  and file). The front says where he is and what he is doing as of the last step of his day; I left a clock off it,
+  as you took one off on 17 December. The photograph behind the front is one of the six place pictures, the same
+  every day. Colours, lettering and motion are chosen by eye.
+
 - **Live calls (20 December, job 60), as I built your words of 21:45 to 21:55.** The world waits **three hours** of
   your clock for your answer, then his own goes through: you were asked and did not say, so the figure is mine. A
   call is made for asking for work, a letter, pawning, a bet, going beyond the district, a bed, arranging to meet, or

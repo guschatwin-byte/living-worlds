@@ -36,53 +36,127 @@ button:focus-visible,.btn:focus-visible,summary:focus-visible{outline:3px solid 
 button[disabled]{opacity:.5;cursor:default}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 
-/* the file cover */
-.cover{background:var(--buff);border-bottom:3px solid var(--buffink);padding:22px 0 20px;position:relative;overflow:hidden}
-.cover .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:18px 40px;align-items:end}
-.label{font:15px/1.2 "Special Elite","Courier New",monospace;letter-spacing:.02em;margin:0 0 8px;opacity:.85}
-.cover h1{font:400 clamp(40px,6vw,60px)/1 "Special Elite","Courier New",monospace}
-.cover h1 span{border-bottom:3px double currentColor}
-.subj{font:17px/1.4 "Special Elite","Courier New",monospace;margin:12px 0 0}
-.boxes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:2px solid var(--buffink);margin:0}
-.boxes div{padding:10px 12px;border-left:2px solid var(--buffink)}
-.boxes div:first-child{border-left:0}
-.boxes dt{font:13px/1.2 "Special Elite","Courier New",monospace;opacity:.85}
-.boxes dd{margin:6px 0 0;font:700 19px/1.2 "Old Standard TT",Georgia,serif}
-.stamp{position:absolute;right:max(4vw,16px);top:16px;font:700 18px/1 "Special Elite","Courier New",monospace;color:var(--red);
-  border:3px solid var(--red);padding:6px 10px;transform:rotate(-6deg);opacity:.85}
+/* the front page: night over the Strand, his clock keeping to Gus's own, and where he is now.
+   One world, by choice: the front and the wire are night (--night, --bone, --ember, --brass); the file below is paper. */
+:root{--night:#0f0c08;--night2:#1a1610;--bone:#f3ead3;--ember:#ff5a47;--brass:#e2b25a;--smoke:rgba(243,234,211,.62)}
+.cover{background:var(--night);color:var(--bone);position:relative;overflow:hidden;padding:18px 0 26px}
+.cover .plate{position:absolute;inset:-4%;background:#0f0c08 url(pics/street.webp) center 38%/cover no-repeat;opacity:.5;filter:saturate(.85) contrast(1.08);
+  animation:drift 46s ease-in-out infinite alternate;transform-origin:60% 40%}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,12,8,.72) 0,rgba(15,12,8,.35) 34%,rgba(15,12,8,.86) 78%,var(--night) 100%),
+  radial-gradient(120% 90% at 0 100%,rgba(15,12,8,.85),transparent 60%);pointer-events:none}
+@keyframes drift{from{transform:scale(1)}to{transform:scale(1.09) translate(-1.2%,-1%)}}
+.cover .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:8px 44px;align-items:end}
+.cover .top{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 clamp(18px,5vw,44px)}
+.mark{font:15px/1 Johnston,"Gill Sans","Gill Sans MT",Seravek,Calibri,sans-serif;letter-spacing:.34em;text-transform:uppercase;margin:0;color:var(--bone)}
+.pill{display:inline-flex;align-items:center;gap:8px;margin:0;padding:7px 12px 6px;border:1px solid rgba(243,234,211,.4);border-radius:999px;
+  font:13px/1 Johnston,"Gill Sans","Gill Sans MT",Seravek,Calibri,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--smoke);background:rgba(15,12,8,.45)}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--smoke);flex:none}
+.pill.on{color:var(--bone);border-color:var(--ember)}
+.pill.on i{background:var(--ember);box-shadow:0 0 0 0 rgba(255,90,71,.7);animation:beat 1.8s ease-out infinite}
+@keyframes beat{to{box-shadow:0 0 0 11px rgba(255,90,71,0)}}
+.date{font:14px/1.2 Johnston,"Gill Sans","Gill Sans MT",Seravek,Calibri,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--brass);margin:0 0 14px}
+.head{font:400 clamp(38px,7.2vw,84px)/1.02 "Old Standard TT",Georgia,serif;letter-spacing:-.01em;margin:0;color:var(--bone);text-wrap:balance;text-shadow:0 2px 30px rgba(0,0,0,.6)}
+.tag{font:15px/1.45 "Special Elite","Courier New",monospace;color:var(--smoke);margin:16px 0 0;max-width:52ch}
+.who{margin:0 0 4px}
+.label{font:14px/1.2 "Special Elite","Courier New",monospace;letter-spacing:.02em;margin:0 0 8px;color:var(--smoke)}
+.cover h1{font:400 clamp(34px,5vw,48px)/1 "Special Elite","Courier New",monospace}
+.cover h1 span{border-bottom:3px double var(--ember)}
+.subj{font:16px/1.4 "Special Elite","Courier New",monospace;margin:10px 0 0;color:var(--smoke)}
+.boxes{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:22px 0 0}
+.boxes div{padding:12px 14px 13px;border:1px solid rgba(243,234,211,.22);background:rgba(243,234,211,.07);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:3px}
+.boxes dt{font:12px/1.2 Johnston,"Gill Sans","Gill Sans MT",Seravek,Calibri,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--brass)}
+.boxes dd{margin:8px 0 0;font:700 20px/1.2 "Old Standard TT",Georgia,serif;color:var(--bone)}
+.stamp{position:absolute;z-index:1;right:max(4vw,16px);bottom:118px;font:700 15px/1 "Special Elite","Courier New",monospace;color:var(--ember);
+  border:2px solid var(--ember);padding:5px 9px;transform:rotate(-6deg);opacity:.75}
 
-/* the wire: a moment where he stops and asks what you would do (live; three ways to tap, or your own words) */
-.wire{margin:26px 0 0;max-width:760px}
-.wire .tele{background:#17140f;color:#f3ead3;border-left:10px solid var(--red);box-shadow:0 2px 0 rgba(0,0,0,.25)}
-.wire .tele img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#2b261d}
-.wire .in{padding:16px 20px 20px}
-.wire .kick{font:14px/1.2 "Special Elite","Courier New",monospace;letter-spacing:.08em;text-transform:uppercase;color:#ff8a7c;margin:0 0 8px}
-.wire h2{font:400 clamp(24px,4.4vw,32px)/1.12 "Special Elite","Courier New",monospace;margin:0 0 6px}
-.wire .when{font:15px/1.3 "Special Elite","Courier New",monospace;opacity:.8;margin:0 0 12px}
-.wire .sit{background:#f3ead3;color:#1f1c18;padding:12px 14px;font:18px/1.5 "Old Standard TT",Georgia,serif;margin:0 0 12px}
-.wire .chips{display:flex;flex-wrap:wrap;gap:6px 8px;margin:0 0 14px;padding:0;list-style:none;font:14px/1.2 "Special Elite","Courier New",monospace}
-.wire .chips li{border:1px solid rgba(243,234,211,.45);padding:5px 8px}
-.wire .chips .now{color:#ff8a7c;background:none;font-size:13px}
-.wire .way{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;font:18px/1.35 "Old Standard TT",Georgia,serif;
-  padding:13px 14px;margin:8px 0 0;border:2px solid rgba(243,234,211,.55);color:#f3ead3;background:transparent;min-height:52px}
-.wire .way b{font:15px/1.6 "Special Elite","Courier New",monospace;flex:none}
-.wire .way[aria-pressed=true]{background:#f3ead3;color:#17140f;border-color:#f3ead3}
-.wire .own{margin:12px 0 0}
-.wire .own summary{font:15px/1.3 "Special Elite","Courier New",monospace;cursor:pointer;min-height:44px;display:flex;align-items:center}
+/* the wire: the moment he stops and asks what you would do; then whose way it was, and how alike the two of you are */
+.wire{margin:0 0 6px}
+.wire .band{background:var(--night);box-shadow:0 0 0 100vmax var(--night);clip-path:inset(0 -100vmax);padding:22px 0 34px}
+.wire .grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;align-items:start;max-width:1180px;margin:0 auto}
+.wire .tele{background:var(--night2);color:var(--bone);border:1px solid rgba(243,234,211,.16);border-radius:4px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.wire .shot{position:relative;background:#231e15;min-height:150px}
+.wire .shot img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.wire .shot::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,12,8,.15) 30%,rgba(26,22,16,.96) 100%)}
+.wire .over{position:absolute;left:20px;right:96px;bottom:14px;z-index:1}
+.wire .kick{display:inline-flex;align-items:center;gap:8px;font:13px/1 Johnston,"Gill Sans","Gill Sans MT",Seravek,Calibri,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--ember);margin:0 0 10px}
+.wire .kick i{width:8px;height:8px;border-radius:50%;background:var(--ember);animation:beat 1.8s ease-out infinite}
+.wire h2{font:400 clamp(26px,4.6vw,38px)/1.08 "Old Standard TT",Georgia,serif;margin:0 0 6px;text-wrap:balance;text-shadow:0 2px 18px rgba(0,0,0,.6)}
+.wire .when{font:14px/1.3 "Special Elite","Courier New",monospace;color:var(--smoke);margin:0}
+.wire .ring{position:absolute;z-index:1;right:16px;top:14px;width:72px;height:72px;display:grid;place-items:center;background:rgba(15,12,8,.6);border-radius:50%;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.wire .ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.wire .ring circle{fill:none;stroke-width:3}
+.wire .ring .tr{stroke:rgba(243,234,211,.2)}
+.wire .ring .fg{stroke:var(--ember);stroke-linecap:round;transition:stroke-dashoffset 1s linear}
+.wire .ring b{position:relative;font:13px/1.1 "Special Elite","Courier New",monospace;text-align:center;color:var(--bone)}
+.wire .ring b small{display:block;font-size:10px;color:var(--smoke);letter-spacing:.06em}
+.wire .in{padding:18px 20px 22px}
+.wire .sit{font:19px/1.55 "Old Standard TT",Georgia,serif;margin:0 0 14px;color:var(--bone);border-left:3px solid var(--brass);padding-left:14px}
+.wire .chips{display:flex;flex-wrap:wrap;gap:6px 8px;margin:0 0 18px;padding:0;list-style:none;font:13px/1.2 "Special Elite","Courier New",monospace;color:var(--smoke)}
+.wire .chips li{border:1px solid rgba(243,234,211,.25);border-radius:999px;padding:6px 11px 5px}
+.wire .chips .now{color:var(--brass);background:none;font-size:12px}
+.wire .ask{font:12px/1 Johnston,"Gill Sans","Gill Sans MT",Seravek,Calibri,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--brass);margin:0 0 10px}
+.wire .way{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;width:100%;text-align:left;font:18px/1.35 "Old Standard TT",Georgia,serif;
+  padding:13px 16px 13px 13px;margin:0 0 10px;border:1px solid rgba(243,234,211,.28);border-radius:4px;color:var(--bone);background:rgba(243,234,211,.04);min-height:60px;
+  transition:transform .15s ease,background .15s ease,border-color .15s ease,box-shadow .15s ease}
+.wire .way b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid var(--brass);color:var(--brass);
+  font:15px/1 Johnston,"Gill Sans","Gill Sans MT",Seravek,Calibri,sans-serif}
+.wire .way:hover{transform:translateY(-1px);border-color:var(--bone);background:rgba(243,234,211,.09)}
+.wire .way[aria-pressed=true]{background:var(--bone);color:var(--night);border-color:var(--bone);box-shadow:inset 6px 0 0 var(--ember),0 10px 28px rgba(0,0,0,.4)}
+.wire .way[aria-pressed=true] b{background:var(--night);color:var(--bone);border-color:var(--night)}
+.wire .own{margin:4px 0 0;border-top:1px dashed rgba(243,234,211,.22)}
+.wire .own summary{font:15px/1.3 "Special Elite","Courier New",monospace;cursor:pointer;min-height:48px;display:flex;align-items:center;color:var(--smoke)}
+.wire .own[open] summary{color:var(--bone)}
 .wire .row{display:flex;gap:8px;align-items:flex-start}
-.wire textarea{flex:1;width:100%;font:17px/1.4 Georgia,serif;padding:10px;border:0;min-height:88px;resize:vertical;background:#fffdf0;color:#1a1a1a}
-.wire .mic{flex:none;min-width:44px;min-height:44px;padding:0 10px}
-.wire .mic[aria-pressed=true]{background:var(--red);color:#fff}
-.wire .go{background:var(--red);border-color:var(--red);color:#fff;font-size:17px;min-height:50px}
-.wire .st{font:14px/1.4 "Special Elite","Courier New",monospace;margin:12px 0 0;opacity:.9}
-.wire .past{background:var(--paper);color:var(--ink);padding:12px 16px 14px;margin:10px 0 0;position:relative;box-shadow:0 1px 0 rgba(0,0,0,.15)}
-.wire .past h3{font:400 19px/1.2 "Special Elite","Courier New",monospace;margin:0 0 4px;padding-right:86px}
-.wire .past p{margin:4px 0 0;font-size:16px}
-.wire .past .when{color:var(--faint);opacity:1;font-size:14px;margin:0 0 6px}
-.wire .ink{position:absolute;right:12px;top:10px;font:700 15px/1 "Special Elite","Courier New",monospace;color:var(--red);border:2px solid var(--red);padding:5px 8px;transform:rotate(-5deg)}
-.wire .tally{font:15px/1.5 "Special Elite","Courier New",monospace;margin:12px 0 0}
-.wire .earlier{margin:12px 0 0}
-.wire .earlier summary{font:15px/1.3 "Special Elite","Courier New",monospace;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.wire textarea{flex:1;width:100%;font:17px/1.45 Georgia,serif;padding:12px;border:0;border-radius:3px;min-height:96px;resize:vertical;background:var(--bone);color:#1a1a1a}
+.wire .mic{flex:none;min-width:48px;min-height:48px;padding:0 12px;border-color:rgba(243,234,211,.4)}
+.wire .mic[aria-pressed=true]{background:var(--ember);border-color:var(--ember);color:#fff}
+.wire .go{width:100%;justify-content:center;background:var(--ember);border-color:var(--ember);color:#1b0704;font:17px/1 Johnston,"Gill Sans","Gill Sans MT",Seravek,Calibri,sans-serif;
+  letter-spacing:.14em;text-transform:uppercase;min-height:56px;border-radius:4px;transition:transform .12s ease,filter .12s ease}
+.wire .go:not([disabled]):hover{filter:brightness(1.08);transform:translateY(-1px)}
+.wire .go[disabled]{background:transparent;color:var(--smoke);border-color:rgba(243,234,211,.3)}
+.wire .st{font:14px/1.45 "Special Elite","Courier New",monospace;margin:14px 0 0;color:var(--smoke)}
+.wire .sent{display:flex;gap:14px;align-items:center;margin:0 0 6px}
+.wire .sent .seal{flex:none;font:700 15px/1 "Special Elite","Courier New",monospace;color:var(--ember);border:2px solid var(--ember);padding:7px 10px;transform:rotate(-5deg);
+  animation:slam .5s cubic-bezier(.2,1.4,.4,1) both}
+.wire .sent p{margin:0;font-size:18px}
+@keyframes slam{from{transform:rotate(-5deg) scale(2.2);opacity:0}to{transform:rotate(-5deg) scale(1);opacity:1}}
+.wire .quiet .in{padding:26px 22px 28px}
+.wire .quiet h2{font-size:clamp(24px,4vw,32px)}
+.wire .quiet p{color:var(--smoke);margin:8px 0 0;max-width:46ch}
+.wire .sweep{height:2px;margin:22px 0 0;background:rgba(243,234,211,.14);position:relative;overflow:hidden}
+.wire .sweep i{position:absolute;inset:0 auto 0 0;width:28%;background:linear-gradient(90deg,transparent,var(--ember),transparent);animation:sweep 3.6s ease-in-out infinite}
+@keyframes sweep{from{transform:translateX(-110%)}to{transform:translateX(460%)}}
+.wire .alike{background:var(--night2);color:var(--bone);border:1px solid rgba(243,234,211,.16);border-radius:4px;padding:18px 20px 20px}
+.wire .alike h3{font:12px/1 Johnston,"Gill Sans","Gill Sans MT",Seravek,Calibri,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--brass);margin:0 0 6px}
+.wire .arc{position:relative;max-width:260px;margin:0 auto}
+.wire .arc svg{display:block;width:100%;height:auto;overflow:visible}
+.wire .arc path{fill:none;stroke-width:9;stroke-linecap:round}
+.wire .arc .tr{stroke:rgba(243,234,211,.14)}
+.wire .arc .fg{stroke:var(--brass);transition:stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1)}
+.wire .arc b{position:absolute;left:0;right:0;bottom:2px;text-align:center;font:400 clamp(40px,7vw,54px)/1 Johnston,"Gill Sans","Gill Sans MT",Seravek,Calibri,sans-serif;font-variant-numeric:tabular-nums}
+.wire .arc b small{font-size:.4em;color:var(--smoke)}
+.wire .alike .note{font:14px/1.45 "Special Elite","Courier New",monospace;color:var(--smoke);margin:12px 0 0;text-align:center}
+.wire .bars{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+.wire .bars li{display:grid;grid-template-columns:minmax(0,7.5em) 1fr auto;gap:10px;align-items:center;font:13px/1.2 "Special Elite","Courier New",monospace}
+.wire .bars span{height:6px;background:rgba(243,234,211,.14);border-radius:3px;overflow:hidden}
+.wire .bars span i{display:block;height:100%;background:var(--brass);border-radius:3px}
+.wire .bars em{font-style:normal;color:var(--smoke);font-variant-numeric:tabular-nums}
+.wire .log{margin:14px 0 0}
+.wire .log summary{font:12px/1 Johnston,"Gill Sans","Gill Sans MT",Seravek,Calibri,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--brass);cursor:pointer;min-height:44px;display:flex;align-items:center}
+.wire .past{background:var(--paper);color:var(--ink);padding:14px 16px 14px;margin:0 0 10px;position:relative;border-radius:2px;box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.wire .past h3{font:400 20px/1.2 "Old Standard TT",Georgia,serif;margin:0 0 3px;padding-right:78px;letter-spacing:0;text-transform:none;color:var(--ink)}
+.wire .past .when{color:var(--faint);font-size:13px;margin:0 0 10px}
+.wire .ink{position:absolute;right:12px;top:10px;font:700 14px/1 "Special Elite","Courier New",monospace;color:var(--red);border:2px solid var(--red);padding:5px 8px;transform:rotate(-5deg)}
+.wire .rows{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.wire .rows li{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:baseline;font:16px/1.35 "Old Standard TT",Georgia,serif;padding:6px 8px;border:1px solid transparent;color:var(--faint)}
+.wire .rows li.y,.wire .rows li.h{color:var(--ink);border-color:rgba(0,0,0,.2);background:rgba(255,255,255,.5)}
+.wire .rows b{font:13px/1.5 "Special Elite","Courier New",monospace}
+.wire .rows em{font:700 11px/1 "Special Elite","Courier New",monospace;font-style:normal;letter-spacing:.06em;white-space:nowrap}
+.wire .rows em i{font-style:normal;display:inline-block;padding:3px 5px;margin-left:4px;border:1px solid currentColor}
+.wire .rows em .ye{color:var(--red)}.wire .rows em .he{color:#1d3b8f}
+@media (max-width:860px){.wire .grid{grid-template-columns:minmax(0,1fr)}.who{margin-top:20px}}
+@media (max-width:560px){.wire .shot img{aspect-ratio:4/3}.wire .over{left:16px;right:16px}.wire .ring{width:64px;height:64px}}
 
 /* the slip when his word is wanted */
 .slip{background:#fff8d6;color:var(--ink);border-left:10px solid var(--red);padding:16px 20px 18px;margin:26px 0 0;
@@ -195,11 +269,10 @@ button[disabled]{opacity:.5;cursor:default}
 @media (max-width:860px){
   .cover .wrap,.desk{grid-template-columns:minmax(0,1fr)}
   .side{position:static}
-  .stamp{top:auto;bottom:14px;font-size:15px}
+  .stamp{display:none}
 }
 @media (max-width:520px){
   .boxes{grid-template-columns:minmax(0,1fr)}
-  .boxes div{border-left:0;border-top:2px solid var(--buffink)}.boxes div:first-child{border-top:0}
   .scrap{padding:26px 18px 30px}
   .scrap .entry{font-size:24px}
 }
@@ -208,8 +281,15 @@ button[disabled]{opacity:.5;cursor:default}
 </head>
 <body>
 <header class="cover">
+  <div class="plate" aria-hidden="true"></div>
   <div class="wrap">
-    <div>
+    <div class="top"><p class="mark">Living Worlds</p><p class="pill" id="pill"><i></i><span>On paper</span></p></div>
+    <div class="lead">
+      <p class="date" id="hdate">London, 1927</p>
+      <p class="head" id="hhead">Newly come to London.</p>
+      <p class="tag" id="htag"></p>
+    </div>
+    <div class="who">
       <p class="label">Personal file · London, 1927</p>
       <h1><span>Gus</span></h1>
       <p class="subj" id="subj">Newly come to London.</p>
@@ -274,9 +354,27 @@ const withToday = html => RATE ? html.replace(/>([^<]+)</g, (all, text) => '>' +
 
 /* the cover */
 const purseNow = last && last.purse && RATE ? sums(last.purse) : [];
-$('boxes').innerHTML = [['Today in his life', last ? last.long : 'Not yet begun', ''],
-  ['In his pocket', last && last.purse ? last.purse : '-', purseNow.length ? `about ${pounds(purseNow.reduce((a, x) => a + x.d, 0))} today` : ''],
-  ['Last seen', last && last.seen ? last.seen : '-', '']].map(([k, v, n]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}${n ? `<small>${esc(n)}</small>` : ''}</dd></div>`).join('');
+/* live from the page's store once it answers (his day, where he is now); until then, as the page was made up */
+let Tally = null, LIVE = false;
+const londonDay = () => new Intl.DateTimeFormat('en-CA', {timeZone: TZ}).format(new Date());
+const todayOf = purse => { const x = purse && RATE ? sums(purse) : []; return x.length ? `about ${pounds(x.reduce((a, v) => a + v.d, 0))} today` : ''; };
+function front() {
+  const day = Tally && Tally.day, him = Tally && Tally.him, on = LIVE && day && day.played_on === londonDay();
+  const pill = $('pill'); pill.classList.toggle('on', !!on); pill.querySelector('span').textContent = on ? 'Live' : LIVE ? 'Standing by' : 'On paper';
+  $('hdate').textContent = (on ? day.date : last ? last.long : '1927') + ' · London';
+  const cap = t => t ? t.charAt(0).toUpperCase() + t.slice(1) : '';
+  const at = him && him.place && !/^(on his way|out of the district)/.test(him.doing || '') ? ' at ' + him.place : '';
+  $('hhead').textContent = on && him ? cap(him.doing || 'about his day') + at + '.' : last && last.seen ? 'Last seen: ' + last.seen + '.' : 'Newly come to London.';
+  $('htag').textContent = on && him ? `As of ${him.clock}. His day is being lived now, as your own goes, a hundred years back.`
+    : LIVE && day && day.played_on > londonDay() ? `His next day, ${String(day.date).replace(/ \d{4}$/, '')}, begins at midnight and is lived as yours goes.` : '';
+  const purse = on && him && him.purse ? him.purse : last && last.purse ? last.purse : '';
+  const areas = Tally && Tally.areas ? Object.values(Tally.areas).filter(v => v && v.of) : [];
+  const same = areas.reduce((a, v) => a + v.same, 0), of = areas.reduce((a, v) => a + v.of, 0);
+  const boxes = [['In his pocket', purse || '-', todayOf(purse)],
+    ['His last diary', last ? String(last.long).replace(/ \d{4}$/, '') : 'Not yet begun', last ? 'further down' : ''],
+    ['How alike you are', of ? Math.round(100 * same / of) + '%' : 'Not measured yet', of ? `he would have done as you did in ${same} of ${of}` : LIVE ? 'it starts with your first answer' : '']];
+  $('boxes').innerHTML = boxes.map(([k, v, n]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}${n ? `<small>${esc(n)}</small>` : ''}</dd></div>`).join('');
+}
 
 /* the ready reckoner: what his coins are worth now */
 if (RATE) {
@@ -428,7 +526,8 @@ if (MAP && tracked.length) {
 const NAME = 'Living Worlds: the nightly run', SERVER = 'Claude Code Remote';
 const fmt = (iso, o) => new Intl.DateTimeFormat('en-GB', Object.assign({timeZone: TZ}, o)).format(new Date(iso));
 const hm = iso => fmt(iso, {hour: 'numeric', minute: '2-digit', hour12: false}).replace(':', '.');
-let nextRun = null, mcp = null, task = null, armed = false, note = '', LIVE = false;
+let nextRun = null, mcp = null, task = null, armed = false, note = '';
+front();
 const whenWord = iso => { const day = fmt(iso, {dateStyle: 'short'}), today = fmt(new Date().toISOString(), {dateStyle: 'short'});
   const tmr = fmt(new Date(Date.now() + 864e5).toISOString(), {dateStyle: 'short'}), hour = +fmt(iso, {hour: 'numeric', hour12: false});
   return (day === today ? (hour < 6 ? 'tonight' : 'today') : day === tmr && hour < 6 ? 'tonight' : day === tmr ? 'tomorrow' : fmt(iso, {weekday: 'long'})) + ' at ' + hm(iso); };
@@ -594,46 +693,63 @@ const PLACE = {station: 'transport', tube_station: 'transport', lodging_house: '
   square: 'street', church: 'street', gateway: 'street', beyond: 'street'};
 const picOf = t => 'pics/' + (PLACE[t] || (/shop|agent|broker|seller|stationer|tobacconist|draper|grocer|baker|butcher|chemist/.test(t || '') ? 'shop' : 'street')) + '.webp';
 const AREA = {work: 'work', money: 'money', risk: 'risk', wider: 'going further afield', people: 'people', waiting: 'waiting about'};
-let Wires = [], Mine = {}, Tally = null, wSel = null, wKey = '', wNote = '';
+let Wires = [], Mine = {}, wSel = null, wKey = '', wNote = '', wSentAt = '';
 const wNew = (a, b) => String(b.created || '').localeCompare(String(a.created || ''));
+const wWhen = c => `${esc(String(c.date || '').replace(/ \d{4}$/, ''))}, ${esc(c.clock || '')} · ${esc(c.place || '')}`;
 function wirePast(c) {
   const r = c.result || {}, o = c.opts || [];
   const ink = r.by === 'him' ? 'HIM' : r.same ? 'BOTH' : 'YOU';
-  const you = r.by === 'him' ? 'You did not answer in time, so he went his own way.' : r.words ? `You, in your own words: ${esc(r.words)}` : `You: ${esc(o[r.chose] || '')}`;
-  const him = r.by === 'him' ? `He: ${esc(o[r.his] || '')}` : r.same ? 'He would have done the same.' : `He would have: ${esc(o[r.his] || '')}`;
+  const tag = (y, h) => `<em>${y ? '<i class="ye">YOU</i>' : ''}${h ? '<i class="he">HIM</i>' : ''}</em>`;
+  const rows = o.map((t, i) => { const y = r.by === 'you' && r.chose === i, h = r.his === i;
+    return `<li class="${y ? 'y' : ''} ${h ? 'h' : ''}"><b>${'ABC'[i]}</b><span>${esc(t)}</span>${tag(y, h)}</li>`; }).join('')
+    + (r.words ? `<li class="y"><b>✎</b><span>${esc(r.words)}</span>${tag(true, false)}</li>` : '');
   return `<div class="past"><span class="ink" aria-hidden="true">${ink}</span><h3>${esc(c.title || c.place || 'A moment')}</h3>
-    <p class="when">${esc(String(c.date || '').replace(/ \d{4}$/, ''))}, ${esc(c.clock || '')} · ${esc(c.place || '')}</p><p>${you}</p><p>${him}</p></div>`;
+    <p class="when">${wWhen(c)}${r.by === 'him' ? ' · no answer in time, so he went his own way' : r.words && r.same ? ' · he would have done much the same' : ''}</p><ol class="rows">${rows}</ol></div>`;
 }
+function wireRing() { const el = $('wring'); if (!el) return;
+  const a = +new Date(el.dataset.from), z = +new Date(el.dataset.to), n = Date.now(), left = Math.max(0, z - n);
+  const frac = z > a ? Math.max(0, Math.min(1, left / (z - a))) : 0, m = Math.ceil(left / 6e4);
+  el.querySelector('.fg').style.strokeDashoffset = String(213.63 * (1 - frac));
+  el.querySelector('b').innerHTML = left ? `${m >= 60 ? Math.floor(m / 60) + 'h ' : ''}${m % 60}m<small>left</small>` : 'time<small>is up</small>'; }
+setInterval(wireRing, 20000);
 function wirePatch() {
   const box = $('wire'); if (!box) return;
   const open = Wires.filter(c => c.status === 'open').sort(wNew)[0];
   const done = Wires.filter(c => c.status === 'closed').sort(wNew);
-  if (!open && !done.length) { box.hidden = true; return; }
+  if (!open && !done.length && !LIVE) { box.hidden = true; return; }
   box.hidden = false;
-  if (!box.dataset.live) { box.dataset.live = '1'; box.innerHTML = '<div id="wopen"></div><div id="wdone"></div>'; }
+  if (!box.dataset.live) { box.dataset.live = '1'; box.innerHTML = '<div class="band"><div class="grid"><div id="wopen"></div><div id="wside"></div></div></div>'; }
   const mine = open && Mine[open.id];
-  const key = open ? open.id + '|' + (mine ? 'sent' : 'ask') : '';
+  const key = open ? open.id + '|' + (mine ? 'sent' : 'ask') : 'quiet';
   if (key !== wKey) {
     wKey = key; wSel = null; wNote = '';
     const st = (open && open.state) || {};
-    $('wopen').innerHTML = !open ? '' : `<div class="tele"><img src="${picOf(open.place_type)}" alt="" onerror="this.remove()">
-      <div class="in"><p class="kick">${mine ? 'Your word is on its way to him' : 'He is waiting on you'}</p>
-      <h2>${esc(open.title || 'What would you do?')}</h2>
-      <p class="when">${esc(String(open.date || '').replace(/ \d{4}$/, ''))}, ${esc(open.clock || '')} · ${esc(open.place || '')}</p>
-      <p class="sit">${esc(open.situation || '')}</p>
+    $('wopen').innerHTML = !open ? `<div class="tele quiet"><div class="in"><p class="kick">Standing by</p><h2>No word wanted just now</h2>
+        <p>He is getting on with his day. When he reaches a turning point it lands here, and on your phone.</p><div class="sweep" aria-hidden="true"><i></i></div></div></div>`
+      : `<div class="tele"><div class="shot"><img src="${picOf(open.place_type)}" alt="" onerror="this.remove()">
+      ${mine || !open.expires ? '' : `<div class="ring" id="wring" data-from="${esc(open.created)}" data-to="${esc(open.expires)}"><svg viewBox="0 0 72 72" aria-hidden="true"><circle class="tr" cx="36" cy="36" r="34"/><circle class="fg" cx="36" cy="36" r="34" stroke-dasharray="213.63"/></svg><b></b></div>`}
+      <div class="over"><p class="kick">${mine ? '' : '<i></i>'}${mine ? 'Your word is on its way' : 'He is waiting on you'}</p>
+      <h2>${esc(open.title || 'What would you do?')}</h2><p class="when">${wWhen(open)}</p></div></div>
+      <div class="in"><p class="sit">${esc(open.situation || '')}</p>
       <ul class="chips">${st.purse ? `<li>In his pocket: ${withToday('<span>' + esc(st.purse) + '</span>')}</li>` : ''}${st.hunger ? `<li>${esc(st.hunger)}</li>` : ''}${st.tiredness ? `<li>${esc(st.tiredness)}</li>` : ''}${st.bed ? `<li>Bed: ${esc(st.bed)}</li>` : ''}</ul>
-      ${mine ? `<p>${mine.words ? 'You said: ' + esc(mine.words) : 'You chose: ' + esc((open.opts || [])[mine.pick] || '')}</p>` : `
+      ${mine ? `<div class="sent"><span class="seal">WIRED</span><p>${mine.words ? esc(mine.words) : esc((open.opts || [])[mine.pick] || '')}</p></div>` : `
+      <p class="ask">What does he do?</p>
       <div role="group" aria-label="What he does">${(open.opts || []).map((o, i) => `<button type="button" class="way" data-way="${i}" aria-pressed="false"><b>${'ABC'[i]}</b><span>${esc(o)}</span></button>`).join('')}</div>
       <details class="own"><summary>None of these: say it your way</summary><div class="row"><textarea rows="3" placeholder="What would you do here?" aria-label="What you would do, in your own words"></textarea>${dict ? '<button type="button" class="mic" aria-pressed="false" aria-label="Speak instead of typing">Speak</button>' : ''}</div></details>
       <div class="btns"><button type="button" class="go" id="wgo" disabled>That is what he does</button></div>`}
       <p class="st" aria-live="polite"></p></div></div>`;
+    wireRing();
   }
   if (open) { const stEl = $('wopen').querySelector('.st');
-    stEl.textContent = wNote || (mine ? 'He acts on it within the hour. What came of it will be in his diary.'
+    stEl.textContent = wNote || (mine ? 'He acts on it within the hour. Whose way it was, and what came of it, shows here and in his diary.'
       : open.expires ? `If you leave it, he goes his own way at ${hm(open.expires)}.` : ''); }
-  const tally = Tally && Tally.areas ? Object.entries(Tally.areas).filter(([, v]) => v && v.of).map(([k, v]) => `${esc(AREA[k] || k)} ${v.same} of ${v.of}`).join(' · ') : '';
-  $('wdone').innerHTML = (done.length ? `<details class="earlier"${open ? '' : ' open'}><summary>Earlier moments (${done.length})</summary>${done.slice(0, 6).map(wirePast).join('')}</details>` : '')
-    + (tally ? `<p class="tally">How often he would have done as you did: ${tally}</p>` : '');
+  const areas = Tally && Tally.areas ? Object.entries(Tally.areas).filter(([, v]) => v && v.of) : [];
+  const same = areas.reduce((a, [, v]) => a + v.same, 0), of = areas.reduce((a, [, v]) => a + v.of, 0), pct = of ? Math.round(100 * same / of) : null;
+  $('wside').innerHTML = `<div class="alike"><h3>How alike you are</h3>
+      <div class="arc"><svg viewBox="0 0 120 68" aria-hidden="true"><path class="tr" d="M10 62 A50 50 0 0 1 110 62"/><path class="fg" d="M10 62 A50 50 0 0 1 110 62" stroke-dasharray="157.08" stroke-dashoffset="${(157.08 * (1 - (pct || 0) / 100)).toFixed(2)}"/></svg><b>${pct === null ? '–' : pct}<small>${pct === null ? '' : '%'}</small></b></div>
+      <p class="note">${of ? `He would have done as you did in ${same} of ${of}.` : 'Not measured yet. It starts with your first answer.'}</p>
+      ${areas.length ? `<ul class="bars">${areas.map(([k, v]) => `<li>${esc(AREA[k] || k)}<span><i style="width:${Math.round(100 * v.same / v.of)}%"></i></span><em>${v.same} of ${v.of}</em></li>`).join('')}</ul>` : ''}</div>`
+    + (done.length ? `<details class="log"${open ? '' : ' open'}><summary>Earlier moments (${done.length})</summary>${done.slice(0, 6).map(wirePast).join('')}</details>` : '');
 }
 function wireReady() { const b = $('wgo'); if (!b) return; const ta = $('wopen').querySelector('textarea');
   b.disabled = !(wSel !== null || (ta && ta.value.trim())); }
@@ -714,7 +830,7 @@ if (window.claude && claude.use) {
     qdb = db || null; if (!qdb) return;
     qdb.collection('calls').onSnapshot(snap => { const all = snap.docs.map(d => Object.assign({id: d.id}, d.data()));
       Tally = all.find(c => c.kind === 'tally') || null; Wires = all.filter(c => c.kind !== 'tally' && c.status);
-      const was = LIVE; LIVE = !!(Tally && Tally.on); wirePatch(); if (was !== LIVE) poster(); }, () => {});
+      const was = LIVE; LIVE = !!(Tally && Tally.on); wKey = was !== LIVE ? '' : wKey; front(); wirePatch(); if (was !== LIVE) poster(); }, () => {});
     qdb.collection('replies').onSnapshot(snap => { const m = {}; snap.docs.forEach(d => { m[d.id] = d.data() || {}; }); Mine = Object.assign({}, Mine, m); wirePatch(); }, () => {});
     qdb.collection('questions').onSnapshot(snap => { Qs = snap.docs.map(d => Object.assign({id: d.id}, d.data())).filter(q => q.id); qPatch(); }, () => {});
     qdb.collection('answers').onSnapshot(snap => { const fresh = {}; snap.docs.forEach(d => { const v = d.data() || {}, k = d.id || v.id; if (k) fresh[k] = Object.assign({}, v); });

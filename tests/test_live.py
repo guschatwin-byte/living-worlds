@@ -96,8 +96,12 @@ def test_gus_decides_and_the_log_keeps_both(played):
     from lw import mind
     assert mind.standing_part(os.path.join(store, "mind.md")).endswith(learnt.strip() + "\n")
     os.remove(os.path.join(store, "mind.md"))
-    score = _json(store, "board.json")["score"]
-    assert score[by_id[first]["area"]] == {"same": 0, "of": 1}
+    shown = _json(store, "board.json")
+    assert shown["score"][by_id[first]["area"]] == {"same": 0, "of": 1}
+    tally = shown["tally"]                                # what the front of his dashboard is given: the day, and him now
+    assert tally["kind"] == "tally" and tally["on"] is True and tally["areas"] == shown["score"]
+    assert tally["day"]["played_on"] in ("2027-01-01", "2027-01-02") and tally["day"]["date"].endswith("January 1927")
+    assert set(tally["him"]) == {"clock", "place", "doing", "purse"} and "thought" not in json.dumps(tally)
 
 
 def test_a_day_played_in_steps_is_one_day_and_plays_back_the_same(played):
@@ -137,8 +141,9 @@ def test_his_dashboard_shows_the_call_and_keeps_his_answer_in_its_own_store():
     with open(os.path.join(REPO, "viewer", "dashboard.html"), encoding="utf-8") as f:
         page = f.read()
     for hook in ("collection('calls')", "collection('replies')", "'replies/' + open.id", "'Living Worlds: his calls'",
-                 "None of these: say it your way", 'id="wire"', "He would have"):
+                 "None of these: say it your way", 'id="wire"', "He would have", "How alike you are", 'id="hhead"'):
         assert hook in page, hook
+    assert 'class="clock"' not in page                   # Gus, 17 December: "the clock is also unecessary" (trap 78)
 
 
 def test_a_call_that_cannot_be_put_in_words_does_not_stall_the_world():

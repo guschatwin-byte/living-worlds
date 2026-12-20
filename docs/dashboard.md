@@ -17,7 +17,7 @@ around this other self. Nothing of the build is on it: no jobs, chats, costs, ch
 
 | Part | What it shows | Live or as built |
 |---|---|---|
-| The cover | The day he has reached, what is in his pocket at its end (with about what it is in today's money), where he was last seen | As built |
+| The front | Night over the Strand (a photograph), the day, and in large words where he is and what he is doing as of the last step of his day ("Asleep at Bruce House."), with a Live mark; on a day not being lived, where he was last seen. Under it: what is in his pocket (with today's money), his last diary's day, and how alike the two are so far. No clock (Gus, 17 December) (job 61) | Live, from the page's own store (`calls/tally`), else as built |
 | His calls | The moment he has stopped at and asks Gus about: a photograph for the kind of place, the moment in plain words, what is in his pocket, three ways to tap or his own words, and when he goes his own way if left; earlier moments stamped YOU, HIM or BOTH; how often he would have done as Gus did (job 60) | Live, from the page's own store (`calls`, `replies`) |
 | The slip: his questions | Each thing that waits for him, as a card of answers to tap (the suggested one marked "my pick"), a box for his own words with a Speak button, and "Send my answers to Claude". Only what is still open is shown: once a chat marks a question done it leaves the page, and with none open the slip is hidden (Gus, 17 December: "you dont need to display the settled answers, they're cluttering the app"). Without the store (outside claude.ai), the "In short" list of section 1 of `docs/FOR_GUS.md` and a link to his Living Worlds chat | Live, from the page's own store (below) |
 | His diary | The latest day's entry in full, as it would be: on what he has to write on (while he is skint, a torn scrap in pencil), in his hand, every sum in it followed by about what it is in today's money in small red type ("≈£2.30"); under it what was genuine (✦) on typed slips, with what says so, then who he spoke to and what each does (✦ where
@@ -94,7 +94,9 @@ top of this page, above his questions and his diary. Two more collections in the
 - `calls/<id>`: a call as `tools/live.py` `card` makes it: `{id, day, n, date, clock, area, title, situation, place,
   place_type, state: {purse, hunger, tiredness, bed?}, opts: [three ways], created, expires, status: "open" | "closed",
   result?: {by: "you" | "him", how, chose, his, same, words?}}`. While it is open nothing in it says which way is his
-  own. `calls/tally`: `{kind: "tally", on, areas: {area: {same, of}}, left_to_him}`. Written by the task "Living
+  own. `calls/tally`: `{kind: "tally", on, areas: {area: {same, of}}, left_to_him, day: {n, date, played_on}, him: {clock,
+  place, doing, purse}}`: the board's `tally`, as `tools/live.py` makes it; `him` is where he is and what he is doing
+  as of the last step, never what he thinks or says. Written by the task "Living
   Worlds: his calls" from `live/board.json` in the private store, never by the page.
 - `replies/<id>`: `{id, pick: 0 | 1 | 2}` or `{id, words}`, with `at`: Gus's answer, written by the page, which then
   starts that task by name (`fire_trigger`, already declared) so his answer is carried at once.
@@ -103,6 +105,16 @@ The photograph is one for the kind of place (`pics/transport.webp`, `home`, `sho
 once from Twin Lab 1927's pictures into this artifact; a publish of the page keeps them. A picture made for each
 moment is not built. With live calls on (`calls/tally.on`), the poster says his day is being lived now and its first
 button plays the day on to this minute.
+
+## The look (job 61)
+
+Gus, 20 December 2026, 22:33: "also make the UI/UX more sophisticated and impressive - i want it to feel cool to use and
+impressive to show off". The front and his calls are one night scene (near-black, bone, an ember red for what is live
+and a brass for what is measured), the file below stays paper. The front leads with where he is now, in large words,
+over a photograph that drifts slowly; a call is a photograph with the moment over it, a ring that runs down to when he
+goes his own way, three lettered ways that lift and fill when chosen, and a stamp when the word is sent; a closed call
+is a cutting that marks which way was Gus's and which was his; "How alike you are" is a gauge with a bar for each
+kind of choice. Motion stops where the viewer asks for less. Chosen by eye; nothing here is claimed of 1927.
 
 ## Questions (job 31; standing rule 13)
 

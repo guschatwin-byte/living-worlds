@@ -67,8 +67,9 @@ answered late, or a step was missed), a turning point goes through without a cal
    it by name). In his Living Worlds environment, which holds the key; Sonnet 5.5, a fresh session each time, as he
    chose for the nightly run. From 20 December it runs every hour, at seven minutes past, and its command is
    `python tools/live.py step claude-sonnet-5-5 ../living-worlds-gus --push`. It has no connectors, so it cannot reach
-   his dashboard: it leaves `live/board.json` in the store.
-2. **"Living Worlds: his calls"** (made 20 December from the project chat). Every hour at 27 minutes past, and at once
+   his dashboard: it leaves `live/board.json` in the store, with the calls and a `tally` (how often the two agreed, the
+   day being played, and where he is and what he is doing as of that step: `live/now.json`).
+2. **"Living Worlds: his calls"** (made 20 December from the project chat). Every hour from 06:27 to 23:27, and at once
    when Gus answers on his dashboard (the page starts it). It has the artifact tools and no key. It carries the board
    to his dashboard (`calls` in the page's store), tells his phone when a new call has landed, carries his answers
    (`replies`) back to the store with `python tools/live.py answer`, and then starts the first task so the world moves
@@ -95,7 +96,7 @@ shape. Twin Lab 1927 is left as it is; its practice scenes are no longer where t
 
 Kept on the task itself. In short: clone both repos; copy `live/board.json` into the dashboard's `calls` (each call
 under its id, the tally under `tally`), never touching `replies`; push a notice to his phone for a call not yet
-announced; for each reply to the call that is open, run `tools/live.py answer ... --push`; then start the first task
+announced; write the board's `tally` to `calls/tally` as it is; for each reply to the call that is open, run `tools/live.py answer ... --push`; then start the first task
 and, a few minutes on, carry the board across once more.
 
 ## Checked, and not checked

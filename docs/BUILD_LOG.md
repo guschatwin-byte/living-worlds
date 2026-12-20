@@ -1357,3 +1357,17 @@ about his secret, his family or authority is not caught as a turning point: noth
 Lessons for the playbook: where a run must stop and wait for a person, keep the tape and replay it, not a half-saved
 world. Before designing a scheduled part, list which session holds which key and which tools: the split decided the
 design here more than anything in the engine did.
+
+### 20 December 2026, 22:47 to 22:53 (handed to the save): his dashboard's look (job 61)
+
+Gus, 22:33: "also make the UI/UX more sophisticated and impressive - i want it to feel cool to use and impressive to
+show off". `viewer/dashboard.html`: the front and his calls redrawn as one night scene; the front leads with where he
+is and what he is doing; the call has a ring that runs down, ways that fill when chosen and a stamp when sent; a
+closed call marks whose way was whose; a gauge of how alike the two are. `tools/live.py` now leaves `live/now.json`
+(the day being played, where he is, what he is doing, his purse; never a thought or a word) and puts it in the
+board's `tally`. A clock was drawn first and taken out before saving: the page's own test still holds his word of
+17 December (trap 78), and it caught it. **Rule 10:** nothing is added to the world. **Checked:** the page tests; the
+page with a stand-in store at phone and desktop width, once each, and once more after two fixes (a class named `.now`
+already meant today's money and stopped text wrapping; the dark band did not reach the page's edges). **Not
+checked:** inside claude.ai or on his phone; the front with a real step's `him`. Lesson for the playbook: before
+adding a class to a long page, search it for the name.
