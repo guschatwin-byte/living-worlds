@@ -251,3 +251,4 @@ Newest last. One line each: London time, who, what.
 - 2026-12-18 07:18, a session: job 51 is now with Gus. The key works again (07:15, after he signed back in to Claude); day 7 written. Asked: move to GitHub anyway, or only if a night fails again (my pick).
 - 2026-12-18 07:50, a session: job 51 is now parked. Gus, 18 Dec: "Leave it for now". Take it only if a night is refused again.
 - 2026-12-19 02:24, the judge: 5 saves read; 3 slips (all new); report reports/judge/2026-12-19.md
+- 2026-12-20 02:22, the judge: 1 save read; 1 slip (new); report reports/judge/2026-12-20.md
