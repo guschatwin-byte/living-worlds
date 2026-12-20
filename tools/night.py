@@ -30,7 +30,7 @@ _HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:] = [p for p in sys.path if os.path.abspath(p or os.getcwd()) != _HERE]   # trap 30
 sys.path.insert(0, os.path.dirname(_HERE))
 
-from lw import checkpoint, mind  # noqa: E402
+from lw import aims, checkpoint, mind  # noqa: E402
 from lw.account import write_account  # noqa: E402
 from lw.arrival import arrive  # noqa: E402
 from lw.build import build  # noqa: E402
@@ -59,15 +59,23 @@ def one_night(model: str, folder: str) -> tuple[int, str]:
     run = mind.run_with_mind(eng, end, his_mind, standing, author=author)
     if run["stopped"]:
         return 1, f"STOPPED, nothing saved (${run['cost_usd']:.4f} spent): {run['stopped']}"
+    writer = diarist_for(world, model)
+    try:                                         # the note he keeps of his plan (lw/aims.py), before the day is saved,
+        noted = aims.bring_up_to_date(eng, world, store, gus, start, end, writer, standing)   # so the save carries it
+        if noted:
+            run = {**run, "calls": run["calls"] + 1, "cost_usd": round(run["cost_usd"] + noted["cost_usd"], 4)}
+        plan = "" if noted else "; his plan could not be read, he keeps the one he had"
+    except mind.MindUnavailable as e:            # the day is still saved: he keeps the note he had
+        plan = f"; his plan not brought up to date ({e})"
     base = checkpoint.save(world, eng, folder)
     try:                                         # his diary, by his own mind; if it cannot be written now,
-        wrote = write_diary(store, world, eng, gus, start, end, base + "-diary.md", diarist_for(world, model), standing)
+        wrote = write_diary(store, world, eng, gus, start, end, base + "-diary.md", writer, standing)
         run = {**run, "calls": run["calls"] + 1, "cost_usd": round(run["cost_usd"] + wrote["cost_usd"], 4)}
         diary = f"; diary written" + (f" (names not in his days: {', '.join(wrote['stray'])})" if wrote["stray"] else "")
     except mind.MindUnavailable as e:            # tools/diary.py writes it later from the saved day
         diary = f"; NO DIARY ({e}): run tools/diary.py {model} {folder} {end // DAY}"
     write_account(store, world, eng, gus, start, end, base + ".txt", run)
-    return 0, f"saved {base}: {run['calls']} calls, ${run['cost_usd']:.4f}{diary}"
+    return 0, f"saved {base}: {run['calls']} calls, ${run['cost_usd']:.4f}{diary}{plan}"
 
 
 def main() -> int:

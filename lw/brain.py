@@ -44,6 +44,15 @@ class RoutineBrain:
         travel = eng.trip_minutes(a, a.home, a.employer) if a.employed else 0
 
         # ---- 1. on shift ---------------------------------------------------
+        if on_until and "beat" in w.c and a.job in w.c["beat"]["jobs"]:      # a constable walks his beat (lw/afterdark.py)
+            from .afterdark import beat_intents
+            began_ = w.shifts.opened_at(a.shift, t)
+            left_ = on_until - t
+            hungry = ("meal.break_hunger" in w.c and a.hunger >= w.c["meal.break_hunger"][0] and left_ > 75
+                      and began_ is not None and t - began_ >= 60 and a.flags.get("break_at", t - DAY) <= t - 180)
+            walked = beat_intents(a, eng, t, on_until, began_, hungry)
+            if walked:
+                return walked
         if on_until:
             if a.loc != a.employer:
                 # Out for a meal and turned away this minute (the place was full, or nobody was serving):
@@ -380,6 +389,11 @@ class RoutineBrain:
         """Someone who neither lives nor works here and has come for an occasion: in, there, and home again."""
         v = a.visit
         if v.get("done"):
+            if v.get("after"):                       # after the show: supper, a stall, a square, a station (lw/afterdark.py)
+                from .afterdark import after_the_show
+                more = after_the_show(a, eng, t)
+                if more:
+                    return more
             if a.loc != a.home:
                 return [{"do": "move", "to": a.home}]
             return [{"do": "idle", "until": t + 400 * DAY, "why": "gone home"}]

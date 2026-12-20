@@ -250,3 +250,58 @@
     from day to day ("he'd be able to go back there the next day ... and then potentially work his way up"), and for
     nights over the river to cost what they would. No source was read for how often a man asking at a back door
     was taken on in 1927, what a casual hand was paid, or how fast he could rise. Each is a stand-in until one is.
+- id: hadcet-daily
+  title: Met Office Hadley Centre, Central England Temperature, daily maximum and minimum series (HadCET)
+  url: https://www.metoffice.gov.uk/hadobs/hadcet/data/maxtemp_daily_totals.txt
+  kind: official climate series
+  note: >-
+    Read on 20 December 2026 through a page reader (the lines for 31 December 1926 to 31 January 1927 of the
+    maximum and the minimum files), once, not by eye. Central England, not London: London ran a little warmer.
+    Temperature only. The minimum file is mintemp_daily_totals.txt in the same folder.
+- id: wikipedia-january-1927
+  title: Wikipedia, "January 1927" (events by day)
+  url: https://en.wikipedia.org/wiki/January_1927
+  kind: encyclopaedia (secondary)
+  note: >-
+    Read on 20 December 2026 through a page reader asked for what a London daily would have carried; a stored copy
+    of 26 October 2026. Mostly American news. Where the page gives no day in its text, the reader used the date of
+    the newspaper it cites, so an event may be dated a day late. Not a London paper: which day London read each
+    item is the builder's guess (the day after, unless the note says otherwise).
+- id: wikipedia-1927-uk
+  title: Wikipedia, "1927 in the United Kingdom"
+  url: https://en.wikipedia.org/wiki/1927_in_the_United_Kingdom
+  kind: encyclopaedia (secondary)
+  note: Read on 20 December 2026 through a page reader; a stored copy of 9 November 2026. One line an event.
+- id: wikipedia-fa-cup-1926-27
+  title: Wikipedia, "1926-27 FA Cup" (third and fourth rounds proper)
+  url: https://en.wikipedia.org/wiki/1926%E2%80%9327_FA_Cup
+  kind: encyclopaedia (secondary)
+  note: >-
+    Read on 20 December 2026 through a page reader; a stored copy of 16 November 2026. One tie of the third round
+    (the reader gave 31 of 32) is missing and not yet found.
+- id: league-tables-1926-27
+  title: English Football League Tables, season 1926-27, results by day
+  url: https://englishfootballleaguetables.co.uk/season/S1926-27/1927-01-01.html
+  kind: results compilation (secondary)
+  note: >-
+    The pages for 1, 15 and 22 January 1927, read on 20 December 2026 through a page reader: the First Division
+    and every match of a London club. Not read twice.
+- id: hansard-1927-03-02-hankow
+  title: House of Commons written answers, 2 March 1927, "Casualties to foreigners, Hankow" (vol 203 cc397-8W)
+  url: https://api.parliament.uk/historic-hansard/written_answers/1927/mar/02/casualties-to-foreigners-hankow
+  kind: parliamentary record
+  note: Seen on 20 December 2026 as a search excerpt only (the attack on the concession on 3 January; three naval ratings hurt).
+- id: papers-past-hankow-1927
+  title: Taranaki Daily News (New Zealand), 6 January 1927, page 7, "Grave situation arises in China" (Papers Past)
+  url: https://paperspast.natlib.govt.nz/newspapers/TDN19270106.2.56
+  kind: newspaper of the day (overseas, by cable)
+  note: Seen on 20 December 2026 as a search excerpt only. A cable dated Hankow, 5 January. Not a London paper.
+- id: papers-past-shanghai-1927
+  title: Wairarapa Daily Times (New Zealand), 25 January 1927, page 5, "Chinese wrangle" (Papers Past)
+  url: https://paperspast.natlib.govt.nz/newspapers/WDT19270125.2.32
+  kind: newspaper of the day (overseas, by cable)
+  note: Seen on 20 December 2026 as a search excerpt only. A cable dated London, Monday. Not a London paper.
+- id: after-dark
+  title: London after dark (docs/after_dark.md), the builder's figures
+  kind: builder's figures (no source)
+  note: Chosen on 20 December 2026 so that the streets are not empty after closing time. None is from a source.

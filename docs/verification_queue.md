@@ -4,7 +4,7 @@ Generated from the world database by `tools/queue.py`. Do not edit by hand.
 
 Premises: 1448. Documented 1379, not yet checked 51, placeholder 18.
 
-Rule constants: 343. Documented 10, not yet checked 174, stand-in 152.
+Rule constants: 410. Documented 10, not yet checked 174, stand-in 157.
 
 ## Premises to check: did it exist at this address in January 1927?
 
@@ -243,11 +243,14 @@ Rule constants: 343. Documented 10, not yet checked 174, stand-in 152.
 
 ## Stand-ins to retire once the real thing is modelled
 
+- [ ] `aim.longest`  (The most characters of his note that are kept, so a mind that runs on cannot fill every later choice with it. A guess: about a third more than the words asked for.)
+- [ ] `aim.words`  (How many words the ask gives the note he keeps of his plan (lw/aims.py). A guess: enough for the long game, what he has learnt and what is next, short enough to be read at every choice without crowding out the moment.)
 - [ ] `arrival.cash`  (Gus, 8 December: "Five shillings".)
 - [ ] `arrival.name`  (What the simulation calls him. What he tells people is his own affair (mind.md).)
 - [ ] `arrival.place`  (Gus, 8 December: "Charing Cross, 6pm New Year's Eve". The station's place in the pack is from general knowledge.)
 - [ ] `arrival.t`  (Six in the evening of 31 December 1926, when the run begins.)
 - [ ] `arrival.things`  (Job 47. Chosen by the builder, not by Gus. What he stands up in that could be pledged. Gus settled his money (five shillings), not his clothes: a man in London on 31 December has a coat. Nothing else is given him.)
+- [ ] `beat`  (Constables on their beats (lw/afterdark.py): who walks one, the kinds of place that are fixed points, how far from the station a round reaches (minutes' walk), how many rounds the station keeps, the most points on a round, how long a constable stands at each, how long he parades before going out, how long before the end of his turn he is back, how long a turn must still have to run for a man to be the one who minds the station, and the chance he knows a place he is asked the way to. Every figure is a guess: no source for the Metropolitan Police's beats in 1927 has been read.)
 - [ ] `beyond.day_walk`  (Minutes on foot each way for a trip beyond with no bed in it.)
 - [ ] `beyond.meal`  (What a bite beyond the district costs, if he wants one: tea and something at a stall.)
 - [ ] `beyond.night_hour`  (A trip beyond that runs past this hour of the small hours is a night: he looks for a bed.)
@@ -335,6 +338,7 @@ Rule constants: 343. Documented 10, not yet checked 174, stand-in 152.
 - [ ] `meal.seats`  (How many customers can eat at once in each kind of place. All guesses: no plan or licence read for any of them. (A Corner House sat thousands by general knowledge; the figure is a stand-in.))
 - [ ] `meal.wait_for_cover`  (Minutes a person works on before looking again, when the only others who could mind the place are out at their own meal. A guess.)
 - [ ] `mind.reply_tokens`  (How many tokens one reply of the mind may run to, its thinking included. A guess, raised from 700 on 8 December after Gus's test 1 found replies cut off or empty at 300: the models think before answering, and the thinking counts. A reply that still runs out stops the run.)
+- [ ] `night.audience`  (The evening's crowd (lw/afterdark.py): on which days (Monday is 0; the theatres are shut on Sunday), the minute of the day tonight's audience is drawn, the share of the district's visitors who come (more on Friday and Saturday), when they arrive and come out, what share go on afterwards and to which kinds of place (the rest go straight home), how long they stay there, and how many of the nearest such places they choose among. Every figure is a guess. The real audiences were many times larger than the visitors the world holds.)
 - [ ] `outing.decide_hours_before`  (A person makes up their mind about an occasion the first time they are free to think of it in the six hours before it.)
 - [ ] `outing.rest_before_work_hours`  (Nobody goes out for an occasion who would have under four hours between leaving it and their next shift.)
 - [ ] `pop.unemployed_residents`  (Men without regular work living in the district. To be replaced by census figures.)
@@ -370,6 +374,7 @@ Rule constants: 343. Documented 10, not yet checked 174, stand-in 152.
 - [ ] `sign.known_birthdays`  (Real birthdays, by the person's name as the pack has it: {born: YYYY-MM-DD, source: where it was read}. Gus, 9 December 2026: a real birthday is used where one is known. None is known yet of anyone the directory names.)
 - [ ] `sign.size`  (How much a sign shifts a leaning. Gus, 13 December 2026: the size as proposed (A): up makes high half as likely again and low a third less likely; down the reverse. And (B) the signs may move the district's shares.)
 - [ ] `sim.start`  (A modelling choice. Friday 31 December 1926 was a payday; the cash people start with stands for that week's wages, so no wages are paid again that evening.)
+- [ ] `spine.feel`  (How the day's highest and lowest temperature (spine.yaml) are put into the few words a person is shown of the weather, and how many lines of football results a paper shows him (lw/spine.py). The builder's words and figures: the temperatures are central England's, so the words are rough for London.)
 - [ ] `start.cash_unwaged`  (People without work start with up to this much.)
 - [ ] `start.cash_weeks_max`  (and this many weeks of what is left of their wage after housekeeping.)
 - [ ] `start.cash_weeks_min`  (The run opens on a Saturday, the morning after payday. People hold between this many)

@@ -135,6 +135,13 @@ def replay(eng, end: int, events: list[dict], gus: str = GUS) -> dict:
     rm, ra = ReplayMind(logged_choices(events, gus)), ReplayAuthor(logged_replies(events, gus))
     run = run_with_mind(eng, end, rm, "REPLAY", author=ra)
     stopped = run["stopped"]
+    if not stopped:                              # the note of his plan, written at the day's end, handed back too
+        from . import aims
+        for e in sorted(events, key=lambda e: e["seq"]):
+            if e["kind"] == "aim" and e["actor"] == gus:
+                d = dict(_data(e))
+                aims.keep(eng, eng.agents[gus], d.pop("text", ""), e["t"], d)
+        eng.flush()
     if not stopped and (rm.left or ra.left):
         stopped = f"the replay ended with {len(rm.left)} choices and {len(ra.left)} replies of the day unused"
     return {"seen": rm.seen, "stopped": stopped}

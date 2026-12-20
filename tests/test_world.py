@@ -602,7 +602,7 @@ def test_visitors_are_invented_marked_and_kept_out_of_the_figures(new_year):
     assert len(visitors) == expected == 1700
     for a in visitors[::97]:
         attrs, grade, source = store.db.execute("SELECT attrs, grade, source_id FROM node WHERE id=?", (a.id,)).fetchone()
-        assert (grade, source) == ("synthetic", "popsynth") and json.loads(attrs)["visitor_for"] == a.visit["what"]
+        assert (grade, source) == ("synthetic", "popsynth") and json.loads(attrs)["visitor_for"] == a.visit.get("first_for", a.visit["what"])
     assert all(not a.named_in and not a.employer for a in visitors)
     # they are not counted among the district's people, carry no money and buy nothing
     assert len(eng.residents) == len(eng.agents) - len(visitors)
@@ -824,8 +824,9 @@ def test_a_drink_has_its_reasons_and_a_friend_asking_is_one_of_them(fortnight):
     assert len(asked) > 100
     by_name = {a.name: a for a in eng.residents}
     for t, actor, place, d in asked[::25]:                                         # the friend is real, known to them, and went there
-        friend = by_name[next(w for w in d["why"] if w.startswith("asked along by "))[len("asked along by "):]]
-        assert friend.id in eng.knows[actor]
+        name = next(w for w in d["why"] if w.startswith("asked along by "))[len("asked along by "):]
+        assert by_name[name]                       # two residents can share a name: the friend is the one they know
+        friend = next(a for a in eng.residents if a.name == name and a.id in eng.knows[actor])
         assert store.db.execute("SELECT COUNT(*) FROM event WHERE kind='pub_visit' AND actor=? AND place=? AND t BETWEEN ? AND ?",
                                 (friend.id, place, t - 90, t + 90)).fetchone()[0] >= 1
     # one more is only ever had in the pub a person is already in, and some nights run long
@@ -1420,7 +1421,7 @@ def test_a_person_with_an_outside_mind_lives_a_day_and_every_choice_is_logged(tm
     rows = [json.loads(d) for (d,) in store.db.execute("SELECT data FROM event WHERE kind='mind_choice' AND actor=?", (gus.id,))]
     assert len(rows) == len(seen) and all(r["thought"] and r["intents"] for r in rows)
     assert all(s == "STAND-IN" for s, _ in seen)
-    assert all(keys - {"heard"} == {"agent", "t", "clock", "dark", "you", "here", "people_here", "more_people_here", "nearby", "landmarks", "ways_out_of_the_district", "intents"}
+    assert all(keys - {"heard", "weather"} == {"agent", "t", "clock", "dark", "you", "here", "people_here", "more_people_here", "nearby", "landmarks", "ways_out_of_the_district", "intents"}
                for _, keys in seen)
 
 

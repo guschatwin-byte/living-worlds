@@ -160,6 +160,15 @@ None of the three files' contents goes into this repo, which is public.
 So each of those answers is a leak of hindsight, and allowing a hunch (option C on his page) is out. What the mind is
 told to do about it is his to write: `mind.md` is his file.
 
+### 20 December, 20:09: build 1, 2 and 3; no racing; a man from the future (jobs 56, 57, 58)
+
+In a project chat, to three things offered (the month's real weather, news and sport in his paper; London after
+dark; the small jobs waiting): "build 1, 2 & 3". Of betting: "he wouldnt be betting on horses as he knows nothing
+about that", so no racing went into the record. The rest of what he said is about 1927 Gus himself: that he knows
+he is from the future, should have more purpose, and places his bets by where he positions himself. Those words
+are kept whole in his private store (trap 55), with three lines drafted from them for his yes. What was built on
+them here: his diary is written to Gus, and he keeps a note of his plan (`lw/aims.py`; trap 81).
+
 ### 17 December, 22:09 to 22:13: Twin Lab 1927, and a line of his mind reworded (jobs 44, 45, 46)
 
 In the Twin Lab chat, after a fork of Twin Lab was made for 1927 Gus (`claude/living-worlds-twin-lab.md` in the

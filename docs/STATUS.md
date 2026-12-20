@@ -1,6 +1,16 @@
 # Living Worlds: where the build stands
 
-Updated 6 December 2026 (evening), after the small version of the build team was begun (a job ledger, one page of what waits for Gus, a save script, and GitHub running the bars on every save) and the first job in the ledger was done: an open shop or pub now always has someone serving, people at work eat at times of their own, and a bar holds it (`docs/serving.md`). Before that it was updated that afternoon, after Gus's rulings of that day were recorded (`docs/gus_feedback.md`, section 2) and Bruce House was made a house for men only, from a source (Decisions of 6 December, below). Before that it was updated on 5 December (morning), after a test of whether a fresh reviewer raises what Gus raises (`docs/gus_feedback.md`): on the clean pass it raised one of his five catches, and it found faults in today's run that nobody had listed (now under 'What is simplified or missing'). Before that it was updated on 4 December (evening), after Gus chose how people are to be given agency and the four stages he ordered were built: mornings can go wrong, people have characters, households and promises, and every lateness has a cause (below, and `docs/character_engine.md`). Before that it was updated in the small hours of 4 December, after every shop and pub was given its storeys and the run was made to begin on the evening of 31 December 1926 with New Year's Eve in it (Gus, 00:32: "run them"; both below). Before that it was updated on 3 December (morning), after the map's west edge was moved to take in Regent Street (Gus's decision that morning) and 101 streets had been read from the printed directory (fifty-eight of them on 2 December and the night that followed, High Holborn the longest), the pack was checked against them, the pubs inside the map but outside WC2 were added, and the shops and eating places read from the directory were put on the map with the people who kept them; and, later that morning, after every shop and eating place was given a floor by a rule of thumb and the rule was checked against Goad's plan of 1888-89 at 29 addresses (`docs/floors.md`); and, that night, after a failed check against Goad was made to act and Gus asked for people to behave more like people (both below). This file is the
+Updated 20 December 2026 (evening), after three jobs at Gus's word of that evening ("build 1, 2 & 3"; and that 1927
+Gus should know he is from the future, with a purpose). **1927 Gus keeps a note of his plan**, written by his own
+mind each night and shown to him at every choice, and his diary is written to Gus (`lw/aims.py`; trap 81). **January
+1927 day by day**: each day's highest and lowest temperature (central England's), 23 pieces of news and seven days'
+football results, each from a source, reach the world as a few words of weather and as what a paper bought that
+morning carries; no racing (`docs/spine.md`). **London after dark**: Monday to Saturday about a thousand visitors
+come in to the theatres and some go on to supper, a stall, a square or a station before going home, and the
+constables of Bow Street walk their beats with one man minding the station; every figure of both is a guess, and
+cabs and stall keepers are not built (`docs/after_dark.md`). The paragraphs below were written before this and are
+corrected where they said otherwise. Before that it was updated
+on 6 December 2026 (evening), after the small version of the build team was begun (a job ledger, one page of what waits for Gus, a save script, and GitHub running the bars on every save) and the first job in the ledger was done: an open shop or pub now always has someone serving, people at work eat at times of their own, and a bar holds it (`docs/serving.md`). Before that it was updated that afternoon, after Gus's rulings of that day were recorded (`docs/gus_feedback.md`, section 2) and Bruce House was made a house for men only, from a source (Decisions of 6 December, below). Before that it was updated on 5 December (morning), after a test of whether a fresh reviewer raises what Gus raises (`docs/gus_feedback.md`): on the clean pass it raised one of his five catches, and it found faults in today's run that nobody had listed (now under 'What is simplified or missing'). Before that it was updated on 4 December (evening), after Gus chose how people are to be given agency and the four stages he ordered were built: mornings can go wrong, people have characters, households and promises, and every lateness has a cause (below, and `docs/character_engine.md`). Before that it was updated in the small hours of 4 December, after every shop and pub was given its storeys and the run was made to begin on the evening of 31 December 1926 with New Year's Eve in it (Gus, 00:32: "run them"; both below). Before that it was updated on 3 December (morning), after the map's west edge was moved to take in Regent Street (Gus's decision that morning) and 101 streets had been read from the printed directory (fifty-eight of them on 2 December and the night that followed, High Holborn the longest), the pack was checked against them, the pubs inside the map but outside WC2 were added, and the shops and eating places read from the directory were put on the map with the people who kept them; and, later that morning, after every shop and eating place was given a floor by a rule of thumb and the rule was checked against Goad's plan of 1888-89 at 29 addresses (`docs/floors.md`); and, that night, after a failed check against Goad was made to act and Gus asked for people to behave more like people (both below). This file is the
 current state in plain English. The numbers below come from
 `reports/soak_30_days.json` and `python -m lw.cli info`. Every count is also listed in
 `docs/counts.md`, which `python tools/counts.py` regenerates at each save.
@@ -183,13 +193,14 @@ the machine is coherent. They do not yet show it is 1927.
   at the shop. Your research doc has checked facts on several of these, ready to build.
 - **People still do very little.** On an ordinary day a person can only sleep, work, eat, drink, go to church or a
   show, and look for work. New Year's Eve is the one occasion built so far (4 December). Before it, at half past
-  midnight on 1 January, 4,272 of the 4,325 were asleep and nobody was in the street; now 3,155 are. On every other
-  night the streets are still empty from closing time until the market porters walk in after three: there are no
-  police on their beats, no cabs, no late buses, no coffee-stall trade, nobody coming out of a restaurant or a
-  club. Even on New Year's Eve the crowd only stands in the square and goes home. (Next loops: How people behave.)
-- **The district has no visitors, except on New Year's Eve.** On every other day only people who work or live
-  here appear, so theatres and pubs are far emptier than they were. The 1,700 of New Year's Eve are a guess at a
-  number nobody recorded.
+  midnight on 1 January, 4,272 of the 4,325 were asleep and nobody was in the street; now 3,155 are. Since 20 December the theatres' visitors are about until half past
+  midnight on six nights a week and constables walk their beats all night (`docs/after_dark.md`); there are still
+  no cabs, no late buses, no stall keepers and nobody coming out of a club. Even on New Year's Eve the crowd
+  only stands in the square and goes home. (Next loops: How people behave.)
+- **The district's visitors are few, and come only for the theatres.** Since 20 December about a thousand of the
+  1,700 invented visitors come in on each evening the theatres are open; they carry no money and buy nothing, so
+  shops, pubs and restaurants still have only the district's own people, and no visitor comes by day. Their
+  number is a guess at a figure nobody has yet looked up, and is far below what the West End really drew.
 - **Rotas are guesses, and turns do not change from week to week** (`docs/serving.md`, section 7). Since
   6 December every eating place, hotel and station has someone due whenever it is open. Until then every dining
   room had all three of its people on the early shift (the first person of each job always got the first shift;
@@ -216,7 +227,7 @@ the machine is coherent. They do not yet show it is 1927.
 - **Upper floors are labels.** A house has its storeys and an upstairs place its floor, but there are no stairs,
   nobody lives or works on the other upper floors yet, and the upstairs offices, agents and workshops the
   directory prints are mostly not in the simulation. The storeys rule is untested on the main streets.
-- **No weather, illness, crime or police work.** No conversation, and nobody's
+- **No illness, crime or police work, and the weather changes nothing.** (The day's weather is shown in words since 20 December, from central England's temperatures; nobody acts on it.) No conversation, and nobody's
   circle of acquaintance changes.
 - **No local happenings.** Nothing that the papers reported in the district that month (a fire, an
   accident, a death, a wedding, a shop closing) happens in the simulation yet. Added to the plan on

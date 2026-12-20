@@ -338,6 +338,7 @@ Added 6 December with the first job in the ledger (`docs/serving.md`).
 | 78 | His dashboard kept every settled question under "Settled", with what he said and what was done, and a clock on the poster: neither tells the story nor needs him, though job 26 and trap 68 had settled that is all he sees. | Gus, 17 December: "you dont need to display the settled answers, they're cluttering the app"; "the clock is also unecessary". | Before anything goes on his dashboard, ask of it what trap 68 asks: does it tell 1927 Gus's story or need him now? A settled question leaves the page; the record of it is `docs/FOR_GUS.md`. |
 | 79 | The nightly run of 18 December was refused by the AI service (403, "Access restricted by network policy"), and the morning refresh told Gus, on his dashboard and here, that the restriction was on the account the key was made on, and asked him to lift it there; he tapped to fix it. The guide for the cloud machines names that very answer: a cloud session refuses a key from another organisation, a Claude Console key included. | Found by this chat at 06:29, reading that guide after Gus's tap, before re-running. | When anything about the cloud machine or its network blocks the work, read its guide (`read_documentation`) before saying what the cause is; a refusal's own words ("Contact IT Administrator") are not a diagnosis. |
 | 80 | The judge carried seventeen faults for up to seven nights, his age in the open ledger among them, and said each night that no job was waiting to mend them; every chat in that time read the ledger and his dashboard, and took or refreshed what they asked, but none read the judge's report. | Found by this chat on 20 December, reading the judge's report when Gus asked "any work need doing?" | A chat that takes the next job reads the judge's latest report first; a fault it carries with no job to mend it is queued on the ledger (or put to Gus, if it needs him) before the next job is taken. |
+| 81 | His diary was asked for "for nobody but yourself" from the day it was built (10 December), though Gus had said on 8 December that 1927 Gus knows Gus reads it, and again on 14 December that the diary connects him to himself in his own time. Lines went into his mind saying so, and the ask the builder wrote went on contradicting them every night. Nothing carried what he was working towards from one choice to the next either, so each choice was made by a man looking for his next meal. Gus, 20 December: "it reads like he is just some guy in 1927 that has no job". | **When Gus says who a piece of writing is for or what a person is about, read every ask the builder wrote for that mind, not only his mind's own page: an ask can undo a line.** His diary is written to Gus; he keeps a note of his plan that every choice is shown (`lw/aims.py`); a test holds that the diary's ask names Gus. |
 
 ---
 
@@ -1263,3 +1264,33 @@ diary from loses it too. The pack keeps the label, so the builder's lists and th
 invented. **Rule 10:** no behaviour added. **Checked:** a test with him standing in a placeholder place (his request,
 the author's request, and his diary's line), tried first on a copy of the repo; the full bars run in the save. **Not
 checked:** a night's run with the real mind since the change.
+
+### 20 December 2026, 20:10 to 21:45: a man from the future, January day by day, and the night (jobs 56, 57, 58)
+
+Gus, 20:09, in a project chat: "build 1, 2 & 3" (the month's real weather, news and sport; London after dark; the
+small jobs), no racing ("he knows nothing about that"), and 1927 Gus to know he is from the future, with a purpose.
+Another chat had a job in hand when this one began, so by rule 11 nothing was saved until it had saved; it was then
+taking the small jobs in order, so this chat left those to it (job 20 was saved by it at about 21:05).
+
+**Job 56.** Trap 81. The diary's ask now has him write to Gus: what it is like set against home, where his plan
+stands, what is next; what happened is still only the log's. A note of his plan (`lw/aims.py`): his own mind writes
+it at the day's end, it is an `aim` event, the saved day carries it, a replay hands it back, and every choice is
+shown it first. The asks hand him no year, name or event (a test holds it). Three lines for his mind, from his
+words, wait for his yes in the private store. **Rule 10:** nothing added to the world.
+**Job 57.** `packs/wc2_1927/spine.yaml` and `lw/spine.py`; `docs/spine.md` says what each line rests on. New
+method for the playbook: a day-by-day record goes in as graded lines like any figure, keyed by the day the papers
+carried it, not the day it happened, because that is when anyone in the world could know it. Three details I had
+added beyond the sources were found on re-reading and taken out before saving.
+**Job 58.** `lw/afterdark.py`; `docs/after_dark.md`. New for the playbook: **look first for behaviour that needs no
+new person or place**, because a running world can take that at once (the visitors already in it; the constables
+already on the pay-roll). A fault found by the new test before saving: at a change of turn every constable left
+the station in the same minute, each seeing the others still there; one man now minds it (`reserve`). **Rule 10:**
+right side, people about and a constable who knows the way; wrong side, nothing yet (no crime): queued.
+
+Three older tests failed in the first try at saving, and were right to: one compared a visitor's record with what they came for (the record keeps what they first came for); one fixed the keys a mind is shown (the weather is now one); one looked a friend up by name, and two residents share that name (it now takes the one the person knows).
+
+**Checked:** six new tests (the note, the asks, the paper and weather, the night); the thirty-day soak; two dry
+nights on a copy of the saved day 9 with the stand-in mind (his note carried, the crowd came on the second evening,
+the station never left). **Not checked:** a night with the real mind (the key is only in his Living Worlds
+environment), so what he makes of his note, the news and the new ask is unseen; every news line was read once,
+through a page reader; no figure of the night against a source.

@@ -38,7 +38,7 @@ INTENT_GUIDE = [
      "say": "<what you say to them>",
      "note": "someone of the district may know; what they tell you of, you know from then on (places_you_know)"},
     {"do": "buy_paper", "at": "<id of a newsagent, tobacconist, stationer or station you are in>",
-     "note": "a penny; for today it shows who is advertising for a hand"},
+     "note": "a penny; the day's news, the football results when there are any, and who is advertising for a hand"},
     {"do": "write_to", "at": "<id of a place that takes people on>", "say": "<your letter>",
      "note": "paper and an envelope, and a stamp unless you are there to hand it in; you learn how it went only by "
              "calling there and asking for work once it has been read, a day or more later"},
@@ -109,7 +109,7 @@ def build_request(eng, a, t: int) -> dict:
 
 
 def _request(eng, a, t: int) -> dict:
-    from . import edge
+    from . import aims, edge, spine
     w = eng.world
     here = w.premises[a.loc]
     knows = getattr(eng, "knows", {}).get(a.id, set())
@@ -147,7 +147,9 @@ def _request(eng, a, t: int) -> dict:
         "t": t,
         "clock": fmt(t),
         "dark": is_dark(t, centre_lat, centre_lon),
+        **({"weather": sky} if (sky := spine.weather_words(w, t)) else {}),
         "you": {
+            **({"your_plan": aims.in_words(a, t)} if a.aims else {}),
             "hunger": _word(a.hunger, ["full", "comfortable", "peckish", "hungry", "famished"]),
             "tiredness": _word(a.fatigue, ["fresh", "fine", "flagging", "tired", "dead on your feet"]),
             "drink": _word(min(99.0, a.drink * 25), ["clear-headed", "feeling the drink a little", "feeling the drink",

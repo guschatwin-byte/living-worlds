@@ -45,7 +45,7 @@ INTENT_NEEDS = {"move": ("to",), "eat": ("at", "meal"), "drink": ("at", "minutes
                 "talk": ("to", "say"), "take_bed": ("at",), "arrange": ("with", "at", "when"), "ask_help": ("of",),
                 "draw": ("amount",), "go_beyond": ("by", "until"), "ask_for_work": ("to", "say"),
                 "ask_way": ("to", "for"), "buy_paper": ("at",), "write_to": ("at", "say"), "pawn": ("at", "what"),
-                "redeem": ("at", "what"), "bet": ("at", "stake", "on"), "collect": ("at",)}
+                "redeem": ("at", "what"), "bet": ("at", "stake", "on"), "collect": ("at",), "beat": ("at", "until")}
 WHOLE_MINUTES = ("until", "minutes", "when", "amount")
 CLOCK_MINUTES = ("until", "when")           # read as a minute, or as a time the way the request's clock gives it
 # Gus, 8 December, the edges: "he cannot die before go-live; if the dice would kill him the run stops and asks Gus".
@@ -185,6 +185,8 @@ class Engine:
                     push(a_, "opens:" + pid)
         for hour in (3, 9, 13, 16, 20, 22):
             push(day0 + hour * 60 + 7, "audit")
+        if "night.audience" in w.c:                         # tonight's audience is drawn (lw/afterdark.py)
+            push(day0 + int(w.c["night.audience"]["decide_at"]), "evening")
         wd = weekday(day0)
         if wd == 4:
             push(day0 + 18 * 60, "payday")
@@ -460,6 +462,12 @@ class Engine:
                 a.flags["waited"] = a.flags.get("shift_begun")      # once a shift: their dinner waits on a workmate's
                 self.note(t, "waited_for_cover", a, {})
             self._begin(a, t, "work", a.loc, intent["until"], casual=casual)
+            return True
+        if do == "beat":                                  # a constable standing at a point of his round (lw/afterdark.py)
+            cfg = w.c.get("beat")
+            if not cfg or a.job not in cfg["jobs"] or a.loc != intent.get("at") or not self.on_duty(a, t):
+                return False
+            self._begin(a, t, "work", a.loc, intent["until"], beat=True, what="on his beat")
             return True
 
         if do == "take_bed":                         # someone with no home pays for a bed (lw/arrival.py)
@@ -1072,6 +1080,9 @@ class Engine:
                 self._end_empty(pid, t)
             if not self._serving[pid]:
                 self._now_empty(pid, t)
+        elif what == "evening":
+            from .afterdark import evening
+            evening(self, t)
         elif what == "audit":
             from .invariants import check_all
             self.violations.extend(check_all(self, t))

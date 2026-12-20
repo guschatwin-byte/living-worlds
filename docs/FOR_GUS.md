@@ -15,6 +15,22 @@ on them and marks each one done there. This page stays the record, with what eac
 
 **In short** (the lines his dashboard shows him: one plain line for each thing that needs him, in the words of his story, no job numbers, no rules; kept up to date with what is below):
 - Placing a bet is already in his world, though you said after go-live: keep it, or switch it off until 1 January?
+- Three new lines for his mind, from what you said on 20 December (his purpose, where he places his bets, the war he knows is coming): yes to each?
+- On 1 January, does he arrive afresh on New Year's Eve, with the rehearsal's days set aside?
+
+**Three lines for his mind (20 December, 20:30).** From your words of 20:09. They are kept, word for word, in your
+private store (waiting for your yes) and shown to you in the chat and on your dashboard, not here (trap 55). Each
+goes in on your yes to its exact words; until then tonight's run has the new diary and his plan, but not these.
+*Checked against:* the feedback loop ("show me the exact words before I decide", 11 December); rule 4 (the tool
+found no year, name or price in them); trap 55.
+
+**How go-live begins (asked 20 December).** Your decision of 30 November has him arrive on 1 January 1927 as 2027
+begins, so I read go-live as a fresh start: he arrives again at Charing Cross on New Year's Eve, and the rehearsal's
+days are kept but set aside. Nothing yet does that. It also decides when cabmen and stall keepers can appear, since
+a world already running cannot take new people. Options: (a) *my pick:* yes, afresh, and I set it up before the
+31st; (b) no, the rehearsal carries on as the real thing. On your dashboard.
+*Checked against:* your decision of 30 November (exactly 100 years behind); "a fix never rewrites a day I've read"
+(6 December: the rehearsal's days are kept, not rewritten); `lw/checkpoint.py` (a fresh start is your call).
 
 **Betting is already in his world (asked 20 December).** You answered "After go-live" on 13 December ("It's a good
 feature that can help Gus get ahead and make a name, but it's not essential for the start"). On 17 December, at your
@@ -29,6 +45,12 @@ said "Leave history" when words from your interview were found there, so the his
 
 ## 2. Choices of mine, for you to overrule
 
+- **His plan, his diary, the paper and the night (20 December, jobs 56 to 58).** He keeps a note of his plan, which
+  his own mind writes each night and reads at every choice: my way of giving him the purpose you asked for. His
+  diary is asked to tell you what it is like, where his plan stands and what is next. Which morning London read each
+  piece of news is my guess. The evening's crowd is the New Year's Eve visitors coming in again, about a thousand a
+  night, far fewer than really came. Every figure of the crowd and of the constables' beats is my guess. Cabs and
+  stall keepers are not built (they need the fresh start above). Say if you read any of it differently.
 - **Job 52 went ahead of job 20 (20 December, 19:55).** Ledger rule 2 lets a job go ahead of your order if the reason
   is given here: the judge has reported seven nights running that your age and a hint of your birthday are in this
   repo, which is public (trap 55: when you gave them on 13 December they were kept in your private store for that
@@ -94,6 +116,7 @@ A job is done when the bars pass (your answer of 6 December). This is the list o
 
 | Saved | What to look at | Where |
 |---|---|---|
+| 20 December | His diary from tonight: is it written to you, with a purpose? His paper: real news and football. From the second night, people about after the theatres and constables on their beats | His diary on your dashboard |
 | 20 December | Under each day's diary, from the day written tonight: who he spoke to and what each does, ✦ where they are real | Your dashboard |
 | 13 December | Your dashboard: tonight's runs (live, with buttons), what waits for you, his days, the work, the judge and the chats, in the 1927 style. Say "Refresh the dashboard" to a Living Worlds chat to bring it up to date. | [Living Worlds dashboard](https://claude.ai/artifact/C1SdyDbV8GsLcSQVUd3Jwq) |
 | 13 December | ✦ marks what is genuine, with what says so; nothing is marked invented. In his diary from day 3 (tonight's), under the entry and beside the lines it rests on; on the page, on a person's or a place's card. Days 1 and 2 stay as they were written. | `living-worlds-gus`, `days/day-03/diary.md` tomorrow; the page: [WC2, January 1927](https://claude.ai/artifact/VNNZ3uTqRZVeaJS21YpUCV) |

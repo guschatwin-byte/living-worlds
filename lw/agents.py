@@ -70,6 +70,7 @@ class Agent:
     things: list = field(default_factory=list)    # what he has on him that could be pledged (lw/edge.py)
     pawned: list = field(default_factory=list)    # what he has in pawn: what, where, when, and what was lent
     bets: list = field(default_factory=list)      # bets placed with a runner and not yet collected or lost
+    aims: dict | None = None      # the note he keeps of his plan, in his own words, and when he last wrote it (lw/aims.py)
 
     @property
     def employed(self) -> bool:

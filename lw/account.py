@@ -56,6 +56,9 @@ def line(world, eng, t: int, kind: str, actor: str, place: str | None, d: dict, 
         return f"{fmt(t)}  (thinking) {d.get('thought', '')}"
     if not for_him and kind in ("replied", "no_reply", "no_words") and actor in eng.agents:
         who = f"{who} ({what_they_do(world, eng.agents[actor])})"      # Gus: "say what the job is" (job 20)
+    if kind == "aim":
+        return (f"{fmt(t)}  (your note of your plan, as you have just written it) {d.get('text', '')}" if for_him else
+                f"{fmt(t)}  (the note he keeps of his plan, brought up to date) {d.get('text', '')}")
     if kind == "said":
         b = eng.agents[d["to"]]
         return f"{fmt(t)}  he says to {b.name}" + ("" if for_him else f" ({what_they_do(world, b)})") + f": \"{d['words']}\""

@@ -47,6 +47,11 @@ def load_pack(folder: str | Path, store: Store) -> dict:
         note = spec[3] if len(spec) > 3 else ""
         store.set_const(key, value, grade, source, note=note)
 
+    # January 1927 day by day: the weather, what the papers carried, the football (lw/spine.py). Graded lines, as above.
+    if (folder / "spine.yaml").exists():
+        for key, spec in (yaml.safe_load((folder / "spine.yaml").read_text()) or {}).items():
+            store.set_const(key, spec[0], spec[1], spec[2], note=spec[3] if len(spec) > 3 else "")
+
     # How tall each house was and which floor each place was on: a rule of thumb, written by tools/buildings.py.
     buildings = {}
     if (folder / "buildings.csv").exists():

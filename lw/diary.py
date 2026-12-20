@@ -5,6 +5,13 @@ always (Gus, 8 December) and, below it, his day as he lived it, from the log and
 where he went, what he paid, what he was thinking at the time, what he said and what was said to him. It is told to
 add no happening, person, place, price or words that are not there; how he felt about it is his.
 
+It is written to Gus (Gus, 8 December 2026: he knows Gus reads his diary; 20 December 2026, 20:09: "it reads like he
+is just some guy in 1927 that has no job. He should have more purpose, be more surprised and curious about what its
+like and be more exciting to share with me in the present day what he's experiencing and trying to strategise how he
+maximises his life in that time"). Until 20 December the ask said "for nobody but yourself", which was the builder's
+mistake (trap 81). So the ask now has him tell Gus what it is like set against home, where his plan stands
+(lw/aims.py) and what is next; what happened is still only what the list holds.
+
 The file Gus reads, `day-NN-diary.md`, is the story and nothing else (Gus, 13 December 2026: "all i see is
 actionable or helps tell the story ... Dont over explain or show me checks and balances"): the date, his entry, and
 under it each genuine place he was at and real person he dealt with that day, marked with what says so (his ruling of
@@ -28,16 +35,32 @@ import json
 from .account import events_of, line, what_they_do
 from .clock import fmt
 
-ASK = ("It is the end of {date}. Before you sleep you write your diary, for nobody but yourself.\n"
+ASK = ("It is the end of {date}. Before you sleep you write your diary. It is your line home: Gus, back in your own "
+       "time, reads every entry, so write it to him, the way you would tell him about your day if you could ring him.\n"
        "Below is your day as you lived it, in order: where you went, what you paid, what was going through your mind at "
-       "the time, what you said and what was said to you. Write today's entry in your own voice. Keep to what is in "
-       "the list: say what you felt about it and what you make of it, but add no happening, person, place, price or "
-       "words that are not there, and do not say what anyone else was thinking. Write the entry and nothing else.\n\n")
+       "the time, what you said and what was said to you, and last the note you keep of your plan, if you have one. "
+       "Write today's entry in your own voice.\n"
+       "You are a man out of your own time, living this. So tell him:\n"
+       "- what it is actually like here: what struck you, surprised you or made you laugh today, set against the life "
+       "you know at home (a price, a job, a habit, the way people talk, what is not here yet). Only things that are in "
+       "the list below, seen with your eyes;\n"
+       "- where you stand: how today moved your plan to make the most of this time on, or did not, and what you are "
+       "working towards;\n"
+       "- what is next.\n"
+       "For everything that happened, keep to what is in the list: add no happening, person, place, price or words "
+       "that are not there, and do not say what anyone else was thinking. What you feel, what you make of it and how it "
+       "compares with home are yours. Do not walk through every errand: pick what matters and tell it. Write the entry "
+       "and nothing else.\n\n")
 
 
 def _source_title(world, source_id: str) -> str:
     row = world.store.db.execute("SELECT title FROM source WHERE id = ?", (source_id,)).fetchone() if world.store else None
     return row[0] if row else source_id
+
+
+def _const_source(world, key: str) -> str:
+    row = world.store.db.execute("SELECT source_id FROM const WHERE key = ?", (key,)).fetchone() if world.store else None
+    return row[0] if row else key
 
 
 GENUINE = "\u2726"      # the mark Gus reads beside what is genuine (a four-pointed star)
@@ -72,6 +95,9 @@ def _genuine_in(world, eng, kind: str, actor: str, place, d: dict) -> list[tuple
         found.append((b.name, genuine_person(world, b)))
     elif kind == "arrive" and place in world.premises:
         found.append((world.premises[place].name, genuine_place(world, place)))
+    elif kind == "bought_paper" and d.get("printed"):       # the day's real news and football (lw/spine.py)
+        found.append(("The news and the football in his paper", "genuine news: " + "; ".join(
+            sorted({_source_title(world, _const_source(world, k)) for k in d.get("from", ())}))))
     return [(name, why) for name, why in found if why]
 
 
@@ -108,6 +134,8 @@ def plain_why(why: str) -> str:
     short = lambda title: "the " + title.split(", ")[0] if title.startswith("Post Office") else title.split(", ")[0]
     if why.startswith("genuine place: "):
         return "a real place, named in " + short(why[len("genuine place: "):])
+    if why.startswith("genuine news: "):
+        return "what the papers really carried that day"
     if why.startswith("genuine name, trade and address: "):
         return "a real person, named in " + short(why[len("genuine name, trade and address: "):])
     return why
@@ -153,7 +181,7 @@ def names_not_his(world, eng, gus, store, entry: str, t1: int) -> list[str]:
         for key in ("with", "whom", "by", "at"):
             if isinstance(d.get(key), str):
                 his.add(d[key])
-        for key in ("thought", "words"):              # what he thought, said and was told: he knows those names
+        for key in ("thought", "words", "text"):      # what he thought, said, was told and noted: he knows those names
             if isinstance(d.get(key), str):
                 heard.append(d[key])
     heard_text = "\n".join(heard)
@@ -177,6 +205,11 @@ class StandInDiarist:
                  f"I spoke to people {said} times.")
         return {"entry": entry, "usage": {}, "cost_usd": 0.0}
 
+    def ask(self, standing: str, content: str) -> dict:
+        """The note of his plan, for tests and dry runs: one plain line, the same every time."""
+        return {"entry": "THE LONG GAME: find my feet, then get in where things are going.\nNEXT: ask for work.",
+                "usage": {}, "cost_usd": 0.0}
+
 
 class ClaudeDiarist:
     """His own mind, writing: the Claude API with mind.md cached, as for his choices."""
@@ -189,10 +222,14 @@ class ClaudeDiarist:
             raise MindUnavailable(f"no key: {KEY_ENV} is set only in Gus's Living Worlds cloud environment")
 
     def write(self, standing: str, date: str, lived: list[str]) -> dict:
+        return self.ask(standing, ASK.format(date=date) + "\n".join(lived))
+
+    def ask(self, standing: str, content: str) -> dict:
+        """One piece of his own writing (his diary, the note of his plan): mind.md cached, then what is asked."""
         from .mind import API, MindUnavailable, cost
         body = {"model": self.model, "max_tokens": self.max_tokens,
                 "system": [{"type": "text", "text": standing, "cache_control": {"type": "ephemeral"}}],
-                "messages": [{"role": "user", "content": ASK.format(date=date) + "\n".join(lived)}]}
+                "messages": [{"role": "user", "content": content}]}
         r = urllib.request.Request(API, data=json.dumps(body).encode(), method="POST", headers={
             "x-api-key": self.key, "anthropic-version": "2023-06-01", "content-type": "application/json"})
         try:

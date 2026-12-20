@@ -33,7 +33,7 @@ from __future__ import annotations
 
 import random
 
-from . import money
+from . import money, spine
 from .clock import DAY, fmt, hhmm, minute_of_day, weekday
 
 SUNDAY = 6
@@ -105,7 +105,10 @@ def ask_way(eng, a, b, what: str, t: int) -> tuple[dict, str]:
     w = eng.world
     out = {"of": b.name, "of_id": b.id, "for": what[:60]}
     local = b.visit is None and (b.employer is not None or w.premises[b.home].type != "gateway")
-    knows = local and eng._rng(a, salt=4801).random() < w.number("see.knows")
+    chance = w.number("see.knows")
+    if "beat" in w.c and b.job in w.c["beat"]["jobs"]:       # a constable knows his ground (lw/afterdark.py)
+        chance = max(chance, float(w.c["beat"]["knows"]))
+    knows = local and eng._rng(a, salt=4801).random() < chance
     hits = find(eng, a, what) if knows else []
     if not knows:
         out["outcome"] = "does_not_know"
@@ -158,7 +161,9 @@ def buy_paper(eng, a, place: str, t: int) -> bool:
     for pid in ads:
         _learn(a, pid)
     a.paper = {"day": _day(t), "wanted": ads}
-    eng.note(t, "bought_paper", a, {"price": price, "wanted": ads})
+    printed = spine.paper_in_words(w, t)            # the day's real news and football, where the pack has them
+    eng.note(t, "bought_paper", a, {"price": price, "wanted": ads,
+                                    **({"printed": printed, "from": spine.keys(w, t)} if printed else {})})
     eng._begin(a, t, "idle", a.loc, t + int(w.c["edge.paper"]["minutes"]), why="reading the paper")
     return True
 
@@ -168,7 +173,7 @@ def paper_words(eng, a, t: int) -> dict | None:
     w = eng.world
     if not a.paper or a.paper.get("day") != _day(t):
         return None
-    return {"bought": "today", "wanted": [
+    return {"bought": "today", **spine.paper_in_words(w, t), "wanted": [
         {"id": pid, "place": w.premises[pid].name, "kind": _kind_words(w.premises[pid]),
          "for": w.c["hire." + w.premises[pid].type]["task"], "walk_minutes": w.walk_minutes(a.loc, pid)}
         for pid in a.paper["wanted"] if pid in w.premises]}

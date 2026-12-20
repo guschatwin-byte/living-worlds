@@ -138,7 +138,11 @@ def in_words(item: dict) -> str:
         return (f"asked {d.get('of', 'someone')} where to find {d.get('for')}: "
                 + ("was told" if o == "told" else "they knew of none hereabouts" if o == "none_hereabouts" else "they did not know"))
     if kind == "bought_paper":
-        return f"bought a newspaper ({len(d.get('wanted', ()))} places advertising for a hand)"
+        printed = d.get("printed") or {}
+        news = "; in the news: " + " ".join(printed["news"]) if printed.get("news") else ""
+        ball = (f"; the football ({printed['football']['what']}): " + "; ".join(printed["football"]["results"])
+                if printed.get("football") else "")
+        return f"bought a newspaper ({len(d.get('wanted', ()))} places advertising for a hand{news}{ball})"
     if kind == "wrote_letter":
         return "wrote a letter and " + ("handed it in" if d.get("by_hand") else "posted it")
     if kind == "pawned":
