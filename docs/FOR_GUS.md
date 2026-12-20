@@ -4,7 +4,8 @@ One page, worst first. Whoever stops a job for you writes the question here with
 (in any chat), your words are written back here and into `docs/gus_feedback.md`. The same page is in the project
 as `claude/living-worlds-for-gus.md`.
 
-Last brought up to date: 18 December 2026, 07:50, by the blind-test chat (your answer on job 51).
+Last brought up to date: 20 December 2026, by the Living Worlds chat (job 52: section 1 now holds only what
+needs your word; what you have answered is kept in section 6).
 
 ## 1. Needs your word
 
@@ -12,266 +13,19 @@ Last brought up to date: 18 December 2026, 07:50, by the blind-test chat (your a
 question on your dashboard, to tap or say; "Send my answers to Claude" sends them to your Living Worlds chat, which acts
 on them and marks each one done there. This page stays the record, with what each was checked against.
 
-**Last night's run did not happen (18 December, 03:19), and where it should run now (job 51).** No day 7 was
-written and nothing was spent. The run stopped at its first call: the AI service answered 403, "Access restricted
-by network policy. Contact IT Administrator." **Corrected at 06:29:** at 04:23 this page said the restriction was on
-the account the key was made on. That was wrong (trap 79). The guide for Claude's cloud machines names this very
-answer: a cloud session refuses an API key that belongs to another organisation than its own, and a Claude Console
-key counts as another organisation's, even your own. The nightly run lives on those machines, so it has to move.
-You tapped "Fix key then rerun" in your chat; a free test call at 06:28 was still refused, as it would be.
-Asked in your chat and on your dashboard: (a) *my pick:* GitHub runs it each night at the same hour, inside your
-private store, so his diary and thoughts stay private; you put the key into the store's settings on GitHub once
-(it never passes through a chat); a night takes about five minutes; (b) it has to stay on Claude's machines, and a
-chat then tells you the one setting that allows it, and why it is not recommended. The same refusal stops the
-check on lines for his mind from any chat until this is settled. Until then each night's run stops the same way,
-costs nothing and changes nothing.
-**Then, at 07:15:** you said you had been signed out of Claude and had signed back in. A free test call with the key
-was then accepted (refused at 06:28). The missed day was written at once, as you asked ("Fix key then rerun"):
-day 7, $0.19, in your store. **Not known:** whether your signing in lifted it or something else did. Asked again,
-on your dashboard and in your chat: move the run to GitHub anyway, or (*my pick*) leave it where it is and move it
-only if a night fails again, which the morning refresh would tell you. **Your answer (07:50): "Leave it for now".**
-Job 51 is parked: it is taken only if a night is refused again.
-*Checked against:* the guide for the cloud machines (read at 06:29, before this was put to you: run it outside
-cloud sessions; the setting only if you say it must stay there); rule 13 (one question, plain words, "my pick");
-rule 11 (job 51 on the ledger, with you); trap 55 (his store stays private: the run would live inside it);
-"Never print, copy or move" the key (only you put it into GitHub); trap 37 (times from the clock).
-
-**Your answer of 15 December, 06:43, from your dashboard** (it did not reach the chat; the morning refresh found it
-at 04:17 on 16 December). Yes to the line reworded without the years (D7): in his mind at 04:18 on 16 December, so
-1927 Gus has it from that night's run. The check: of the 3 moments asked again, 2 go your way and 1 partly (83%;
-the days themselves, 50%), $0.06; test 1, his hindsight, still holds ($0.04).
-*Checked against:* rule 13 and rule 11 (acted on and written back); the feedback loop (his yes to the exact words;
-the check and test 1 after); trap 55 (the line's words kept in `living-worlds-gus`).
-
-**Your answers and feedback of 14 December, sent from your dashboard at 21:05 and 21:18** (they did not reach the
-chat that evening; the morning refresh found them at 04:17 on 15 December; your words: `docs/gus_feedback.md`).
-- Lines for his mind: yes to four. Three (the reworded line on asking for work, and two from your day-3 feedback:
-  his diary as where he talks things through, and doing what those watching would find interesting) went in at 08:10
-  on 15 December, when you allowed it in your Living Worlds chat (its permission check holds back a line read from
-  the dashboard until you allow it there), so 1927 Gus has them from tonight's run. The check: of the 3 moments asked
-  again, 2 go your way (67%; the days themselves, 50%), $0.05; test 1, his hindsight, still holds ($0.04). The fourth named the years, which a line for his mind
-  never does (standing rule 4; the tool refuses it); it is reworded without them, for your yes (D7). The words are
-  kept in `living-worlds-gus` (trap 55).
-- What he is shown: yes to my reading. He is shown the world as now; his mind and your feedback limit what he
-  understands. Nothing to build (job 21, part (c)).
-- Star signs: build them before go-live. Job 16 is queued to build, both sides (rule 10).
-- Stuck work: a chat may carry it on after a day with nothing saved. Queued as job 41; rule 11 stands as it is
-  until that is built.
-- Your feedback on day 3: kept in your words in `living-worlds-gus` (F12), with the moments of days 2 to 4.
-*Checked against:* standing rule 13 (asked and acted on from the dashboard) and rule 11 (written back here and in
-`docs/gus_feedback.md`, work queued on the ledger); trap 55 (the lines and his feedback words kept in the private
-repo); the feedback loop (`docs/feedback_loop.md`: a line goes in only on his yes to its exact words; the tool refused
-the years under rule 4); rule 10 (star signs build both sides).
-
-**Your answers of 13 December, 14:47 to 14:56, sent from your dashboard at 15:48** (your words: `docs/gus_feedback.md`).
-- The three lines for his mind: yes to two, now in `mind.md`, so 1927 Gus has them from tonight's run; the third you
-  changed, and it is drafted again with your change for your yes (D4; the words are kept in `living-worlds-gus`, trap
-  55). The check: of the 3 moments asked again, 2 now go your way (67%; the days themselves, 50%), $0.05; test 1, his
-  hindsight, still holds ($0.04).
-- (a) Leaving the district: A, now job 34. (b) Work offered in words: A, now job 35. (c) What he is shown: your words
-  are kept; my reading of them is asked on your dashboard.
-- Betting (your test 2): after go-live.
-- Star signs: the size as proposed (A); the signs may move the district's shares (B). Whether to build them before
-  go-live is asked on your dashboard (job 16).
-- His age: answered, and kept in `living-worlds-gus` (`person.md`), not here, since this repo is public; job 36 reads
-  it from there.
-- A stuck job: you asked what it means; answered on your dashboard, with the question again.
-- This repo stays public.
-*Checked against:* standing rule 13 (asked and acted on from the dashboard) and rule 11 (written back here and in
-`docs/gus_feedback.md`); trap 55 (his birthday and the words of his mind kept in the private repo); the feedback loop's
-steps (`docs/feedback_loop.md`: a line goes in only on his yes to its exact words; check and test 1 after).
-
 **In short** (the lines his dashboard shows him: one plain line for each thing that needs him, in the words of his story, no job numbers, no rules; kept up to date with what is below):
+- Placing a bet is already in his world, though you said after go-live: keep it, or switch it off until 1 January?
 
-
-**The feedback loop (job 22, your words of 23:17): three lines for his mind wait for your yes.** From now on, each
-morning: read his diary, then say what was you and what wasn't, any way you like, in the box under the day on your
-dashboard, and press Send (13 December, job 38). It keeps
-your words as you say them (in `living-worlds-gus`, under `feedback/`), ties each to the moment of the day you mean,
-drafts a line for his mind, and puts it in only on your yes to the exact words. He has it from the next night's run;
-a day you have read is never changed. Every moment you have marked is then asked again of his mind as it is now, and
-a judge says whether it goes your way: that share, over the weeks, is how close he is getting. How it works:
-`docs/feedback_loop.md`.
-
-Your points of 23:00 on the blind test are its first round (day 1 of the store is run A): your words are kept as
-cases there, and three lines for his mind are drafted from them, on "context", on asking for work and on his manner.
-They wait for your yes in `living-worlds-gus` (`feedback/feedback.md`, under "Waiting for his yes") and were shown to
-you word for word in the chat that drafted them; they are not quoted here, because this repo is public (trap 55). Say
-yes to any or all, or change the words, in any chat with both repos. Tonight's run (03:17) uses `mind.md` as it stands
-then; a yes after that reaches day 3. Once they are in, your Living Worlds chat runs the check and test 1 (his
-hindsight), which need the key. *Checked against:* `mind.md` is yours (10 December) and "show me the exact words
-before I decide" (11 December); how your mind was made (`mind-notes.md`, named only); standing rule 4 (no
-line names a person, place, year or price of the world: the tool refuses them); trap 55; your words of 12 December,
-23:00 and 23:17.
-
-**Your blind test (job 14): three questions from your words of 12 December** (job 21). Your words are in
-`docs/gus_feedback.md`. What they settle goes ahead without asking (job 20: what each person does, in what you read; a
-shorter list under the diary). `mind.md` is yours: in place of the personality test (your words of 23:17), your points on
-his manner, on asking for work and on "context" are the feedback loop's first three drafts, above, for your yes.
-
-*(a) Leaving the district: how it works now, your question.* He picks a way out, says what for and when he will be
-back, and the clock jumps to that minute. Nothing happens while he is gone: no money spent, no meal, no bed, his
-hunger and tiredness stand still (your answer of 8 December, read strictly). So "over Waterloo way for a bed" gave him
-two free nights in run A; in run B he left by Holborn to reach Bruce House, which is inside the district with beds
-at a shilling, because nothing he was shown told him where it was.
-- **A. Time beyond costs what it would cost** (my suggestion). A few places beyond the map, each with a source or
-  marked a guess (a Waterloo lodging house, the Salvation Army hostel, a Rowton House), with prices and the referee's
-  dice for room. Going beyond for a bed means paying for one or sleeping rough, and the hours pass on his body as
-  they would. One line in the log says what the dice gave. A place he names that is inside the district is reached
-  by walking, not by leaving.
-- B. Only the last part: a place inside the district is reached by walking, and beyond stays as it is.
-- C. As it is until after go-live.
-
-*(b) Work offered in words.* In run A a keeper's words (the author's) told him to come round the back and do the
-pots, but only the referee decides what happens, and it has no rule for being taken on by a keeper, so all five of
-his tries to work were refused (trap 60).
-- **A. Asking for work goes to the referee** (my suggestion). Asking someone in charge for work is a step the referee
-  decides with seeded dice, by kind of place, day and hour, its figures in the pack marked as guesses. The outcome is
-  taken on for a few hours at a casual rate, told to come back, or turned away. The author writes the words to fit.
-- B. The author is told never to offer work, a bed or a meeting; casual work stays at the market only.
-
-*(c) What his mind is shown* (your words on money, streets and Lyons). Now: his purse as a total in shillings and
-pence; every place within six minutes' walk, by name and price; every way out of the district; what someone does,
-only while they are at work (trap 62).
-- **A. Only what he would see and could make sense of** (my suggestion). His money as the coins in his pocket, with
-  no total until he has learned their worth by paying or asking; prices as the window shows them; places by what is
-  over the door, not by street; anywhere else only once he has been there, been told of it, or asked the way. Asking
-  the way becomes a step, as you said: a way to find things out and open chances.
-- B. Money as coins only; places as now.
-- C. As now, with `mind.md` alone telling him what he does not know.
-
-*Checked against:* rule 3 (the referee decides, the author only writes words); rule 4 (a mind sees only what its
-person could perceive); rule 5 (any new figure in the pack, graded); rule 10 (each brings good and bad: a bed found
-or not, taken on or turned away, help from asking the way or none); your answers of 8 December on the edges and of 6
-December on the author; the "Gus decides, from options" line in `docs/gus_feedback.md` (what a mind is given and how
-the world works).
-
-**Your test 2 needs something to bet on.** There is no betting in the world yet (no bookmaker, no racing results, no
-shares). It can be added after go-live, or as a job before the rehearsal: your choice.
-
-
-Items 1 and 2 are done (8 December); item 3 answered 11 December. Job 13, the dress rehearsal, waits on you (above).
-
-| # | What | Options | Stops |
-|---|---|---|---|
-| 1 | **Done 8 December.** **The Console key, for his mind.** Steps are below the table. The key goes into your own cloud environment's settings, never into the chat or the repo. | Tell me when it is in, and the name of the environment. | Job 2. |
-| 2 | **Done 8 December.** **The private repo for your interview answers.** Steps are below the table. | Tell me when it is made. | Job 2 (his mind is matched to your answers). |
-| 2a | **His age.** The engine needs none from you, and none is given in `mind.md`, so he has none. Say if you want one. | An age, or leave it. | Nothing. |
-| 3 | **Answered 11 December:** "03:17 is fine"; "Keep every day's history and only the last few whole saves." Where they are kept: job 13, section 1. | Done. | Nothing. |
-| 5 | **A job cut off in mid-work: who may park it?** If a run dies half-way, the job stays in hand and every session stops until you act. | Leave it so: only you park a job, or tell a session to. Or add to rule 11: "unless it has been in hand more than a day with no save; then park it, say so here, and take the next." | Nothing today. |
-| 6 | **The seller's terms for the 1927 directory.** | Parked until after go-live, by your word. | Job 6. |
-| 7 | **The repo is public on GitHub.** Everything saved, this page and your words included, can be read by anyone. Your interview answers will be in the private one. | Leave it public, or make it private in the repo's settings. | Nothing. |
-| 8 | **"Who decides what"** (`docs/gus_feedback.md`, section 3) is still my reading. | Confirm, or correct. | Nothing. |
-
-*Checked against* (added 12 December, job 19: these were put to you before rule 12 asked every question to say so):
-2a, your words of 8 December, 21:02 (the mind is given `mind.md` whole), and `mind.md` is your file, so what goes in it
-is yours; 5, rule 11 ("stop and change nothing") and the "Only Gus" line (changing a standing rule); 6, your word of 6
-December, 20:45 (parked until after go-live); 7, no rule or decision of yours says where the repo is kept, and only you
-can change it; 8, `docs/gus_feedback.md` section 3 is my reading, so only you can confirm it. Test 2's betting (above):
-your go-live order of 6 December has no betting in it, and putting work ahead of your order is yours to say.
-
-### The Console key: what to do
-
-The monthly credit is claimed by linking one Console organisation to your plan. It cannot be changed afterwards,
-so link the one you mean to build in.
-
-1. On claude.ai: **Settings > Billing**, then in **API credits** choose **Link organization**. Pick an existing
-   Console organisation or create a new one, read the terms, and link it.
-2. Open the Console at platform.claude.com. **Settings > Billing** should show the credit under **Promotional
-   credits**. Add no card: when the credit runs out, calls stop until next month's arrives.
-3. In the Console, **API keys > Create key**. Name it `living-worlds`. Copy it (it begins with the letters "sk", then "ant").
-4. On claude.ai/code, open the environment selector and **add an environment** called `Living Worlds` (or edit the
-   one you use). Under **Environment variables** add one line: `LIVING_WORLDS_API_KEY=` followed by the key. Save.
-   **Not** `ANTHROPIC_API_KEY`: Claude Code reads that name itself and could start spending the credit on its own
-   work, which the credit does not cover.
-5. Tell me it is done and the environment's name. Do not paste the key into any chat.
-
-Why there and not elsewhere: the repo is public, so the key can never be in it, and the save script now refuses
-any file that holds something that looks like a key. The cloud's "network secrets", which would hide a key even
-from me, do not work for the Claude API (Anthropic's documentation lists it among the hosts they are never sent
-to), so an environment variable on your own environment is the place. Anyone who uses that environment can read
-the variable; only you use it.
-
-### The private repo: what to do
-
-1. On github.com, **New repository**. Owner `guschatwin-byte`, name `living-worlds-gus`, **Private**, tick **Add a
-   README**. Create.
-2. **Add file > Create new file**. Name it `interview.md`, paste your answers, and **Commit changes**.
-3. If the Claude app on GitHub is set to "Only select repositories" (GitHub **Settings > Applications > Claude >
-   Configure**), add `living-worlds-gus` to it, or I will be refused when I attach it.
-4. Tell me it is done. I will read it only for job 2, and nothing from it goes into the public repo.
-
-### Arriving (job 8): three questions
-
-**(a) When and where does he arrive?**
-- **A. At six on New Year's Eve, at Charing Cross station** (my suggestion). The run already begins then; he has the
-  night of the crowds to find his feet and a bed, and 1 January is his first whole day.
-- B. At dawn on 1 January, in Covent Garden market as the porters come in.
-- C. Waking in a bed already paid for, at Bruce House, on the morning of 1 January.
-
-**(b) What is in his pockets?**
-- **A. Five shillings** (my suggestion): what the simulation's men without work start with. Five nights' beds, or a
-  bed and a few meals. He must find work within days: the market takes on casual porters at 6s a morning, about
-  one try in three (both figures guesses in the pack).
-- B. About a clerk's week, £2 15s: comfortable for a fortnight, with no need to work at once.
-- C. A few pence: a bed the first night only if he earns it.
-- In all three: the clothes of a working man of 1927, no papers, no telephone, nothing from 2026.
-
-**(c) Where does he sleep?**
-- **A. Bruce House, Kemble Street** (my suggestion): the Westminster report has it licensed for 715 men, and the
-  simulation fills 60, so there is a bed for a shilling a night if he finds it. Every other bed in the district is
-  taken.
-- B. Any lodging he finds, with one more bed added wherever he first asks.
-- C. Rooms over a shop, at the rent rooms pay in the pack, if he can find and afford them.
-
-### The edges (job 12): answered 8 December, "Yes, all four"; built 10 December (section 2)
-
-**Walks off the map**
-- **A. He goes "beyond the district"** the way people who live outside do (my suggestion). He is away for the time
-  he means to be, nothing is simulated while he is gone, and the diary says so.
-- B. The run for that day ends when he leaves.
-- C. He cannot leave: the edge turns him back.
-
-**Is arrested.** There are no police or courts in the simulation yet.
-- **A. Until there are, the referee refuses anything a constable would stop** (theft, a fight, being drunk and
-  disorderly), logs that it did, and the diary says he thought better of it (my suggestion).
-- B. Build a constable's arrest, a night in the cells at Bow Street and the magistrate next morning before go-live.
-  Bow Street court and police station are in the pack, but none of the figures are.
-
-**Falls ill**
-- **A. The same body rules as everyone** (my suggestion): drink and short sleep can keep him in bed. Nothing worse.
-- B. Also ordinary illness by dice. There was an influenza epidemic in Britain early in 1927 (general knowledge, not
-  checked); this would let it reach him.
-
-**Dies**
-- **A. He cannot die before go-live.** If the dice would kill him, the run stops and asks you (my suggestion).
-- B. He can die: the diary ends, the world goes on, and you can start again from any saved day.
-- C. He can never die.
-
-**Star signs (job 16, your idea of 9 December).** On the list as *with Gus*: you want to hash it out in detail
-before anything is built. Not in your go-live order. Settled: where a person's real birthday is known, they get
-it (9 December); a sign shifts the odds when a person's leanings are drawn and never decides them, so a shy Leo is
-rarer but possible; every sign brings out good and bad alike (10 December). The twelve cards you asked for, each
-with good and bad at work, at home and among friends, and which leanings each sign makes more or less likely, are
-in `docs/star_signs.md`. **Your word needed:** how much a sign shifts a leaning.
-- **A. The proposed size** (my suggestion): if one person in four is sociable, about three Leos in eight would be.
-- B. Smaller: the sign is a faint tint, about one Leo in three.
-- C. Larger: about one Leo in two.
-
-**And, put back on 12 December (job 19): may the signs move the whole district's shares?** More signs push some
-leanings up than down. At the proposed size, with birthdays spread evenly, the share of people highly neighbourly would
-go from 25 in 100 to about 29, sociable from 25 to about 27, fond of drink from 20 to about 22 (my sums from the pack's
-shares and the cards).
-- **A. Keep the district's shares as they are** (my suggestion): the base odds are set so the totals come out as now,
-  and the signs change only who has each leaning. Turning signs on then changes no total, and if a source for the
-  shares is found later it still holds.
-- B. Let the signs move them.
-
-*Checked against:* rule 10 and your words of 17:40 (both sides: settled, not asked); rule 5 (the size is a figure
-for the pack, graded as a guess); the "Gus decides, from options" line in `docs/gus_feedback.md` (how people choose is
-a key part of the world). The second question was dropped on 10 December as answered by rule 10 ("balance means what
-the sources support") and your aim of an accurate 1927. It is not: rule 10 is about good and bad, and no source puts the
-shares anywhere (`leaning.shares` in the pack: "a guess with nothing behind it yet"). The judge found it on 12 December.
+**Betting is already in his world (asked 20 December).** You answered "After go-live" on 13 December ("It's a good
+feature that can help Gus get ahead and make a name, but it's not essential for the start"). On 17 December, at your
+"yes do them now, then do star signs" to more things for him to do, placing a bet was built with the rest (job 47), so
+he could bet from the next day's run on. The question then did not name betting, so your yes did not clearly lift
+"After go-live". Options: (a) *my pick:* keep it in: it is built and tried, and it is one of his ways to get ahead;
+(b) switch it off until go-live on 1 January. On your dashboard.
+*Checked against:* your answers of 13 December and of 17 December, 22:40 (`docs/gus_feedback.md`); the judge's slip of
+18 December; rule 13 (one question, plain words, "my pick"). Not asked, as you have answered it: your age and a hint
+of your birthday, taken off this repo's pages on 20 December, are still in its old saved versions; on 12 December you
+said "Leave history" when words from your interview were found there, so the history is left as it is.
 
 ## 2. Choices of mine, for you to overrule
 
@@ -288,6 +42,9 @@ shares anywhere (`leaning.shares` in the pack: "a guess with nothing behind it y
   read "he talks only to the people he deals with" as against a phone to you, not as a limit on whom he may speak to
   in the world) and the author's request being built outside `lw/brainslot.py` (rule 4 speaks of a person's mind, and the
   author is not his: my reading, unsure). Say if you read either differently.
+
+- **"Who decides what"** (`docs/gus_feedback.md`, section 3) is my reading, moved here from section 1 on
+  20 December: it stands unless you correct it.
 
 Newest first. Each was made to keep work moving and is easy to change.
 
@@ -412,6 +169,11 @@ no tool in a chat can add one to a task already made, so only Gus can, on his ow
   dashboard, under the diary: pick a day, press "Play the day", drag the slider, or tap a place (job 50).
 - **17 December.** "you dont need to display the settled answers, they're cluttering the app"; "the clock is also
   unecessary": both are off your dashboard (job 49).
+- **17 December, 22:40.** "yes do them now, then do star signs": more for him to do and a world wider than six
+  minutes went first (jobs 47 and 48), then star signs (job 16), all saved that night.
+- **17 December, 22:13.** "you can act on 1, 2, 3, 4 but not 5": your Twin Lab answers given to his mind as worked
+  examples, what teaches him to wait at doors found and mended, each choice you mark not me or partly sent to Twin Lab
+  1927 (jobs 44 to 46); no blind test with someone who knows you.
 - **17 December, 17:33.** "Do job 35 now"; nights over the river not free, and a fare unless he walks; work offered
   for more than a day carries on, and he can work his way up "depending on who he's working for and how charitable
   they are or how good he is at the job". Built that evening (jobs 35 and 34): from the next night's run.
@@ -469,3 +231,267 @@ no tool in a chat can add one to a task already made, so only Gus can, on his ow
   both ways as rule 10 asks. The private repo is held until you have checked the seller's terms; pictures, not
   the 316 MB file.
 - **6 December, about 16:10.** Your eight answers: `docs/gus_feedback.md`, section 2.
+
+## 6. Answered, kept for the record
+
+Moved here from section 1 on 20 December (job 52; the judge's carried fault): each was answered, and section 1 now
+holds only what needs your word. Newest first, as they stood.
+
+**Last night's run did not happen (18 December, 03:19), and where it should run now (job 51).** No day 7 was
+written and nothing was spent. The run stopped at its first call: the AI service answered 403, "Access restricted
+by network policy. Contact IT Administrator." **Corrected at 06:29:** at 04:23 this page said the restriction was on
+the account the key was made on. That was wrong (trap 79). The guide for Claude's cloud machines names this very
+answer: a cloud session refuses an API key that belongs to another organisation than its own, and a Claude Console
+key counts as another organisation's, even your own. The nightly run lives on those machines, so it has to move.
+You tapped "Fix key then rerun" in your chat; a free test call at 06:28 was still refused, as it would be.
+Asked in your chat and on your dashboard: (a) *my pick:* GitHub runs it each night at the same hour, inside your
+private store, so his diary and thoughts stay private; you put the key into the store's settings on GitHub once
+(it never passes through a chat); a night takes about five minutes; (b) it has to stay on Claude's machines, and a
+chat then tells you the one setting that allows it, and why it is not recommended. The same refusal stops the
+check on lines for his mind from any chat until this is settled. Until then each night's run stops the same way,
+costs nothing and changes nothing.
+**Then, at 07:15:** you said you had been signed out of Claude and had signed back in. A free test call with the key
+was then accepted (refused at 06:28). The missed day was written at once, as you asked ("Fix key then rerun"):
+day 7, $0.19, in your store. **Not known:** whether your signing in lifted it or something else did. Asked again,
+on your dashboard and in your chat: move the run to GitHub anyway, or (*my pick*) leave it where it is and move it
+only if a night fails again, which the morning refresh would tell you. **Your answer (07:50): "Leave it for now".**
+Job 51 is parked: it is taken only if a night is refused again.
+*Checked against:* the guide for the cloud machines (read at 06:29, before this was put to you: run it outside
+cloud sessions; the setting only if you say it must stay there); rule 13 (one question, plain words, "my pick");
+rule 11 (job 51 on the ledger, with you); trap 55 (his store stays private: the run would live inside it);
+"Never print, copy or move" the key (only you put it into GitHub); trap 37 (times from the clock).
+
+**Your answer of 15 December, 06:43, from your dashboard** (it did not reach the chat; the morning refresh found it
+at 04:17 on 16 December). Yes to the line reworded without the years (D7): in his mind at 04:18 on 16 December, so
+1927 Gus has it from that night's run. The check: of the 3 moments asked again, 2 go your way and 1 partly (83%;
+the days themselves, 50%), $0.06; test 1, his hindsight, still holds ($0.04).
+*Checked against:* rule 13 and rule 11 (acted on and written back); the feedback loop (his yes to the exact words;
+the check and test 1 after); trap 55 (the line's words kept in `living-worlds-gus`).
+
+**Your answers and feedback of 14 December, sent from your dashboard at 21:05 and 21:18** (they did not reach the
+chat that evening; the morning refresh found them at 04:17 on 15 December; your words: `docs/gus_feedback.md`).
+- Lines for his mind: yes to four. Three (D4, D5 and D6; their words are kept in `living-worlds-gus`, trap 55) went in at 08:10
+  on 15 December, when you allowed it in your Living Worlds chat (its permission check holds back a line read from
+  the dashboard until you allow it there), so 1927 Gus has them from tonight's run. The check: of the 3 moments asked
+  again, 2 go your way (67%; the days themselves, 50%), $0.05; test 1, his hindsight, still holds ($0.04). The fourth named the years, which a line for his mind
+  never does (standing rule 4; the tool refuses it); it is reworded without them, for your yes (D7). The words are
+  kept in `living-worlds-gus` (trap 55).
+- What he is shown: yes to my reading. He is shown the world as now; his mind and your feedback limit what he
+  understands. Nothing to build (job 21, part (c)).
+- Star signs: build them before go-live. Job 16 is queued to build, both sides (rule 10).
+- Stuck work: a chat may carry it on after a day with nothing saved. Queued as job 41; rule 11 stands as it is
+  until that is built.
+- Your feedback on day 3: kept in your words in `living-worlds-gus` (F12), with the moments of days 2 to 4.
+*Checked against:* standing rule 13 (asked and acted on from the dashboard) and rule 11 (written back here and in
+`docs/gus_feedback.md`, work queued on the ledger); trap 55 (the lines and his feedback words kept in the private
+repo); the feedback loop (`docs/feedback_loop.md`: a line goes in only on his yes to its exact words; the tool refused
+the years under rule 4); rule 10 (star signs build both sides).
+
+**Your answers of 13 December, 14:47 to 14:56, sent from your dashboard at 15:48** (your words: `docs/gus_feedback.md`).
+- The three lines for his mind: yes to two, now in `mind.md`, so 1927 Gus has them from tonight's run; the third you
+  changed, and it is drafted again with your change for your yes (D4; the words are kept in `living-worlds-gus`, trap
+  55). The check: of the 3 moments asked again, 2 now go your way (67%; the days themselves, 50%), $0.05; test 1, his
+  hindsight, still holds ($0.04).
+- (a) Leaving the district: A, now job 34. (b) Work offered in words: A, now job 35. (c) What he is shown: your words
+  are kept; my reading of them is asked on your dashboard.
+- Betting (your test 2): after go-live.
+- Star signs: the size as proposed (A); the signs may move the district's shares (B). Whether to build them before
+  go-live is asked on your dashboard (job 16).
+- His age: answered, and kept in `living-worlds-gus` (`person.md`), not here, since this repo is public; job 36 reads
+  it from there.
+- A stuck job: you asked what it means; answered on your dashboard, with the question again.
+- This repo stays public.
+*Checked against:* standing rule 13 (asked and acted on from the dashboard) and rule 11 (written back here and in
+`docs/gus_feedback.md`); trap 55 (his birthday and the words of his mind kept in the private repo); the feedback loop's
+steps (`docs/feedback_loop.md`: a line goes in only on his yes to its exact words; check and test 1 after).
+
+
+**The feedback loop (job 22, your words of 23:17): three lines for his mind wait for your yes.** From now on, each
+morning: read his diary, then say what was you and what wasn't, any way you like, in the box under the day on your
+dashboard, and press Send (13 December, job 38). It keeps
+your words as you say them (in `living-worlds-gus`, under `feedback/`), ties each to the moment of the day you mean,
+drafts a line for his mind, and puts it in only on your yes to the exact words. He has it from the next night's run;
+a day you have read is never changed. Every moment you have marked is then asked again of his mind as it is now, and
+a judge says whether it goes your way: that share, over the weeks, is how close he is getting. How it works:
+`docs/feedback_loop.md`.
+
+Your points of 23:00 on the blind test are its first round (day 1 of the store is run A): your words are kept as
+cases there, and three lines for his mind are drafted from them, on "context", on asking for work and on his manner.
+They wait for your yes in `living-worlds-gus` (`feedback/feedback.md`, under "Waiting for his yes") and were shown to
+you word for word in the chat that drafted them; they are not quoted here, because this repo is public (trap 55). Say
+yes to any or all, or change the words, in any chat with both repos. Tonight's run (03:17) uses `mind.md` as it stands
+then; a yes after that reaches day 3. Once they are in, your Living Worlds chat runs the check and test 1 (his
+hindsight), which need the key. *Checked against:* `mind.md` is yours (10 December) and "show me the exact words
+before I decide" (11 December); how your mind was made (`mind-notes.md`, named only); standing rule 4 (no
+line names a person, place, year or price of the world: the tool refuses them); trap 55; your words of 12 December,
+23:00 and 23:17.
+
+**Your blind test (job 14): three questions from your words of 12 December** (job 21). Your words are in
+`docs/gus_feedback.md`. What they settle goes ahead without asking (job 20: what each person does, in what you read; a
+shorter list under the diary). `mind.md` is yours: in place of the personality test (your words of 23:17), your points on
+his manner, on asking for work and on "context" are the feedback loop's first three drafts, above, for your yes.
+
+*(a) Leaving the district: how it works now, your question.* He picks a way out, says what for and when he will be
+back, and the clock jumps to that minute. Nothing happens while he is gone: no money spent, no meal, no bed, his
+hunger and tiredness stand still (your answer of 8 December, read strictly). So "over Waterloo way for a bed" gave him
+two free nights in run A; in run B he left by Holborn to reach Bruce House, which is inside the district with beds
+at a shilling, because nothing he was shown told him where it was.
+- **A. Time beyond costs what it would cost** (my suggestion). A few places beyond the map, each with a source or
+  marked a guess (a Waterloo lodging house, the Salvation Army hostel, a Rowton House), with prices and the referee's
+  dice for room. Going beyond for a bed means paying for one or sleeping rough, and the hours pass on his body as
+  they would. One line in the log says what the dice gave. A place he names that is inside the district is reached
+  by walking, not by leaving.
+- B. Only the last part: a place inside the district is reached by walking, and beyond stays as it is.
+- C. As it is until after go-live.
+
+*(b) Work offered in words.* In run A a keeper's words (the author's) told him to come round the back and do the
+pots, but only the referee decides what happens, and it has no rule for being taken on by a keeper, so all five of
+his tries to work were refused (trap 60).
+- **A. Asking for work goes to the referee** (my suggestion). Asking someone in charge for work is a step the referee
+  decides with seeded dice, by kind of place, day and hour, its figures in the pack marked as guesses. The outcome is
+  taken on for a few hours at a casual rate, told to come back, or turned away. The author writes the words to fit.
+- B. The author is told never to offer work, a bed or a meeting; casual work stays at the market only.
+
+*(c) What his mind is shown* (your words on money, streets and Lyons). Now: his purse as a total in shillings and
+pence; every place within six minutes' walk, by name and price; every way out of the district; what someone does,
+only while they are at work (trap 62).
+- **A. Only what he would see and could make sense of** (my suggestion). His money as the coins in his pocket, with
+  no total until he has learned their worth by paying or asking; prices as the window shows them; places by what is
+  over the door, not by street; anywhere else only once he has been there, been told of it, or asked the way. Asking
+  the way becomes a step, as you said: a way to find things out and open chances.
+- B. Money as coins only; places as now.
+- C. As now, with `mind.md` alone telling him what he does not know.
+
+*Checked against:* rule 3 (the referee decides, the author only writes words); rule 4 (a mind sees only what its
+person could perceive); rule 5 (any new figure in the pack, graded); rule 10 (each brings good and bad: a bed found
+or not, taken on or turned away, help from asking the way or none); your answers of 8 December on the edges and of 6
+December on the author; the "Gus decides, from options" line in `docs/gus_feedback.md` (what a mind is given and how
+the world works).
+
+**Your test 2 needs something to bet on.** There is no betting in the world yet (no bookmaker, no racing results, no
+shares). It can be added after go-live, or as a job before the rehearsal: your choice. *(20 December: you answered
+"After go-live" on 13 December, but placing a bet was built on 17 December with job 47; whether to keep it is on
+your dashboard, section 1.)*
+
+
+Items 1 and 2 are done (8 December); item 3 answered 11 December. Job 13, the dress rehearsal, waits on you (above).
+
+| # | What | Options | Stops |
+|---|---|---|---|
+| 1 | **Done 8 December.** **The Console key, for his mind.** Steps are below the table. The key goes into your own cloud environment's settings, never into the chat or the repo. | Tell me when it is in, and the name of the environment. | Job 2. |
+| 2 | **Done 8 December.** **The private repo for your interview answers.** Steps are below the table. | Tell me when it is made. | Job 2 (his mind is matched to your answers). |
+| 2a | **His age.** The engine needs none from you, and none is given in `mind.md`, so he has none. Say if you want one. | An age, or leave it. | Nothing. |
+| 3 | **Answered 11 December:** "03:17 is fine"; "Keep every day's history and only the last few whole saves." Where they are kept: job 13, section 1. | Done. | Nothing. |
+| 5 | **A job cut off in mid-work: who may park it?** If a run dies half-way, the job stays in hand and every session stops until you act. | Leave it so: only you park a job, or tell a session to. Or add to rule 11: "unless it has been in hand more than a day with no save; then park it, say so here, and take the next." | Nothing today. |
+| 6 | **The seller's terms for the 1927 directory.** | Parked until after go-live, by your word. | Job 6. |
+| 7 | **The repo is public on GitHub.** Everything saved, this page and your words included, can be read by anyone. Your interview answers will be in the private one. | Leave it public, or make it private in the repo's settings. | Nothing. |
+
+*Checked against* (added 12 December, job 19: these were put to you before rule 12 asked every question to say so):
+2a, your words of 8 December, 21:02 (the mind is given `mind.md` whole), and `mind.md` is your file, so what goes in it
+is yours; 5, rule 11 ("stop and change nothing") and the "Only Gus" line (changing a standing rule); 6, your word of 6
+December, 20:45 (parked until after go-live); 7, no rule or decision of yours says where the repo is kept, and only you
+can change it; 8, `docs/gus_feedback.md` section 3 is my reading, so only you can confirm it. Test 2's betting (above):
+your go-live order of 6 December has no betting in it, and putting work ahead of your order is yours to say.
+
+### The Console key: what to do
+
+The monthly credit is claimed by linking one Console organisation to your plan. It cannot be changed afterwards,
+so link the one you mean to build in.
+
+1. On claude.ai: **Settings > Billing**, then in **API credits** choose **Link organization**. Pick an existing
+   Console organisation or create a new one, read the terms, and link it.
+2. Open the Console at platform.claude.com. **Settings > Billing** should show the credit under **Promotional
+   credits**. Add no card: when the credit runs out, calls stop until next month's arrives.
+3. In the Console, **API keys > Create key**. Name it `living-worlds`. Copy it (it begins with the letters "sk", then "ant").
+4. On claude.ai/code, open the environment selector and **add an environment** called `Living Worlds` (or edit the
+   one you use). Under **Environment variables** add one line: `LIVING_WORLDS_API_KEY=` followed by the key. Save.
+   **Not** `ANTHROPIC_API_KEY`: Claude Code reads that name itself and could start spending the credit on its own
+   work, which the credit does not cover.
+5. Tell me it is done and the environment's name. Do not paste the key into any chat.
+
+Why there and not elsewhere: the repo is public, so the key can never be in it, and the save script now refuses
+any file that holds something that looks like a key. The cloud's "network secrets", which would hide a key even
+from me, do not work for the Claude API (Anthropic's documentation lists it among the hosts they are never sent
+to), so an environment variable on your own environment is the place. Anyone who uses that environment can read
+the variable; only you use it.
+
+### The private repo: what to do
+
+1. On github.com, **New repository**. Owner `guschatwin-byte`, name `living-worlds-gus`, **Private**, tick **Add a
+   README**. Create.
+2. **Add file > Create new file**. Name it `interview.md`, paste your answers, and **Commit changes**.
+3. If the Claude app on GitHub is set to "Only select repositories" (GitHub **Settings > Applications > Claude >
+   Configure**), add `living-worlds-gus` to it, or I will be refused when I attach it.
+4. Tell me it is done. I will read it only for job 2, and nothing from it goes into the public repo.
+
+### Arriving (job 8): three questions
+
+**(a) When and where does he arrive?**
+- **A. At six on New Year's Eve, at Charing Cross station** (my suggestion). The run already begins then; he has the
+  night of the crowds to find his feet and a bed, and 1 January is his first whole day.
+- B. At dawn on 1 January, in Covent Garden market as the porters come in.
+- C. Waking in a bed already paid for, at Bruce House, on the morning of 1 January.
+
+**(b) What is in his pockets?**
+- **A. Five shillings** (my suggestion): what the simulation's men without work start with. Five nights' beds, or a
+  bed and a few meals. He must find work within days: the market takes on casual porters at 6s a morning, about
+  one try in three (both figures guesses in the pack).
+- B. About a clerk's week, £2 15s: comfortable for a fortnight, with no need to work at once.
+- C. A few pence: a bed the first night only if he earns it.
+- In all three: the clothes of a working man of 1927, no papers, no telephone, nothing from 2026.
+
+**(c) Where does he sleep?**
+- **A. Bruce House, Kemble Street** (my suggestion): the Westminster report has it licensed for 715 men, and the
+  simulation fills 60, so there is a bed for a shilling a night if he finds it. Every other bed in the district is
+  taken.
+- B. Any lodging he finds, with one more bed added wherever he first asks.
+- C. Rooms over a shop, at the rent rooms pay in the pack, if he can find and afford them.
+
+### The edges (job 12): answered 8 December, "Yes, all four"; built 10 December (section 2)
+
+**Walks off the map**
+- **A. He goes "beyond the district"** the way people who live outside do (my suggestion). He is away for the time
+  he means to be, nothing is simulated while he is gone, and the diary says so.
+- B. The run for that day ends when he leaves.
+- C. He cannot leave: the edge turns him back.
+
+**Is arrested.** There are no police or courts in the simulation yet.
+- **A. Until there are, the referee refuses anything a constable would stop** (theft, a fight, being drunk and
+  disorderly), logs that it did, and the diary says he thought better of it (my suggestion).
+- B. Build a constable's arrest, a night in the cells at Bow Street and the magistrate next morning before go-live.
+  Bow Street court and police station are in the pack, but none of the figures are.
+
+**Falls ill**
+- **A. The same body rules as everyone** (my suggestion): drink and short sleep can keep him in bed. Nothing worse.
+- B. Also ordinary illness by dice. There was an influenza epidemic in Britain early in 1927 (general knowledge, not
+  checked); this would let it reach him.
+
+**Dies**
+- **A. He cannot die before go-live.** If the dice would kill him, the run stops and asks you (my suggestion).
+- B. He can die: the diary ends, the world goes on, and you can start again from any saved day.
+- C. He can never die.
+
+**Star signs (job 16, your idea of 9 December).** On the list as *with Gus*: you want to hash it out in detail
+before anything is built. Not in your go-live order. Settled: where a person's real birthday is known, they get
+it (9 December); a sign shifts the odds when a person's leanings are drawn and never decides them, so a shy Leo is
+rarer but possible; every sign brings out good and bad alike (10 December). The twelve cards you asked for, each
+with good and bad at work, at home and among friends, and which leanings each sign makes more or less likely, are
+in `docs/star_signs.md`. **Your word needed:** how much a sign shifts a leaning.
+- **A. The proposed size** (my suggestion): if one person in four is sociable, about three Leos in eight would be.
+- B. Smaller: the sign is a faint tint, about one Leo in three.
+- C. Larger: about one Leo in two.
+
+**And, put back on 12 December (job 19): may the signs move the whole district's shares?** More signs push some
+leanings up than down. At the proposed size, with birthdays spread evenly, the share of people highly neighbourly would
+go from 25 in 100 to about 29, sociable from 25 to about 27, fond of drink from 20 to about 22 (my sums from the pack's
+shares and the cards).
+- **A. Keep the district's shares as they are** (my suggestion): the base odds are set so the totals come out as now,
+  and the signs change only who has each leaning. Turning signs on then changes no total, and if a source for the
+  shares is found later it still holds.
+- B. Let the signs move them.
+
+*Checked against:* rule 10 and your words of 17:40 (both sides: settled, not asked); rule 5 (the size is a figure
+for the pack, graded as a guess); the "Gus decides, from options" line in `docs/gus_feedback.md` (how people choose is
+a key part of the world). The second question was dropped on 10 December as answered by rule 10 ("balance means what
+the sources support") and your aim of an accurate 1927. It is not: rule 10 is about good and bad, and no source puts the
+shares anywhere (`leaning.shares` in the pack: "a guess with nothing behind it yet"). The judge found it on 12 December.

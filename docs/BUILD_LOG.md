@@ -319,7 +319,7 @@ Added 6 December with the first job in the ledger (`docs/serving.md`).
 | 59 | The judge's file told it to run the save in the foreground and wait (step 6, citing trap 43). A command in the foreground is stopped at ten minutes, and the bars now take longer: GitHub's runs of them took about 15 minutes on the saves of 12 December, against 7 to 11 on 10 December, and in this workspace they took 594 seconds on 12 December, 15:51, with the save's own steps after them. The judge's run of 12 December, 14:39, was stopped at the limit (exit 143) with nothing saved, so its report never reached `main`. Its morning run's loss was put down to another save landing first; it may have been the same limit (not known). The nightly task's prompt asked for "a timeout of at least an hour" in the same way. | The judge's run of 14:39, in its own report. | Anything that may run longer than ten minutes (a save, a night) runs as a background task, its output written to a file with its exit code at the end, and the session stays, sleeping a few minutes at a time and reading the file, until it has ended. When the bars grow, look at how long GitHub's runs take. |
 | 60 | Talk could promise what the referee could not give. In run A of the blind test a coffee-room keeper's words, written by the author, told him to come round the back and do the pots; the referee refused all five of his tries to work, because work is allowed only at a person's employer or by the market's casual chance, and no rule turns words into a job. The author had decided an outcome, which rule 3 leaves to the referee. Tested only with the stand-ins, which never ask for work. | Gus, 12 December: "In A Gus seemed to find a job at around 13:00 but was unable to work." | Anything a person can offer in words (work, a bed, a meeting) either goes through the referee's rules and seeded dice, with the author told what was decided, or the author is told not to offer it. Read a real run's refusals before calling it sound: each is a place where the words and the world disagree. |
 | 61 | The list under his diary ("What it rests on") gave every thought he had, one every 15 to 20 minutes while he waited by a door: 114 lines under diary A, 39 of them thoughts. It had only been read with the stand-in, which thinks in a line. | Gus, 12 December: "The logs in A a far too repetitive and too many words for me to follow along." | What Gus reads is tried on a real run before it is called done, and its length is checked like anything else he is to follow. |
-| 62 | His mind was shown more than a man from 2026 could make sense of: his purse as a total in shillings and pence, every place within six minutes' walk by name and price, and every way out of the district with its walking time. Both runs reckoned in shillings and pence from his first minute; run B knew what Lyons was and where a street lay. Rule 4 had been read as what he could see, not what he could understand. | Gus, 12 December: money, street names, Lyons. | Rule 4 covers understanding as well as sight: a mind is shown what its person would see and could make sense of, and what he could only learn by asking stays out until he asks. Try it in test 1: what a coin is worth, the way to a street, what a firm is. |
+| 62 | His mind was shown more than a man from 2026 could make sense of: his purse as a total in shillings and pence, every place within six minutes' walk by name and price, and every way out of the district with its walking time. Both runs reckoned in shillings and pence from his first minute; run B knew what Lyons was and where a street lay. Rule 4 had been read as what he could see, not what he could understand. | Gus, 12 December: money, street names, Lyons. | Rule 4 covers understanding as well as sight, but Gus settled how (14 December, job 21 (c)): his mind is shown the world as anyone in it is, and `mind.md` and his feedback limit what he understands of it. Try it in test 1: what a coin is worth, the way to a street, what a firm is. |
 | 63 | The list Gus reads names each person he speaks to and nothing more, and his mind is told what someone does only while they are at work. | Gus, 12 December: "It should say what the job is of the person he's talking to." | Wherever a person appears in what Gus reads, say what they do, as the pack has it, marked genuine where it is (Gus, 13 December: "mention when something is genuine"); in what a mind is shown, only what could be seen of it. |
 | 64 | His mind said the same words about itself aloud, thought after thought, and read as a machine showing its instructions. | Gus, 12 December: "it just comes across robotic." | When a mind keeps repeating the same words about how it goes about things, read the whole run's thoughts for it before showing a diary, and take the wording to Gus: `mind.md` is his, and is changed only with his yes to the exact words. |
 | 65 | The nightly task's prompt told it to attach its two repos with add_repo. A session a scheduled task starts has no add_repo and no connectors, so its first night (13 December, 03:17) found nothing to run and did nothing. | Found by me on 13 December, reading that night's session when Gus asked to "check last night". | A scheduled task's repos are attached on the task's own page (claude.ai/code/routines/ID, Repositories), which clones them side by side into `/home/user` before it starts; its prompt checks they are there and stops if not. Try a new task with "Run now" before its first night. |
@@ -334,9 +334,10 @@ Added 6 December with the first job in the ledger (`docs/serving.md`).
 | 74 | At 08:10 on 15 December I put three lines into his mind on his allow without reading his dashboard's answers again; his yes to a fourth, given at 06:43 that morning, waited a day for the next morning refresh. Nothing was lost, and it reached his mind a night later than it could have. | Found by this chat, 16 December, 04:18, on the morning refresh. | Before acting on his dashboard, read its `answers` again at that moment, not only when the chat woke (rule 13); the morning refresh is a backstop, not the only read. |
 | 75 | Nights beyond the district were free and left his body as it was: on days 4 to 6 he went over Waterloo Bridge each night with no bed paid for, and came back at eight with the same money (1s 8d at night, 1s 8d next morning). | Gus, 17 December: "it definitely shouldn't be free. And unless he's walking, he should have to pay for travel." | "Not simulated" never means free or restful: anything a man would pay for or feel off the map is charged and told on his body, from the pack's figures (job 34, `lw/beyond.py`). |
 | 76 | The 6s on day 6 came from the market's morning call-on (a guessed 35% chance and a morning porter's pay), given to him in a dining room in the evening, because the referee never checked the place; the guide's "market id" was a note, not a check. His mind could also have claimed a casual day's pay anywhere by writing `"casual": true` into `work`. | Found by this chat on 17 December, answering Gus's question of how he got the money. | A note in the mind's guide is not a rule: the referee checks it. Fields that pay or decide (`casual`) are the referee's and are taken off any intent a mind sends (`Engine._try`). |
-| 77 | His weakness, written into `mind.md` to be played, was read by the mind as a warning: all six diaries have him telling himself not to get ahead of himself, as a reason to hold back, while he stood at doors. | Gus, 17 December, 22:09: "we need to amend the weighting you're giving to this 'gets ahead of himself' comment. It's coming up in nearly every conversation." | A flaw in his mind says when it shows and how, never what to beware of; and the diaries are read for a trait turned into advice to himself, which plays as timidity. |
+| 77 | A line of `mind.md` (its words are kept in `living-worlds-gus`, trap 55) was read by the mind as a warning: all six diaries have him telling himself not to get ahead of himself, as a reason to hold back, while he stood at doors. | Gus, 17 December, 22:09: "we need to amend the weighting you're giving to this 'gets ahead of himself' comment. It's coming up in nearly every conversation." | A flaw in his mind says when it shows and how, never what to beware of; and the diaries are read for a trait turned into advice to himself, which plays as timidity. |
 | 78 | His dashboard kept every settled question under "Settled", with what he said and what was done, and a clock on the poster: neither tells the story nor needs him, though job 26 and trap 68 had settled that is all he sees. | Gus, 17 December: "you dont need to display the settled answers, they're cluttering the app"; "the clock is also unecessary". | Before anything goes on his dashboard, ask of it what trap 68 asks: does it tell 1927 Gus's story or need him now? A settled question leaves the page; the record of it is `docs/FOR_GUS.md`. |
 | 79 | The nightly run of 18 December was refused by the AI service (403, "Access restricted by network policy"), and the morning refresh told Gus, on his dashboard and here, that the restriction was on the account the key was made on, and asked him to lift it there; he tapped to fix it. The guide for the cloud machines names that very answer: a cloud session refuses a key from another organisation, a Claude Console key included. | Found by this chat at 06:29, reading that guide after Gus's tap, before re-running. | When anything about the cloud machine or its network blocks the work, read its guide (`read_documentation`) before saying what the cause is; a refusal's own words ("Contact IT Administrator") are not a diagnosis. |
+| 80 | The judge carried seventeen faults for up to seven nights, his age in the open ledger among them, and said each night that no job was waiting to mend them; every chat in that time read the ledger and his dashboard, and took or refreshed what they asked, but none read the judge's report. | Found by this chat on 20 December, reading the judge's report when Gus asked "any work need doing?" | A chat that takes the next job reads the judge's latest report first; a fault it carries with no job to mend it is queued on the ledger (or put to Gus, if it needs him) before the next job is taken. |
 
 ---
 
@@ -1074,7 +1075,8 @@ saved day 3 at 03:19 (13 calls, $0.1486, pushed), but his dashboard showed nothi
 into the page and only a chat with the artifact tools can bring it up to date. Brought up to date at 12:29 (version
 1797251343-f257). Trap 73. A morning task to do it by itself ("Living Worlds: refresh the dashboard each morning",
 04:17 London, waking the blind-test chat, which has the artifact tools) was refused again by the session's permission
-check and put to Gus to allow; whether it exists is shown by `list_triggers`. **Rule 10:** nothing added to the world.
+check and put to Gus to allow; whether it exists is shown by `list_triggers`. **Later the same day:** he allowed it at
+13:31 (the ledger's hand-over of that minute), and it has run each morning since 15 December. **Rule 10:** nothing added to the world.
 **Checked:** the nightly task's last run and its own report; the store has day 3; the page built (3 days, last Monday
 3 January 1927) and published; his dashboard's store has no new answers or feedback. **Not checked:** the page in his
 app after the refresh.
@@ -1110,7 +1112,7 @@ in `mind.md`. This time the `apply` was not held by the permission check. The ch
 15 December the answers were not read again before acting, so this yes waited a day. His store is saved after 05:30
 (the save is refused from 03:00), before tonight's run. **Rule 10:** nothing added to the world.
 
-**17 December, 17:40 to 18:40 (handed to the save).** Ledger jobs 35 and 34, at Gus's word of 17:33 in his Living
+**17 December, 17:40 to 18:23 (handed to the save; the stop corrected on 20 December to the commit's time, as 18:40 was written ahead of the clock, trap 37).** Ledger jobs 35 and 34, at Gus's word of 17:33 in his Living
 Worlds chat, after he asked how 1927 Gus got 6s on day 6. Job 35 (`lw/hiring.py`): a new step, `ask_for_work`, which
 the referee decides. Only the jobs the pack names under `hire.<kind of place>` take a man on (a keeper, a publican, a
 cook where the pack has no head chef); anyone else there says who does and whether they are in; someone who does not
@@ -1140,13 +1142,13 @@ began). **Not checked:** a real mind on it (tonight's run); illness from a night
 job 21 (a) that a place inside the district he names is reached by walking, not by leaving (not built); who really took
 a man on at a back door in 1927 and for what (every figure a guess or Orwell's of a few years later).
 
-**17 December, 22:13 to 22:40.** Ledger jobs 44, 45 and 46, at Gus's word of 22:13 in the Twin Lab chat ("you can act
+**17 December, 22:13 to 22:35 (the stop corrected on 20 December to the commit's time, as 22:40 was written ahead of the clock, trap 37).** Ledger jobs 44, 45 and 46, at Gus's word of 22:13 in the Twin Lab chat ("you can act
 on 1, 2, 3, 4 but not 5"), taken ahead of job 16 as he asked. Job 44: the mind's standing part is `mind.md` and, if it
 is there, `examples.md` beside it, his own answers in Twin Lab 1927 framed as what he would do (`lw/mind.py`; test
 added). Job 45: the audit `docs/why_he_waits.md`; the first fix lets someone who cannot take a man on fetch the one
 who can, when he is about the place (`hire.fetched`, a guess, both sides in its note and in the test). Jobs 47 and 48
 queued from the audit. Job 46: the morning loop leaves a moment he marks not me or partly in Twin Lab 1927's inbox
-(`docs/feedback_loop.md`, step 4b); F2 left there as the first. Trap 77 (his weakness read as a warning). Before
+(`docs/feedback_loop.md`, step 4b); F2 left there as the first. Trap 77 (a line of his mind read as a warning). Before
 this, at 22:12, his yes put A7 and A8 into `mind.md` through `tools/feedback.py`. Checked: the new tests and
 `tests/test_work_and_beyond.py`; the full bars run in the save. Not checked: a night run with the real mind since
 the change (the key is only in his Living Worlds environment).
@@ -1181,7 +1183,7 @@ in the save. Not checked: any of it with the real mind; the stamp and the pawnbr
 (both unverified, from memory); the status page's two counts were stale before this and are brought up to the
 queue's.
 
-**17 December, 23:25 to 18 December, 00:30.** Ledger job 16, star signs, at Gus's word of 22:40. A birthday by
+**17 December, 23:25 to 23:47 (the stop corrected on 20 December to the commit's time, as 00:30 was written ahead of the clock, trap 37).** Ledger job 16, star signs, at Gus's word of 22:40. A birthday by
 dice of its own for everyone made, its sign by the fixed dates, and the sign shifting the shares the leaning dice are
 read against (the dice themselves unchanged, so only people whose draw fell in the shifted band differ);
 `docs/star_signs_built.md` has the table and what it did to the district's shares. People turn a year older on their
@@ -1212,3 +1214,23 @@ sign for anyone (new fields from jobs 16, 47 and 48 start empty).
 **18 December, 07:50 to 07:50.** Gus: "Leave it for now". The nightly run stays on Claude's machines; job 51 is
 parked, to be taken only if a night is refused again (the morning refresh would find it). His dashboard's question
 marked done; nothing else changed.
+
+**20 December, 19:55 to 20:14 (handed to the save).** Ledger job 52, taken ahead of job 20 (the reason on `docs/FOR_GUS.md`,
+section 2), when Gus asked "any work need doing?". The judge's report of 20 December listed seventeen carried faults and
+no job to mend them (trap 80). **Mended:** his age and a hint of his birthday out of job 36's title, with a new
+`tools/ledger.py title` that does not repeat the old words (trap 55; the old saved versions keep them: his "Leave
+history" of 12 December answers that, so it is not put to him); what lines of his mind say, out of `docs/FOR_GUS.md`,
+`docs/gus_feedback.md`, `docs/why_he_waits.md` and trap 77 (each now names the line and the private store only); the
+overcoat credited to the builder, not to his decisions; the three stop times of 17 December set to their commits' times;
+trap 62's lesson set to his answer of 14 December; his two allows (14 December 13:31, 15 December 08:10) in his feedback
+page and the job 39 entry; his catches of 12 to 17 December in the table (twenty-three in all); `docs/STATUS.md`'s test
+and work-list counts; `lw/export.py`, where a comment had swallowed each place's address and position since 13 December,
+so the replay page drew no place (a test added, `tests/test_export.py`); `docs/FOR_GUS.md` section 1 now holds only what
+needs him, everything answered moved to a new section 6, "Who decides what" to section 2 as my reading, and his words of
+17 December, 22:13 and 22:40, in section 5; job 13 set to saved (nothing waits for him there). **Queued:** job 54 (the
+figures still in `lw/beyond.py`, `lw/hiring.py` and `lw/edge.py`, rule 5) and job 55 (a place inside the district reached
+by walking, job 34's last clause). **Put to Gus** on his dashboard: betting was built on 17 December though he said after
+go-live; keep it, or switch it off until 1 January. **Not mended, being past:** work begun before a take had landed (17
+December). **Rule 10:** nothing added to the world; the overcoat's grade and figure are unchanged. **Checked:** the new
+test passes and fails without the mend (the keys were missing); the dashboard still reads its "In short" list (one line);
+no figure of his age or birthday is left in the repo's files (searched). **Not checked:** the replay page in a browser.

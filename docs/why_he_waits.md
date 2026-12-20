@@ -15,9 +15,8 @@ wait. This page is the audit, from the code and from days 1 to 6 as run. It says
 
 ## Causes, in the order they weigh (my reading of the code; not measured)
 
-1. **His weakness read as a warning.** `mind.md` asked him to play his weakness; the mind took it as a caution and
-   repeated it nightly. *Fixed 17 December* (A7, A8, his yes 22:12): it shows only after a run of real wins, only in
-   what he does, and is never a reason to hold back.
+1. **A line of his mind read as a warning.** The mind took a line of `mind.md` as a caution and repeated it nightly.
+   *Fixed 17 December* (A7, A8, his yes 22:12; their words are kept in `living-worlds-gus`, trap 55).
 2. **The one who hires is out of reach.** Asking anyone but the keeper gets "not my say", and the keeper in the back
    at his book was reported as "not in", while 1927 Gus cannot tell which man in the room is the keeper (people he
    does not know are shown as "a man"). So asking again and waiting were the only moves. *Fixed (job 45)*: the one

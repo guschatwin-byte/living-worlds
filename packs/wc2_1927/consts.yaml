@@ -418,7 +418,7 @@ beyond.night_hour: [2, synthetic, work-and-beyond, "A trip beyond that runs past
 beyond.meal:       [price.coffee_stall, synthetic, work-and-beyond, "What a bite beyond the district costs, if he wants one: tea and something at a stall."]
 
 # ---- More for him to do, and a wider district (jobs 47 and 48; lw/edge.py; docs/edge.md says what each rests on) ----
-arrival.things: [[overcoat], synthetic, gus-decisions, "Job 47. What he stands up in that could be pledged. Gus settled his money (five shillings), not his clothes: a man in London on 31 December has a coat. Nothing else is given him."]
+arrival.things: [[overcoat], synthetic, general-knowledge, "Job 47. Chosen by the builder, not by Gus. What he stands up in that could be pledged. Gus settled his money (five shillings), not his clothes: a man in London on 31 December has a coat. Nothing else is given him."]
 price.notepaper:  ["1d", unverified, general-knowledge, "A sheet and an envelope. A guess."]
 price.stamp:      ["1½d", unverified, general-knowledge, "The inland letter rate from 1923, from memory: to be read from a source."]
 see.landmarks:    [[station, tube_station, market, hospital, police_station, museum, square, corner_house, hotel, church], synthetic, work-and-beyond, "Job 48. Kinds of place anyone on the street could find without asking."]

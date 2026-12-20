@@ -160,13 +160,13 @@ None of the three files' contents goes into this repo, which is public.
 So each of those answers is a leak of hindsight, and allowing a hunch (option C on his page) is out. What the mind is
 told to do about it is his to write: `mind.md` is his file.
 
-### 17 December, 22:09 to 22:13: Twin Lab 1927, and his weakness weighted down (jobs 44, 45, 46)
+### 17 December, 22:09 to 22:13: Twin Lab 1927, and a line of his mind reworded (jobs 44, 45, 46)
 
 In the Twin Lab chat, after a fork of Twin Lab was made for 1927 Gus (`claude/living-worlds-twin-lab.md` in the
 project): "we need to amend the weighting you're giving to this 'gets ahead of himself' comment. It's coming up in
 nearly every conversation." All six diaries had him telling himself not to get ahead of himself, used as a reason
-to hold back. His yes (22:12) put two reworded lines into `mind.md` through the feedback loop (A7, A8, case F13):
-the weakness shows only after a run of real wins, only in what he does, and is never used as a reason to hold back.
+to hold back. His yes (22:12) put two reworded lines into `mind.md` through the feedback loop (A7, A8, case F13;
+their words are kept in `living-worlds-gus`, trap 55).
 Then (22:13), of four ways to make Twin Lab work for 1927 Gus: "you can act on 1, 2, 3, 4 but not 5", that is:
 (1) the run's mind may use his Twin Lab answers as worked examples beside `mind.md` (job 44: this supersedes the
 "mind.md only" of 8 December for that one file, `examples.md`; `mind-notes.md` is still never given); (2) find and
@@ -219,11 +219,18 @@ reach his chat; the morning refresh found it at 04:17 on 16 December.
 His feedback on day 3 and the words of the lines are kept in `living-worlds-gus` (F12; trap 55). The page's sends
 did not reach his chat; the morning refresh found them at 04:17 on 15 December (`docs/dashboard.md`, "Sending").
 
+### 15 December, 08:10: his allow of three lines into his mind (job 42)
+
+He allowed, on the permission prompt in his chat (a tap, no words), the three lines for his mind he had said yes to on
+his dashboard the evening before (D4, D5 and D6); they went into `mind.md` at 08:10, so 1927 Gus had them from that
+night's run. Their words are kept in `living-worlds-gus` (trap 55).
+
 ### 14 December: his dashboard had not changed after the night's run (job 39)
 
 "did it happen? My app hasnt updated with anything?" Day 3 had been saved at 03:19; the page needed a chat to
 bring it up to date, and I had told him the evening before that it would be there. Brought up to date; trap 73;
-a morning task to do it by itself put to him to allow.
+a morning task to do it by itself put to him to allow. He allowed it at 13:31, on the permission prompt in his chat
+(a tap, no words): it has brought his dashboard up to date at 04:17 each morning since 15 December.
 
 ### 13 December, about 17:00: where his feedback on each day goes (job 38)
 
@@ -498,7 +505,8 @@ My reading of the last five rows of the first table in section 2; not yet confir
 
 ## 4. What he has caught
 
-Thirteen times he saw something the builder had not raised as a fault.
+Twenty-three times, to 17 December, he saw something the builder had not raised as a fault (the last ten added on
+20 December from the traps they left, 66 to 78).
 
 | | When | His words | What the project showed | How it reached him | What was done |
 |---|---|---|---|---|---|
@@ -515,6 +523,16 @@ Thirteen times he saw something the builder had not raised as a fault.
 | K | 12 December, about 23:00 | "He wouln't know how the currency works"; "he wouldn't know specific streets and roads"; "He wouldn't know what Lyons is to know its a big business." | His mind is shown his purse as a total in shillings and pence, every place within six minutes' walk by name and price, and every way out of the district | Both diaries | Trap 62; job 21 |
 | L | 12 December, about 23:00 | "It should say what the job is of the person he's talking to." | The list under his diary names a person and nothing more; his mind is told what someone does only while they are at work | Both diaries | Trap 63; job 20 |
 | M | 12 December, about 23:00 | "It can look for context without explicitly saying thats what its doing, it just comes across robotic." | His thoughts in diary A said "context" again and again | Diary A | Trap 64; `mind.md` is his (job 21) |
+| N | 12 December | "the connector you desccribe doesvnt exist" | He was told to add a connector to the nightly task that is not among his connectors and that the task's page does not offer | A chat's steps for him | Trap 69: never tell him where to click on a page not seen first |
+| O | 13 December | "what were your reference points for this styling being from 1927?" | His dashboard called "in the 1927 style" rested on nothing checked | His dashboard | Trap 66: what its look rests on, named |
+| P | 13 December, 08:14 | "There's too much informationgiven to me across this project ... Any checks or rules are for your own reference and not something i need to be aware of" | What he read carried the build's workings: notes, checks, jobs, costs and sources | His diary, his dashboard and his page of questions | Trap 68; job 26: his story and what needs him, nothing else |
+| Q | 13 December | "Stop confusing me with too much information going across different chats. Super simple." | What waited for him was spread over chats, a page and a form | The chats | Trap 70; standing rule 13: one question each, on his dashboard |
+| R | 13 December | "it couldnt send to the chat. find out why before we go through them" | "Send my answers to Claude" was built on a tool no page is given, and the page hid why it failed | His dashboard | Trap 71; job 32 |
+| S | 13 December | "What do you mean by a job dying?" | A question on his dashboard used the builder's word for a job cut off half-way | His dashboard | Trap 72: his words, not the build's |
+| T | 14 December | "did it happen? My app hasnt updated with anything?" | Day 3 was saved at 03:19, but nothing brought his dashboard up to date | His dashboard | Trap 73; the morning refresh, each day at 04:17 (job 39) |
+| U | 17 December | "it definitely shouldn't be free. And unless he's walking, he should have to pay for travel." | Nights beyond the district were free and left his body as it was | His diaries | Trap 75; job 34 |
+| V | 17 December, 22:09 | "we need to amend the weighting you're giving to this 'gets ahead of himself' comment. It's coming up in nearly every conversation." | A line of his mind was read as a warning, and he held back by it | His diaries | Trap 77; two lines reworded on his yes (A7, A8) |
+| W | 17 December | "you dont need to display the settled answers, they're cluttering the app"; "the clock is also unecessary" | Settled questions and a clock stayed on his dashboard | His dashboard | Trap 78; job 49 |
 
 ## 5. The five-catch test (4 and 5 December)
 

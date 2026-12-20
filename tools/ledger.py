@@ -6,6 +6,8 @@
     python tools/ledger.py state 3 saved ["a note"]     set job 3 to saved, waiting, parked, dropped or "with Gus"
     python tools/ledger.py line "who I am" "what"       one dated line under Hand-overs
     python tools/ledger.py add "the job" "a note"       a new job, waiting, numbered after the last
+    python tools/ledger.py title 36 "the job"           reword job 36's title (to take out what must not be in a
+                                                        public repo, trap 55); the old words are not repeated
 
 It changes docs/LEDGER.md and nothing else: saving is still tools/save.py. Times are London time, read from
 the clock when the command runs, never written ahead (trap 37). It ends with 1, and changes nothing, when it
@@ -101,6 +103,15 @@ def main(argv):
         last_row = max(i for i, _c in jobs.values())
         lines.insert(last_row + 1, row([str(n), argv[1], "waiting", "", f"{now():%-d %b, %H:%M}", "", argv[2] if len(argv) == 3 else ""]))
         print(f"added job {n}")
+    elif argv[0] == "title" and len(argv) == 3:
+        n = int(argv[1])
+        if n not in jobs or not argv[2].strip():
+            print(f"REFUSED: job {n} is not on the ledger, or the new words are empty.")
+            return 1
+        i, c = jobs[n]
+        c[1] = argv[2].strip()
+        lines[i] = row(c)
+        print(add_line(lines, "a session", f"job {n}'s title reworded (the old words are not repeated here)."))
     elif argv[0] == "line" and len(argv) == 3:
         print(add_line(lines, argv[1], argv[2]))
     else:

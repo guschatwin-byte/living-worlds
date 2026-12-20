@@ -247,7 +247,7 @@ Rule constants: 343. Documented 10, not yet checked 174, stand-in 152.
 - [ ] `arrival.name`  (What the simulation calls him. What he tells people is his own affair (mind.md).)
 - [ ] `arrival.place`  (Gus, 8 December: "Charing Cross, 6pm New Year's Eve". The station's place in the pack is from general knowledge.)
 - [ ] `arrival.t`  (Six in the evening of 31 December 1926, when the run begins.)
-- [ ] `arrival.things`  (Job 47. What he stands up in that could be pledged. Gus settled his money (five shillings), not his clothes: a man in London on 31 December has a coat. Nothing else is given him.)
+- [ ] `arrival.things`  (Job 47. Chosen by the builder, not by Gus. What he stands up in that could be pledged. Gus settled his money (five shillings), not his clothes: a man in London on 31 December has a coat. Nothing else is given him.)
 - [ ] `beyond.day_walk`  (Minutes on foot each way for a trip beyond with no bed in it.)
 - [ ] `beyond.meal`  (What a bite beyond the district costs, if he wants one: tea and something at a stall.)
 - [ ] `beyond.night_hour`  (A trip beyond that runs past this hour of the small hours is a night: he looks for a bed.)
