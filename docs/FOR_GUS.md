@@ -15,22 +15,6 @@ on them and marks each one done there. This page stays the record, with what eac
 
 **In short** (the lines his dashboard shows him: one plain line for each thing that needs him, in the words of his story, no job numbers, no rules; kept up to date with what is below):
 - Placing a bet is already in his world, though you said after go-live: keep it, or switch it off until 1 January?
-- Three new lines for his mind, from what you said on 20 December (his purpose, where he places his bets, the war he knows is coming): yes to each?
-- On 1 January, does he arrive afresh on New Year's Eve, with the rehearsal's days set aside?
-
-**Three lines for his mind (20 December, 20:30).** From your words of 20:09. They are kept, word for word, in your
-private store (waiting for your yes) and shown to you in the chat and on your dashboard, not here (trap 55). Each
-goes in on your yes to its exact words; until then tonight's run has the new diary and his plan, but not these.
-*Checked against:* the feedback loop ("show me the exact words before I decide", 11 December); rule 4 (the tool
-found no year, name or price in them); trap 55.
-
-**How go-live begins (asked 20 December).** Your decision of 30 November has him arrive on 1 January 1927 as 2027
-begins, so I read go-live as a fresh start: he arrives again at Charing Cross on New Year's Eve, and the rehearsal's
-days are kept but set aside. Nothing yet does that. It also decides when cabmen and stall keepers can appear, since
-a world already running cannot take new people. Options: (a) *my pick:* yes, afresh, and I set it up before the
-31st; (b) no, the rehearsal carries on as the real thing. On your dashboard.
-*Checked against:* your decision of 30 November (exactly 100 years behind); "a fix never rewrites a day I've read"
-(6 December: the rehearsal's days are kept, not rewritten); `lw/checkpoint.py` (a fresh start is your call).
 
 **Betting is already in his world (asked 20 December).** You answered "After go-live" on 13 December ("It's a good
 feature that can help Gus get ahead and make a name, but it's not essential for the start"). On 17 December, at your
@@ -209,6 +193,13 @@ no tool in a chat can add one to a task already made, so only Gus can, on his ow
 
 ## 5. Your latest answers, written back
 
+- **20 December, 22:20.** "1. yes" to the three lines for his mind (drafted from your words of 20:09): in his mind
+  from that night's run. The check against the moments you have marked, and test 1 of his hindsight, are still owed:
+  both need the key, which only your Living Worlds environment has. "2. yes, Jan 1st is the full launch. This time
+  until then its testing and refining so that when 1st Jan comes, us is fully aligned and the world is built out -
+  ready for launch": go-live is a fresh start. He arrives again at Charing Cross on New Year's Eve and the
+  rehearsal's days are kept but set aside; building that, and the cabmen and stall keepers who can join then, is
+  on the ledger.
 - **18 December, 07:50.** "Leave it for now": the nightly run stays on Claude's machines; job 51 parked, to be
   taken only if a night is refused again.
 - **18 December, about 07:15.** "i think i just needed to sign into claude as it had signed me out. Is it better to

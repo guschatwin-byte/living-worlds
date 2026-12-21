@@ -193,6 +193,14 @@ he is from the future, should have more purpose, and places his bets by where he
 are kept whole in his private store (trap 55), with three lines drafted from them for his yes. What was built on
 them here: his diary is written to Gus, and he keeps a note of his plan (`lw/aims.py`; trap 81).
 
+### 20 December, 22:20: yes to the three lines; 1 January is the full launch
+
+In the same project chat, to two things put to him: "1. yes" (the three lines for his mind, which went in that
+night; their words are in his private store, trap 55), and, on whether he arrives afresh on 1 January: "2. yes,
+Jan 1st is the full launch. This time until then its testing and refining so that when 1st Jan comes, us is fully
+aligned and the world is built out - ready for launch". So the days run before 1 January are a rehearsal to test
+and refine on, and go-live starts the world again from his arrival.
+
 ### 17 December, 22:09 to 22:13: Twin Lab 1927, and a line of his mind reworded (jobs 44, 45, 46)
 
 In the Twin Lab chat, after a fork of Twin Lab was made for 1927 Gus (`claude/living-worlds-twin-lab.md` in the
