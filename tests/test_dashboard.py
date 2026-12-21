@@ -159,3 +159,31 @@ def test_where_he_went_is_drawn_from_his_comings_and_goings_and_nothing_else(tmp
     assert (tr["from"], tr["to"]) == (2010, 2880)
     assert data["map"]["d"].startswith("M") and data["map"]["labels"]
     assert 'id="route"' in page and "Play the day" in page
+
+
+def test_his_diary_is_kept_in_a_notebook_from_the_day_he_buys_one(tmp_path):
+    """Job 28: a scrap of paper until the day's history has him buying a notebook; from that day on, his notebook."""
+    store = _store(tmp_path / "store")
+    three = store / "days" / "day-03"
+    three.mkdir()
+    (three / "diary.md").write_text("# Monday 3 January 1927\n\nBought a book.\n", encoding="utf-8")
+    (three / "account.txt").write_text("Mon 3 Jan 1927 11:00  at Warrington & Co., stationer\n\nEnds with 2s 2d in his purse.\n",
+                                       encoding="utf-8")
+    four = store / "days" / "day-04"
+    four.mkdir()
+    (four / "diary.md").write_text("# Tuesday 4 January 1927\n\nWrote it up.\n", encoding="utf-8")
+    rows = [("someone-else", "bought", {"what": "notebook", "price": 8}),        # not his: no change
+            ("gus-1927", "bought", {"what": "pencil", "price": 4})]
+    with gzip.open(store / "days" / "day-02" / "history.jsonl.gz", "at", encoding="utf-8") as f:
+        for seq, (actor, kind, data) in enumerate(rows, start=100):
+            f.write(json.dumps({"event": {"actor": actor, "data": json.dumps(data), "kind": kind, "place": "x",
+                                          "seq": seq, "t": 2500}}) + "\n")
+    with gzip.open(three / "history.jsonl.gz", "wt", encoding="utf-8") as f:
+        f.write(json.dumps({"event": {"actor": "gus-1927", "data": json.dumps({"what": "notebook", "price": 8}),
+                                      "kind": "bought", "place": "x", "seq": 1, "t": 3600}}) + "\n")
+    out = tmp_path / "page" / "index.html"
+    r = _run(store, out)
+    assert r.returncode == 0, r.stdout + r.stderr
+    data = json.loads(re.search(r'<script id="data" type="application/json">(.*?)</script>', out.read_text(encoding="utf-8"), re.S).group(1))
+    assert [d["paper"] for d in data["days"]] == ["scrap", "scrap", "notebook", "notebook"]
+    assert "his notebook, in pencil" in out.read_text(encoding="utf-8")

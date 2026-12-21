@@ -380,7 +380,9 @@ How it is read: the diary on his dashboard looks like what 1927 Gus has to write
 a torn scrap in pencil (job 27). His own hand is made from a sample of his handwriting, when he sends one, and kept in
 his private store; until then a ready-made pencil hand stands in. "As he makes his way" is read as: the paper changes
 only when something in the world gives him better, a notebook bought from one of the district's real stationers (job
-28, which needs the world to sell paper and pencils).
+28, which needs the world to sell paper and pencils). Built on 20 December and saved on 21 December: the district's seven stationers sell a
+notebook and a pencil; his mind is told he writes his day down on a scrap; from the day he buys a notebook, his
+dashboard shows its ruled page.
 
 ### 13 December, 08:14: what he sees is the story, not the build (job 26)
 

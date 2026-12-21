@@ -198,3 +198,43 @@ def test_offices_take_a_man_on_rarely_and_a_mind_cannot_claim_what_is_the_refere
     gus.plan = []
     assert not eng._try(gus, {"do": "bet", "at": gus.loc}, eng.t)                     # missing what it needs: refused
     assert not eng._try(gus, {"do": "pawn", "at": "no-such-place", "what": "overcoat"}, eng.t)
+
+
+def test_a_stationer_sells_him_a_notebook_and_he_writes_his_day_in_it_after(monkeypatch):
+    """Job 28. Gus, 13 December: "a rough scrap of paper ... then as he makes his way we can make it more
+    appropriate". Right side: a notebook of his own, his diary kept in it. Wrong side: pennies spent, or none to spend.
+    A world of its own: the module's has been bet, pawned and lettered in."""
+    store, world, eng = build()
+    gus = arrive(eng)
+    assert eng.run_until(DAY) == "waiting"
+    shops = [pid for pid in sorted(world.premises) if edge.stationer_sells(world, pid)]
+    assert len(shops) == 7 and all(edge._trade(world.premises[pid]) == "stationer"
+                                   and world.premises[pid].grade == "documented" for pid in shops)   # the 1927 directory's
+    assert all(edge.stationer_sells(world, pid) == [] for pid in sorted(world.premises)
+               if world.premises[pid].type != "small_shop")
+    day = tmin(1927, 1, 3, 11, 0)
+    shop = next((pid for pid in shops if world.is_open(pid, day + 30)), None)
+    if shop is None:
+        pytest.skip("no stationer open that morning")
+    assert build_request(eng, gus, eng.t)["you"]["your_diary"].endswith("on a scrap of paper, having no notebook")
+    _at(eng, gus, shop, day)
+    req = build_request(eng, gus, eng.t)
+    assert req["here"]["stationer"] == {"notebook": "2d", "pencil": "1d"}
+    assert any(i["do"] == "buy" for i in req["intents"])
+    if not eng.someone_serving(shop):
+        pytest.skip("nobody serving at that stationer's at that minute")
+    assert not edge.buy(eng, gus, shop, "typewriter", eng.t)                       # not sold there
+    monkeypatch.setitem(world._money, "price.pencil", eng.balance(gus.id) + 1)       # more than he has
+    assert not edge.buy(eng, gus, shop, "pencil", eng.t) and "pencil" not in gus.things
+    assert _events(eng, gus, "could_not_pay")[-1] == {"wanted": "a pencil", "price": eng.balance(gus.id) + 1}
+    purse = eng.balance(gus.id)
+    _do(eng, gus, {"do": "buy", "at": shop, "what": "notebook"})
+    assert "notebook" in gus.things and eng.balance(gus.id) == purse - money.parse("2d")
+    assert _events(eng, gus, "bought")[-1] == {"what": "notebook", "price": money.parse("2d")}
+    assert in_words({"kind": "bought", "data": {"what": "notebook", "price": 8}}) == "bought a notebook for 2d"
+    assert not edge.buy(eng, gus, shop, "notebook", eng.t)                         # one will do
+    you = build_request(eng, gus, eng.t)["you"]
+    assert "notebook" in you["things"]["on_you"] and you["your_diary"].endswith("in your notebook")
+    assert not edge.pawn(eng, gus, shop, "notebook", eng.t)                        # nobody lends on it here
+    someone = next(b for b in eng.agents.values() if b.mind != "external" and b.visit is None)
+    assert "your_diary" not in build_request(eng, someone, eng.t)["you"]          # only he keeps a diary

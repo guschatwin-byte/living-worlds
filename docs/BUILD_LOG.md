@@ -1391,3 +1391,24 @@ no behaviour added. **Checked:** the test of his birthday and age (from the pack
 he had them, a year older from his birthday, his mind told them but no year), and the live, signs, plan and basics tests;
 the full bars run in the save. **Not checked:** a live step with the real mind since the change; if the day so far no
 longer plays back the same, the step runs today on the code the day began with (`docs/live.md`).
+
+**20 December, 22:05 to 22:26 (built; given back, as job 60 was taken first), and 21 December, 06:15 to 06:21 (put
+onto job 63's save and handed to the save).** Ledger job 28, after 53 and 36 at Gus's "Carry on tonight". His
+diary's paper follows what he has (his words of 13 December: a rough scrap, "then as he makes his way we can make it
+more appropriate"). The district's seven stationers, all from the 1927 directory, now sell a notebook and a pencil
+(`buy`, `lw/edge.py`; `edge.stationer`, `price.notebook` 2d and `price.pencil` 1d in the pack, guesses graded
+unverified), while open and with someone serving; what he buys is his from then on, and one of each is enough. His
+mind is told each night's diary is written on a scrap of paper until he has a notebook (`your_diary`, his alone), and
+what a stationer has where he stands. His dashboard reads his own "bought" events in each day's history and, from the
+day he buys a notebook, shows the page as a ruled notebook page with a margin, square and untorn, labelled "his
+notebook, in pencil"; days before stay scraps (`tools/dashboard.py` `bought_of`). What his diarist writes is not
+changed. **Rule 10:** right side, a book of his own; wrong side, pennies he may want for a bed or a meal, a shop shut or
+nobody serving; both from the same rules. **Rule 4:** his mind is told only what he writes on and what the shop in front
+of him sells. Also `docs/edge.md`'s "no news in the paper" corrected (job 57 put news in). **Checked:** a test of the stationer's (the
+seven, what is shown, not sold, could not pay, bought, one is enough, not pledged, only his mind told) in a world of its
+own, and a dashboard test (his purchase, not another's, and not a pencil, turns the page from that day on); the page
+looked at on a made-up store, wide and phone-sized (the rules moved up to sit under the writing). Tried first on a copy
+of the repo with jobs 53 and 56 to 58 in it; put onto jobs 60, 61 and 63 on 21 December (the betting question
+the branch also asked again was left to job 63's wording, and the branch's lines for questions since answered were
+dropped), its tests run again there; the full bars run in the save. **Not checked:** whether his mind, with the
+real key, chooses to buy one.

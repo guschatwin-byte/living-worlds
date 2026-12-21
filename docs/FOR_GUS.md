@@ -128,6 +128,7 @@ A job is done when the bars pass (your answer of 6 December). This is the list o
 
 | Saved | What to look at | Where |
 |---|---|---|
+| 20 December | His diary's paper: a scrap until he buys a notebook (tuppence) from one of the district's seven real stationers; from that day, a ruled page | Your dashboard |
 | 20 December | His diary from tonight: is it written to you, with a purpose? His paper: real news and football. From the second night, people about after the theatres and constables on their beats | His diary on your dashboard |
 | 20 December | Under each day's diary, from the day written tonight: who he spoke to and what each does, ✦ where they are real | Your dashboard |
 | 13 December | Your dashboard: tonight's runs (live, with buttons), what waits for you, his days, the work, the judge and the chats, in the 1927 style. Say "Refresh the dashboard" to a Living Worlds chat to bring it up to date. | [Living Worlds dashboard](https://claude.ai/artifact/C1SdyDbV8GsLcSQVUd3Jwq) |

@@ -23,7 +23,7 @@ NOTABLE = {"overslept", "laid_up", "late_for_work", "stayed_away", "docked", "we
            "went_beyond", "came_back", "thought_better",
            "asked_for_work", "late_for_turn", "asked_back", "not_asked_back", "kept_on", "missed_turn", "let_go",
            "paid_weekly", "stepped_up",
-           "birthday", "asked_the_way", "bought_paper", "wrote_letter", "pawned", "redeemed", "placed_bet", "bet_won", "bet_lost",
+           "birthday", "asked_the_way", "bought_paper", "bought", "wrote_letter", "pawned", "redeemed", "placed_bet", "bet_won", "bet_lost",
            "runner_gone", "no_runner", "no_paper_here"}
 # Everyday things a person would not carry in mind for long, but which belong in the account of their day.
 SEEN_IN_A_DAY = {"pub_visit", "waited_for_cover", "carried_dinner", "tea_at_work",
@@ -143,6 +143,8 @@ def in_words(item: dict) -> str:
         ball = (f"; the football ({printed['football']['what']}): " + "; ".join(printed["football"]["results"])
                 if printed.get("football") else "")
         return f"bought a newspaper ({len(d.get('wanted', ()))} places advertising for a hand{news}{ball})"
+    if kind == "bought":
+        return f"bought a {d.get('what')} for {money.fmt(d.get('price', 0))}"
     if kind == "wrote_letter":
         return "wrote a letter and " + ("handed it in" if d.get("by_hand") else "posted it")
     if kind == "pawned":

@@ -153,7 +153,7 @@ def days_of(store: str) -> list[dict]:
         out.append({"n": int(m.group(1)), "long": long_date(short), "purse": purse.group(1) if purse else None,
                     "seen": seen_of(account), "entry": entry_of(diary), "genuine": genuine_of(diary),
                     "spoke": spoke_of(diary),
-                    "paper": "scrap"})       # what he writes on: a scrap until he owns a notebook (ledger job 28)
+                    "paper": "scrap"})       # what he writes on: a scrap until he owns a notebook (build, job 28)
     return out
 
 
@@ -289,6 +289,23 @@ def trail_of(path: str, world, xy) -> dict | None:
     return {"from": lo, "to": hi + 1, "places": places, "legs": legs}
 
 
+def bought_of(path: str) -> list[str]:
+    """What he bought that day, from his own "bought" events in the day's history and nothing else (ledger job 28:
+    from the day he owns a notebook, his diary is kept in it)."""
+    import gzip
+    if not os.path.exists(path):
+        return []
+    out = []
+    with gzip.open(path, "rt", encoding="utf-8") as f:
+        for line in f:
+            e = json.loads(line).get("event") or {}
+            if e.get("actor") == GUS and e.get("kind") == "bought":
+                data = e.get("data")
+                data = json.loads(data) if isinstance(data, str) and data.startswith("{") else (data or {})
+                out.append(str(data.get("what", "")))
+    return out
+
+
 # ---- this repo: what needs Gus, and where to answer ---------------------------------------------------------------
 
 def asks_of() -> list[str]:
@@ -358,8 +375,11 @@ def today_rate() -> float | None:
 def build(store: str) -> dict:
     days = days_of(store)
     world = xy = None
+    book = False
     for d in days:                                     # where he went each day (job 50)
         path = os.path.join(store, "days", f"day-{d['n']:02d}", "history.jsonl.gz")
+        book = book or "notebook" in bought_of(path)   # what he writes on, from the day he buys a notebook (job 28)
+        d["paper"] = "notebook" if book else "scrap"
         if os.path.exists(path):
             if world is None:
                 world, xy = _world()
