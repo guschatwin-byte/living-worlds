@@ -40,7 +40,7 @@ from lw.diary import diarist_for, write_diary  # noqa: E402
 GUS = "gus-1927"
 
 
-def one_night(model: str, folder: str, person_file: str = person.DEFAULT_FILE) -> tuple[int, str]:
+def one_night(model: str, folder: str) -> tuple[int, str]:
     """Run the next day into `folder`. Returns (0, what was saved) or (1, why nothing was)."""
     if checkpoint.saved_days(folder):
         try:
@@ -54,8 +54,7 @@ def one_night(model: str, folder: str, person_file: str = person.DEFAULT_FILE) -
     else:
         store, world, eng = build()
         gus, start = arrive(eng), eng.t0
-    if person.give(world, gus, start, person_file):     # job 36: from his private store; never printed or given to his mind
-        print("his birthday and age read from person.md in his private store (not shown here)")
+    person.give(world, gus, start)                     # his birthday and age, from the pack, to a day saved before he had them (job 63)
     end = (start // DAY + 1) * DAY if start >= 0 else DAY
     his_mind, author, standing = mind.for_run(world, model)
     run = mind.run_with_mind(eng, end, his_mind, standing, author=author)

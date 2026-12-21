@@ -29,6 +29,8 @@ def arrive(eng) -> Agent:
                 sex="m", age=None, home=place, mind="external")
     gus.newcomer = {"at": place, "t": int(w.number("arrival.t")), "cash": w.amount("arrival.cash")}
     gus.things = list(w.c.get("arrival.things", ()))
+    from .person import give
+    give(w, gus, gus.newcomer["t"])                      # his birthday and age, his answers (ledger job 63)
     eng.agents[gus.id] = gus
     return gus
 

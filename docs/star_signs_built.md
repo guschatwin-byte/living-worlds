@@ -62,7 +62,7 @@ test that holds heavy nights to be the exception now allows up to 12%.
   gives each person the birthday and sign a world made today gives them, and reads their leanings again with the
   sign's shift, once; wants are kept. Until 20 December this page said the running world kept its people as made;
   Gus: "Star sign stuff should be running now" (trap 82). From day 10 the world he reads about has them.
-- 1927 Gus has no sign from the dice: his character is his own mind's. His own birthday and age are read at run time
-  from his private store, never written here, and not given to his mind (job 36).
+- 1927 Gus has no sign from the dice: his character is his own mind's. His own birthday and age are his answers, in
+  the pack (`arrival.birthday`, `arrival.age`), and his mind knows them, but not the year he was born (jobs 36 and 63).
 - The rest of each card (how a sign shows at work, at home, among friends) is not simulated. It could be given to
   whoever writes a person's words; Gus has not asked for that.

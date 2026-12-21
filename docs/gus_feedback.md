@@ -160,6 +160,19 @@ None of the three files' contents goes into this repo, which is public.
 So each of those answers is a leak of hindsight, and allowing a hunch (option C on his page) is out. What the mind is
 told to do about it is his to write: `mind.md` is his file.
 
+### 20 December, about 22:35: his birthday is not private (job 63)
+
+Typed in the Living Worlds chat, after he was told his birthday and age were read from his private store and kept from
+1927 Gus's mind:
+
+> i dont get why yo're being so restrictive on knowledge of his birthday, it literally doesnt matter if its public and it seems like you're adding complexity where its not needed
+
+Checked then against this page: he had never asked for them to be private. On 13 December the builder kept them in
+`living-worlds-gus` because this repo is public, and wrote that in the answers table below in the column for his
+words; the judge then flagged them for a week, and job 36 built on it. Now they are in the pack (`arrival.birthday`,
+`arrival.age`), and his mind knows them as anyone knows their own, but not the year he was born (standing rule 4: a
+year from the future). Trap 83.
+
 ### 20 December, 22:33: his dashboard should be something to show off (job 61)
 
 In the project chat, while job 60 was being saved: "also make the UI/UX more sophisticated and impressive - i want it
@@ -299,7 +312,7 @@ Living Worlds chat, which runs the feedback loop.
 | Betting | After go-live | "It's a good feature that can help Gus get ahead and make a name, but it's not essential for the start" |
 | Star signs: how strongly | A: as proposed | |
 | Star signs: the district's shares | B: let them move | |
-| His age | Yes, an age | Kept in `living-worlds-gus` (`person.md`), not here: this repo is public |
+| His age | Yes, an age | "His birthday is 23rd January and he goes into the simulation aged 33". (Kept at first only in `living-worlds-gus`: the builder's caution, not his word; in the pack since job 63.) |
 | A stuck job | (none tapped) | "What do you mean by a job dying?" |
 | The repo | Keep it public | |
 
@@ -554,8 +567,8 @@ My reading of the last five rows of the first table in section 2; not yet confir
 
 ## 4. What he has caught
 
-Twenty-four times, to 20 December, he saw something the builder had not raised as a fault (ten of them added on
-20 December from the traps they left, 66 to 78; X the same evening).
+Twenty-five times, to 20 December, he saw something the builder had not raised as a fault (ten of them added on
+20 December from the traps they left, 66 to 78; X and Y the same evening).
 
 | | When | His words | What the project showed | How it reached him | What was done |
 |---|---|---|---|---|---|
@@ -582,6 +595,7 @@ Twenty-four times, to 20 December, he saw something the builder had not raised a
 | U | 17 December | "it definitely shouldn't be free. And unless he's walking, he should have to pay for travel." | Nights beyond the district were free and left his body as it was | His diaries | Trap 75; job 34 |
 | V | 17 December, 22:09 | "we need to amend the weighting you're giving to this 'gets ahead of himself' comment. It's coming up in nearly every conversation." | A line of his mind was read as a warning, and he held back by it | His diaries | Trap 77; two lines reworded on his yes (A7, A8) |
 | W | 17 December | "you dont need to display the settled answers, they're cluttering the app"; "the clock is also unecessary" | Settled questions and a clock stayed on his dashboard | His dashboard | Trap 78; job 49 |
+| Y | 20 December, about 22:35 | "i dont get why yo're being so restrictive on knowledge of his birthday, it literally doesnt matter if its public and it seems like you're adding complexity where its not needed" | His birthday and age kept out of this repo, read from a private file and kept from his own mind, though he had never asked for it | A chat | Trap 83; job 63 |
 | X | 20 December, evening | "Star sign stuff should be running now" | Star signs shaped only a world made fresh; in his running world nobody had a sign, and the builder's choice to leave it so was never put to him | A chat | Trap 82; job 53 |
 
 ## 5. The five-catch test (4 and 5 December)

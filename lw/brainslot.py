@@ -109,7 +109,7 @@ def build_request(eng, a, t: int) -> dict:
 
 
 def _request(eng, a, t: int) -> dict:
-    from . import aims, edge, spine
+    from . import aims, edge, person, spine
     w = eng.world
     here = w.premises[a.loc]
     knows = getattr(eng, "knows", {}).get(a.id, set())
@@ -150,6 +150,7 @@ def _request(eng, a, t: int) -> dict:
         **({"weather": sky} if (sky := spine.weather_words(w, t)) else {}),
         "you": {
             **({"your_plan": aims.in_words(a, t)} if a.aims else {}),
+            **({"birthday": person.words(a), "age": a.age} if a.mind == "external" and a.birthday else {}),
             "hunger": _word(a.hunger, ["full", "comfortable", "peckish", "hungry", "famished"]),
             "tiredness": _word(a.fatigue, ["fresh", "fine", "flagging", "tired", "dead on your feet"]),
             "drink": _word(min(99.0, a.drink * 25), ["clear-headed", "feeling the drink a little", "feeling the drink",

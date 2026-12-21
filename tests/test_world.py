@@ -1754,24 +1754,24 @@ def test_a_world_made_before_star_signs_takes_them_when_it_is_picked_up(tmp_path
     assert not any("star signs" in x for x in checkpoint.load(str(tmp_path / "b"))[2].carried_over["filled_in"])
 
 
-def test_his_birthday_and_age_come_from_his_private_file_and_are_not_given_to_his_mind(tmp_path):
-    """Ledger job 36: his birthday and age are read at run time from person.md in his private store, never written
-    here (trap 55); his request carries neither (person.md: not for his mind). A stand-in file is used here."""
+def test_his_birthday_and_age_are_his_answers_in_the_pack_and_his_mind_knows_them():
+    """Gus, 13 December: "His birthday is 23rd January and he goes into the simulation aged 33"; 20 December: "it
+    literally doesnt matter if its public" (ledger job 63). In the pack; given on arrival and to a day saved before he
+    had them; his mind is told them, never the year he was born (standing rule 4)."""
     from lw import person
     from lw.brainslot import build_request
     from lw.character import sign_of
-    f = tmp_path / "person.md"
-    f.write_text("- **Age and birthday.** A stand-in. So: born 2 March 1890, here for the test.\n", encoding="utf-8")
     store, world, eng, gus = _gus_waiting()
-    assert gus.birthday is None and gus.age is None
-    assert person.born(str(tmp_path / "missing.md")) is None
-    assert person.give(world, gus, eng.t, str(f))
-    assert gus.birthday == [3, 2] and gus.age == 36 and gus.born_from == "gus-decisions"
-    assert gus.sign == sign_of(3, 2, world.c["sign.dates"])
-    assert not person.give(world, gus, eng.t, str(f))                 # once
+    assert gus.birthday == [1, 23] and gus.age == 33 and gus.born_from == "gus-decisions"
+    assert gus.sign == sign_of(1, 23, world.c["sign.dates"])
+    assert not person.give(world, gus, eng.t)                              # once
     req = build_request(eng, gus, eng.pending[gus.id]["t"])
-    assert not {"age", "birthday", "sign", "born"} & set(req["you"])
-    assert "1890" not in json.dumps(req) and gus.sign not in json.dumps(req)
+    assert req["you"]["birthday"] == "23 January" and req["you"]["age"] == 33
+    assert "born" not in req["you"] and "sign" not in req["you"] and "1893" not in json.dumps(req)
+    gus.birthday = gus.age = None                                          # a day saved before he had them
+    assert person.give(world, gus, tmin(1927, 1, 22, 23, 0)) and gus.age == 33
+    gus.birthday = gus.age = None
+    assert person.give(world, gus, tmin(1927, 1, 23, 9, 0)) and gus.age == 34   # his birthday has come
 
 
 def _gus_waiting(until_minute=None):

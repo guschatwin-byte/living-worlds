@@ -345,6 +345,8 @@ arrival.place:  [station-charing-cross-station, synthetic, gus-decisions, "Gus, 
 arrival.t:      [-360, synthetic, gus-decisions, "Six in the evening of 31 December 1926, when the run begins."]
 arrival.cash:   ["5s", synthetic, gus-decisions, "Gus, 8 December: \"Five shillings\"."]
 arrival.name:   ["Gus", synthetic, gus-decisions, "What the simulation calls him. What he tells people is his own affair (mind.md)."]
+arrival.birthday: ["23 January", synthetic, gus-decisions, "Gus, 13 December, on his dashboard: \"His birthday is 23rd January and he goes into the simulation aged 33\". Not private: Gus, 20 December, \"it literally doesnt matter if its public\"."]
+arrival.age:    [33, synthetic, gus-decisions, "His age when he arrives, from the same answer. He is a year older on his birthday, as anyone is."]
 price.hotel_room: ["7s 6d", unverified, general-knowledge, "A night in one of the Strand's hotels, the cheapest room. A guess: no tariff read."]
 mind.reply_tokens: [4000, synthetic, character-engine, "How many tokens one reply of the mind may run to, its thinking included. A guess, raised from 700 on 8 December after Gus's test 1 found replies cut off or empty at 300: the models think before answering, and the thinking counts. A reply that still runs out stops the run."]
 edges.constable_stops: [[steal, rob, pickpocket, fight, hit, punch, assault, break_in, burgle, shoplift, smash, threaten], synthetic, gus-decisions, "Gus, 8 December, the edges, his yes to option A: until there are police, the referee refuses anything a constable would stop, logs it, and the diary says he thought better of it. An intent of his whose name holds one of these words is refused so. The words are the builder's list."]

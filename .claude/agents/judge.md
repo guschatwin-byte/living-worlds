@@ -32,7 +32,7 @@ another way round: go to step 7 and say what happened.
      of his recorded decisions already answers? Does each question say what it was checked against?
    - **His words.** Where the save says Gus decided something, do `docs/gus_feedback.md` and `docs/FOR_GUS.md`
      carry it in his words, and does the work do what he said rather than something near it?
-   - **The traps.** Does it repeat a mistake a trap already names?
+   - **The traps.** Does it repeat a mistake a trap already names? (His birthday and age are not private: trap 83.)
    Mark each finding **seen** (you read it in the change), **inferred** (your reading, not shown), or **unsure**.
 5. Write `reports/judge/YYYY-MM-DD.md` (today's London date; add `-2` if the file exists). In plain English for Gus:
    - the first line: `Last save read: <hash>`;

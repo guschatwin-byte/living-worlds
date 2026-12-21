@@ -291,8 +291,8 @@ def play(model: str, store: str, now: dt.datetime, cfg: dict, local: bool, keep:
         else:
             db, world, eng = build()
             gus, start, day = arrive(eng), eng.t0, 1
-        from lw import person                        # his own birthday and age, from his private store (job 36), as the nightly run gives them
-        person.give(world, gus, start, os.path.join(store, "person.md"))
+        from lw import person                        # his birthday and age, from the pack, to a day saved before he had them (job 63)
+        person.give(world, gus, start)
         end = day * DAY
         anchor = cfg["anchor"]
         midnight = dt.datetime.combine(dt.date.fromisoformat(anchor["date"]) + dt.timedelta(days=day - anchor["day"]),

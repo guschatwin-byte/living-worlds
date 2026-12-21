@@ -4,7 +4,7 @@ Generated from the world database by `tools/queue.py`. Do not edit by hand.
 
 Premises: 1448. Documented 1379, not yet checked 51, placeholder 18.
 
-Rule constants: 419. Documented 10, not yet checked 174, stand-in 166.
+Rule constants: 421. Documented 10, not yet checked 174, stand-in 168.
 
 ## Premises to check: did it exist at this address in January 1927?
 
@@ -245,6 +245,8 @@ Rule constants: 419. Documented 10, not yet checked 174, stand-in 166.
 
 - [ ] `aim.longest`  (The most characters of his note that are kept, so a mind that runs on cannot fill every later choice with it. A guess: about a third more than the words asked for.)
 - [ ] `aim.words`  (How many words the ask gives the note he keeps of his plan (lw/aims.py). A guess: enough for the long game, what he has learnt and what is next, short enough to be read at every choice without crowding out the moment.)
+- [ ] `arrival.age`  (His age when he arrives, from the same answer. He is a year older on his birthday, as anyone is.)
+- [ ] `arrival.birthday`  (Gus, 13 December, on his dashboard: "His birthday is 23rd January and he goes into the simulation aged 33". Not private: Gus, 20 December, "it literally doesnt matter if its public".)
 - [ ] `arrival.cash`  (Gus, 8 December: "Five shillings".)
 - [ ] `arrival.name`  (What the simulation calls him. What he tells people is his own affair (mind.md).)
 - [ ] `arrival.place`  (Gus, 8 December: "Charing Cross, 6pm New Year's Eve". The station's place in the pack is from general knowledge.)
