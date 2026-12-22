@@ -4,8 +4,8 @@ One page, worst first. Whoever stops a job for you writes the question here with
 (in any chat), your words are written back here and into `docs/gus_feedback.md`. The same page is in the project
 as `claude/living-worlds-for-gus.md`.
 
-Last brought up to date: 20 December 2026, by the Living Worlds chat (job 52: section 1 now holds only what
-needs your word; what you have answered is kept in section 6).
+Last brought up to date: 22 December 2026, by the Living Worlds chat (your betting answer of 21 December written
+back; section 1 holds only what needs your word; what you have answered is kept in section 6).
 
 ## 1. Needs your word
 
@@ -14,20 +14,14 @@ question on your dashboard, to tap or say; "Send my answers to Claude" sends the
 on them and marks each one done there. This page stays the record, with what each was checked against.
 
 **In short** (the lines his dashboard shows him: one plain line for each thing that needs him, in the words of his story, no job numbers, no rules; kept up to date with what is below):
-- You said he wouldn't bet on horses, but he can still place a bet on them: take it out, or leave it for him to turn down?
+- A line for his mind, reworded from your betting answer: yes?
 
-**Betting is already in his world (asked 20 December).** You answered "After go-live" on 13 December ("It's a good
-feature that can help Gus get ahead and make a name, but it's not essential for the start"). On 17 December, at your
-"yes do them now, then do star signs" to more things for him to do, placing a bet was built with the rest (job 47), so
-he could bet from the next day's run on. The question then did not name betting, so your yes did not clearly lift
-"After go-live". Options: (a) *my pick:* keep it in: it is built and tried, and it is one of his ways to get ahead;
-(b) switch it off until go-live on 1 January. **Asked again, 21 December:** on 20 December, 20:09, you said "he
-wouldnt be betting on horses as he knows nothing about that", and at 22:20 you said yes to a line for his mind saying he
-doesn't bet on horses or results; the only bet in his world is on the horses. So my pick no longer holds. Options now:
-(a) *my pick:* take betting out of what he can do; (b) leave it in, for him to turn down. On your dashboard.
-*Checked against:* your answers of 13 December and of 17 December, 22:40, your words of 20 December, 20:09, and your
-yes of 22:20 (`docs/gus_feedback.md`); the judge's slips of 18 and 21 December; rule 12 (the old pick went against your
-later words); rule 13 (one question, plain words, "my pick").
+**A line for his mind, reworded from your betting answer (asked 22 December).** From your answer of 21 December,
+07:14 (section 5), it rewords a line already in his mind. Its words are kept in your private store and shown to you on
+your dashboard, not here (trap 55); it goes in on your yes to its exact words. Options: (a) *my pick:* yes, as it is;
+(b) yes, with your changes; (c) no, leave the old line. On your dashboard.
+*Checked against:* the feedback loop ("show me the exact words before I decide", 11 December); rule 4 (the tool found
+nothing in it he could not know); trap 55; rule 13 (one question, plain words, "my pick").
 
 ## 2. Choices of mine, for you to overrule
 
@@ -200,6 +194,8 @@ no tool in a chat can add one to a task already made, so only Gus can, on his ow
 
 ## 5. Your latest answers, written back
 
+- **21 December, 07:14.** On betting, "Leave it in": "If he wants to bet on whatever, he can. I’m just saying he wouldn’t know anything about horses, so he wouldn’t be that inclined, but might fancy a go after a few pints or something like that". Betting stays in his world as it is. One line of his
+  mind is reworded from your words, for your yes (section 1). Marked done on your dashboard on 22 December.
 - **20 December, 22:20.** "1. yes" to the three lines for his mind (drafted from your words of 20:09): in his mind
   from that night's run. The check against the moments you have marked, and test 1 of his hindsight, are still owed:
   both need the key, which only your Living Worlds environment has. "2. yes, Jan 1st is the full launch. This time
@@ -342,7 +338,7 @@ the years under rule 4); rule 10 (star signs build both sides).
   hindsight, still holds ($0.04).
 - (a) Leaving the district: A, now job 34. (b) Work offered in words: A, now job 35. (c) What he is shown: your words
   are kept; my reading of them is asked on your dashboard.
-- Betting (your test 2): after go-live.
+- Betting (your test 2): after go-live; then, on 21 December, it stays in, his to take up or not (section 5).
 - Star signs: the size as proposed (A); the signs may move the district's shares (B). Whether to build them before
   go-live is asked on your dashboard (job 16).
 - His age: answered (born 23 January, 33 when he arrives). Kept at first only in `living-worlds-gus`, a caution of

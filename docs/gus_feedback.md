@@ -160,6 +160,13 @@ None of the three files' contents goes into this repo, which is public.
 So each of those answers is a leak of hindsight, and allowing a hunch (option C on his page) is out. What the mind is
 told to do about it is his to write: `mind.md` is his file.
 
+### 21 December, 07:14: betting stays in
+
+On his dashboard, to whether he can still place a bet (asked again on 21 December with taking it out as the pick), he
+chose "Leave it in" and wrote: "If he wants to bet on whatever, he can. I’m just saying he wouldn’t know anything about horses, so he wouldn’t be that inclined, but might fancy a go after a few pints or something like that". So betting stays in his world as it is, his to take up or not. One line of
+his mind is reworded from these words for his yes; its words are in his private store (trap 55). Kept there too as
+case F15.
+
 ### 20 December, about 22:35: his birthday is not private (job 63)
 
 Typed in the Living Worlds chat, after he was told his birthday and age were read from his private store and kept from
