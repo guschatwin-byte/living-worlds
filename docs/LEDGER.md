@@ -297,3 +297,4 @@ Newest last. One line each: London time, who, what.
 - 2026-12-21 05:53, the Living Worlds chat (morning refresh session), 21 Dec: job 63 is now saved. Saved 21 Dec: his birthday and age in the pack (arrival.birthday, arrival.age), given on arrival and to a day saved before he had them; his mind told them, never the year he was born; no longer read from the private store. Trap 83.
 - 2026-12-21 05:53, the Living Worlds chat (morning refresh session), 21 Dec: took job 28.
 - 2026-12-21 06:20, the Living Worlds chat (morning refresh session), 21 Dec: job 28 is now saved. Built 20 December on a branch, given back as job 60 was taken first; put onto job 63's save on 21 December and saved.
+- 2026-12-22 02:24, the judge: 3 saves read; 4 slips; report reports/judge/2026-12-22.md
