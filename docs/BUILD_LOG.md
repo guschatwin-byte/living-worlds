@@ -341,6 +341,7 @@ Added 6 December with the first job in the ledger (`docs/serving.md`).
 | 81 | His diary was asked for "for nobody but yourself" from the day it was built (10 December), though Gus had said on 8 December that 1927 Gus knows Gus reads it, and again on 14 December that the diary connects him to himself in his own time. Lines went into his mind saying so, and the ask the builder wrote went on contradicting them every night. Nothing carried what he was working towards from one choice to the next either, so each choice was made by a man looking for his next meal. Gus, 20 December: "it reads like he is just some guy in 1927 that has no job". | **When Gus says who a piece of writing is for or what a person is about, read every ask the builder wrote for that mind, not only his mind's own page: an ask can undo a line.** His diary is written to Gus; he keeps a note of his plan that every choice is shown (`lw/aims.py`); a test holds that the diary's ask names Gus. |
 | 82 | Star signs, built on 17 December, shaped only a world made fresh. The builder chose that the running world keep its people as made, and wrote that in the build log and the signs' page, not among the choices for Gus to overrule; so nobody in the world he reads about had a sign. From 18 December the nightly run printed that people started with no birthday, and it was noted, not looked into. | Gus, 20 December: "Star sign stuff should be running now". | A change that shapes people when they are made says whether it reaches his running world. If it does not, either carry it over or put that on `docs/FOR_GUS.md` section 2 as a choice for him to overrule. A warning the run prints is looked into the day it is first seen, or queued on the ledger. |
 | 83 | His birthday and age were treated as private from 13 December: kept out of this repo, flagged by the judge for a week, taken out of job 36's title, read at run time from his private store and kept from his own mind. He had never asked for that: on 13 December the builder chose it, because the repo is public, and wrote the choice in the answers table in the column for his words. | Gus, 20 December, about 22:35: "i dont get why yo're being so restrictive on knowledge of his birthday, it literally doesnt matter if its public and it seems like you're adding complexity where its not needed". | Keep private only what Gus has asked to keep so (his interview, the words of his mind's lines, his feedback, his key). A caution of the builder's is written as the builder's, never in the column for his words, and when it adds work it goes on `docs/FOR_GUS.md` section 2 as a choice for him to overrule. |
+| 84 | A step the referee refused was written in the log with its reason, and his mind was never told either. With a rule in the letters that one he had not yet asked about barred every other to that place, for ever, he tried the same letter at the same door every quarter of an hour, on two days, was late for one turn and missed another. The log showed the refusals from the first day; no bar or report looked for them. | Gus, 23 December: "Is there something wrong in the build where Gus can’t hand in a letter and gets stuck? He spent several hours outside the bbc trying to hand a letter in?" | Whatever the referee refuses him, he knows, with why, at his next choice. A rule that bars a step says when it lifts. When a step is refused twice running in a day's log, look at it before Gus does. |
 
 ---
 
@@ -1412,3 +1413,19 @@ of the repo with jobs 53 and 56 to 58 in it; put onto jobs 60, 61 and 63 on 21 D
 the branch also asked again was left to job 63's wording, and the branch's lines for questions since answered were
 dropped), its tests run again there; the full bars run in the save. **Not checked:** whether his mind, with the
 real key, chooses to buy one.
+
+**23 December, 19:58 to 20:28 (handed to the save).** Ledger job 65, taken ahead of the waiting jobs because Gus asked
+about it and it stops his day (trap 84). **What was wrong:** (a) `write_to` refused a second letter to a place until he
+had asked for work there and been told how the first went; he called and talked, which did not count, so the bar never
+lifted; (b) a refused step drops the rest of his plan and he stands a quarter of an hour, and nothing in what his mind
+was shown said it had been refused, so he chose it again. **Mended:** one letter a day to a place
+(`edge.letter`, `days_between` 1, a guess in the pack); when he asks for work he learns of every letter read by then,
+and the last that anyone read is the one that counts; what he tried that day and could not do is shown to his mind
+with how often and why (`did_not_come_off`, `lw/brainslot.py`, kept by `Engine._try`), and is gone when it comes off or
+the day ends. **Rule 4:** he knows only his own failures. **Rule 10:** right side, a second letter can be liked, and he
+can turn to something else; wrong side, more pennies spent, a second letter can count against him, and a refusal still
+costs him the quarter of an hour. **Checked:** a new test; the live and edge tests; 12 January played again from its real
+save and tape on a copy of his store: the letter refused at 06:10 is taken there, the day then differs, and so a day
+begun on the old code is finished on the old code (`docs/live.md`): the mend reaches him from 13 January. The full bars
+run in the save. **Not checked:** what his mind, with the real key, does on reading that a step did not come off.
+**Left as it is:** nobody at a place reads an idea sent in a letter (`docs/edge.md`, "Not done").

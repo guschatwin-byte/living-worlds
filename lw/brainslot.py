@@ -18,7 +18,7 @@ from .hiring import agreed_words
 from .promises import open_words, standing_words
 from .record import lately
 from . import money
-from .clock import fmt, is_dark
+from .clock import DAY, fmt, is_dark
 
 INTENT_GUIDE = [
     {"do": "arrange", "with": "<id of someone you know>", "at": "<id of a public house>", "when": "<minute to meet, or the time as 'clock' gives it>",
@@ -41,7 +41,7 @@ INTENT_GUIDE = [
      "note": "a penny; the day's news, the football results when there are any, and who is advertising for a hand"},
     {"do": "write_to", "at": "<id of a place that takes people on>", "say": "<your letter>",
      "note": "paper and an envelope, and a stamp unless you are there to hand it in; you learn how it went only by "
-             "calling there and asking for work once it has been read, a day or more later"},
+             "calling there and asking for work once it has been read, a day or more later; one letter a day to a place"},
     {"do": "pawn", "at": "<id of a pawnbroker you are in>", "what": "<one of the things on you>",
      "note": "money lent on it now; it is gone until you redeem it, with interest"},
     {"do": "redeem", "at": "<id of the pawnbroker>", "what": "<the thing>"},
@@ -65,6 +65,14 @@ INTENT_GUIDE = [
 
 def _word(value: float, words: list[str]) -> str:
     return words[min(len(words) - 1, int(value // (100 / len(words))))]
+
+
+def _not_done(eng, a, t: int) -> list[dict]:
+    """What he tried today that did not come off, and why, as he would know it (ledger job 65)."""
+    w = eng.world
+    return [{"tried": x["do"], **({"at": w.premises[x["about"]].name} if x["about"] in w.premises else {}),
+             "last_tried": fmt(x["t"]), "times": x["times"], "why": x["why"]}
+            for x in a.flags.get("not_done", []) if x["t"] // DAY == t // DAY]
 
 
 def _way_name(name: str) -> str:
@@ -173,6 +181,7 @@ def _request(eng, a, t: int) -> dict:
             **({"paper": paper} if (paper := edge.paper_words(eng, a, t)) else {}),
             **({"letters": edge.letter_words(eng, a, t)} if a.letters else {}),
             **({"bets": bets} if (bets := edge.bet_words(eng, a, t)) else {}),
+            **({"did_not_come_off": failed} if (failed := _not_done(eng, a, t)) else {}),
             **({"places_you_know": known} if (known := edge.known_words(eng, a, t)) else {}),
             **({"bed": ("paid for until " + fmt(a.bed_until)) if a.bed_until > t else "none for tonight"}
                if a.bed_until is not None else {}),

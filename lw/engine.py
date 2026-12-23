@@ -992,6 +992,28 @@ class Engine:
             self._begin(a, t, "idle", a.loc, t + 15, why="intent not possible")
 
     def _try(self, a: Agent, intent, t: int) -> bool:
+        """An outside mind's step, tried; if it does not come off, he knows it and why (ledger job 65). Without that
+        he stood at the BBC for some eight hours on 12 January, handing in a letter that was refused each time."""
+        first = len(self._events)
+        done = self._attempt(a, intent, t)
+        do = str(intent.get("do", "")).strip().lower() if isinstance(intent, dict) else ""
+        about = str(intent.get("at") or intent.get("to") or "") if isinstance(intent, dict) else ""
+        rest = [x for x in a.flags.get("not_done", []) if x["t"] // DAY == t // DAY and (x["do"], x["about"]) != (do, about)]
+        if not done:
+            before = next((x["times"] for x in a.flags.get("not_done", [])
+                           if x["t"] // DAY == t // DAY and (x["do"], x["about"]) == (do, about)), 0)
+            why = ""
+            for _seq, _t, kind, who, _place, data in self._events[first:]:
+                d = json.loads(data)
+                if who == a.id and not why:
+                    why = "he could not pay for " + str(d.get("wanted", "it")) if kind == "could_not_pay" else d.get("why", "")
+            rest.append({"t": t, "do": do[:40], "about": about[:80], "times": before + 1,
+                         "why": why or "it could not be done there and then"})
+        if rest or "not_done" in a.flags:
+            a.flags["not_done"] = rest[-6:]
+        return done
+
+    def _attempt(self, a: Agent, intent, t: int) -> bool:
         """An outside mind's intent, checked before the referee tries it (ledger job 12). Anything a constable would
         stop is refused as his thinking better of it (Gus, 8 December: no arrest until there are police); an intent
         the referee does not know, or one missing what it needs, is refused with the reason; each is logged."""

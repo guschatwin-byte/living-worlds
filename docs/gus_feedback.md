@@ -167,6 +167,10 @@ chose "Leave it in" and wrote: "If he wants to bet on whatever, he can. I’m ju
 his mind is reworded from these words for his yes; its words are in his private store (trap 55). Kept there too as
 case F15.
 
+### 23 December, evening: stuck at a door with a letter (job 65)
+
+In the chat of his calls: "Is there something wrong in the build where Gus can’t hand in a letter and gets stuck? He spent several hours outside the bbc trying to hand a letter in?" There was: trap 84. Mended the same evening.
+
 ### 20 December, about 22:35: his birthday is not private (job 63)
 
 Typed in the Living Worlds chat, after he was told his birthday and age were read from his private store and kept from
@@ -576,7 +580,7 @@ My reading of the last five rows of the first table in section 2; not yet confir
 
 ## 4. What he has caught
 
-Twenty-five times, to 20 December, he saw something the builder had not raised as a fault (ten of them added on
+Twenty-six times, to 23 December, he saw something the builder had not raised as a fault (ten of them added on
 20 December from the traps they left, 66 to 78; X and Y the same evening).
 
 | | When | His words | What the project showed | How it reached him | What was done |
@@ -604,6 +608,7 @@ Twenty-five times, to 20 December, he saw something the builder had not raised a
 | U | 17 December | "it definitely shouldn't be free. And unless he's walking, he should have to pay for travel." | Nights beyond the district were free and left his body as it was | His diaries | Trap 75; job 34 |
 | V | 17 December, 22:09 | "we need to amend the weighting you're giving to this 'gets ahead of himself' comment. It's coming up in nearly every conversation." | A line of his mind was read as a warning, and he held back by it | His diaries | Trap 77; two lines reworded on his yes (A7, A8) |
 | W | 17 December | "you dont need to display the settled answers, they're cluttering the app"; "the clock is also unecessary" | Settled questions and a clock stayed on his dashboard | His dashboard | Trap 78; job 49 |
+| Z | 23 December, evening | "Is there something wrong in the build where Gus can’t hand in a letter and gets stuck?" | A second letter to a place was refused for ever and his mind was never told, so he tried it at the same door for hours on two days | His day, by watching it | Trap 84; job 65 |
 | Y | 20 December, about 22:35 | "i dont get why yo're being so restrictive on knowledge of his birthday, it literally doesnt matter if its public and it seems like you're adding complexity where its not needed" | His birthday and age kept out of this repo, read from a private file and kept from his own mind, though he had never asked for it | A chat | Trap 83; job 63 |
 | X | 20 December, evening | "Star sign stuff should be running now" | Star signs shaped only a world made fresh; in his running world nobody had a sign, and the builder's choice to leave it so was never put to him | A chat | Trap 82; job 53 |
 

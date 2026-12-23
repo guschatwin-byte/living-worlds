@@ -121,7 +121,7 @@ def test_a_letter_is_judged_when_sent_and_he_learns_only_by_calling(start):
     assert "none yet" in shown[0]["answer"] and "outcome" not in json.dumps(shown)
     assert "liked" not in in_words({"kind": "wrote_letter", "data": _events(eng, gus, "wrote_letter")[0]})
     assert edge.letter_at_the_door(eng, gus, bbc, eng.t) == (1.0, None)              # not read yet
-    assert not edge.write_to(eng, gus, bbc, "again", eng.t)                           # one letter in at a time
+    assert not edge.write_to(eng, gus, bbc, "again", eng.t)                           # one letter a day to a place
     for outcome, factor in (("liked", world.c["edge.letter"]["liked_factor"]),
                             ("not_liked", world.c["edge.letter"]["not_liked_factor"]), ("unread", 1.0)):
         rec.update(outcome=outcome, told=False)
@@ -238,3 +238,28 @@ def test_a_stationer_sells_him_a_notebook_and_he_writes_his_day_in_it_after(monk
     assert not edge.pawn(eng, gus, shop, "notebook", eng.t)                        # nobody lends on it here
     someone = next(b for b in eng.agents.values() if b.mind != "external" and b.visit is None)
     assert "your_diary" not in build_request(eng, someone, eng.t)["you"]          # only he keeps a diary
+
+
+def test_a_step_that_does_not_come_off_is_known_to_him_and_a_new_day_takes_a_new_letter(start):
+    """Ledger job 65: on 12 January he stood at the BBC all day handing in a letter that was refused each time."""
+    store, world, eng = build()
+    gus = arrive(eng)
+    assert eng.run_until(DAY) == "waiting"
+    bbc = "broadcaster-british-broadcasting-corporation-savoy-hill"
+    _at(eng, gus, bbc, tmin(1927, 1, 4, 12, 0))
+    letter = {"do": "write_to", "at": bbc, "say": "Sir, an idea about reception."}
+    _do(eng, gus, letter)
+    assert _run(eng, eng.t + 60) == "waiting" and len(gus.letters) == 1
+    assert "did_not_come_off" not in eng.pending[gus.id]["you"]
+    for times in (1, 2):
+        eng.submit(gus.id, [letter, {"do": "move", "to": "pub-old-crown"}])
+        assert _run(eng, eng.t + 60) == "waiting" and len(gus.letters) == 1
+        (failed,) = eng.pending[gus.id]["you"]["did_not_come_off"]
+        assert failed["tried"] == "write_to" and failed["times"] == times and "already sent" in failed["why"]
+    _at(eng, gus, bbc, tmin(1927, 1, 5, 12, 0))                                       # the first never asked about
+    assert "did_not_come_off" not in eng.pending[gus.id]["you"]                       # yesterday's is past
+    _do(eng, gus, letter)
+    assert len(gus.letters) == 2
+    gus.letters[0].update(outcome="liked"), gus.letters[1].update(outcome="unread")
+    f, why = edge.letter_at_the_door(eng, gus, bbc, max(x["ready"] for x in gus.letters))
+    assert f == world.c["edge.letter"]["liked_factor"] and all(x["told"] for x in gus.letters)

@@ -193,8 +193,10 @@ def write_to(eng, a, place: str, said: str, t: int) -> bool:
     if ("hire." + w.premises[place].type) not in w.c:
         eng.note(t, "refused", a, {"intent": "write_to", "why": "nobody there takes people on"})
         return False
-    if any(x["to"] == place and not x.get("told") for x in a.letters):
-        eng.note(t, "refused", a, {"intent": "write_to", "why": "he has a letter in there already"})
+    gap = int(cfg["days_between"])                       # job 65: until then a letter not yet asked about barred every other
+    if any(x["to"] == place and _day(t) - _day(x["t"]) < gap for x in a.letters):
+        eng.note(t, "refused", a, {"intent": "write_to", "why": "he has already sent them a letter today"
+                                   if gap == 1 else "it is too soon after his last letter there"})
         return False
     by_hand = a.loc == place
     cost = w.amount("price.notepaper") + (0 if by_hand else w.amount("price.stamp"))
@@ -229,17 +231,16 @@ def letter_at_the_door(eng, a, pid: str, t: int) -> tuple[float, str | None]:
     """He is asking for work where he has written. If the letter has been read by now he learns how it went, and it
     leans the keeper. Returns the factor and the reason."""
     cfg = eng.world.c["edge.letter"]
-    for x in a.letters:
-        if x["to"] == pid and not x.get("told") and x["ready"] <= t:
-            if x["outcome"] == "liked":
-                x["told"] = "it was read and liked"
-                return float(cfg["liked_factor"]), "his letter was liked"
-            if x["outcome"] == "not_liked":
-                x["told"] = "it was read and not liked"
-                return float(cfg["not_liked_factor"]), "his letter was not liked"
-            x["told"] = "nobody remembers it"
-            return 1.0, "nobody remembers his letter"
-    return 1.0, None
+    read = [x for x in a.letters if x["to"] == pid and not x.get("told") and x["ready"] <= t]
+    if not read:
+        return 1.0, None
+    said = {"liked": ("it was read and liked", float(cfg["liked_factor"]), "his letter was liked"),
+            "not_liked": ("it was read and not liked", float(cfg["not_liked_factor"]), "his letter was not liked"),
+            "unread": ("nobody remembers it", 1.0, "nobody remembers his letter")}
+    for x in read:                                       # he learns of them all; the last that anyone read is the one that counts
+        x["told"] = said[x["outcome"]][0]
+    counts = [x for x in read if x["outcome"] != "unread"] or read
+    return said[counts[-1]["outcome"]][1:]
 
 
 # ---------------------------------------------------------------- the pawnbroker
