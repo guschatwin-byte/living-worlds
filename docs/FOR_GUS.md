@@ -4,8 +4,8 @@ One page, worst first. Whoever stops a job for you writes the question here with
 (in any chat), your words are written back here and into `docs/gus_feedback.md`. The same page is in the project
 as `claude/living-worlds-for-gus.md`.
 
-Last brought up to date: 22 December 2026, by the Living Worlds chat (your betting answer of 21 December written
-back; section 1 holds only what needs your word; what you have answered is kept in section 6).
+Last brought up to date: 24 December 2026, by the Living Worlds chat (your yes of 23 December written back; the stopped
+day mended; section 1 holds only what needs your word; what you have answered is kept in section 6).
 
 ## 1. Needs your word
 
@@ -14,23 +14,6 @@ question on your dashboard, to tap or say; "Send my answers to Claude" sends the
 on them and marks each one done there. This page stays the record, with what each was checked against.
 
 **In short** (the lines his dashboard shows him: one plain line for each thing that needs him, in the words of his story, no job numbers, no rules; kept up to date with what is below):
-- His day stopped at 8pm yesterday and wasn't finished. It's mended, and should catch up just after 5am. All right?
-- A line for his mind, reworded from your betting answer: yes?
-
-**His day stopped at 20:09 on 23 December (asked 24 December).** Every hourly step after the evening's save failed
-before playing anything, so day 12 was not finished at midnight and no diary was written. It was a fault in how a day
-already begun is carried on after the code changes (job 66), mended on 24 December at about 04:30. The next step,
-just after 05:00, should finish day 12, write its diary and carry on with day 13; I will look then and bring your
-dashboard up to date. Options: (a) *my pick:* all right; (b) tell me what happened, in my chat. On your dashboard.
-*Checked against:* the morning refresh (a failed night is put to you on your dashboard, with what I will do); trap 79;
-rule 13 (one question, plain words, "my pick").
-
-**A line for his mind, reworded from your betting answer (asked 22 December).** From your answer of 21 December,
-07:14 (section 5), it rewords a line already in his mind. Its words are kept in your private store and shown to you on
-your dashboard, not here (trap 55); it goes in on your yes to its exact words. Options: (a) *my pick:* yes, as it is;
-(b) yes, with your changes; (c) no, leave the old line. On your dashboard.
-*Checked against:* the feedback loop ("show me the exact words before I decide", 11 December); rule 4 (the tool found
-nothing in it he could not know); trap 55; rule 13 (one question, plain words, "my pick").
 
 ## 2. Choices of mine, for you to overrule
 
@@ -207,6 +190,10 @@ no tool in a chat can add one to a task already made, so only Gus can, on his ow
 
 ## 5. Your latest answers, written back
 
+- **24 December, morning.** Your day stopped at 20:09 on 23 December (put to you on your dashboard, not yet answered):
+  mended (job 66), and the step just after 05:00 finished day 12 and wrote its diary. Marked done on your dashboard.
+- **23 December, 19:52.** "Yes" to the line for his mind reworded from your betting answer: in his mind from the
+  morning of 24 December (its words in your private store, trap 55). Marked done on your dashboard.
 - **21 December, 07:14.** On betting, "Leave it in": "If he wants to bet on whatever, he can. I’m just saying he wouldn’t know anything about horses, so he wouldn’t be that inclined, but might fancy a go after a few pints or something like that". Betting stays in his world as it is. One line of his
   mind is reworded from your words, for your yes (section 1). Marked done on your dashboard on 22 December.
 - **20 December, 22:20.** "1. yes" to the three lines for his mind (drafted from your words of 20:09): in his mind

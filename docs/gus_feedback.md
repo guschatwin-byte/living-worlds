@@ -160,6 +160,12 @@ None of the three files' contents goes into this repo, which is public.
 So each of those answers is a leak of hindsight, and allowing a hunch (option C on his page) is out. What the mind is
 told to do about it is his to write: `mind.md` is his file.
 
+### 23 December, 19:52: yes to the reworded betting line
+
+On his dashboard, to the line for his mind reworded from his betting answer of 21 December: "Yes, put it in as it is".
+It went into his mind on the morning of 24 December in place of the line it rewords; its words are in his private
+store (trap 55).
+
 ### 21 December, 07:14: betting stays in
 
 On his dashboard, to whether he can still place a bet (asked again on 21 December with taking it out as the pick), he

@@ -307,3 +307,4 @@ Newest last. One line each: London time, who, what.
 - 2026-12-24 02:24, the judge: 3 saves read; 4 slips; report reports/judge/2026-12-24.md
 - 2026-12-24 04:23, the Living Worlds chat (morning refresh), 24 Dec: took job 66.
 - 2026-12-24 04:26, the Living Worlds chat (morning refresh), 24 Dec: job 66 is now saved. Mended: the copy of the day's own code goes beside his store; the next hourly step should close day 12.
+- 2026-12-24 05:36, the Living Worlds chat (morning refresh follow-up), 24 Dec: Job 66 held: the 05:07 step finished day 12 on its own code and began day 13. His yes of 23 Dec, 19:52, to d13 written back; the line is in his mind (private store).
