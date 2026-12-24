@@ -14,7 +14,16 @@ question on your dashboard, to tap or say; "Send my answers to Claude" sends the
 on them and marks each one done there. This page stays the record, with what each was checked against.
 
 **In short** (the lines his dashboard shows him: one plain line for each thing that needs him, in the words of his story, no job numbers, no rules; kept up to date with what is below):
+- His day stopped at 8pm yesterday and wasn't finished. It's mended, and should catch up just after 5am. All right?
 - A line for his mind, reworded from your betting answer: yes?
+
+**His day stopped at 20:09 on 23 December (asked 24 December).** Every hourly step after the evening's save failed
+before playing anything, so day 12 was not finished at midnight and no diary was written. It was a fault in how a day
+already begun is carried on after the code changes (job 66), mended on 24 December at about 04:30. The next step,
+just after 05:00, should finish day 12, write its diary and carry on with day 13; I will look then and bring your
+dashboard up to date. Options: (a) *my pick:* all right; (b) tell me what happened, in my chat. On your dashboard.
+*Checked against:* the morning refresh (a failed night is put to you on your dashboard, with what I will do); trap 79;
+rule 13 (one question, plain words, "my pick").
 
 **A line for his mind, reworded from your betting answer (asked 22 December).** From your answer of 21 December,
 07:14 (section 5), it rewords a line already in his mind. Its words are kept in your private store and shown to you on

@@ -32,8 +32,8 @@ closes one (`tools/night.py` `close_day`, `tools/nightly.py`): his note of his p
 day's history.
 
 If the code or the pack has changed since the day was begun and the tape no longer plays back the same, the step is
-run again from the save the day was begun with (a copy of that commit), so a fix reaches the next day and never the
-middle of one Gus has already made choices in.
+run again from the save the day was begun with (a copy of that commit, put beside his store, where that code finds his
+mind: job 66), so a fix reaches the next day and never the middle of one Gus has already made choices in.
 """
 import argparse
 import datetime as dt
@@ -371,10 +371,17 @@ def play(model: str, store: str, now: dt.datetime, cfg: dict, local: bool, keep:
         shutil.rmtree(work, ignore_errors=True)
 
 
-def _pinned(pin: dict, argv: list[str]) -> int:
+def _pin_tree(store: str, sha: str) -> str:
+    """Where the copy of the day's own code goes: beside his store, as the repo itself is. That code finds his mind, and
+    the files kept beside it, next to itself (`lw/mind.py`), not through the store it is handed; a copy in the temporary
+    folder found nothing there, and every step failed from 20:09 on 23 December (ledger job 66)."""
+    return os.path.join(os.path.dirname(os.path.abspath(store)), f".lw-pin-{sha[:12]}")
+
+
+def _pinned(pin: dict, store: str, argv: list[str]) -> int:
     """Run this step again with the code and pack the day was begun with."""
     sha = pin["commit"]
-    tree = os.path.join(tempfile.gettempdir(), f"lw-pin-{sha[:12]}")
+    tree = _pin_tree(store, sha)
     if not os.path.isdir(tree):
         try:
             git(REPO, "cat-file", "-e", sha + "^{commit}")
@@ -396,7 +403,7 @@ def step(model: str, store: str, now: dt.datetime, push: bool, keep: int, pinned
         if got.get("diverged"):
             pin = got.get("pin")
             if pin and pin.get("made_with") != got.get("made") and not pinned:
-                return _pinned(pin, argv), f"the code has changed since day {got['day']} was begun; played with the code it was begun with"
+                return _pinned(pin, store, argv), f"the code has changed since day {got['day']} was begun; played with the code it was begun with"
             return 1, f"NOTHING PLAYED: day {got['day']} did not play back from its tape as it was ({got['diverged']}). For the builder."
         if got.get("said"):
             said.append(got["said"])

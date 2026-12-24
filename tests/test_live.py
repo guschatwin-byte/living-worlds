@@ -173,3 +173,27 @@ def test_a_call_that_cannot_be_put_in_words_does_not_stall_the_world():
     over = live.Desk(world, 3, open=call, answer={"words": "do it my way"}, expired=True, now_t=14 * 60)
     out = over.settle(req, over.held(req), Muddled(), "S")
     assert out["intents"] == reply["intents"] and out["call"]["by"] == "him" and over.closed[0]["result"]["by"] == "him"
+
+
+def test_the_days_own_code_is_copied_beside_his_store_where_it_finds_his_mind(tmp_path):
+    """Ledger job 66: when the code changed during day 12, the step ran again on the day's own code from a copy in the
+    temporary folder; that code looks for his mind beside itself, found nothing, and every step failed from 20:09 on
+    23 December. The copy now goes beside his store, as the repo itself does."""
+    import importlib.util
+    from lw import mind
+    spec = importlib.util.spec_from_file_location("live_tool", os.path.join(REPO, "tools", "live.py"))
+    tool = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(tool)
+    store = tmp_path / "living-worlds-gus"
+    tree = tool._pin_tree(str(store), "0123456789abcdef")
+    assert os.path.dirname(tree) == str(tmp_path)
+    # the repo finds his mind beside itself; a copy beside the store finds it in the same place
+    assert mind.DEFAULT_FILE == os.path.join(os.path.dirname(REPO), "living-worlds-gus", "mind.md")
+    assert os.path.join(os.path.dirname(tree), "living-worlds-gus", "mind.md") == str(store / "mind.md")
+    # a store given as a relative path, as the hourly task gives it, ends in the same place
+    here = os.getcwd()
+    try:
+        os.chdir(store.parent)
+        assert os.path.dirname(tool._pin_tree("living-worlds-gus", "0123456789abcdef")) == str(tmp_path)
+    finally:
+        os.chdir(here)

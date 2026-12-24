@@ -59,7 +59,9 @@ answered late, or a step was missed), a turning point goes through without a cal
 - **A day is not saved half-way.** Each step starts from the last whole save and plays the day again from its tape
   (his choices and the words said to him so far), which costs nothing and is the same day to the last event
   (standing rule 6; a test holds it). If the code or pack has changed since the day began and the tape no longer
-  plays back, the step runs from a copy of the commit the day began with, so a fix reaches the next day.
+  plays back, the step runs from a copy of the commit the day began with, so a fix reaches the next day. The copy is put beside
+  his store, as the repo is, because that code finds his mind next to itself; a copy in the temporary folder found
+  nothing, and the run stopped at 20:09 on 23 December (job 66).
 
 ## The two scheduled tasks
 
