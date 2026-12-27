@@ -8,7 +8,7 @@ import json
 
 import pytest
 
-from lw import hiring
+from lw import circle, hiring
 from lw.arrival import arrive
 from lw.build import build
 from lw.clock import DAY, minute_of_day, tmin
@@ -26,7 +26,10 @@ def _run(eng, gus, until):
         replies = [k for k in eng.pending if k.startswith("author:")]
         for k in replies:
             eng.submit_reply(k, author.write(eng.pending[k]))
-        if not replies:
+        thoughts = [k for k in eng.pending if k.startswith("circle:")]      # the people around him (lw/circle.py): nothing today
+        for k in thoughts:
+            circle.settle(eng, k, {})
+        if not replies and not thoughts:
             return status
 
 

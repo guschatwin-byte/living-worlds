@@ -24,6 +24,7 @@ NOTABLE = {"overslept", "laid_up", "late_for_work", "stayed_away", "docked", "we
            "asked_for_work", "late_for_turn", "asked_back", "not_asked_back", "kept_on", "missed_turn", "let_go",
            "paid_weekly", "stepped_up",
            "birthday", "asked_the_way", "bought_paper", "bought", "wrote_letter", "pawned", "redeemed", "placed_bet", "bet_won", "bet_lost",
+           "went_to_find_him", "missed_him", "spoke_of_him", "offered_turn",
            "runner_gone", "no_runner", "no_paper_here"}
 # Everyday things a person would not carry in mind for long, but which belong in the account of their day.
 SEEN_IN_A_DAY = {"pub_visit", "waited_for_cover", "carried_dinner", "tea_at_work",
@@ -205,6 +206,16 @@ def in_words(item: dict) -> str:
         return f"paid {money.fmt(d.get('pay', 0))}, the week's wages at {d.get('at')}"
     if kind == "stepped_up":
         return f"moved up at {d.get('at')} to {d.get('as')}, {money.fmt(d.get('wage', 0))} a week"
+    if kind == "went_to_find_him":
+        return f"went to look for him at {d.get('at')}"
+    if kind == "missed_him":
+        return f"looked for {d.get('whom')} at {d.get('at')} and did not find him"
+    if kind == "spoke_of_him":
+        return (f"spoke {'up for' if d.get('well') else 'against'} {d.get('whom')} to {d.get('to_whom')}, who "
+                + ("listened" if d.get("listened") else "did not take it up"))
+    if kind == "offered_turn":
+        return (f"was offered work by {d.get('by')} at {d.get('at')}: {d.get('task')}, {fmt(d.get('next', 0))} until "
+                f"{fmt(d.get('until', 0))[-5:]}, {money.fmt(d.get('pay', 0))}" + (" and a meal" if d.get("meal") else ""))
     if kind == "thought_better":
         return ("thought better of another drink" if d.get("why") == "drunk and disorderly"
                 else f"thought better of it ({d.get('wanted')}): a constable would have stopped it")

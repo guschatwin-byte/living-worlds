@@ -7,7 +7,7 @@ import json
 
 import pytest
 
-from lw import edge, hiring, money
+from lw import circle, edge, hiring, money
 from lw.arrival import arrive
 from lw.brainslot import build_request
 from lw.build import build
@@ -25,7 +25,10 @@ def _run(eng, until):
         replies = [k for k in eng.pending if k.startswith("author:")]
         for k in replies:
             eng.submit_reply(k, author.write(eng.pending[k]))
-        if not replies:
+        thoughts = [k for k in eng.pending if k.startswith("circle:")]      # the people around him (lw/circle.py): nothing today
+        for k in thoughts:
+            circle.settle(eng, k, {})
+        if not replies and not thoughts:
             return status
 
 

@@ -581,6 +581,21 @@ sign shifts a leaning.
 Typed in chat. Before he chose he was told the page was wrong on cost: by the pack's prices (`mind.price.*`) Opus 5.5
 is twice Sonnet 5.5, not about five times (trap 49). The chat waited for the other job to be saved.
 
+### 27 December, 08:24 and 08:38: what a new model will and will not do; minds for the people around him
+
+| On | His words |
+|---|---|
+| Where the project stands | "What we for this project have so far is an interesting and engaging first attempt, but it is a long way off being its finished form." |
+| Whether a new model will build it for him | He believes that "over the next year there will be a new model of Claude or OpenAi that will be able to create the whole project as I desire without the amount of manual work it currently requires from me. That's my belief, if you think I'm misinformed explain how i have missed the mark and what we can do that will give the result I'm looking for" |
+| The answer put to him, ending "Shall I build the fresh start, then run the 5.6 test, then give minds to the 10 people around him?" | "Yes, do that all now" (08:38) |
+
+Typed in a project chat. What was put to him with that question, and so is behind his yes: stop adding map detail and
+treat the code as replaceable, keeping the sources, his answers and the rules; minds for about ten people 1927 Gus keeps
+meeting, said to him to be a change to his decision of 6 December that only 1927 Gus has one, with the cost measured
+first; a fixed exam (his answered moments, and "would this happen in 1927?") that each new model sits, switching only if
+it wins; his own part cut to the daily taps and a weekly verdict. My reading: his yes covers the three pieces of building
+named in the question; the rest was put as advice, and the switch of model stays his to make.
+
 **What these touched in the standing rules.** Standing rule 2 says "Do not stage scenes" and that a real public
 figure may "only do what the historical record says". Steering a later notable to their first recorded day is an
 exception to both, and only Gus changes a standing rule. The words proposed for it were put to him on 6 December;

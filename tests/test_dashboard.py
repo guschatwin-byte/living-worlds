@@ -87,7 +87,7 @@ def test_the_dashboard_tells_his_story_and_shows_nothing_of_the_build(tmp_path):
     assert one["paper"] == two["paper"] == "scrap"                 # while he is skint: a scrap, in pencil
     assert data["next"] == "Monday 3 January 1927"
     assert data["marks"] == [{"day": 1, "me": 2, "partly": 1, "not": 0}]
-    assert set(data) == {"built", "built_at", "days", "next", "marks", "asks", "chat", "today", "map"}   # nothing of the build
+    assert set(data) == {"run", "built", "built_at", "days", "next", "marks", "asks", "chat", "today", "map"}   # nothing of the build
     assert data["today"] == 68.0                                     # a 1927 pound in today's money, from the pack
     assert re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ", data["built_at"])
     assert all(isinstance(a, str) and a and "job " not in a.lower() for a in data["asks"])

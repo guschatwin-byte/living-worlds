@@ -70,6 +70,9 @@ class Agent:
     things: list = field(default_factory=list)    # what he has on him that could be pledged (lw/edge.py)
     pawned: list = field(default_factory=list)    # what he has in pawn: what, where, when, and what was lent
     bets: list = field(default_factory=list)      # bets placed with a runner and not yet collected or lost
+    view: dict | None = None      # what this person makes of 1927 Gus, in their own words, if they are of his circle (lw/circle.py)
+    errand: dict | None = None    # the one thing they mean to do about him today
+    told_of: list = field(default_factory=list)   # what others have told them of him: who, and whether well or ill
     aims: dict | None = None      # the note he keeps of his plan, in his own words, and when he last wrote it (lw/aims.py)
 
     @property

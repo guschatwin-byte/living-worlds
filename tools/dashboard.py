@@ -393,7 +393,9 @@ def build(store: str) -> dict:
         except ValueError:
             pass
     t = now_london()
-    return {"built": t.strftime("%-d %B %Y, %H:%M"), "built_at": t.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+    cfg = os.path.join(store, "live", "on.json")          # after the fresh start (ledger job 62): the run's name, so
+    run = json.load(open(cfg, encoding="utf-8")).get("run", "") if os.path.exists(cfg) else ""     # what he says of a day is kept apart
+    return {"run": run, "built": t.strftime("%-d %B %Y, %H:%M"), "built_at": t.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "days": days, "next": nxt,
             "marks": marks_of(store), "asks": asks_of(), "chat": home_chat(), "today": today_rate(),
             "map": streets_of(world, xy) if world else None}

@@ -80,8 +80,23 @@ answered late, or a step was missed), a turning point goes through without a cal
 So a call reaches Gus within about twenty minutes of the step that found it, and his answer moves the world on within
 a few minutes if the page's start goes through, within the hour if it does not.
 
-**A fresh start for go-live** (asked of Gus on 20 December, on his dashboard) is not built here: a step starts from
-the last whole save in the store, and only a store with no saves begins from his arrival.
+**The fresh start for go-live** (ledger job 62; Gus, 20 December, 22:20: "Jan 1st is the full launch"). The date is in
+`live/on.json`, set with `python tools/live.py fresh STORE --date 2027-01-01 --push`. The first step on 31 December that
+finds the rehearsal's last day (30 December, day 19) closed sets the rehearsal aside whole: its days, calls and answers
+under `rehearsal/` in the store, its last whole saves on the branch `rehearsal-saves`, and what Gus said of its days under
+R01, R02 and so on, so that no day, call or remark of the new run is taken for an old one (a new call is named
+`live-d01-1`). The front of his dashboard then says he arrives at six. From six that evening, Gus's time, he arrives at
+Charing Cross in a world made new, and New Year's Eve is lived as Gus's own goes. If the rehearsal's last day could not be
+closed by six, it is set aside as it stands. **What goes with him:** `mind.md`, and the moments Gus settled, told as things
+he was asked to picture before he came, with the names of places and people taken out (`live/pictured.md`), since he has
+met none of them; how alike the two are goes on counting from the rehearsal. His first live diary is there on the morning of
+2 January. **A guard with it:** if the whole saves cannot be read, or do not match the days in the store, a step now plays
+nothing and says so; before, it would have begun him again from his arrival and written over days Gus has read.
+
+**The exam** (`tools/exam.py`, ledger job 69). If the store asks for one (`live/exam.json`), the hourly step sits it once the
+day is played on, since only that environment has the key: the moments Gus settled by a tap, put to each model named, from
+`mind.md` alone and again with what he has taught (never the answer to the one being asked). The result is in the
+store, `exams/`. It changes nothing: which model plays him is Gus's to choose.
 
 **If live calls are switched off** (`python tools/live.py off STORE --push`), the first task plays nothing, and the
 old command (`python tools/nightly.py claude-sonnet-5-5 ../living-worlds-gus --push`, once a night) is needed again.

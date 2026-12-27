@@ -339,6 +339,8 @@ rota.day_starts:         [360, synthetic, popsynth, "For a place that never shut
 # ------------------------------------------------- 1927 Gus's mind (lw/mind.py; ledger job 2). What a call costs, not 1927.
 mind.price.claude-opus-5-5:   [{in: 4.0, out: 20.0, cache_read: 0.20, cache_write: 5.0}, documented, anthropic-pricing, "Dollars per million tokens, read 8 December 2026."]
 mind.price.claude-sonnet-5-5: [{in: 2.0, out: 10.0, cache_read: 0.10, cache_write: 2.50}, documented, anthropic-pricing, "Dollars per million tokens, read 8 December 2026."]
+mind.price.claude-opus-5-6:   [{in: 4.0, out: 20.0, cache_read: 0.20, cache_write: 5.0}, documented, anthropic-pricing, "Dollars per million tokens, read 27 December 2026 (for the exam, ledger job 69)."]
+mind.price.claude-sonnet-5-6: [{in: 2.0, out: 10.0, cache_read: 0.10, cache_write: 2.50}, documented, anthropic-pricing, "Dollars per million tokens, read 27 December 2026 (for the exam, ledger job 69)."]
 
 # ------------------------------------------------- 1927 Gus arrives (lw/arrival.py; ledger job 8). Gus's own choices, 8 December 2026.
 arrival.place:  [station-charing-cross-station, synthetic, gus-decisions, "Gus, 8 December: \"Charing Cross, 6pm New Year's Eve\". The station's place in the pack is from general knowledge."]
@@ -458,3 +460,18 @@ live.day_hours:    [[7, 22], synthetic, character-engine, "The hours of the worl
 live.weights:      [{ask_for_work: [work, 3], seek_work: [work, 2], write_to: [work, 3], pawn: [money, 3], redeem: [money, 2], take_bed: [money, 2], bet: [risk, 3], collect: [risk, 1], go_beyond: [wider, 3], arrange: [people, 2], talk: [people, 1], ask_way: [people, 1], buy_paper: [money, 1]}, synthetic, character-engine, "What kind of choice each step is (its area) and how much it weighs when deciding whether to ask Gus. The areas follow the twelve of Twin Lab 1927 as far as the world's steps can show them. All guesses."]
 live.same_area_a_day: [1, synthetic, character-engine, "How many calls of one area a day (so the three are spread over different kinds of choice). A guess."]
 live.learnt_kept:  [20, synthetic, character-engine, "How many of the moments Gus settled differently from 1927 Gus's first thought his mind is given, the newest kept (live/learnt.md in his private store). A guess: enough to tell on how he chooses, short enough not to crowd his mind."]
+
+# ---- The people around him (lw/circle.py; ledger job 70; Gus, 27 December 2026, 08:38). All guesses but the size.
+circle.size:         [10, synthetic, gus-decisions, "How many people around 1927 Gus have minds of their own, at most. Gus, 27 December 2026: yes to 'give minds to the 10 people around him'."]
+circle.least:        [3, synthetic, character-engine, "The least dealings with him (circle.weighs) that put a person in the circle, so nobody he has passed one remark with starts to think about him. A guess."]
+circle.days:         [14, synthetic, character-engine, "How many days back dealings count. A guess: someone not seen for a fortnight drops out."]
+circle.weighs:       [{word: 1, boss: 6, arranged: 3, money: 3}, synthetic, character-engine, "What each dealing counts for: a thing he said to them, working for them, an evening arranged, money he owes them. Guesses."]
+circle.think_at:     [330, synthetic, character-engine, "When they think of him: half past five in the morning, before nearly anyone's day has begun. A modelling choice."]
+circle.lines_shown:  [16, synthetic, character-engine, "How many of the last things said between the two of them each is shown. A guess."]
+circle.people_shown: [8, synthetic, character-engine, "How many of the people they know each is shown, workmates first. A guess."]
+circle.hours:        [[8, 22], synthetic, character-engine, "The hours between which someone would go and look for a man. A guess."]
+circle.wait_minutes: [40, synthetic, character-engine, "How long someone looking for him waits where they expect him. A guess."]
+circle.word_lands:   [0.6, synthetic, character-engine, "The chance that a word for him or against him is listened to, by someone who thinks middlingly of the speaker (and, for a good word, is middling neighbourly). A guess."]
+circle.turn_to_give: [0.7, synthetic, character-engine, "The chance that someone who takes people on, and wants him, has a turn to give. A guess."]
+circle.short_meals:  [4, synthetic, character-engine, "He is taken to be short, and lent the price of a meal, if his purse holds less than this many plain meals. A guess."]
+circle.regard:       [{warmer: 5, cooler: -5, word_for: 12, word_against: -12}, synthetic, character-engine, "How far what one person thinks of him moves, out of 100: when they warm or cool of themselves, and when someone they listen to speaks for him or against him. Guesses."]

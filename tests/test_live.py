@@ -197,3 +197,64 @@ def test_the_days_own_code_is_copied_beside_his_store_where_it_finds_his_mind(tm
         assert os.path.dirname(tool._pin_tree("living-worlds-gus", "0123456789abcdef")) == str(tmp_path)
     finally:
         os.chdir(here)
+
+
+@pytest.fixture(scope="module")
+def afresh(played, tmp_path_factory):
+    """Ledger job 62. The day played above, taken as a rehearsal of one day; the fresh start set for the 3rd, so that
+    the rehearsal's last day would be the 1st and he arrives again on the evening of the 2nd."""
+    import shutil
+    store = str(tmp_path_factory.mktemp("fresh") / "store")
+    shutil.copytree(played[0], store)
+    said = {"set": _tool("fresh", store, "--date", "2027-01-03")}
+    for now in ("2027-01-02T00:40:00", "2027-01-02T09:20:00", "2027-01-02T18:40:00"):
+        said[now] = _tool("step", "stand-in", store, "--now", now)
+    return store, said
+
+
+def test_the_fresh_start_sets_the_rehearsal_aside_whole(played, afresh):
+    before, (store, said) = played[0], afresh
+    assert "set aside" in said["2027-01-02T00:40:00"] and "nothing to play yet" in said["2027-01-02T09:20:00"]
+    kept = os.path.join(store, "rehearsal", "days", "day-01")
+    for name in os.listdir(os.path.join(before, "days", "day-01")):
+        with open(os.path.join(before, "days", "day-01", name), "rb") as a, open(os.path.join(kept, name), "rb") as b:
+            assert a.read() == b.read(), name                       # a day Gus has read is never changed
+    assert os.path.exists(os.path.join(store, "rehearsal", "live", "calls.jsonl"))
+    assert not os.path.exists(os.path.join(store, "days"))
+    saves = subprocess.run(["git", "-C", store, "ls-tree", "--name-only", "rehearsal-saves"], capture_output=True, text=True).stdout
+    assert "day-01.db.gz" in saves                                  # and its last whole save can still be picked up
+    assert not subprocess.run(["git", "-C", store, "ls-tree", "--name-only", "saves"], capture_output=True, text=True).stdout
+
+
+def test_he_arrives_again_in_a_world_made_new(afresh):
+    store, said = afresh
+    cfg, now = _json(store, "on.json"), _json(store, "now.json")
+    assert cfg["run"] == "live" and cfg["anchor"] == {"day": 1, "date": "2027-01-03"} and cfg["fresh"]["began"]
+    assert now["day"] == {"n": 1, "date": "Friday 31 December 1926", "played_on": "2027-01-02"}     # the evening before day 1
+    assert _json(store, "call.json")["t"] <= -350                   # his first turning point, minutes after six on New Year's Eve
+    shown = _json(store, "board.json")
+    assert all(c["id"].startswith("live-") for c in shown["calls"])   # a call is never taken for one of the rehearsal's
+    old = [json.loads(x) for x in open(os.path.join(store, "rehearsal", "live", "calls.jsonl"), encoding="utf-8")]
+    assert shown["tally"]["areas"] == live.score(old)               # how alike the two are carries over
+    assert _tool("fresh", store, "--date", "2027-02-01", ok=False).startswith("NOTHING SET")
+
+
+def test_what_gus_taught_him_goes_with_him_without_the_worlds_names(afresh):
+    store, _said = afresh
+    with open(os.path.join(store, "live", "learnt.md"), encoding="utf-8") as f:
+        learnt = f.read()
+    assert learnt.startswith("# Moments you were asked to picture") and "Ask who is in charge and say I will start now" in learnt
+    call = {"situation": "You are in the Lamb and Flag. Harry says to ask at Savoy Hill.", "result": {"by": "gus", "same": False, "pick": "bolder"},
+            "ways": {"own": {"say": "Go home."}, "bolder": {"say": "Ask Mr Bates, then Harry Bates, for the Lamb and Flag's key."}}}
+    text = live.pictured([call], 5, {"Lamb and Flag": "pub"}, {"Harry Bates": "barman at Lamb and Flag", "Ann Hill": "typist at the BBC"})
+    assert "You are in the pub. The barman says to ask at Savoy Hill." in text
+    assert "Ask the barman, then the barman, for the pub's key." in text
+
+
+def test_nothing_is_played_if_the_saves_do_not_match_the_days(played, tmp_path):
+    """If the whole saves cannot be read, a step must not begin him again from his arrival and write over his days."""
+    import shutil
+    store = str(tmp_path / "store")
+    shutil.copytree(played[0], store)
+    subprocess.run(["git", "-C", store, "branch", "-D", "saves"], check=True, capture_output=True, env=ENV)
+    assert "NOTHING PLAYED" in _tool("step", "stand-in", store, "--now", "2027-01-02T10:20:00", ok=False)

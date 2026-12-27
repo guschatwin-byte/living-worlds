@@ -88,7 +88,7 @@ def _genuine_in(world, eng, kind: str, actor: str, place, d: dict) -> list[tuple
     """The genuine places and people in one event of his: (name, what says so)."""
     found = []
     if kind == "said" and d.get("to") in eng.agents:
-        b = eng.agents[d["to"]]
+        b = eng.agents[actor if d.get("unasked") else d["to"]]
         found.append((b.name, genuine_person(world, b)))
     elif kind in ("replied", "no_reply", "no_words") and actor in eng.agents:
         b = eng.agents[actor]
@@ -106,7 +106,7 @@ def spoke_with(store, world, eng, gus, t0: int, t1: int) -> list[tuple[str, str,
     what they do (lw/account.py what_they_do) and whether they are genuine (ledger job 20)."""
     out, seen = [], set()
     for _t, kind, actor, _place, d in events_of(store, gus.id, t0, t1):
-        pid = d.get("to") if kind == "said" else actor if kind in ("replied", "no_reply", "no_words") else None
+        pid = d.get("to") if kind == "said" and not d.get("unasked") else actor if kind in ("said", "replied", "no_reply", "no_words") else None
         if pid in eng.agents and pid not in seen and pid != gus.id:
             seen.add(pid)
             b = eng.agents[pid]

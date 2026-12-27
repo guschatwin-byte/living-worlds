@@ -119,7 +119,7 @@ def build_request(eng, a, t: int) -> dict:
 
 
 def _request(eng, a, t: int) -> dict:
-    from . import aims, edge, person, spine
+    from . import aims, circle, edge, person, spine
     w = eng.world
     here = w.premises[a.loc]
     knows = getattr(eng, "knows", {}).get(a.id, set())
@@ -189,6 +189,7 @@ def _request(eng, a, t: int) -> dict:
         "here": {"id": here.id, "name": here.name, "type": here.type, "open": w.is_open(here.id, t), **_prices(w, here.id),
                  **({"upstairs": True} if here.attrs.get("floor") == "upstairs" else {}),
                  **({"going_on": going_on} if going_on else {}), **edge.here_words(eng, a, t)},
+        **({"come_to_you": came} if a.mind == "external" and (came := circle.come_to_him(eng, a, t)) else {}),
         **({"heard": heard} if (heard := _heard(eng, a, t)) else {}),
         "people_here": people[:12],
         "more_people_here": max(0, len(people) - 12),
@@ -196,4 +197,39 @@ def _request(eng, a, t: int) -> dict:
         **({"landmarks": edge.landmarks(eng, a)} if a.mind == "external" and "see.landmarks" in w.c else {}),
         "ways_out_of_the_district": ways_out,
         "intents": INTENT_GUIDE,
+    }
+
+
+def build_circle_request(eng, b, gus, t: int) -> dict:
+    """Everything one of the people around 1927 Gus is shown when they think of him, once a day (lw/circle.py, ledger job
+    70). It is theirs alone: who they are, what has happened to them, and of him only what he has said and done in front of
+    them. Not where he is, what he has in his pocket, what he thinks, or where he comes from."""
+    return as_seen(_circle_request(eng, b, gus, t))
+
+
+def _circle_request(eng, b, gus, t: int) -> dict:
+    from . import circle, talk
+    from .account import what_they_do
+    w = eng.world
+    lines = eng.talks.get(tuple(sorted((b.id, gus.id))), [])[-int(w.number("circle.lines_shown")):]
+    who = {k: v for k, v in talk.who(eng, b, t).items() if k not in ("clock", "where_now", "doing_now", "real")}
+    nxt = w.shifts.next_opening(b.shift, t) if b.employed and b.shift else None
+    rec = next((r for r in gus.taken_on.values() if r["boss"] == b.id), None)
+    beside = b.employer in gus.taken_on if b.employer else False
+    thinks = eng.regard(b.id, gus.id)
+    return {
+        "t": t, "person": b.id, "clock": fmt(t), "you": {
+            **who, "purse": money.fmt(eng.balance(b.id)), "lately": lately(b.memory),
+            "next_at_work": fmt(nxt) if nxt is not None and nxt < t + DAY else "not today",
+            **({"you_have_promised": open_words(b, eng)} if (b.promises or b.owes) else {})},
+        "him": {"name": gus.name, "seems": "a man in his thirties, not long in London",
+                "how_you_stand": _word(thinks, ["you have taken against him", "you do not think much of him", "you have nothing against him",
+                                                "you think well of him", "you think the world of him"]),
+                **({"he_works_for_you": agreed_words(eng, gus, t)} if rec else {"he_works_where_you_do": True} if beside else {}),
+                **({"owes_you_money": True} if any(d["to"] == b.id for d in gus.owes) else {}),
+                **({"what_others_have_told_you": [f"{x['by']} spoke {'well' if x['well'] else 'ill'} of him" for x in b.told_of]} if b.told_of else {}),
+                **({"what_you_made_of_him_last": b.view["text"]} if b.view else {})},
+        "what_has_passed_between_you": [{"when": fmt(x["t"]), "who": "you" if x["by"] == b.id else "he", "said": x["words"]} for x in lines],
+        "people_you_know": [{"id": x.id, "name": x.name, "does": what_they_do(w, x)} for x in circle.people(eng, b, gus)],
+        "ways": circle.ways(eng, b, gus, t),
     }

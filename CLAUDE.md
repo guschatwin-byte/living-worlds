@@ -130,7 +130,11 @@ that is not; where something he must decide is uncertain, say so in a few words.
   figures in the pack under `live.`. Calls, his answers and the day's tape live in the private store under `live/`,
   never here (trap 55). A change to `lw/` or the pack reaches a live day only from the next day on, unless the day so
   far still plays back the same from its tape. While live calls are on, nothing else runs a day: do not run
-  `tools/nightly.py` against his store.
+  `tools/nightly.py` against his store. The fresh start of 1 January 2027 (job 62) and the exam that puts his settled
+  moments to other models (`tools/exam.py`, job 69) are in the same tool; `docs/live.md` says how.
+- The people around him (job 70, `docs/circle.md`): up to ten of those he deals with most think of him once a day, as
+  themselves, and may do one thing about it, through the referee (`lw/circle.py`, figures in the pack under `circle.`).
+  They are asked with the author's model and brief beside it (`lw/talk.py`), from a request `lw/brainslot.py` builds.
 - `docs/BUILD_LOG.md` how a district is built: the playbook, the traps, and the dated log (rule 9).
 - `tools/helpers/` the small scripts for reading the directory and checking the placing (see its README).
   They have this workspace's folders written into them.

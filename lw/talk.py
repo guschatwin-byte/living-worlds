@@ -41,8 +41,29 @@ AUTHOR_BRIEF = (
     "say they would like to, or they will see; whether they come is decided elsewhere. Nor do their words take a man on "
     "for work: unless you are given 'what_happens', they offer him no work, no trial, no meal for work and no hour to "
     "come back, though they may say who takes people on there. Where 'what_happens' is given, the world has decided "
-    "it: their reply must fit it exactly, giving any hour and pay it names, and add nothing to it.\n"
+    "it: their reply must fit it exactly, giving any hour and pay it names, and add nothing to it. Where "
+    "'their_own_mind' is given, it is what they privately make of him: speak from it, as people do, without announcing "
+    "it. They may name someone from their 'people_you_know', as given there and no further, if they would; they name "
+    "nobody else.\n"
     "Answer with JSON only: {\"reply\": \"...\"}."
+)
+
+
+CIRCLE_BRIEF = (
+    "You are one person in London, early in the morning of a day between 31 December 1926 and the spring of 1927. You are "
+    "given who you are (as the simulation made you: everything beyond a name, trade and address read from the 1927 "
+    "directory is invented), what has happened to you lately, whom you know, and what has passed between you and a man you "
+    "have had some dealings with. He is a small part of your life. You have your work, your people and your own worries.\n"
+    "Say what you make of him now, and what, if anything, you mean to do about him today. On most days most people do "
+    "nothing about someone like him, and then you say nothing. But people do act: they take to a man or against him, see "
+    "what he might do for them, put in a word, pass on what they know, warn him, want a favour, hold a grudge, keep out of "
+    "his way. Act from your own character and your own interest, never to help his story along. Nothing you do is big: it "
+    "is what an ordinary person would do on an ordinary day.\n"
+    "You know nothing of the future and nothing you are not shown. Make up no event, place or person. Choose one of the "
+    "'ways', with only the ids you are given. Words you mean to say to him are in the speech of your time, class and "
+    "trade, one to three sentences, and promise him no work, bed, pay or meeting.\n"
+    "Answer with JSON only: {\"view\": \"one or two sentences, in your own voice, on what you make of him\", \"feeling\": "
+    "\"warmer\" | \"same\" | \"cooler\", \"today\": {\"do\": \"...\", and what that way asks for}}."
 )
 
 
@@ -73,9 +94,11 @@ def request(eng, a, b, said: str, t: int) -> dict:
     pair = tuple(sorted((a.id, b.id)))
     before = [{"who": "they" if x["by"] == b.id else "he", "said": x["words"], "clock": fmt(x["t"])}
               for x in eng.talks.get(pair, [])[-12:]]
+    from .circle import own_mind
+    own = own_mind(eng, b, a) if a.mind == "external" else {}
     from .brainslot import as_seen                 # the author sees no "(placeholder)" either (job 25)
     return as_seen({"t": t, "speaker": a.id, "listener": b.id, "listener_is": who(eng, b, t),
-                    "before": before, "said_to_them": said[:600]})
+                    "before": before, "said_to_them": said[:600], **({"their_own_mind": own} if own else {})})
 
 
 class StandInAuthor:
@@ -87,9 +110,19 @@ class StandInAuthor:
         return {"reply": "You again." if req["before"] else "Evening.", "model": self.model,
                 "usage": {"in": 0, "out": 0, "cache_read": 0, "cache_write": 0}, "cost_usd": 0.0}
 
+    def think(self, req: dict) -> dict:
+        """Someone around him (lw/circle.py): a different one of the ways open to them each day, so that all are tried."""
+        ways, n = req["ways"], sum(map(ord, req["person"])) + req["t"] // 1440
+        way = ways[n % len(ways)]
+        met, known = way.get("where_you_have_met"), req["people_you_know"]
+        return {"view": "He seems decent enough.", "feeling": ("same", "warmer", "cooler")[n % 3], "model": self.model,
+                "today": {"do": way["do"], "say": "There you are. I wanted a word.", "say_if_not": "I asked. No luck.",
+                          **({"at": met[-1]["id"]} if met else {}), **({"with": known[0]["id"]} if known else {})},
+                "usage": {"in": 0, "out": 0, "cache_read": 0, "cache_write": 0}, "cost_usd": 0.0}
+
 
 class ClaudeAuthor:
-    """The Claude API as author, with the brief cached."""
+    """The Claude API as author, and as the minds of the people around him, with each brief cached."""
 
     def __init__(self, model: str, prices: dict, key: str | None = None, max_tokens: int = 4000):
         from .mind import KEY_ENV, MindUnavailable
@@ -98,13 +131,11 @@ class ClaudeAuthor:
         if not self.key:
             raise MindUnavailable(f"no key: {KEY_ENV} is set only in Gus's Living Worlds cloud environment")
 
-    def write(self, req: dict) -> dict:
-        from .mind import API, MindUnavailable, cost
+    def _call(self, brief: str, content: dict) -> tuple[str, str, dict]:
+        from .mind import API, MindUnavailable
         body = {"model": self.model, "max_tokens": self.max_tokens,
-                "system": [{"type": "text", "text": AUTHOR_BRIEF, "cache_control": {"type": "ephemeral"}}],
-                "messages": [{"role": "user", "content": json.dumps(
-                    {k: req[k] for k in ("listener_is", "before", "said_to_them", "what_happens") if k in req},
-                    ensure_ascii=False)}]}
+                "system": [{"type": "text", "text": brief, "cache_control": {"type": "ephemeral"}}],
+                "messages": [{"role": "user", "content": json.dumps(content, ensure_ascii=False)}]}
         r = urllib.request.Request(API, data=json.dumps(body).encode(), method="POST", headers={
             "x-api-key": self.key, "anthropic-version": "2023-06-01", "content-type": "application/json"})
         try:
@@ -118,14 +149,33 @@ class ClaudeAuthor:
         u = resp.get("usage", {})
         usage = {"in": u.get("input_tokens", 0), "out": u.get("output_tokens", 0),
                  "cache_read": u.get("cache_read_input_tokens", 0), "cache_write": u.get("cache_creation_input_tokens", 0)}
+        return text, resp.get("stop_reason", ""), usage
+
+    def write(self, req: dict) -> dict:
+        from .mind import cost
+        text, stop, usage = self._call(AUTHOR_BRIEF, {
+            k: req[k] for k in ("listener_is", "before", "said_to_them", "what_happens", "their_own_mind") if k in req})
         try:
             s, e = text.find("{"), text.rfind("}")
             out = json.loads(text[s:e + 1])
             reply = str(out["reply"])[:1200]
         except (ValueError, KeyError, TypeError, json.JSONDecodeError):
             return {"reply": None, "model": self.model, "usage": usage, "cost_usd": cost(usage, self.prices),
-                    "unreadable": text[:300], "stop_reason": resp.get("stop_reason", "")}
+                    "unreadable": text[:300], "stop_reason": stop}
         return {"reply": reply, "model": self.model, "usage": usage, "cost_usd": cost(usage, self.prices)}
+
+    def think(self, req: dict) -> dict:
+        """What one of the people around him makes of him today (lw/circle.py). A reply that cannot be read is a day on
+        which they do nothing about him: the world does not stop for it."""
+        from .mind import cost
+        text, _stop, usage = self._call(CIRCLE_BRIEF, {k: v for k, v in req.items() if k not in ("t", "person")})
+        spent = {"model": self.model, "usage": usage, "cost_usd": cost(usage, self.prices)}
+        try:
+            out = json.loads(text[text.find("{"):text.rfind("}") + 1])
+            return {"view": str(out.get("view", "")), "feeling": str(out.get("feeling", "same")),
+                    "today": out.get("today") if isinstance(out.get("today"), dict) else {}, **spent}
+        except (ValueError, TypeError, AttributeError, json.JSONDecodeError):
+            return {"unreadable": text[:300] or "(empty)", **spent}
 
 
 def heard(eng, a, t: int) -> list[dict]:

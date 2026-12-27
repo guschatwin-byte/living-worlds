@@ -80,8 +80,34 @@ def append_jsonl(path: str, row: dict) -> None:
         f.write(json.dumps(row, ensure_ascii=False) + "\n")
 
 
-def moments_path(store: str, day: int) -> str:
-    return fdir(store, "moments", f"day-{day:02d}.jsonl.gz")
+def day_name(day) -> str:
+    """A day as its files are named: 03, or R03 for a day of the rehearsal once it is over (ledger job 62)."""
+    return f"{day:02d}" if isinstance(day, int) else f"R{int(str(day).lstrip('R')):02d}"
+
+
+def day_order(day) -> tuple[int, int]:
+    return (1, day) if isinstance(day, int) else (0, int(str(day).lstrip("R")))
+
+
+def moments_path(store: str, day) -> str:
+    return fdir(store, "moments", f"day-{day_name(day)}.jsonl.gz")
+
+
+def rehearsal_over(store: str) -> None:
+    """The fresh start (tools/live.py): what Gus said of the rehearsal's days is kept, and each moment can still be
+    asked again, under the day's name with an R before it, so that it is never taken for a day of the live run."""
+    path = fdir(store, "cases.jsonl")
+    cases = read_jsonl(path)
+    if cases:
+        with open(path, "w", encoding="utf-8") as f:
+            for c in cases:
+                f.write(json.dumps({**c, "day": f"R{c['day']}" if isinstance(c["day"], int) else c["day"]}, ensure_ascii=False) + "\n")
+    folder = fdir(store, "moments")
+    for name in sorted(os.listdir(folder)) if os.path.isdir(folder) else []:
+        if name.startswith("day-") and name[4:6].isdigit():
+            os.rename(os.path.join(folder, name), os.path.join(folder, "day-R" + name[4:]))
+    if cases:
+        write_record(store)
 
 
 def load_moments(store: str, day: int) -> tuple[dict, list[dict]] | None:
@@ -432,7 +458,7 @@ def write_record(store: str) -> None:
            "Kept by `tools/feedback.py` (the public repo's `docs/feedback_loop.md` says how). His words are as he said "
            "them. **Private:** never copied to the public repo, and never given to the mind: only a line he has said "
            "yes to goes into `mind.md`.", "", "## How close: his own marks, day by day", ""]
-    days = sorted({c["day"] for c in cases})
+    days = sorted({c["day"] for c in cases}, key=day_order)
     if days:
         out += ["| Day | Me | Partly | Not me | About the world |", "|---|---|---|---|---|"]
         for d in days:

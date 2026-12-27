@@ -10,6 +10,8 @@ it picks the day up at that same moment with Gus's answer, or with the sealed on
     python tools/live.py on STORE --date YYYY-MM-DD [--day N]       switch live calls on: day N is played on that date
     python tools/live.py off STORE                                  switch them off (the nightly run is then needed again)
     python tools/live.py board STORE                                what his dashboard should show, as JSON
+    python tools/live.py fresh STORE --date YYYY-MM-DD              set the fresh start: day 1 is played on that date,
+                                                                    and he arrives the evening before (ledger job 62)
 
 STORE is a clone of the private store (`living-worlds-gus`). Everything this writes is there, under `live/`, never in
 this repo (trap 55: the calls hold his thoughts):
@@ -22,6 +24,7 @@ this repo (trap 55: the calls hold his thoughts):
     live/calls.jsonl        every call that has closed
     live/learnt.md          the moments Gus settled differently from 1927 Gus's first thought, as his mind is given them
     live/now.json           the day being played, and where he is and what he is doing as of the last step
+    live/pictured.md        after the fresh start: the rehearsal's settled moments, as things he was asked to picture
     live/board.json         what his dashboard shows: the open call without the sealed answer, the day's closed
                             calls, and `tally`: how often the two agreed, area by area, the day, and where he is now
 
@@ -34,6 +37,13 @@ day's history.
 If the code or the pack has changed since the day was begun and the tape no longer plays back the same, the step is
 run again from the save the day was begun with (a copy of that commit, put beside his store, where that code finds his
 mind: job 66), so a fix reaches the next day and never the middle of one Gus has already made choices in.
+
+The fresh start (ledger job 62; Gus, 20 December 2026, 22:20: "Jan 1st is the full launch. This time until then its
+testing and refining"). `live/on.json` holds its date. The step that finds the rehearsal's last day closed, on the day
+before that date, sets the rehearsal aside whole under `rehearsal/` in the store (its days, its calls, and its last
+saves on the branch `rehearsal-saves`), and from six that evening he arrives again at Charing Cross in a world made
+new. What Gus taught him in the rehearsal goes with him, told as moments he was asked to picture, with the names of
+places and people taken out, since he has met none of them (`lw/live.py` `pictured`).
 """
 import argparse
 import datetime as dt
@@ -102,6 +112,12 @@ def _iso(now: dt.datetime) -> str:
     return now.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+def closed_days(store: str) -> list[int]:
+    """The days whose history is in the store."""
+    base = os.path.join(store, "days")
+    return sorted(int(d[4:]) for d in os.listdir(base) if d.startswith("day-") and d[4:].isdigit()) if os.path.isdir(base) else []
+
+
 def _saves(store: str, local: bool) -> tuple[str, list[int]]:
     """Where the whole saves are read from (GitHub's `saves` branch, or this clone's once a day has been closed in
     this run, or where there is no GitHub to ask), and the days there."""
@@ -156,6 +172,15 @@ def _replace_saves(store: str, ref: str, work: str, day: int, keep: int) -> list
     return kept + [day]
 
 
+def _learnt_text(store: str, calls: list[dict], kept: int) -> str:
+    """What his mind is given of the moments Gus settled: those of the rehearsal, as things he was asked to picture,
+    then those of his own days here."""
+    path = _path(store, "pictured.md")
+    before = open(path, encoding="utf-8").read().strip() if os.path.exists(path) else ""
+    now = live.learnt(calls, kept).strip()
+    return "\n\n".join(x for x in (before, now) if x) + ("\n" if before or now else "")
+
+
 def _push(store: str, saves: bool) -> None:
     """Push the store. If main has moved (Gus's answer came in meanwhile, or his feedback), bring it in and try again:
     nothing else writes under live/ but answers, so the two never touch the same file."""
@@ -169,6 +194,76 @@ def _push(store: str, saves: bool) -> None:
             git(store, "pull", "-q", "--rebase", "origin", "main")
     if saves:
         git(store, "push", "-q", "--force", "origin", "saves:saves")
+
+
+# ---------------------------------------------------------------- the fresh start (ledger job 62)
+
+def _fresh_due(cfg: dict, store: str, days: list[int], now: dt.datetime) -> bool:
+    """Whether the rehearsal is over: its last day is closed and the next would fall on the eve of the fresh start or
+    later; or six o'clock on that eve has come, whatever state the rehearsal is in."""
+    fresh = cfg.get("fresh") or {}
+    if not fresh.get("date") or fresh.get("began"):
+        return False
+    eve = dt.date.fromisoformat(fresh["date"]) - dt.timedelta(days=1)
+    if now.astimezone(LONDON) >= dt.datetime.combine(eve, dt.time(18, 0), tzinfo=LONDON):
+        return True
+    if now.astimezone(LONDON).date() < eve or not days:
+        return False
+    anchor = cfg["anchor"]
+    return dt.date.fromisoformat(anchor["date"]) + dt.timedelta(days=days[-1] + 1 - anchor["day"]) >= eve
+
+
+def begin_afresh(store: str, cfg: dict, ref: str, days: list[int], now: dt.datetime, push: bool) -> str:
+    """Set the rehearsal aside, whole, and leave the store as it was before he first came. Nothing is lost: his days,
+    his calls and the last whole saves are all kept, and can be read. If a push is cut off, the next step does it
+    again from the start: the saves are only set aside while there are saves to set aside."""
+    from lw.account import what_they_do
+    from lw.build import build
+    from lw.feedback import read_history
+    _db, world, eng = build()
+    people = {}
+    for d in closed_days(store):                     # whom he has spoken to, from the log of his days
+        for e in read_history(os.path.join(store, "days", f"day-{d:02d}", "history.jsonl.gz"))[0]:
+            if e["kind"] == "said" and e["actor"] == GUS:
+                b = eng.agents.get(json.loads(e["data"]).get("to"))
+                if b:
+                    people[b.name] = what_they_do(world, b)
+    calls = _lines(_path(store, "calls.jsonl"))
+    text = live.pictured(calls, int(world.number("live.learnt_kept")), {p.name: p.type for p in world.premises.values()
+                                                                                       if p.type not in ("gateway", "beyond")}, people)
+
+    aside = os.path.join(store, "rehearsal")
+    os.makedirs(os.path.join(aside, "live"), exist_ok=True)
+    if os.path.isdir(os.path.join(store, "days")):
+        git(store, "mv", "days", os.path.join("rehearsal", "days"))
+    for name in sorted(os.listdir(_path(store))):
+        if name != "on.json":
+            git(store, "mv", os.path.join("live", name), os.path.join("rehearsal", "live", name))
+    _load("feedback").rehearsal_over(store)          # what Gus said of those days stays, marked as the rehearsal's
+    date = dt.date.fromisoformat(cfg["fresh"]["date"])
+    _write(_path(store, "on.json"), {**cfg, "run": "live", "anchor": {"day": 1, "date": date.isoformat()},
+                                     "fresh": {**cfg["fresh"], "began": _iso(now)}})
+    _write(_path(store, "now.json"), {
+        "day": {"n": 1, "date": _long_date(-1), "played_on": (date - dt.timedelta(days=1)).isoformat()},
+        "him": {"clock": "", "place": "", "doing": "not here yet: he arrives at Charing Cross at six this evening", "purse": ""}})
+    if text:
+        with open(_path(store, "pictured.md"), "w", encoding="utf-8") as f:
+            f.write(text)
+        with open(_path(store, "learnt.md"), "w", encoding="utf-8") as f:
+            f.write(_learnt_text(store, [], 0))
+    if days:                                         # the last whole saves, on a branch of their own; `saves` is left empty
+        git(store, "update-ref", "refs/heads/rehearsal-saves", git(store, "rev-parse", ref))
+        empty = git(store, "commit-tree", git(store, "mktree", input=b""), "-m", "No whole saves yet: a fresh start")
+        git(store, "update-ref", "refs/heads/saves", empty)
+    _write(_path(store, "board.json"), board(store, now))
+    git(store, "add", "-A")
+    git(store, "commit", "-q", "-m", "A fresh start: the rehearsal set aside; he arrives at six this evening")
+    if push:
+        if days:
+            git(store, "push", "-q", "--force", "origin", "rehearsal-saves:rehearsal-saves")
+            git(store, "push", "-q", "--force", "origin", "saves:saves")
+        _push(store, False)
+    return f"the rehearsal's {len(days) and days[-1]} days are set aside; he arrives afresh at six on the evening of {date - dt.timedelta(days=1)}"
 
 
 # ---------------------------------------------------------------- what his dashboard shows
@@ -202,7 +297,7 @@ def board(store: str, now: dt.datetime | None = None) -> dict:
     now_is = _read(_path(store, "now.json"), {})
     anchor = cfg.get("anchor") or {}
     day = now_is.get("day") or ({"n": anchor["day"], "date": _long_date((anchor["day"] - 1) * DAY), "played_on": anchor["date"]} if anchor else None)
-    score = live.score(closed)
+    score = live.score(_lines(os.path.join(store, "rehearsal", "live", "calls.jsonl")) + closed)     # how alike they are carries over
     tally = {"kind": "tally", "on": bool(cfg.get("on")), "areas": score, "left_to_him": cfg.get("left_to_him", []),
              **({"day": day} if day else {}), **({"him": now_is["him"]} if now_is.get("him") else {})}
     return {"on": bool(cfg.get("on")), "calls": cards, "score": score, "left_to_him": cfg.get("left_to_him", []), "tally": tally}
@@ -258,13 +353,20 @@ class _TapeAuthor(live.ThenAuthor):
             self.diverged = str(e)
             raise
 
+    def think(self, req):
+        try:
+            return super().think(req)
+        except Diverged as e:
+            self.diverged = str(e)
+            raise
+
 
 def _spent(store_db, t0: int, t1: int) -> dict:
     """What the day's minds cost, from the log (a day played in steps is not paid for twice: the tape is free)."""
     calls, spent = 0, 0.0
     usage = {"in": 0, "out": 0, "cache_read": 0, "cache_write": 0}
     for (data,) in store_db.execute("SELECT data FROM event WHERE t >= ? AND t < ? AND kind IN "
-                                    "('mind_choice', 'replied', 'no_reply')", (t0, t1)):
+                                    "('mind_choice', 'replied', 'no_reply', 'circle_thought')", (t0, t1)):
         d = json.loads(data)
         calls += 1
         spent += (d.get("cost_usd") or 0.0) + ((d.get("call") or {}).get("cost_usd") or 0.0)
@@ -279,6 +381,12 @@ def play(model: str, store: str, now: dt.datetime, cfg: dict, local: bool, keep:
     from lw.arrival import arrive
     from lw.build import build
     ref, days = _saves(store, local)
+    had = closed_days(store)
+    if (days[-1] if days else 0) != (had[-1] if had else 0):
+        # The saves could not be read, or are not this run's. Playing on would begin him again from his arrival and
+        # write over days Gus has read (his rule of 6 December), so nothing is played.
+        return {"day": (had[-1] if had else 0) + 1, "error": f"NOTHING PLAYED: the store's last day is {had[-1] if had else 'none'} "
+                f"and the last whole save found is {days[-1] if days else 'none'}. For the builder."}
     work = tempfile.mkdtemp(prefix="live-")
     try:
         if days:
@@ -315,13 +423,14 @@ def play(model: str, store: str, now: dt.datetime, cfg: dict, local: bool, keep:
         answer = _read(_path(store, "answers", f"{open_call['id']}.json")) if open_call else None
         expired = bool(open_call) and now >= dt.datetime.fromisoformat(open_call["expires"].replace("Z", "+00:00"))
         desk = live.Desk(world, day, open=open_call, answer=answer, expired=expired, now_t=now_t,
-                         left_to_him=cfg.get("left_to_him", ()))
+                         left_to_him=cfg.get("left_to_him", ()), run=cfg.get("run", ""))
 
         try:
             his_mind, author, standing = mind.for_run(world, model)
         except (mind.MindUnavailable, OSError, KeyError) as e:
             return {"day": day, "error": f"NOTHING PLAYED: his mind is not to be had ({e})"}
-        tm, ta = _Tape(ReplayMind(choices), his_mind), _TapeAuthor(ReplayAuthor(replies), author)
+        tm = _Tape(ReplayMind(choices), his_mind)
+        ta = _TapeAuthor(ReplayAuthor(replies), author, tm)
         run = mind.run_with_mind(eng, target, tm, standing, author=ta, desk=desk)
         if tm.diverged or ta.diverged:
             return {"day": day, "diverged": tm.diverged or ta.diverged, "pin": pin, "made": made}
@@ -336,7 +445,9 @@ def play(model: str, store: str, now: dt.datetime, cfg: dict, local: bool, keep:
                 f.write(json.dumps(e, ensure_ascii=False) + "\n")
         if not pin or pin.get("made_with") != made:
             _write(os.path.join(folder, "pin.json"), {"made_with": made, "commit": git(REPO, "rev-parse", "HEAD"), "at": _iso(now)})
-        _write(_path(store, "now.json"), {"day": {"n": day, "date": _long_date((day - 1) * DAY), "played_on": midnight.date().isoformat()},
+        eve = run["t"] < 0 and now_t < 0              # New Year's Eve, the evening he arrives: day 1 begins the night before
+        _write(_path(store, "now.json"), {"day": {"n": day, "date": _long_date(run["t"] if eve else (day - 1) * DAY),
+                                                  "played_on": (midnight.date() - dt.timedelta(days=1 if eve else 0)).isoformat()},
                                           "him": him_now(world, eng, gus, run["t"], bool(run["waiting"]))})
         said = []
         if desk.closed:
@@ -346,7 +457,7 @@ def play(model: str, store: str, now: dt.datetime, cfg: dict, local: bool, keep:
                     said.append(f"call {c['id']} closed ({c['result']['by']}, {c['result']['how']})")
             if os.path.exists(_path(store, "call.json")):
                 os.remove(_path(store, "call.json"))
-            text = live.learnt(_lines(_path(store, "calls.jsonl")), int(world.number("live.learnt_kept")))
+            text = _learnt_text(store, _lines(_path(store, "calls.jsonl")), int(world.number("live.learnt_kept")))
             if text:                                 # his mind has it from his next choice on (lw/mind.py LEARNT)
                 with open(_path(store, "learnt.md"), "w", encoding="utf-8") as f:
                     f.write(text)
@@ -399,6 +510,17 @@ def step(model: str, store: str, now: dt.datetime, push: bool, keep: int, pinned
         return 1, f"NOTHING PLAYED: the store {store} has changes not saved"
     said, code, saves, local = [], 0, False, False
     for _ in range(4):                               # a day that has ended is closed, and the next one begun
+        if not pinned and cfg.get("fresh"):
+            ref, days = _saves(store, local)
+            if _fresh_due(cfg, store, days, now):
+                if local or git(store, "status", "--porcelain"):      # what the closing of the last day left
+                    _write(_path(store, "board.json"), board(store, now))
+                    git(store, "add", "live")
+                    if git(store, "status", "--porcelain"):
+                        git(store, "commit", "-q", "-m", "Live: " + "; ".join(said)[:200])
+                said.append(begin_afresh(store, cfg, ref, days, now, push))
+                cfg = _read(_path(store, "on.json"))
+                saves, local = False, True
         got = play(model, store, now, cfg, local, keep)
         if got.get("diverged"):
             pin = got.get("pin")
@@ -461,6 +583,21 @@ def switch(store: str, on: bool, date: str | None, day: int | None, push: bool) 
     return 0, ("live calls are on: day %d is played on %s" % (cfg["anchor"]["day"], cfg["anchor"]["date"])) if on else "live calls are off"
 
 
+def set_fresh(store: str, date: str, push: bool) -> tuple[int, str]:
+    cfg = _read(_path(store, "on.json"))
+    if not cfg or not cfg.get("on"):
+        return 1, "NOTHING SET: live calls are off"
+    if (cfg.get("fresh") or {}).get("began"):
+        return 1, "NOTHING SET: the fresh start has been made already"
+    _write(_path(store, "on.json"), {**cfg, "fresh": {"date": dt.date.fromisoformat(date).isoformat()}})
+    git(store, "add", "live")
+    if git(store, "status", "--porcelain"):
+        git(store, "commit", "-q", "-m", f"The fresh start is set: day 1 is played on {date}, and he arrives the evening before")
+    if push:
+        _push(store, False)
+    return 0, f"the fresh start is set for {date}: he arrives at six the evening before" + ("; pushed" if push else "; not pushed")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -475,6 +612,8 @@ def main() -> int:
     o.add_argument("store"), o.add_argument("--date", required=True), o.add_argument("--day", type=int), o.add_argument("--push", action="store_true")
     f = sub.add_parser("off")
     f.add_argument("store"), f.add_argument("--push", action="store_true")
+    fr = sub.add_parser("fresh")
+    fr.add_argument("store"), fr.add_argument("--date", required=True), fr.add_argument("--push", action="store_true")
     b = sub.add_parser("board")
     b.add_argument("store")
     args = ap.parse_args()
@@ -489,8 +628,19 @@ def main() -> int:
         if not args.now:
             argv += ["--now", now.isoformat()]
         code, said = step(args.model, args.store, now, args.push, args.keep, args.pinned, argv)
+        if not args.pinned:                          # an exam his store asks for (tools/exam.py, job 69): only once the
+            try:                                     # day is played on, and never in the way of it
+                sat = _load("exam").errand(args.store)
+            except Exception as e:                   # noqa: BLE001
+                sat = f"the exam could not be sat ({type(e).__name__}: {str(e)[:200]})"
+            if sat:
+                said += "; " + sat
+                if args.push and not git(args.store, "status", "--porcelain"):
+                    _push(args.store, False)
     elif args.cmd == "answer":
         code, said = answer(args.store, args.id, args.pick, args.words, args.at, args.push)
+    elif args.cmd == "fresh":
+        code, said = set_fresh(args.store, args.date, args.push)
     else:
         code, said = switch(args.store, args.cmd == "on", getattr(args, "date", None), getattr(args, "day", None), args.push)
     print(said)

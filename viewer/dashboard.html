@@ -355,7 +355,7 @@ function front() {
   const cap = t => t ? t.charAt(0).toUpperCase() + t.slice(1) : '';
   const at = him && him.place && !/^(on his way|out of the district)/.test(him.doing || '') ? ' at ' + him.place : '';
   $('hhead').textContent = on && him ? cap(him.doing || 'about his day') + at + '.' : last && last.seen ? 'Last seen: ' + last.seen + '.' : 'Newly come to London.';
-  $('htag').textContent = on && him ? `As of ${him.clock}. His day is being lived now, as your own goes, a hundred years back.`
+  $('htag').textContent = on && him && !him.clock ? 'A fresh start: the world begins again tonight, and everything in it is new to him.' : on && him ? `As of ${him.clock}. His day is being lived now, as your own goes, a hundred years back.`
     : LIVE && day && day.played_on > londonDay() ? `His next day, ${String(day.date).replace(/ \d{4}$/, '')}, begins at midnight and is lived as yours goes.` : '';
   const purse = on && him && him.purse ? him.purse : last && last.purse ? last.purse : '';
   const areas = Tally && Tally.areas ? Object.values(Tally.areas).filter(v => v && v.of) : [];
@@ -763,7 +763,7 @@ async function fireToClaude(text) {
   catch (err) { fail = why(err) + (err && err.code ? ' (' + String(err.code) + ')' : ''); }
   return {sent, fail, reply};
 }
-const FBDOC = last ? 'feedback/day-' + last.n : '';
+const FBDOC = last ? (D.run ? 'feedback/' + D.run + '-day-' : 'feedback/day-') + last.n : '';
 let fbState = {text: '', sent: false}, fbT = null;
 const fbBox = () => document.getElementById('fb');
 function fbFoot(note) { const b = $('fbsend'), m = document.querySelector('.you .msg'); if (!b) return;

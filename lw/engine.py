@@ -185,6 +185,8 @@ class Engine:
                     push(a_, "opens:" + pid)
         for hour in (3, 9, 13, 16, 20, 22):
             push(day0 + hour * 60 + 7, "audit")
+        if "circle.think_at" in w.c and any(a.mind == "external" for a in self.agents.values()):
+            push(day0 + int(w.number("circle.think_at")), "circle")      # the people around him think of him (lw/circle.py)
         if "night.audience" in w.c:                         # tonight's audience is drawn (lw/afterdark.py)
             push(day0 + int(w.c["night.audience"]["decide_at"]), "evening")
         wd = weekday(day0)
@@ -777,6 +779,13 @@ class Engine:
             self._begin(a, t, "idle", a.loc, t + int(w.number("travel.away_minutes")), why="travelling home")
             return
 
+        if a.mind == "external":
+            if act["kind"] not in ("sleep", "away"):     # someone here may have something to say to him (lw/circle.py)
+                from .circle import to_him
+                to_him(self, a, t)
+        elif a.errand is not None:
+            from .circle import at_leisure
+            at_leisure(self, a, t)
         if a.mind == "external" and not a.plan:
             from .brainslot import build_request
             self.pending[a.id] = build_request(self, a, t)
@@ -810,7 +819,7 @@ class Engine:
         req = talk_request(self, a, b, said, t)
         if what_happens:
             req["what_happens"] = what_happens
-        self.talks.setdefault(pair, []).append({"t": t, "by": a.id, "name": a.name, "words": said[:600]})
+        self.talks.setdefault(pair, []).append({"t": t, "by": a.id, "name": a.name, "words": said[:600], "at": a.loc})
         self.note(t, "said", a, {"to": b.id, "words": said[:600]})
         knows = getattr(self, "knows", None)
         if knows is not None:                    # talking makes them acquainted
@@ -1069,7 +1078,7 @@ class Engine:
         a, b, t = self.agents[req["speaker"]], self.agents[req["listener"]], req["t"]
         meta = {"by": out.get("model"), "usage": out.get("usage"), "cost_usd": out.get("cost_usd", 0.0)}
         if out.get("reply"):
-            self.talks.setdefault(tuple(sorted((a.id, b.id))), []).append({"t": t, "by": b.id, "name": b.name, "words": out["reply"]})
+            self.talks.setdefault(tuple(sorted((a.id, b.id))), []).append({"t": t, "by": b.id, "name": b.name, "words": out["reply"], "at": a.loc})
             self.note(t, "replied", b, {"to": a.id, "words": out["reply"], "invented": True, **meta})
         else:
             self.note(t, "no_reply", b, {"to": a.id, "unreadable": out.get("unreadable", "")[:300], **meta})
@@ -1104,6 +1113,9 @@ class Engine:
                 self._end_empty(pid, t)
             if not self._serving[pid]:
                 self._now_empty(pid, t)
+        elif what == "circle":
+            from .circle import think
+            think(self, t)
         elif what == "evening":
             from .afterdark import evening
             evening(self, t)

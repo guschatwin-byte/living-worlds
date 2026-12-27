@@ -4,7 +4,7 @@ Generated from the world database by `tools/queue.py`. Do not edit by hand.
 
 Premises: 1448. Documented 1379, not yet checked 51, placeholder 18.
 
-Rule constants: 424. Documented 10, not yet checked 176, stand-in 169.
+Rule constants: 439. Documented 12, not yet checked 176, stand-in 182.
 
 ## Premises to check: did it exist at this address in January 1927?
 
@@ -277,6 +277,19 @@ Rule constants: 424. Documented 10, not yet checked 176, stand-in 169.
 - [ ] `choice.noise`  (How far chance can overrule the stronger pull: the higher, the less a person's character decides. A guess.)
 - [ ] `choice.pub`  (What pulls a person to the pub of an evening (each want, the day of the week from Monday, a friend asking, a night such as New Year's Eve) and what holds them back (the cost to a thin purse, an early start, devoutness, and being a woman in 1927). Chosen so that the district makes about as many pub visits as before character was added, which was itself a guess.)
 - [ ] `choice.stay_in`  (The pull of staying in: the same for all, more for the home-loving, more when tired; more again with a family to go home to, and less for someone alone in lodgings. A guess.)
+- [ ] `circle.days`  (How many days back dealings count. A guess: someone not seen for a fortnight drops out.)
+- [ ] `circle.hours`  (The hours between which someone would go and look for a man. A guess.)
+- [ ] `circle.least`  (The least dealings with him (circle.weighs) that put a person in the circle, so nobody he has passed one remark with starts to think about him. A guess.)
+- [ ] `circle.lines_shown`  (How many of the last things said between the two of them each is shown. A guess.)
+- [ ] `circle.people_shown`  (How many of the people they know each is shown, workmates first. A guess.)
+- [ ] `circle.regard`  (How far what one person thinks of him moves, out of 100: when they warm or cool of themselves, and when someone they listen to speaks for him or against him. Guesses.)
+- [ ] `circle.short_meals`  (He is taken to be short, and lent the price of a meal, if his purse holds less than this many plain meals. A guess.)
+- [ ] `circle.size`  (How many people around 1927 Gus have minds of their own, at most. Gus, 27 December 2026: yes to 'give minds to the 10 people around him'.)
+- [ ] `circle.think_at`  (When they think of him: half past five in the morning, before nearly anyone's day has begun. A modelling choice.)
+- [ ] `circle.turn_to_give`  (The chance that someone who takes people on, and wants him, has a turn to give. A guess.)
+- [ ] `circle.wait_minutes`  (How long someone looking for him waits where they expect him. A guess.)
+- [ ] `circle.weighs`  (What each dealing counts for: a thing he said to them, working for them, an evening arranged, money he owes them. Guesses.)
+- [ ] `circle.word_lands`  (The chance that a word for him or against him is listened to, by someone who thinks middlingly of the speaker (and, for a good word, is middling neighbourly). A guess.)
 - [ ] `diary.reply_tokens`  (How many tokens his diary may run to, its thinking included (job 11). A guess: a page of writing is about a thousand tokens, and the models think before they write. An entry that runs out is kept, marked unfinished.)
 - [ ] `edge.bet`  (Job 47. A bookmaker's runner in a public house: the chance one is about a given house on a given day but Sunday, his hours, the most he takes, the chance he is not there to pay, and for each kind of bet the price to one and the chance it wins (each a little under fair, so the bookmaker gains). No race or horse is named and none is a real result. All guesses. Cash betting off the course was unlawful; until there are police nobody is taken up (Gus, 8 December).)
 - [ ] `edge.letter`  (Job 47. A letter to a place that takes people on: the chance it is liked, or counts against him (the rest are never read); days until it is read; and what each does to his chance when he calls; days before he can send the same place another (job 65). All guesses.)

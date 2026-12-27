@@ -18,10 +18,10 @@ PLACEHOLDER = " (placeholder)"     # the pack's word on a place it invented to s
 
 
 def events_of(store, gus_id: str, t0: int, t1: int):
-    """His own events between t0 and t1, and the replies made to him, in the order they happened."""
+    """His own events between t0 and t1, and what was said to him, in the order they happened."""
     rows = store.db.execute(
         "SELECT t, kind, actor, place, data FROM event WHERE t >= ? AND t < ? AND (actor = ? OR "
-        "(kind IN ('replied', 'no_reply', 'no_words') AND data LIKE ?)) ORDER BY seq",
+        "(kind IN ('replied', 'no_reply', 'no_words', 'said') AND data LIKE ?)) ORDER BY seq",
         (t0, t1, gus_id, f'%"to": "{gus_id}"%'))
     for t, kind, actor, place, data in rows:
         yield t, kind, actor, place, json.loads(data)
@@ -59,6 +59,9 @@ def line(world, eng, t: int, kind: str, actor: str, place: str | None, d: dict, 
     if kind == "aim":
         return (f"{fmt(t)}  (your note of your plan, as you have just written it) {d.get('text', '')}" if for_him else
                 f"{fmt(t)}  (the note he keeps of his plan, brought up to date) {d.get('text', '')}")
+    if kind == "said" and d.get("unasked"):           # someone came up to him (lw/circle.py)
+        b = eng.agents[actor]
+        return f"{fmt(t)}  {b.name}" + ("" if for_him else f" ({what_they_do(world, b)})") + f" comes up to him and says: \"{d['words']}\""
     if kind == "said":
         b = eng.agents[d["to"]]
         return f"{fmt(t)}  he says to {b.name}" + ("" if for_him else f" ({what_they_do(world, b)})") + f": \"{d['words']}\""

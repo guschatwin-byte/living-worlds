@@ -193,6 +193,9 @@ def load(folder: str, day: int | None = None, pack: str = PACK, today: bool = Tr
         filled.append(f"star signs: {len(made)} people given the birthday and sign a world made today gives them, "
                       f"and {n} of their leanings read again with it (ledger job 53)")
     eng.read_pack()
+    from .circle import ensure
+    if ensure(eng):                               # a day saved before there was a circle (job 70) has no hour for it queued
+        filled.append("the hour at which the people around him think of him")
     eng.carried_over = {"day": day, "filled_in": filled}
     return store, world, eng
 

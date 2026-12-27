@@ -97,6 +97,8 @@ def weigh(world, request: dict, reply: dict) -> dict | None:
                 row = ("waiting", world.number("live.call_weight"))
         if row and (best is None or row[1] > best["weight"]):
             best = {"area": row[0], "weight": row[1], "do": do}
+    if request.get("come_to_you") and (best is None or best["weight"] < world.number("live.call_weight")):
+        best = {"area": "people", "weight": world.number("live.call_weight"), "do": "answer"}     # someone has come up to him
     return best if best and best["weight"] >= world.number("live.call_weight") else None
 
 
@@ -125,8 +127,9 @@ class Desk:
     to Gus (the run then waits); `closed`, the calls settled in this run; `today`, the day's calls so far."""
 
     def __init__(self, world, day: int, open: dict | None = None, answer: dict | None = None, expired: bool = False,
-                 now_t: int | None = None, left_to_him=()):
+                 now_t: int | None = None, left_to_him=(), run: str = ""):
         self.world, self.day = world, day
+        self.run = run                                  # which run of the world this is: names its calls apart from the rehearsal's
         self.open, self.answer, self.expired = open, answer, expired
         self.now_t, self.left = now_t, tuple(left_to_him)
         self.opened, self.closed, self.today = None, [], []
@@ -156,7 +159,7 @@ class Desk:
         except Unreadable:
             return reply                                             # no call can be made of it: he goes on, the world does not stall
         n = len(self.today) + 1
-        call_id = f"d{self.day:02d}-{n}"
+        call_id = (self.run + "-" if self.run else "") + f"d{self.day:02d}-{n}"
         you = request["you"]
         self.opened = {
             "id": call_id, "day": self.day, "n": n, "t": t, "clock": fmt(t), "area": point["area"], "do": point["do"],
@@ -229,13 +232,20 @@ class Then:
 class ThenAuthor:
     """The same for the words of those he speaks to."""
 
-    def __init__(self, replay_author, real):
-        self.replay, self.real = replay_author, real
+    def __init__(self, replay_author, real, mind=None):
+        self.replay, self.real, self.mind = replay_author, real, mind
 
     def write(self, req: dict) -> dict:
         if self.replay.left:
             return self.replay.write(req)
         return self.real.write(req)
+
+    def think(self, req: dict) -> dict:
+        """The same for the people around him (lw/circle.py). With choices of his still on the tape and no thought there,
+        the day was begun before there was a circle: it is played on as it was begun."""
+        if self.replay.left or (self.mind is not None and self.mind.replay.left):
+            return self.replay.think(req)
+        return self.real.think(req)
 
 
 def tape_of(store, t0: int, t1: int, gus: str = GUS) -> list[dict]:
@@ -244,7 +254,7 @@ def tape_of(store, t0: int, t1: int, gus: str = GUS) -> list[dict]:
     out = []
     for seq, t, kind, actor, place, data in store.db.execute(
             "SELECT seq, t, kind, actor, place, data FROM event WHERE t >= ? AND t < ? AND kind IN "
-            "('mind_choice', 'replied', 'no_reply') ORDER BY seq", (t0, t1)):
+            "('mind_choice', 'replied', 'no_reply', 'circle_thought') ORDER BY seq", (t0, t1)):
         d = json.loads(data)
         if kind == "mind_choice" and (actor != gus or d.get("unreadable")):
             continue
@@ -284,3 +294,51 @@ def learnt(calls: list[dict], kept: int) -> str:
         rows.append(f"- {c['clock']}, {c['place']}. {c['situation']} Your first thought: {c['ways']['own']['say']} "
                     f"What you did: {did}")
     return (LEARNT_TOP + "\n" + "\n".join(rows[-kept:]) + "\n") if rows else ""
+
+
+PICTURED_TOP = ("# Moments you were asked to picture before you came, and what you said you would do\n\n"
+                "None of these has happened to you here, and you have not met the people in them. They are not rules. "
+                "They show how you really decide when it counts: let them tell on how you choose.\n")
+
+
+def pictured(calls: list[dict], kept: int, places: dict[str, str], people: dict[str, str]) -> str:
+    """The rehearsal's settled moments, for the man who arrives afresh (ledger job 62). What Gus taught him goes with
+    him; the world he learnt it in does not (standing rule 4): the day and the place are left off, and every name of a
+    place or a person he dealt with is put as what it is ("the bookseller's", "the barman"). `places` is each place's
+    name and kind; `people` each person's name and what they do. The last `kept` moments that Gus settled otherwise
+    than his first thought. Empty if there are none."""
+    import re
+    rows = []
+    for c in calls:
+        r = c.get("result") or {}
+        if r.get("by") != "gus" or r.get("same"):
+            continue
+        did = c["words"] if c.get("words") else c["ways"][r["pick"]]["say"]
+        rows.append(f"- {c['situation']} Your first thought: {c['ways']['own']['say']} What you said you would do: {did}")
+    if not rows:
+        return ""
+    swaps: dict[str, str] = {}
+    alone = set()                                       # a first name or a surname by itself
+    for name, kind in places.items():
+        said = "the " + kind.replace("_", " ")
+        for form in {name, name.replace(" (placeholder)", ""), name.split(",")[0], name.split(" (")[0]}:
+            if len(form) > 4:
+                swaps.setdefault(form, said)
+    for name, does in people.items():
+        said = "the " + does.split(" at ")[0]
+        parts = name.split()
+        for form in {name, f"{parts[0]} {parts[-1]}", *(f"{t} {parts[-1]}" for t in ("Mr", "Mrs", "Miss")), parts[0], parts[-1]}:
+            swaps[form] = said
+        alone |= {parts[0], parts[-1]}
+    pat = re.compile(r"(?<!\w)(?:the |The )?(" + "|".join(re.escape(k) for k in sorted(swaps, key=len, reverse=True)) + r")(?!\w)")
+
+    def put(m):
+        before = m.string[:m.start()].rstrip()
+        at_start = not before or before[-1] in ".:!?-"
+        word = re.search(r"(\S+)$", before)
+        if m.group(1) in alone and not at_start and word and word.group(1)[0].isupper() \
+                and before[:word.start()].rstrip()[-1:] not in ("", ".", ":", "!", "?", "-"):
+            return m.group(0)                           # part of a longer name: "Savoy Hill" is no Mr Hill
+        said = swaps[m.group(1)]
+        return said[0].upper() + said[1:] if at_start else said
+    return PICTURED_TOP + "\n" + "\n".join(pat.sub(put, x).replace("s's ", "s' ") for x in rows[-kept:]) + "\n"

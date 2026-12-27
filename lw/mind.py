@@ -270,6 +270,19 @@ def run_with_mind(eng, until: int, mind, standing: str, author=None, desk=None) 
                     usage[k] += out["usage"].get(k, 0)
                 eng.submit_reply(aid, out)
                 continue
+            if aid.startswith("circle:"):            # someone around him thinks of him, as themselves (lw/circle.py, job 70)
+                from .circle import settle
+                try:
+                    out = author.think(req) if hasattr(author, "think") else {}
+                except MindUnavailable as e:
+                    stopped = str(e)
+                    break
+                calls += 1
+                spent += out.get("cost_usd", 0.0)
+                for k in usage:
+                    usage[k] += (out.get("usage") or {}).get(k, 0)
+                settle(eng, aid, out)
+                continue
             try:
                 reply = desk.held(req) if desk else None          # his own answer, sealed when the call was opened
                 if reply is None:

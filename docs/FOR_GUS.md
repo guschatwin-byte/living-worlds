@@ -17,6 +17,15 @@ on them and marks each one done there. This page stays the record, with what eac
 
 ## 2. Choices of mine, for you to overrule
 
+- **The fresh start, the exam and the minds (27 December, jobs 62, 69 and 70).** He arrives at six on the evening of 31
+  December, your time, so New Year's Eve is lived as yours goes and 1 January is his first whole day; the rehearsal's last
+  day is 30 December. What you taught him in the rehearsal goes with him as moments he was asked to picture, with no names, so he
+  does not know people he has not met. The rehearsal's diaries are kept in your private store and are not on the
+  dashboard, by your word of this morning on earlier pages. The people around him think of him once a day; who they are is
+  whoever he has most to do with, not chosen by hand; someone coming up to him can be one of your three calls a day. Jobs
+  62, 69 and 70 went ahead of the other waiting jobs because you asked for them now. *Checked against:* your words of 20
+  December, 22:20, and 27 December, 08:38; your decision of 6 December that he is the only mind, which this changes;
+  rules 2, 3, 4 and 10.
 - **Everyone's character now takes their star sign into account, from day 10 (20 December).** The world 1927 Gus lives
   in was made before star signs, so nobody in it had a birthday or a sign. Each person now has the ones a world made
   today would give them, and for about two people in three, one or more of their leanings shifts with their sign, as
@@ -196,6 +205,8 @@ no tool in a chat can add one to a task already made, so only Gus can, on his ow
 
 ## 5. Your latest answers, written back
 
+- **27 December, 08:38.** "Yes, do that all now": the fresh start, the exam of the newest models against your own answers,
+  and minds for the ten people around him. In your words in `docs/gus_feedback.md`; built as jobs 62, 69 and 70.
 - **27 December, 08:19.** "Yes" to his earlier diary pages going too: only the latest day's diary is on your page now
   (job 68).
 - **27 December, 07:06.** "I don't need to see the earlier moments on the dashboard": your answered calls are off the

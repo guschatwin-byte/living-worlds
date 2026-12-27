@@ -1,6 +1,10 @@
 # Living Worlds: where the build stands
 
-Updated 20 December 2026 (evening), after three jobs at Gus's word of that evening ("build 1, 2 & 3"; and that 1927
+Updated 27 December 2026, after three jobs at Gus's word of that morning. **The fresh start is built:** on 31 December the
+rehearsal is set aside and 1927 Gus arrives again at six that evening, in a world made new (`docs/live.md`). **Up to ten of
+the people he deals with most have minds of their own**: each thinks of him once a day and may do one thing about it,
+for him or against him (`docs/circle.md`); every figure but the ten is a guess. **An exam** puts the moments Gus has settled
+to other models (`tools/exam.py`). Before that it was updated on 20 December 2026 (evening), after three jobs at Gus's word of that evening ("build 1, 2 & 3"; and that 1927
 Gus should know he is from the future, with a purpose). **1927 Gus keeps a note of his plan**, written by his own
 mind each night and shown to him at every choice, and his diary is written to Gus (`lw/aims.py`; trap 81). **January
 1927 day by day**: each day's highest and lowest temperature (central England's), 23 pieces of news and seven days'
@@ -130,7 +134,7 @@ Thirty simulated days and the evening before them, 4,325 people and 1,700 visito
 | Same seed gives the same history | Yes |
 | A different seed gives a different history | Yes |
 | Rule violations in 30 days | 0 |
-| Automated tests | 177 of 177 pass (counted by the save of job 68, 27 December: the run of the tests in that save) |
+| Automated tests | 191 of 191 pass (counted by the save of jobs 62, 69 and 70, 27 December: the run of the tests in that save) |
 | Pub list audit: two independent readings of the transcription agree on every WC2 pub taken from it | Yes, all 113 (re-run 3 December). The 106 pubs of other districts are outside this audit: 104 read once from the transcription, 2 from the printed page. 78 of the 106 have been found on the printed street pages; the other 28 came in on 3 December with the wider map, on streets not yet read. |
 | Pubs on the streets read so far: sign and number agree with the printed page | 189 of the 192 found so far (one is printed under its owner's name, not its sign; two have no number in the pack or on the page). The other 28 pubs in the pack came in on 3 December with the wider map and are on streets not yet read. |
 | Door positions: a sample of 30, each within 25 metres of its true door, or inside its outline for a building over 50 metres across | **Not met: 25 of 30** in a second blind check on 3 December, with a fresh sample of 30 drawn from all 1,384 places, most of them now shops (`docs/position_check.md`). The first, on 1 December, had 23 of 30. Of the 23 doors in the new sample that were placed from the printed page, 18 were within 25 metres. One of the five misses (the Bath House, 96 Dean street, 412 metres) I believe to be the reference's mistake, not the pack's: Google Places puts it at the wrong end of Dean street, against both the printed page and today's map. The other four are at rebuilt places: Centre Point, the north end of Charing Cross road, and modern blocks on Long acre and High Holborn. |

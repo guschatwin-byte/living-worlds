@@ -68,10 +68,11 @@ def logged_choices(events: list[dict], gus: str = GUS) -> list[dict]:
 
 
 def logged_replies(events: list[dict], gus: str = GUS) -> list[dict]:
-    """The author's words for those he spoke to, in order (lw/talk.py): each was one call to the author."""
+    """The author's words for those he spoke to (lw/talk.py), and the thoughts of the people around him (lw/circle.py), in
+    order: each was one call to the author."""
     out = []
     for e in sorted(events, key=lambda e: e["seq"]):
-        if e["kind"] in ("replied", "no_reply"):
+        if e["kind"] in ("replied", "no_reply", "circle_thought"):
             d = _data(e)
             if d.get("to") == gus:
                 out.append({"t": e["t"], "by": e["actor"], "kind": e["kind"], "data": d})
@@ -85,10 +86,13 @@ class ReplayMind:
 
     model = "replay"
 
-    def __init__(self, choices: list[dict]):
-        self.left, self.seen = list(choices), []
+    def __init__(self, choices: list[dict], end: int | None = None):
+        self.left, self.seen, self.end, self.over = list(choices), [], end, False
 
     def decide(self, standing: str, request: dict) -> dict:
+        if not self.left and self.end is not None and request["t"] >= self.end:
+            self.over = True                         # a choice on the stroke of midnight is the next day's: this day is all played
+            raise Diverged("the day is over")
         if not self.left:
             raise Diverged(f"at {fmt(request['t'])} the replay was asked for a choice the day did not make")
         c = self.left.pop(0)
@@ -117,7 +121,7 @@ class ReplayAuthor:
         if not self.left:
             raise Diverged(f"at {fmt(req['t'])} the replay was asked for words the day did not hold")
         r = self.left.pop(0)
-        if r["t"] != req["t"] or r["by"] != req["listener"]:
+        if r["kind"] == "circle_thought" or r["t"] != req["t"] or r["by"] != req["listener"]:
             raise Diverged(f"the replay was asked for {req['listener']}'s words at {fmt(req['t'])}; "
                            f"the day has {r['by']}'s at {fmt(r['t'])}")
         d = r["data"]
@@ -129,13 +133,26 @@ class ReplayAuthor:
         return out
 
 
+    def think(self, req: dict) -> dict:
+        """The day's own thought of someone around him, handed back."""
+        if not self.left:
+            raise Diverged(f"at {fmt(req['t'])} the replay was asked for a thought the day did not hold")
+        r = self.left.pop(0)
+        if r["kind"] != "circle_thought" or r["t"] != req["t"] or r["by"] != req["person"]:
+            raise Diverged(f"the replay was asked for {req['person']}'s thought at {fmt(req['t'])}; the day has {r['by']}'s "
+                           f"{'thought' if r['kind'] == 'circle_thought' else 'words'} at {fmt(r['t'])}")
+        d = r["data"]
+        return {**d.get("raw", {}), "model": d.get("by"), "usage": d.get("usage", {}), "cost_usd": d.get("cost_usd", 0.0),
+                **({"unreadable": d["unreadable"]} if d.get("unreadable") else {})}
+
+
 def replay(eng, end: int, events: list[dict], gus: str = GUS) -> dict:
     """Run the world to `end` with the day's own choices and words handed back. Returns what his mind was shown at
     each choice (`seen`), and why the replay stopped, if it did."""
     from .mind import run_with_mind
-    rm, ra = ReplayMind(logged_choices(events, gus)), ReplayAuthor(logged_replies(events, gus))
+    rm, ra = ReplayMind(logged_choices(events, gus), end), ReplayAuthor(logged_replies(events, gus))
     run = run_with_mind(eng, end, rm, "REPLAY", author=ra)
-    stopped = run["stopped"]
+    stopped = None if rm.over else run["stopped"]
     if not stopped:                              # the note of his plan, written at the day's end, handed back too
         from . import aims
         for e in sorted(events, key=lambda e: e["seq"]):
@@ -155,8 +172,9 @@ def differs(store, t0: int, t1: int, events: list[dict], payments: list[dict]) -
     got = [dict(zip(("seq", "t", "kind", "actor", "place", "data"), r)) for r in db.execute(
         "SELECT seq, t, kind, actor, place, data FROM event WHERE t >= ? AND t < ? ORDER BY seq", (t0, t1))]
     want = sorted(events, key=lambda e: e["seq"])
-    for i, (g, w) in enumerate(zip(got, want)):
-        if g != w:
+    same = lambda e: {k: v for k, v in e.items() if k != "seq"}      # noqa: E731  (in order, whatever their numbers: his note of
+    for i, (g, w) in enumerate(zip(got, want)):                      # his plan is written after the stroke of midnight's events)
+        if same(g) != same(w):
             return f"event {i + 1} of the day differs: the log has {w['kind']} at {fmt(w['t'])}, the replay {g['kind']} at {fmt(g['t'])}"
     if len(got) != len(want):
         return f"the day has {len(want)} events and the replay {len(got)}"

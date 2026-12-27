@@ -343,6 +343,7 @@ Added 6 December with the first job in the ledger (`docs/serving.md`).
 | 83 | His birthday and age were treated as private from 13 December: kept out of this repo, flagged by the judge for a week, taken out of job 36's title, read at run time from his private store and kept from his own mind. He had never asked for that: on 13 December the builder chose it, because the repo is public, and wrote the choice in the answers table in the column for his words. | Gus, 20 December, about 22:35: "i dont get why yo're being so restrictive on knowledge of his birthday, it literally doesnt matter if its public and it seems like you're adding complexity where its not needed". | Keep private only what Gus has asked to keep so (his interview, the words of his mind's lines, his feedback, his key). A caution of the builder's is written as the builder's, never in the column for his words, and when it adds work it goes on `docs/FOR_GUS.md` section 2 as a choice for him to overrule. |
 | 84 | A step the referee refused was written in the log with its reason, and his mind was never told either. With a rule in the letters that one he had not yet asked about barred every other to that place, for ever, he tried the same letter at the same door every quarter of an hour, on two days, was late for one turn and missed another. The log showed the refusals from the first day; no bar or report looked for them. | Gus, 23 December: "Is there something wrong in the build where Gus can’t hand in a letter and gets stuck? He spent several hours outside the bbc trying to hand a letter in?" | Whatever the referee refuses him, he knows, with why, at his next choice. A rule that bars a step says when it lifts. When a step is refused twice running in a day's log, look at it before Gus does. |
 | 85 | When the code changed during day 12 (job 65's save), the live step ran the day on again from a copy of the commit it began with, as designed, but put the copy in the temporary folder. That code finds his mind next to itself, not through the store it is handed, so every hourly step from about 20:30 on 23 December failed with his mind not found, and day 12 was not closed at midnight. The fallback had never been run outside a test that used the stand-in mind. | Found by the morning refresh of 24 December (the dashboard had no new day). | A copy of the code run for real goes where the repo sits, beside his store (`_pin_tree` in `tools/live.py`). Before trusting a fallback, run it once against the real store's paths, even with nothing played: a path worked out from the code's own place follows the copy, not the store. |
+| 86 | The live step took "no whole save could be read" to mean "he has not arrived yet". One failed fetch of the saves on a day in January would have begun him again from Charing Cross, played a whole day with the real mind, and written over days Gus had read. | Read in the code while building the fresh start (job 62, 27 December); it had never happened. | The absence of a thing is not proof that it was never there. The step now compares the last day in the store with the last whole save and plays nothing if they differ. Where a missing file starts something afresh, make the fresh start its own order, never the way an error looks. |
 
 ---
 
@@ -1466,3 +1467,21 @@ first: the ledger (nothing in hand) and the dashboard's answers again (nothing n
 added. **Checked:** the dashboard tests, one asserting the section is gone; the page built from his store with his
 calls fed in, at 1280 light and 400 dark: no script errors, the page ends at his map, the map's fifteen day buttons
 still there. **Not checked:** the page inside claude.ai.
+
+**27 December, 08:40 to 09:37 (handed to the save).** Ledger jobs 62, 69 and 70, at Gus's word of 08:38 ("Yes, do that
+all now"), in a project chat. Built on a branch while the nightly-task chat had job 68 in hand, and put onto its save.
+**(62) The fresh start** (`tools/live.py` `begin_afresh`; `docs/live.md`): the rehearsal set aside whole at the end of 30
+December, and he arrives again at six on the 31st, Gus's time. What Gus taught him goes with him as moments he was asked
+to picture, the names of the world taken out by code from the pack and the log of whom he spoke to (rule 4); his calls,
+his answers and what he said of a day are named apart for the new run, because the dashboard and the carrier know each
+by its day. Trap 86. **(69) The exam** (`tools/exam.py`): sat by the hourly step, which has the key. **(70) The people around
+him** (`lw/circle.py`; `docs/circle.md`). With it, the replay of a day on which he decides something on the stroke of midnight
+is no longer called inexact (`lw/feedback.py`): that choice is the next day's, and his note of his plan is numbered after it.
+**Rule 10,** job 70: right side, a word put in for him that tells when he asks for work, a turn offered, a loan, news, a glad
+face; wrong side, a word against him, someone cooling, a walk to find him for nothing, a good word ignored; at work (a
+keeper's opinion, a turn), among friends (a loan, a word), and at home nothing, which `docs/circle.md` says. Jobs 62 and 69
+add no behaviour. **Checked:** new tests for each; on a copy of his real store, with the stand-ins: day 16 played on by the
+code it began with, closed, day 17 begun with ten people thinking of him (those he meets most: the dining rooms, the BBC,
+the bookseller's, the lodging house); and, with the date brought forward, the rehearsal set aside, the empty dashboard, the
+arrival at six and the first two calls of the evening. **Not checked:** what the real mind writes as any of the ten, and what
+it costs (day 17, 28 December, is the first); the exam with the key; the fresh start on the day itself.
