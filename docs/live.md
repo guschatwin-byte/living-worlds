@@ -98,6 +98,11 @@ day is played on, since only that environment has the key: the moments Gus settl
 `mind.md` alone and again with what he has taught (never the answer to the one being asked). The result is in the
 store, `exams/`. It changes nothing: which model plays him is Gus's to choose.
 
+*The first, 27 December* (seven moments, each put three times; $1.33). From his page alone: Sonnet 5.5 took Gus's way 13
+times in 21, Sonnet 5.6 11, Opus 5.6 9. With what he has taught: 13, 13 and 14. Chance is 7, and always taking the bolder
+way would score 12. So neither newer model knows him better from the page; Opus 5.6 gained most from his answers; all of
+them are still a little more careful than he is; and with seven moments none of these gaps is more than chance can give.
+
 **If live calls are switched off** (`python tools/live.py off STORE --push`), the first task plays nothing, and the
 old command (`python tools/nightly.py claude-sonnet-5-5 ../living-worlds-gus --push`, once a night) is needed again.
 

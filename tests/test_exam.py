@@ -50,3 +50,10 @@ def test_an_exam_asked_for_is_sat_marked_and_taken_away(tmp_path, monkeypatch):
         assert f"Moment {n}." not in st and ("say it my way" in st)
     assert not os.path.exists(os.path.join(store, "live", "exam.json")) and exam.errand(store) is None
     assert not subprocess.run(["git", "-C", store, "status", "--porcelain"], capture_output=True, text=True).stdout
+
+
+def test_it_runs_by_hand_and_finds_the_libraries_own_queue():
+    """Trap 30: tools/queue.py has a standard-library module's name, and the thread pool asks for that module."""
+    import sys
+    r = subprocess.run([sys.executable, os.path.join(REPO, "tools", "exam.py"), "--help"], capture_output=True, text=True, cwd=REPO)
+    assert r.returncode == 0 and r.stdout.startswith("usage:") and "Verification queue" not in r.stdout

@@ -33,12 +33,13 @@ import os
 import subprocess
 import sys
 import time
-from concurrent.futures import ThreadPoolExecutor
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:] = [p for p in sys.path if os.path.abspath(p or os.getcwd()) != _HERE]   # trap 30
 REPO = os.path.dirname(_HERE)
 sys.path.insert(0, REPO)
+
+from concurrent.futures import ThreadPoolExecutor  # noqa: E402  (after tools/ is off the path: it looks for `queue`)
 
 from lw import live, mind  # noqa: E402
 

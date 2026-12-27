@@ -1485,3 +1485,9 @@ code it began with, closed, day 17 begun with ten people thinking of him (those 
 the bookseller's, the lodging house); and, with the date brought forward, the rehearsal set aside, the empty dashboard, the
 arrival at six and the first two calls of the evening. **Not checked:** what the real mind writes as any of the ten, and what
 it costs (day 17, 28 December, is the first); the exam with the key; the fresh start on the day itself.
+
+**27 December, 09:57 to 10:15 (handed to the save).** Ledger job 69 again: asked for by hand, `tools/exam.py` ran
+`tools/queue.py` in place of the standard library's `queue` (trap 30: the thread pool was imported before `tools/` was taken
+off the path). The hourly step was not touched by it. Mended, with a test that runs the tool by hand. The first exam sat by
+the 10:07 step; its marks are in `docs/live.md`. **Rule 10:** no behaviour added. **Checked:** the test; the exam's result in
+the store. **Not checked:** nothing further.

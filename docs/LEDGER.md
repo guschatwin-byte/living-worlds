@@ -327,3 +327,4 @@ Newest last. One line each: London time, who, what.
 - 2026-12-27 09:36, a project chat (27 December, the model question): job 69 is now saved. tools/exam.py, sat by the hourly step when his store asks. The first is asked for once this is on main.
 - 2026-12-27 09:36, a project chat (27 December, the model question): took job 70.
 - 2026-12-27 09:36, a project chat (27 December, the model question): job 70 is now saved. Up to ten people, chosen by dealings, each thinking of him once a day (lw/circle.py, docs/circle.md). First real day: day 17, 28 December.
+- 2026-12-27 10:11, a project chat (27 December, the model question): job 69: the first exam sat (marks in docs/live.md); the tool mended for running by hand (trap 30).
