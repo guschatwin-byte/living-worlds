@@ -160,6 +160,16 @@ None of the three files' contents goes into this repo, which is public.
 So each of those answers is a leak of hindsight, and allowing a hunch (option C on his page) is out. What the mind is
 told to do about it is his to write: `mind.md` is his file.
 
+### 27 December, 08:19: no earlier pages either (job 68)
+
+In the same chat, asked once job 67 was saved: "His earlier diary pages are still on the page. Do you want those gone
+too?" His answer, as he typed it:
+
+> Yes
+
+So his dashboard shows only the latest day's diary; the earlier days' pages come off it. They are still in his private
+store, and "Where he went" still has a button for each day.
+
 ### 27 December, 07:06: no earlier moments on his dashboard (job 67)
 
 Typed in the chat that mended the nightly task; his words as he typed them:
@@ -169,7 +179,7 @@ Typed in the chat that mended the nightly task; his words as he typed them:
 How it is read: the folded "Earlier moments" beside his calls, each answered call stamped YOU, HIM or BOTH, comes off
 his page. A call leaves the page once it is answered or he has gone his own way; what came of it is in his diary, and
 "How alike you are" still counts them. The same as his word of 17 December on settled questions (trap 78). The earlier
-pages of his diary are a different part and stay.
+pages of his diary were a different part and stayed, until his yes of 08:19 (above).
 
 ### 23 December, 19:52: yes to the reworded betting line
 

@@ -137,6 +137,9 @@ def test_his_questions_are_asked_and_sent_from_the_page_and_nothing_private_is_b
     # Gus, 27 December: "I don't need to see the earlier moments on the dashboard": answered calls leave the page
     for gone in ("Earlier moments", "wirePast"):
         assert gone not in page, gone
+    # and, at 08:19, "Yes" to his earlier diary pages going too: only the latest day's page is shown
+    for gone in ("Earlier pages", 'id="earlier"'):
+        assert gone not in page, gone
     assert "if (Qs.length) slip.hidden = true" in page
 
 

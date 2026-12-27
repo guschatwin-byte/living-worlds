@@ -1456,3 +1456,13 @@ asserting the list is gone; the page built from his store, with his twelve answe
 page's store would give them, at 1280 light and 400 dark, with no call open and with one open: no script errors, the
 list gone, the call and "How alike you are" as before. **Not checked:** the page inside claude.ai. **Seen and left:**
 at 400 pixels the page is one pixel wider than the screen, before this change as after.
+
+**27 December, 08:19 to 08:54 (handed to the save).** Ledger job 68, at Gus's "Yes" of 08:19 in the same chat, to
+whether his earlier diary pages should go too. The folded "Earlier pages" under his map is taken off
+`viewer/dashboard.html`, with its styles, its section and the line of the page's description that named it; his
+dashboard now shows only the latest day's diary. The tool still carries each day (the map's day buttons use them), so
+nothing else changes; the earlier entries ride in the page's data unshown, as before, on his private page only. Read
+first: the ledger (nothing in hand) and the dashboard's answers again (nothing new; rule 13). **Rule 10:** no behaviour
+added. **Checked:** the dashboard tests, one asserting the section is gone; the page built from his store with his
+calls fed in, at 1280 light and 400 dark: no script errors, the page ends at his map, the map's fifteen day buttons
+still there. **Not checked:** the page inside claude.ai.

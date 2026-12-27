@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Living Worlds dashboard</title>
-<meta name="claude:search" content="A personal file on a man newly come to London in 1927, kept like a 1920s registry file: a buff cover with the date, the money in his pocket and where he was last seen, his diary for the latest day on a ruled page, earlier days behind it, and an Underground-style poster for when the next day is written, with a button to write it now. A slip appears when the reader's word is wanted.">
+<meta name="claude:search" content="A personal file on a man newly come to London in 1927, kept like a 1920s registry file: a buff cover with the date, the money in his pocket and where he was last seen, his diary for the latest day on a ruled page, and an Underground-style poster for when the next day is written, with a button to write it now. A slip appears when the reader's word is wanted.">
 <link rel="artifact-thumbnail" href="thumb.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -251,13 +251,6 @@ button[disabled]{opacity:.5;cursor:default}
 .route .stops small{font-family:"Special Elite","Courier New",monospace;opacity:.8;white-space:nowrap;text-align:right}
 @media (max-width:560px){.route .stops button{grid-template-columns:1fr auto;row-gap:2px}.route .stops b{grid-column:1/-1;grid-row:2}}
 
-/* earlier pages */
-.earlier h2{font:22px/1.2 "Special Elite","Courier New",monospace;margin:0 0 12px}
-.earlier details{background:rgba(0,0,0,.06);margin:0 0 10px;border:1px solid rgba(0,0,0,.18)}
-.earlier summary{cursor:pointer;padding:14px 18px;min-height:44px;font:15px/1.3 "Special Elite","Courier New",monospace;list-style-position:inside}
-.earlier summary small{font-size:14px;opacity:.75;margin-left:8px}
-.earlier .inner{padding:4px 18px 22px}
-.earlier .scrap .entry{font-size:24px}
 .none{font-style:italic;opacity:.85}
 
 @media (max-width:860px){
@@ -304,7 +297,6 @@ button[disabled]{opacity:.5;cursor:default}
     <div class="side"><aside class="poster" id="poster" aria-label="The next day"></aside><aside class="reckon" id="reckon" hidden></aside></div>
   </div>
   <section class="route" id="route" hidden aria-label="Where he went"></section>
-  <section class="earlier" id="earlier" hidden></section>
 </main>
 <script id="data" type="application/json">__DATA__</script>
 <script>
@@ -402,14 +394,6 @@ const youBlock = d => { const m = marks[d.n], tot = m ? m.me + m.partly + m.not 
 $('today').innerHTML = last
   ? sheet(last) + youBlock(last)
   : `<p class="item">Nothing written yet.</p>`;
-
-/* earlier pages */
-const before = days.slice(0, -1).reverse();
-if (before.length) {
-  $('earlier').hidden = false;
-  $('earlier').innerHTML = `<h2>Earlier pages</h2>` + before.map(d => `<details><summary>${esc(d.long)}${d.purse ? `<small>${esc(d.purse)} left</small>` : ''}</summary>
-    <div class="inner">${sheet(d)}</div></details>`).join('');
-}
 
 document.addEventListener('click', async e => {
   const b = e.target.closest('[data-copy]');
