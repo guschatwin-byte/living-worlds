@@ -90,8 +90,8 @@ old command (`python tools/nightly.py claude-sonnet-5-5 ../living-worlds-gus --p
 
 The call sits at the top of his dashboard, above his questions and his diary: a photograph for the kind of place, the
 moment, what is in his pocket (with today's money), the three ways, "None of these: say it your way" with Speak where
-the app offers it, and when he goes his own way if left. Once closed it is stamped YOU, HIM or BOTH, with what he
-would have done. Under it: how often he would have done as Gus did, by area. `docs/dashboard.md` has the store's
+the app offers it, and when he goes his own way if left. Once closed it leaves the page (Gus, 27 December: "I don't need to see the
+earlier moments on the dashboard"; job 67); what came of it is in his diary. Beside it: how often he would have done as Gus did, by area. `docs/dashboard.md` has the store's
 shape. Twin Lab 1927 is left as it is; its practice scenes are no longer where the day's three taps go.
 
 ## The carrier's prompt

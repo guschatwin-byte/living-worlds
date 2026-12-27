@@ -1443,3 +1443,16 @@ copy of `d6cb376` made where the fix puts it, asked where it finds his mind (bes
 removed, with nothing played. **Not checked:** an hourly step with the real mind since the fix; the next one is at
 05:07, and should play day 12 to its end, close it, and play day 13 to the hour. If a call falls in the hours missed,
 it opens when the step reaches it (my reading of the code, not tried).
+
+**27 December, 07:08 to 07:42 (handed to the save).** Ledger job 67, at Gus's word of 07:06 ("I don't need to see the
+earlier moments on the dashboard"), in the nightly-task chat. The folded "Earlier moments" beside his calls (each
+answered call with its three ways, stamped YOU, HIM or BOTH) is taken off `viewer/dashboard.html`, with its styles
+and `wirePast`; an answered call now simply leaves the page, as settled questions do (trap 78). The line under a sent
+answer said whose way it was "shows here and in his diary"; it now says what came of it shows in his diary. "How
+alike you are" is unchanged. Read first: the ledger (nothing in hand) and the dashboard's questions, answers and
+feedback (nothing open; rule 13). The live page was the repo's own build (compared with a fresh build, data aside),
+so nothing another chat made is lost. **Rule 10:** no behaviour added. **Checked:** the dashboard tests, one
+asserting the list is gone; the page built from his store, with his twelve answered calls and the tally fed in as the
+page's store would give them, at 1280 light and 400 dark, with no call open and with one open: no script errors, the
+list gone, the call and "How alike you are" as before. **Not checked:** the page inside claude.ai. **Seen and left:**
+at 400 pixels the page is one pixel wider than the screen, before this change as after.

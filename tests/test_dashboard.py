@@ -134,6 +134,9 @@ def test_his_questions_are_asked_and_sent_from_the_page_and_nothing_private_is_b
     # Gus, 17 December: only what needs him; no settled answers, no clock (trap 78)
     for gone in ("Settled", "qdone", "clockSvg", 'class="clock"'):
         assert gone not in page, gone
+    # Gus, 27 December: "I don't need to see the earlier moments on the dashboard": answered calls leave the page
+    for gone in ("Earlier moments", "wirePast"):
+        assert gone not in page, gone
     assert "if (Qs.length) slip.hidden = true" in page
 
 

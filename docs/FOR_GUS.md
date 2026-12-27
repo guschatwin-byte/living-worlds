@@ -4,8 +4,8 @@ One page, worst first. Whoever stops a job for you writes the question here with
 (in any chat), your words are written back here and into `docs/gus_feedback.md`. The same page is in the project
 as `claude/living-worlds-for-gus.md`.
 
-Last brought up to date: 24 December 2026, by the Living Worlds chat (your yes of 23 December written back; the stopped
-day mended; section 1 holds only what needs your word; what you have answered is kept in section 6).
+Last brought up to date: 27 December 2026, 07:42, by the chat that mended the nightly task (job 67: your word of 07:06
+written back; section 1 holds only what needs your word; what you have answered is kept in section 6).
 
 ## 1. Needs your word
 
@@ -196,6 +196,8 @@ no tool in a chat can add one to a task already made, so only Gus can, on his ow
 
 ## 5. Your latest answers, written back
 
+- **27 December, 07:06.** "I don't need to see the earlier moments on the dashboard": your answered calls are off the
+  page; what came of each is in his diary, and how alike you are still counts them (job 67).
 - **24 December, morning.** Your day stopped at 20:09 on 23 December (put to you on your dashboard, not yet answered):
   mended (job 66), and the step just after 05:00 finished day 12 and wrote its diary. Marked done on your dashboard.
 - **23 December, 19:52.** "Yes" to the line for his mind reworded from your betting answer: in his mind from the

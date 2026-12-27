@@ -160,6 +160,17 @@ None of the three files' contents goes into this repo, which is public.
 So each of those answers is a leak of hindsight, and allowing a hunch (option C on his page) is out. What the mind is
 told to do about it is his to write: `mind.md` is his file.
 
+### 27 December, 07:06: no earlier moments on his dashboard (job 67)
+
+Typed in the chat that mended the nightly task; his words as he typed them:
+
+> I don't need to see the earlier moments on the dashboard
+
+How it is read: the folded "Earlier moments" beside his calls, each answered call stamped YOU, HIM or BOTH, comes off
+his page. A call leaves the page once it is answered or he has gone his own way; what came of it is in his diary, and
+"How alike you are" still counts them. The same as his word of 17 December on settled questions (trap 78). The earlier
+pages of his diary are a different part and stay.
+
 ### 23 December, 19:52: yes to the reworded betting line
 
 On his dashboard, to the line for his mind reworded from his betting answer of 21 December: "Yes, put it in as it is".

@@ -142,19 +142,6 @@ button[disabled]{opacity:.5;cursor:default}
 .wire .bars span{height:6px;background:rgba(243,234,211,.14);border-radius:3px;overflow:hidden}
 .wire .bars span i{display:block;height:100%;background:var(--brass);border-radius:3px}
 .wire .bars em{font-style:normal;color:var(--smoke);font-variant-numeric:tabular-nums}
-.wire .log{margin:14px 0 0}
-.wire .log summary{font:12px/1 Johnston,"Gill Sans","Gill Sans MT",Seravek,Calibri,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--brass);cursor:pointer;min-height:44px;display:flex;align-items:center}
-.wire .past{background:var(--paper);color:var(--ink);padding:14px 16px 14px;margin:0 0 10px;position:relative;border-radius:2px;box-shadow:0 8px 22px rgba(0,0,0,.35)}
-.wire .past h3{font:400 20px/1.2 "Old Standard TT",Georgia,serif;margin:0 0 3px;padding-right:78px;letter-spacing:0;text-transform:none;color:var(--ink)}
-.wire .past .when{color:var(--faint);font-size:13px;margin:0 0 10px}
-.wire .ink{position:absolute;right:12px;top:10px;font:700 14px/1 "Special Elite","Courier New",monospace;color:var(--red);border:2px solid var(--red);padding:5px 8px;transform:rotate(-5deg)}
-.wire .rows{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-.wire .rows li{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:baseline;font:16px/1.35 "Old Standard TT",Georgia,serif;padding:6px 8px;border:1px solid transparent;color:var(--faint)}
-.wire .rows li.y,.wire .rows li.h{color:var(--ink);border-color:rgba(0,0,0,.2);background:rgba(255,255,255,.5)}
-.wire .rows b{font:13px/1.5 "Special Elite","Courier New",monospace}
-.wire .rows em{font:700 11px/1 "Special Elite","Courier New",monospace;font-style:normal;letter-spacing:.06em;white-space:nowrap}
-.wire .rows em i{font-style:normal;display:inline-block;padding:3px 5px;margin-left:4px;border:1px solid currentColor}
-.wire .rows em .ye{color:var(--red)}.wire .rows em .he{color:#1d3b8f}
 @media (max-width:860px){.wire .grid{grid-template-columns:minmax(0,1fr)}.who{margin-top:20px}}
 @media (max-width:560px){.wire .shot img{aspect-ratio:4/3}.wire .over{left:16px;right:16px}.wire .ring{width:64px;height:64px}}
 
@@ -707,16 +694,6 @@ const AREA = {work: 'work', money: 'money', risk: 'risk', wider: 'going further 
 let Wires = [], Mine = {}, wSel = null, wKey = '', wNote = '', wSentAt = '';
 const wNew = (a, b) => String(b.created || '').localeCompare(String(a.created || ''));
 const wWhen = c => `${esc(String(c.date || '').replace(/ \d{4}$/, ''))}, ${esc(c.clock || '')} · ${esc(c.place || '')}`;
-function wirePast(c) {
-  const r = c.result || {}, o = c.opts || [];
-  const ink = r.by === 'him' ? 'HIM' : r.same ? 'BOTH' : 'YOU';
-  const tag = (y, h) => `<em>${y ? '<i class="ye">YOU</i>' : ''}${h ? '<i class="he">HIM</i>' : ''}</em>`;
-  const rows = o.map((t, i) => { const y = r.by === 'you' && r.chose === i, h = r.his === i;
-    return `<li class="${y ? 'y' : ''} ${h ? 'h' : ''}"><b>${'ABC'[i]}</b><span>${esc(t)}</span>${tag(y, h)}</li>`; }).join('')
-    + (r.words ? `<li class="y"><b>✎</b><span>${esc(r.words)}</span>${tag(true, false)}</li>` : '');
-  return `<div class="past"><span class="ink" aria-hidden="true">${ink}</span><h3>${esc(c.title || c.place || 'A moment')}</h3>
-    <p class="when">${wWhen(c)}${r.by === 'him' ? ' · no answer in time, so he went his own way' : r.words && r.same ? ' · he would have done much the same' : ''}</p><ol class="rows">${rows}</ol></div>`;
-}
 function wireRing() { const el = $('wring'); if (!el) return;
   const a = +new Date(el.dataset.from), z = +new Date(el.dataset.to), n = Date.now(), left = Math.max(0, z - n);
   const frac = z > a ? Math.max(0, Math.min(1, left / (z - a))) : 0, m = Math.ceil(left / 6e4);
@@ -752,15 +729,14 @@ function wirePatch() {
     wireRing();
   }
   if (open) { const stEl = $('wopen').querySelector('.st');
-    stEl.textContent = wNote || (mine ? 'He acts on it within the hour. Whose way it was, and what came of it, shows here and in his diary.'
+    stEl.textContent = wNote || (mine ? 'He acts on it within the hour. What came of it shows in his diary.'
       : open.expires ? `If you leave it, he goes his own way at ${hm(open.expires)}.` : ''); }
   const areas = Tally && Tally.areas ? Object.entries(Tally.areas).filter(([, v]) => v && v.of) : [];
   const same = areas.reduce((a, [, v]) => a + v.same, 0), of = areas.reduce((a, [, v]) => a + v.of, 0), pct = of ? Math.round(100 * same / of) : null;
   $('wside').innerHTML = `<div class="alike"><h3>How alike you are</h3>
       <div class="arc"><svg viewBox="0 0 120 68" aria-hidden="true"><path class="tr" d="M10 62 A50 50 0 0 1 110 62"/><path class="fg" d="M10 62 A50 50 0 0 1 110 62" stroke-dasharray="157.08" stroke-dashoffset="${(157.08 * (1 - (pct || 0) / 100)).toFixed(2)}"/></svg><b>${pct === null ? '–' : pct}<small>${pct === null ? '' : '%'}</small></b></div>
       <p class="note">${of ? `He would have done as you did in ${same} of ${of}.` : 'Not measured yet. It starts with your first answer.'}</p>
-      ${areas.length ? `<ul class="bars">${areas.map(([k, v]) => `<li>${esc(AREA[k] || k)}<span><i style="width:${Math.round(100 * v.same / v.of)}%"></i></span><em>${v.same} of ${v.of}</em></li>`).join('')}</ul>` : ''}</div>`
-    + (done.length ? `<details class="log"${open ? '' : ' open'}><summary>Earlier moments (${done.length})</summary>${done.slice(0, 6).map(wirePast).join('')}</details>` : '');
+      ${areas.length ? `<ul class="bars">${areas.map(([k, v]) => `<li>${esc(AREA[k] || k)}<span><i style="width:${Math.round(100 * v.same / v.of)}%"></i></span><em>${v.same} of ${v.of}</em></li>`).join('')}</ul>` : ''}</div>`;
 }
 function wireReady() { const b = $('wgo'); if (!b) return; const ta = $('wopen').querySelector('textarea');
   b.disabled = !(wSel !== null || (ta && ta.value.trim())); }
