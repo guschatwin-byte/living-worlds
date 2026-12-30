@@ -149,3 +149,11 @@ day 15 were both refused. Call me on stakes, not on the type of step."
   or the first letter to a place, take him away for a night, or answer someone who has come up to him. Figures: the
   pack's `live.stakes`, guesses. Each call carries its `stake` in a few words.
 - Three a day at most and two hours apart still hold. The spread over areas does not.
+
+## 30 December 2026: test days (ledger job 77)
+
+`python tools/trial.py ask STORE ID --days 2 --push` leaves `live/trial.json` in his store; the next hourly step plays
+that many days in a world made new, with his real mind and no calls to Gus, and leaves `trials/ID.md` and `ID.json`: the
+five numbers Gus set on 30 December, how each is counted, and the diaries' words. Nothing is written to his days.
+`python tools/trial.py count STORE` gives the same five for the live days in his store and how many days running all
+five have passed. It is not called the launch until that is three.

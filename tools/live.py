@@ -649,6 +649,14 @@ def main() -> int:
                 said += "; " + sat
                 if args.push and not git(args.store, "status", "--porcelain"):
                     _push(args.store, False)
+            try:                                     # test days his store asks for (tools/trial.py, job 77): the same way
+                ran = _load("trial").errand(args.store, args.model, args.push)
+            except Exception as e:                   # noqa: BLE001
+                ran = f"the test days could not be run ({type(e).__name__}: {str(e)[:300]})"
+            if ran:
+                said += "; " + ran
+                if args.push and not git(args.store, "status", "--porcelain"):
+                    _push(args.store, False)
     elif args.cmd == "answer":
         code, said = answer(args.store, args.id, args.pick, args.words, args.at, args.push)
     elif args.cmd == "fresh":

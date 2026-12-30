@@ -38,6 +38,9 @@ stake (a third of his purse, a turn he would miss, a new door, a night away, som
 **Things to find** (job 76, `finds.yaml`): ten true things at places he can walk to, each with its source, which the people
 there can tell him: Television Ltd at Motograph House (now a place), the BBC's charter and its first running commentary, the
 Savoy bands on the wireless, Rose Marie, Sunny, the first church service broadcast, Odhams, Stanford's, the Coliseum.
+**The test days** (job 77, `tools/trial.py`): two days with his real mind in a world made new, run by the hourly step when
+your store asks, and the five numbers you set, counted from the log. He arrives at six on the 31st whatever they say;
+it is not called the launch until all five pass three days running.
 
 A working simulator kernel with **no AI in it**, which is your own build order:
 world first, minds later.

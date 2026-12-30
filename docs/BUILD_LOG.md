@@ -1630,3 +1630,21 @@ estimate; the figures the status page quotes from the measure scripts were not r
 (trap 35): queued. Adding them moved the dice for some people made after them (married men in the district: 1,883 to
 1,887, of whom two are the new clerks), so those figures will have shifted a little. **Playbook:** a new step for a district, after the streets are read: list what a man from the future
 would cross London for, make each a place, and write what is true of it with its source.
+
+**30 December 2026, 12:30 to 12:35 (handed to the save).** Ledger job 77: the tool for Gus's two test days and five numbers
+(`tools/trial.py`). Only his Living Worlds environment holds the key for his mind, so the days are asked for in his store
+(`live/trial.json`) and run by the hourly step after the live day is played, as the exam is. A test day is played in a
+world made new from his arrival, as the fresh start plays it, with no calls put to Gus, his mind given `mind.md` without
+the rehearsal's moments, and nothing written to his days; the numbers and the diaries' words go into the store under
+`trials/`. `numbers` counts the five from the log, and the result says in words how each is counted: the same question
+to the same person (a second asking for work after a no, the way asked twice, or six in ten content words shared with
+something already said to that person); places come into more than three times where a visit after the third brought
+nothing; steps turned away, those without a reason and those repeated; true things told him that his mind file does not
+name, with source and whether his diary takes them up; who came to him, and whether his note names someone and has a next
+step. `count` gives the same for the live days his store holds, for "three days running". **Checked:** two tests
+(`tests/test_trial.py`): a made-up good day passes all five and a made-up bad day fails all five, each for the reason
+given; a question repeated the next day is caught; a day asked for in a scratch store is run with the stand-in, leaves
+its numbers and words, removes the request and writes no day; two stand-in days by hand (the stand-in, which does repeat
+itself, is counted as doing so). **Not checked:** a run with the real mind: that is the test itself, and is asked for
+once this is on main. The word-overlap count will miss a question put again in different words and may catch two
+different questions in like words: the lines it counts are listed so they can be read.
