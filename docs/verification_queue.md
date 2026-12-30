@@ -4,7 +4,7 @@ Generated from the world database by `tools/queue.py`. Do not edit by hand.
 
 Premises: 1448. Documented 1379, not yet checked 51, placeholder 18.
 
-Rule constants: 439. Documented 12, not yet checked 176, stand-in 182.
+Rule constants: 448. Documented 12, not yet checked 176, stand-in 191.
 
 ## Premises to check: did it exist at this address in January 1927?
 
@@ -364,6 +364,15 @@ Rule constants: 439. Documented 12, not yet checked 176, stand-in 182.
 - [ ] `meal.home_to_eat`  (Someone hungry and away from home, with at least this many minutes before they are next due at work, goes home to eat (where the meal is paid for already, or costs least) unless they are hungrier than this. Before, they ate at the nearest stall first. A guess.)
 - [ ] `meal.seats`  (How many customers can eat at once in each kind of place. All guesses: no plan or licence read for any of them. (A Corner House sat thousands by general knowledge; the figure is a stand-in.))
 - [ ] `meal.wait_for_cover`  (Minutes a person works on before looking again, when the only others who could mind the place are out at their own meal. A guess.)
+- [ ] `memory.cut_away`  (The same for someone who is not there. A guess.)
+- [ ] `memory.cut_here`  (The most characters shown of what he said and of what they answered, for someone in the room. A guess.)
+- [ ] `memory.days_kept`  (How many of his earlier days are kept on him. A guess.)
+- [ ] `memory.days_shown`  (How many of his earlier days, one line each, he is shown. A guess: a month.)
+- [ ] `memory.exchanges_away`  (The same for someone who is not there. A guess.)
+- [ ] `memory.exchanges_here`  (How many of the last things said between him and someone in the room with him he is shown. A guess: enough that nothing he has asked them is forgotten.)
+- [ ] `memory.people_shown`  (How many of the people he has had words with his mind is shown at each choice, those in the room first, then the latest. A guess: a man keeps about this many new acquaintances straight.)
+- [ ] `memory.today_most`  (The most events of one day kept on him. A guess: no day of the trial came near it.)
+- [ ] `memory.today_shown`  (The most lines of his day so far that he is shown. A guess: a whole day at one line an event, with runs of the same thing folded.)
 - [ ] `mind.reply_tokens`  (How many tokens one reply of the mind may run to, its thinking included. A guess, raised from 700 on 8 December after Gus's test 1 found replies cut off or empty at 300: the models think before answering, and the thinking counts. A reply that still runs out stops the run.)
 - [ ] `night.audience`  (The evening's crowd (lw/afterdark.py): on which days (Monday is 0; the theatres are shut on Sunday), the minute of the day tonight's audience is drawn, the share of the district's visitors who come (more on Friday and Saturday), when they arrive and come out, what share go on afterwards and to which kinds of place (the rest go straight home), how long they stay there, and how many of the nearest such places they choose among. Every figure is a guess. The real audiences were many times larger than the visitors the world holds.)
 - [ ] `outing.decide_hours_before`  (A person makes up their mind about an occasion the first time they are free to think of it in the six hours before it.)

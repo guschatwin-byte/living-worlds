@@ -344,6 +344,8 @@ Added 6 December with the first job in the ledger (`docs/serving.md`).
 | 84 | A step the referee refused was written in the log with its reason, and his mind was never told either. With a rule in the letters that one he had not yet asked about barred every other to that place, for ever, he tried the same letter at the same door every quarter of an hour, on two days, was late for one turn and missed another. The log showed the refusals from the first day; no bar or report looked for them. | Gus, 23 December: "Is there something wrong in the build where Gus can’t hand in a letter and gets stuck? He spent several hours outside the bbc trying to hand a letter in?" | Whatever the referee refuses him, he knows, with why, at his next choice. A rule that bars a step says when it lifts. When a step is refused twice running in a day's log, look at it before Gus does. |
 | 85 | When the code changed during day 12 (job 65's save), the live step ran the day on again from a copy of the commit it began with, as designed, but put the copy in the temporary folder. That code finds his mind next to itself, not through the store it is handed, so every hourly step from about 20:30 on 23 December failed with his mind not found, and day 12 was not closed at midnight. The fallback had never been run outside a test that used the stand-in mind. | Found by the morning refresh of 24 December (the dashboard had no new day). | A copy of the code run for real goes where the repo sits, beside his store (`_pin_tree` in `tools/live.py`). Before trusting a fallback, run it once against the real store's paths, even with nothing played: a path worked out from the code's own place follows the copy, not the store. |
 | 86 | The live step took "no whole save could be read" to mean "he has not arrived yet". One failed fetch of the saves on a day in January would have begun him again from Charing Cross, played a whole day with the real mind, and written over days Gus had read. | Read in the code while building the fresh start (job 62, 27 December); it had never happened. | The absence of a thing is not proof that it was never there. The step now compares the last day in the store with the last whole save and plays nothing if they differ. Where a missing file starts something afresh, make the fresh start its own order, never the way an error looks. |
+| 87 | His mind was shown the last hour of talk, five notable things and a 160-word note of his own, and nothing else of his days. On 9 January he walked between the Savoy and the BBC ten times in eighteen minutes; he put one question to one person three and four times a day; and his note carried a mistake about the BBC for nine days that a man had corrected on his first morning. Found by the independent review of 30 December, not by the builder | A mind that acts over days is shown its own days: what it has done today, a line for each day before, and what it has asked each person and been told (`lw/own.py`). Before a trial is called a trial, count from the log how often he puts the same thing to the same person and how often he goes back to a place with nothing new. |
+| 88 | A step the referee turned away was logged twice, once with its reason and once without (`_attempt` over `_apply`), so 185 refusals were counted where far fewer were tried, and many steps (work before the hour, a bed where he was not standing) were turned away with no reason at all | One refusal, one line, always with a plain reason he could act on (`Engine._why_not`); a test tries each silent kind. |
 
 ---
 
@@ -1491,3 +1493,25 @@ it costs (day 17, 28 December, is the first); the exam with the key; the fresh s
 off the path). The hourly step was not touched by it. Mended, with a test that runs the tool by hand. The first exam sat by
 the 10:07 step; its marks are in `docs/live.md`. **Rule 10:** no behaviour added. **Checked:** the test; the exam's result in
 the store. **Not checked:** nothing further.
+
+**30 December 2026, 11:36 to 11:50 (handed to the save).** Ledger job 71, the first of six from Gus's message of 11:35
+after the independent review of the eighteen-day trial. **Each finding was checked against the logs and the code before
+anything was built, and each holds.** (1) Memory: `lw/brainslot.py` gave his mind `heard` (the last `talk.heard_minutes`,
+60), `lately` (five things) and his note (`aim.words`, 160); day 9's account has ten walks between the Savoy and the BBC
+from 11:04 to 11:22; the `aim` events of days 10 to 18 each say the BBC "becomes a corporation within a year or two",
+against Robert Bishop's words at 09:05 on day 1. (2) People: the author's brief forbade events, places, people, work and
+names beyond a workmate; on day 5 at 08:33 Norman Pearce, the cook who takes people on there, said it was "for the
+governor", because plain talk told the author nothing of who hires; of twenty `circle_thought` events (days 17 and 18)
+eighteen were "nothing". (3) Words: `edge.write_to` settles a letter by one roll (`edge.letter`), and the four letters to
+the BBC came out unread, unread, not liked, liked; `hiring.chance` reads nothing he says. (5) Calls: the bet put to Gus on
+day 14 (d14-1) and the room on day 15 (d15-1) were each refused when chosen. (6) Television Ltd is in
+`docs/directory_reading.md` and is not a premises. Also seen: every refusal by `lw/edge.py` was logged twice (trap 88).
+**Built:** `lw/own.py` and `Agent.own`: what he has done today, a line for each earlier day (made by rule at midnight), and
+for each person what he said and what they answered, word for word from `Engine.talks`, across days; how often he has
+been in each place today; nine figures under `memory.`, all guesses. His mind's standing ask now says he remembers and
+is not to ask again what he has been told. A refusal is logged once, with a plain reason. Standing rules 2, 3 and 4 carry
+Gus's decisions A, B and C. **Rule 10:** memory serves both sides: he remembers a kindness, a name and an hour to come
+back at as well as a no. **Checked:** three new tests (`tests/test_own.py`); two days on the stand-in mind; the bars.
+**Not checked:** his real mind with the new request (the key is only in his Living Worlds environment): whether he stops
+repeating himself is for the two test days of job 77. A day of the rehearsal picked up on this code begins with no
+record of the days before it.

@@ -74,6 +74,7 @@ class Agent:
     errand: dict | None = None    # the one thing they mean to do about him today
     told_of: list = field(default_factory=list)   # what others have told them of him: who, and whether well or ill
     aims: dict | None = None      # the note he keeps of his plan, in his own words, and when he last wrote it (lw/aims.py)
+    own: dict = field(default_factory=dict)       # his own days as he would remember them: today's events and a line for each earlier day (lw/own.py)
 
     @property
     def employed(self) -> bool:

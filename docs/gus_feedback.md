@@ -47,6 +47,40 @@ that was half the picture.
 | Spend on the stronger model only where it earns it | "we dont unecessarily waste credits on expensive models when cheaper ones would suffice. We also dont want to use cheaper models when more expensive ones would produce a significantly better result." | 4 December, 23:16 |
 | The aim of a review loop | "it prompts back whatever the next prompt should be so that we get closer to the goal without my constant involvement" | 4 December, 23:02 |
 
+### 30 December 2026, 11:35: after the independent review of the 18-day trial (jobs 71 to 78)
+
+Gus, to a builder chat, after a fresh review of the trial he had asked for at 09:31. In his words:
+
+- "An independent review of the 18-day trial found the man goes in circles for three reasons: he remembers almost
+  nothing, the people around him are forbidden to know or give anything, and nothing sits behind the doors. The model
+  is not the cause. Check each finding below against the logs and code yourself. If one is wrong, tell me in a line;
+  otherwise act on it."
+- "My decisions, so don't ask me again:
+  A. 'Nothing is staged' and 'the engine never invents' change to: invented is allowed if it is plausible for 1927, is
+  marked as invented, and stays fixed once said. Real public figures still get no invented words or actions. They may
+  be named, and true, sourced facts said about them by others. Where a real figure is the point of a place, invented
+  staff front it.
+  B. His mind may be given a record of his own days. That is what he would remember.
+  C. My remarks on a single day no longer go into mind.md as standing rules. They go in as examples of one moment."
+- His six findings, in his order, each to be saved before the next: memory; people; his words count; the mind file;
+  calls; things to find. "Also: every refusal carries a plain reason; stop logging letter refusals twice." "After
+  31 December: threads with rungs at the BBC, Odhams and Drury Lane, so a first step leads to a second."
+- On the mind file: "This replaces my 10 December rule that anything beyond my own unaided list is a leak: hazy gist
+  is allowed; exact dates, scores and winners still are not." "Show me the changed lines once, for one yes."
+- On calls: "Check each option is possible before it reaches me ... Call me on stakes, not on the type of step."
+- "Before 18:00 on 31 December, run two test days on the new code and report these five numbers, nothing else": the
+  same question put to the same person (target none); places visited more than three times in a day with nothing new
+  (none); refusals a day (under five, each with a reason, none repeated); true things in each diary that are not in
+  his mind file, each with its source (at least one); times someone came to him, and whether his note names a person
+  and a next step.
+- "He arrives on time on 31 December whatever happens, but do not call it the launch until those five pass three days
+  running. If 1 to 4 cannot be done safely by then, do 1 only and tell me."
+
+What it changes: standing rules 2, 3 and 4 (decisions A, B and C are written into them); his decision of 6 December
+that only the referee's dice and the sources fill the world; his rule of 10 December on leaks. Checked against the
+logs and the code before anything was built: each of the six findings holds (the build log entry of 30 December says
+where each was seen).
+
 ### Rulings of 6 December
 
 Given by Gus in another chat (the one that drew the agent map and the build team) and handed to this chat at

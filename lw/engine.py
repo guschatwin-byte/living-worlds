@@ -22,7 +22,7 @@ from .record import NOTABLE
 from . import money
 from .agents import Agent
 from .brain import RoutineBrain
-from .clock import DAY, day_index, minute_of_day, minute_from, weekday, to_datetime
+from .clock import DAY, day_index, fmt, minute_of_day, minute_from, weekday, to_datetime
 from .world import World
 
 EXTERNAL = "EXTERNAL"          # the rest of the economy, outside the district
@@ -51,6 +51,13 @@ CLOCK_MINUTES = ("until", "when")           # read as a minute, or as a time the
 # Gus, 8 December, the edges: "he cannot die before go-live; if the dice would kill him the run stops and asks Gus".
 # Nothing in the simulation yet kills anyone; the day it does, it logs one of these, and the run stops at once.
 DEATHS = ("died",)
+
+
+# What a step that did not come off was logged as, where the event carries no words of its own: for his own mind.
+WHY_IN_WORDS = {"no_room": "there was no bed free", "no_beds_here": "no beds are let there", "found_closed": "it was shut",
+                "nobody_serving": "nobody was serving", "found_full": "every seat was taken", "kept_at_post": "he could not leave his post",
+                "no_paper_here": "no newspaper is sold there", "no_runner": "nobody there was taking bets",
+                "thought_better": "he thought better of it"}
 
 
 class Engine:
@@ -274,6 +281,9 @@ class Engine:
         self._day_counts[kind] += 1
         if kind in DEATHS and a is not None and a.mind == "external":
             self.asks_gus = f"the dice would kill {a.name} at {t} ({json.dumps(data or {})[:200]}): Gus decides (his rule of 8 December)"
+        if a is not None and a.mind == "external":                       # his own days, as he would remember them (lw/own.py)
+            from .own import note as own_note
+            own_note(self, a, t, kind, place if place is not None else a.loc, data or {})
         if a is not None and kind in NOTABLE and self._memory_keep:      # the person remembers it (lw/record.py)
             a.memory.append({"t": t, "kind": kind, "data": data or {}})
             if len(a.memory) > self._memory_keep:
@@ -1015,7 +1025,8 @@ class Engine:
             for _seq, _t, kind, who, _place, data in self._events[first:]:
                 d = json.loads(data)
                 if who == a.id and not why:
-                    why = "he could not pay for " + str(d.get("wanted", "it")) if kind == "could_not_pay" else d.get("why", "")
+                    why = ("he could not pay for " + str(d.get("wanted", "it")) if kind == "could_not_pay"
+                           else d.get("why") or WHY_IN_WORDS.get(kind, ""))
             rest.append({"t": t, "do": do[:40], "about": about[:80], "times": before + 1,
                          "why": why or "it could not be done there and then"})
         if rest or "not_done" in a.flags:
@@ -1067,10 +1078,65 @@ class Engine:
         if do == "drink" and most and a.drink >= most:       # one more and a constable would have him
             self.note(t, "thought_better", a, {"wanted": "drink", "why": "drunk and disorderly"})
             return False
+        first = len(self._events)
         if not self._apply(a, intent, t):
-            self.note(t, "refused", a, {"intent": do})
+            # Whatever turned the step away has usually said so itself (no room, could not pay, shut, and so on): it is
+            # logged once, there. Only a step turned away in silence is logged here, with the plain reason (job 71;
+            # Gus, 30 December 2026: "every refusal carries a plain reason; stop logging letter refusals twice").
+            if not any(who == a.id for _s, _t, _k, who, _p, _d in self._events[first:]):
+                self.note(t, "refused", a, {"intent": do, "why": self._why_not(a, intent, t)})
             return False
         return True
+
+    def _why_not(self, a: Agent, intent: dict, t: int) -> str:
+        """The plain reason a step could not be done, where nothing else has said it: what he would find on trying."""
+        w, do = self.world, intent["do"]
+        place = intent.get("at") or intent.get("to")
+        name = w.premises[place].name if place in w.premises else "there"
+        if do in ("eat", "drink", "attend", "take_bed", "seek_work", "buy_paper", "pawn", "redeem", "bet", "collect", "buy") \
+                and place in w.premises and a.loc != place:
+            return f"he is not at {name}: he must go there first"
+        if do == "work":
+            rec = a.taken_on.get(a.loc)
+            if a.taken_on and not rec:
+                where = ", ".join(w.premises[p].name for p in a.taken_on if p in w.premises)
+                return f"he has no turn agreed here: his work is at {where}"
+            if rec and not rec.get("next"):
+                return "he has no turn agreed here just now"
+            if rec:
+                s, e = rec["next"]
+                return (f"his turn here is not until {fmt(s)}" if t < s else "the turn agreed here is over")
+            return "nobody has given him work here"
+        if do == "sleep":
+            return "he has no bed here to sleep in" if a.loc != a.home else "the bed he paid for is no longer his"
+        if do in ("talk", "ask_for_work", "ask_way"):
+            b = self.agents.get(intent.get("to"))
+            if b is None:
+                return "there is nobody of that name here"
+            if b.loc != a.loc:
+                return f"{b.name} is not here"
+            if b.act.get("kind") in ("sleep", "walk", "away"):
+                return f"{b.name} is " + {"sleep": "asleep", "walk": "on the way out", "away": "away"}[b.act["kind"]]
+            if w.premises[a.loc].type in ("gateway", "beyond"):
+                return "there is nobody to speak to on the way out of the district"
+            return "he said nothing"
+        if do == "drink":
+            return "he has not the price of a pint" if self.balance(a.id) < w.amount("price.pint_mild") else "there is not time for a drink before they close"
+        if do == "attend":
+            if w.closes_at(place, t) is None:
+                return f"{name} is shut"
+            if intent.get("what") == "show" and self.balance(a.id) < w.amount("price.theatre_gallery"):
+                return "he has not the price of a seat in the gallery"
+            return "it is all but over"
+        if do == "seek_work":
+            return "men are called on for work at a market, not here"
+        if do == "take_bed":
+            return "he has a home of his own"
+        if do == "go_beyond":
+            return "he is not at a way out of the district"
+        if do in ("move", "eat", "idle", "beat"):
+            return "it could not be done there and then"
+        return "it could not be done there and then"
 
     def submit_reply(self, key: str, out: dict) -> None:
         """Hand in the author's words for someone spoken to (lw/talk.py). Logged once, marked invented, never rewritten."""
@@ -1177,6 +1243,10 @@ class Engine:
             self._schedule_system(t)
 
     def _close_day(self, t: int) -> None:
+        for a in self.agents.values():                                       # his day becomes one of his earlier days (lw/own.py)
+            if a.mind == "external" and a.own.get("today") and a.own["today"][0]["t"] < t:
+                from .own import turn_day
+                turn_day(self, a)
         persons = [a for a in self.agents.values() if a.visit is None]      # visitors for an occasion are not counted
         cash = sorted(self.bal[a.id] for a in persons)
         stats = {

@@ -119,10 +119,16 @@ def build_request(eng, a, t: int) -> dict:
 
 
 def _request(eng, a, t: int) -> dict:
-    from . import aims, circle, edge, person, spine
+    from . import aims, circle, edge, own, person, spine
     w = eng.world
     here = w.premises[a.loc]
     knows = getattr(eng, "knows", {}).get(a.id, set())
+    his = a.mind == "external" and "memory.people_shown" in w.c      # his own days, as he would remember them (job 71)
+    been = own.visits_today(a, t) if his else {}
+
+    def seen(pid: str) -> dict:
+        v = been.get(pid)
+        return {"been_here_today": f"{v['times']} time{'s' if v['times'] > 1 else ''}, last at {v['last']}"} if v else {}
     people = []
     beyond_here = here.type in ("gateway", "beyond")        # those "here" are at home beyond the district, out of sight
     for other in eng.agents.values():
@@ -142,7 +148,7 @@ def _request(eng, a, t: int) -> dict:
         walk = w.walk_minutes(a.loc, pid)
         if walk <= 6:
             nearby.append({"id": pid, "name": p.name, "type": p.type, "walk_minutes": walk,
-                           "open": w.is_open(pid, t), **_prices(w, pid),
+                           "open": w.is_open(pid, t), **_prices(w, pid), **seen(pid),
                            **({"upstairs": True} if p.attrs.get("floor") == "upstairs" else {})})
     nearby.sort(key=lambda n: (n["walk_minutes"], n["id"]))
     fare = money.fmt(money.parse(str(w.c["beyond.fare_each_way"]))) if "beyond.fare_each_way" in w.c else None
@@ -165,10 +171,11 @@ def _request(eng, a, t: int) -> dict:
             "tiredness": _word(a.fatigue, ["fresh", "fine", "flagging", "tired", "dead on your feet"]),
             "drink": _word(min(99.0, a.drink * 25), ["clear-headed", "feeling the drink a little", "feeling the drink",
                                                       "the worse for drink"]),
-            "lately": lately(a.memory),              # their own notable days, from the log: nobody else's
+            **({"today_so_far": own.today(eng, a, t), "your_earlier_days_here": own.earlier(eng, a, t)} if his
+               else {"lately": lately(a.memory)}),   # their own days, from the log: nobody else's
             **({"household": household_words(a)} if a.household else {}),
             **({"promised": open_words(a, eng), "every_week": standing_words(a, eng)} if (a.promises or a.owes or a.standing) else {}),
-            "people_you_know": sorted(getattr(eng, "knows", {}).get(a.id, ()))[:12],
+            "people_you_know": own.people(eng, a, t) if his else sorted(getattr(eng, "knows", {}).get(a.id, ()))[:12],
             **({"character": character_words(a),
                 "wanting": {k: _word(a.wants[k], ["not at all", "a little", "rather", "badly"]) for k in ("company", "amusement", "drink")}}
                if a.leanings else {}),
@@ -187,6 +194,7 @@ def _request(eng, a, t: int) -> dict:
                if a.bed_until is not None else {}),
         },
         "here": {"id": here.id, "name": here.name, "type": here.type, "open": w.is_open(here.id, t), **_prices(w, here.id),
+                 **seen(here.id),
                  **({"upstairs": True} if here.attrs.get("floor") == "upstairs" else {}),
                  **({"going_on": going_on} if going_on else {}), **edge.here_words(eng, a, t)},
         **({"come_to_you": came} if a.mind == "external" and (came := circle.come_to_him(eng, a, t)) else {}),

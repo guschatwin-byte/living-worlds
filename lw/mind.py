@@ -39,7 +39,13 @@ HOW_TO_ANSWER = (
     "This is what you can see, hear and know at this moment, as the world shows it to you. Decide what you do next.\n"
     "Answer with JSON only, in this shape: {\"thought\": \"a sentence or two of what is going through your mind\", "
     "\"intents\": [ ...one to four steps, each in one of the forms listed under 'intents' below... ]}.\n"
-    "Use only the ids you are shown. What you intend is not always what happens: the world decides.\n\n"
+    "Use only the ids you are shown. What you intend is not always what happens: the world decides.\n"
+    "You remember your own days. 'today_so_far' is everything you have done since midnight; 'your_earlier_days_here' is "
+    "each day before; under 'people_you_know' is what you have said to each person and what they answered, word for "
+    "word, on every day you have spoken. Read them before you choose, as a man recalls his day before he acts. What "
+    "someone has told you, you know: do not ask them again, and trust it over anything you had supposed. Do not go "
+    "back to a place you have already been today unless something has changed since: a new name, a new fact, an hour "
+    "you were told to come at. If a way is used up, take what you have learnt somewhere new.\n\n"
 )
 
 

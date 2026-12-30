@@ -358,6 +358,16 @@ aim.words: [160, synthetic, character-engine, "How many words the ask gives the 
 aim.longest: [1600, synthetic, character-engine, "The most characters of his note that are kept, so a mind that runs on cannot fill every later choice with it. A guess: about a third more than the words asked for."]
 talk.minutes: [5, synthetic, character-engine, "How long a few words with someone take (job 9). A guess."]
 talk.heard_minutes: [60, synthetic, character-engine, "How far back what was said to and by a person is shown to their own mind as heard (job 9). A guess."]
+# ---- What he remembers (lw/own.py; ledger job 71; Gus, 30 December 2026, decision B: "His mind may be given a record of his own days"). All guesses.
+memory.people_shown:    [16, synthetic, character-engine, "How many of the people he has had words with his mind is shown at each choice, those in the room first, then the latest. A guess: a man keeps about this many new acquaintances straight."]
+memory.exchanges_here:  [14, synthetic, character-engine, "How many of the last things said between him and someone in the room with him he is shown. A guess: enough that nothing he has asked them is forgotten."]
+memory.exchanges_away:  [6, synthetic, character-engine, "The same for someone who is not there. A guess."]
+memory.cut_here:        [[300, 700], synthetic, character-engine, "The most characters shown of what he said and of what they answered, for someone in the room. A guess."]
+memory.cut_away:        [[160, 340], synthetic, character-engine, "The same for someone who is not there. A guess."]
+memory.today_shown:     [120, synthetic, character-engine, "The most lines of his day so far that he is shown. A guess: a whole day at one line an event, with runs of the same thing folded."]
+memory.today_most:      [400, synthetic, character-engine, "The most events of one day kept on him. A guess: no day of the trial came near it."]
+memory.days_shown:      [30, synthetic, character-engine, "How many of his earlier days, one line each, he is shown. A guess: a month."]
+memory.days_kept:       [60, synthetic, character-engine, "How many of his earlier days are kept on him. A guess."]
 
 
 # ------------------------------------------------- Asking for work (lw/hiring.py; ledger job 35, 17 December 2026).

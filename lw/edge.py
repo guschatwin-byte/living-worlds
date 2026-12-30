@@ -76,8 +76,17 @@ def known_words(eng, a, t: int) -> list[dict]:
         p = w.premises.get(pid)
         if p is not None and pid != a.loc:
             out.append({"id": pid, "name": p.name, "kind": _kind_words(p), "walk_minutes": w.walk_minutes(a.loc, pid),
-                        "open": w.is_open(pid, t)})
+                        "open": w.is_open(pid, t), **_been(a, pid, t)})
     return out
+
+
+def _been(a, pid: str, t: int) -> dict:
+    """How often he has been in a place today, for his own mind (lw/own.py, job 71)."""
+    if a.mind != "external":
+        return {}
+    from .own import visits_today
+    v = visits_today(a, t).get(pid)
+    return {"been_here_today": f"{v['times']} time{'s' if v['times'] > 1 else ''}, last at {v['last']}"} if v else {}
 
 
 def _learn(a, pid: str) -> None:

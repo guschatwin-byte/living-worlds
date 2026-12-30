@@ -23,10 +23,16 @@ that is not; where something he must decide is uncertain, say so in a few words.
    and do) is invented and must be graded `synthetic`. In what Gus reads (his diary, his account of the day, the
    map page), only what is genuine is marked, with what says so (✦), and anything unmarked is the simulation's: his
    ruling of 13 December 2026, in place of "shown as invented": "Instead, mention when something is genuine - this
-   is more interesting." The grades in the store are unchanged (rule 1). Do not
-   stage scenes; people do what the simulation makes of them. Real public figures
-   may only do what the historical record says they did. Never invent words or
-   actions for them. Where the sources name nobody, invented people still fill in.
+   is more interesting." The grades in the store are unchanged (rule 1).
+
+   **Invented is allowed, on three conditions (Gus's decision A of 30 December 2026, in place of "nothing is staged"
+   and "the engine never invents"):** "invented is allowed if it is plausible for 1927, is marked as invented, and
+   stays fixed once said." So a person he speaks to may give him a name, a fact about their own workplace or patch, or
+   a small favour that no source holds, and an opening or a happening may be put in his way: each is logged as invented
+   (graded `synthetic`), is kept (`Engine.said_true`), and is handed to whoever speaks of the same thing afterwards, so
+   that it stays true and agrees with what the world already holds. **Real public figures still get no invented words or
+   actions.** "They may be named, and true, sourced facts said about them by others. Where a real figure is the point
+   of a place, invented staff front it." Where the sources name nobody, invented people still fill in.
 
    **One exception, by Gus's ruling of 6 December 2026: people who became notable later.** A real person who
    first became known after 1 January 1927 is in the simulation like anyone else until the first thing they are
@@ -42,12 +48,20 @@ that is not; where something he must decide is uncertain, say so in a few words.
    the only steering there is. It works through the dice, never by handing anyone words or a scene; its weights
    are figures in the pack, with grades; the same seed still gives the same history; and each time the dice
    are weighted, the log says for whom and towards what.
-3. **The engine never invents.** Minds return intents. The referee decides what
-   happens from rules and seeded dice. Reports and diaries are written from the
-   event log, never the other way round.
+3. **The referee decides.** Minds return intents. The referee decides what
+   happens from rules and seeded dice, and what is invented under rule 2 goes through it:
+   logged, marked, and fixed. Reports and diaries are written from the
+   event log, never the other way round. (Until 30 December 2026 this rule began "The engine never invents";
+   Gus's decision A changed it.)
 4. **A mind sees only what its person could perceive.** External minds get the
    request built by `lw/brainslot.py` and nothing else. Do not hand a mind the
-   database, the ledger, or anything about the future.
+   database, the ledger, or anything about the future. A person remembers their own days: Gus's decision B of
+   30 December 2026, "His mind may be given a record of his own days. That is what he would remember"
+   (`lw/own.py`: what he has done today, a line for each earlier day, and what he has said to each person and
+   been told, from the log).
+   **What Gus says of one day is an example, not a rule (his decision C of 30 December 2026):** "My remarks on a
+   single day no longer go into mind.md as standing rules. They go in as examples of one moment." `mind.md` says
+   who he is; a remark on a day goes beside it as a moment, told as one.
 5. **Numbers belong in the pack, with grades.** Do not add prices, wages or
    hours to code. (About fifteen behaviour numbers still sit in `lw/brain.py`,
    `lw/engine.py` and `lw/world.py`; moving them into the pack is queued.)
