@@ -43,3 +43,9 @@ and whether a bet won are decided when made (so the same seed gives the same his
   a pencil. A pencil changes nothing yet: his diary is shown in pencil either way.
 - Not run with the real mind: the key is only in his Living Worlds environment. Whether he now waits less is for the
   first nights after this to show.
+
+## 30 December 2026: a letter is read for what it says (ledger job 73)
+
+"Seen and left: nobody reads an idea sent in a letter" (23 December) is mended. A letter is now judged against the place it
+is sent to before the dice (`lw/words.py`): how it would land moves how often it is liked or held against him, and he is
+told why when he calls. Some of every kind still go unread.

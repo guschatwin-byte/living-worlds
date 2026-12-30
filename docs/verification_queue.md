@@ -4,7 +4,7 @@ Generated from the world database by `tools/queue.py`. Do not edit by hand.
 
 Premises: 1448. Documented 1379, not yet checked 51, placeholder 18.
 
-Rule constants: 455. Documented 12, not yet checked 176, stand-in 198.
+Rule constants: 457. Documented 12, not yet checked 176, stand-in 200.
 
 ## Premises to check: did it exist at this address in January 1927?
 
@@ -438,6 +438,8 @@ Rule constants: 455. Documented 12, not yet checked 176, stand-in 198.
 - [ ] `want.company`  (The want of company: how fast it builds through the waking day and how fast an hour in a pub, a church or a crowd eases it. Faster for the sociable. A guess.)
 - [ ] `want.drink`  (The want of a drink: faster for those fond of it; each pint eases it. A guess.)
 - [ ] `want.start`  (How strong each want is when the run begins (0 to 100), before a person's leaning is applied. A guess.)
+- [ ] `words.ask`  (What his chance of work is multiplied by, by how what he said landed with the one he asked. Guesses: good words nearly double a chance, bad ones cut it to a third; fair words change nothing; the dice still decide.)
+- [ ] `words.letter`  (For a letter, by how it would land with whoever opens the post: the chance it is liked, and the chance it counts against him; the rest are never read. 'fairly' is edge.letter's own pair. Guesses: a letter to the right department offering something they need is read and liked about as often as not; a poor one is mostly unread or held against him.)
 - [ ] `work.careful_days`  (For this many days after being docked a person is on their guard: one step steadier than their nature. A guess.)
 - [ ] `work.dock_by_minutes`  (Lateness is docked from the week's wage by the quarter-hour, each begun quarter counting. A guess: no source was found for how employers treated lateness in 1927.)
 - [ ] `work.rise_after_weeks`  (A person must have this many weeks running without being late or absent before a rise is thought of. A guess: no source was found for how people got on at work in 1927.)

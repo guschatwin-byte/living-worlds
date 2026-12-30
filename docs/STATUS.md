@@ -28,7 +28,8 @@ told, across days; a refusal is logged once, with a plain reason. None of it has
 two test days of job 77 are the check. **What the people he speaks to know and can give** (job 72, `lw/people.py`):
 whoever writes their words is shown their workplace as the world has it, their patch and what has already been said;
 they can give him a name, a place, a fact (kept, and true from then on) or a small favour, through the referee; the ten
-around him are shown reasons of their own to act.
+around him are shown reasons of their own to act. **His words count** (job 73, `lw/words.py`): what he says in asking
+for work, or writes in a letter, is judged against who receives it before the dice, and moves the odds.
 
 A working simulator kernel with **no AI in it**, which is your own build order:
 world first, minds later.

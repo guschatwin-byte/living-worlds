@@ -480,6 +480,10 @@ people.facts_a_reply:   [3, synthetic, character-engine, "The most new things on
 people.favour_chance:   [0.5, synthetic, character-engine, "The chance that a small favour offered in words (a word put in, a cup of tea and a bite) is really done, for someone middling neighbourly who thinks middlingly of him. A guess."]
 people.bite_relief:     [20, synthetic, character-engine, "How much a cup of tea and a bite given him takes off his hunger, out of 100. A guess: under half a meal."]
 
+# ---- His words count (lw/words.py; ledger job 73; Gus, 30 December 2026: "judge what he actually said against who he is asking, and let that move the odds"). All guesses.
+words.ask:     [{well: 1.8, fairly: 1.0, poorly: 0.6, badly: 0.3}, synthetic, character-engine, "What his chance of work is multiplied by, by how what he said landed with the one he asked. Guesses: good words nearly double a chance, bad ones cut it to a third; fair words change nothing; the dice still decide."]
+words.letter:  [{well: [0.55, 0.05], fairly: [0.2, 0.2], poorly: [0.08, 0.3], badly: [0.03, 0.45]}, synthetic, character-engine, "For a letter, by how it would land with whoever opens the post: the chance it is liked, and the chance it counts against him; the rest are never read. 'fairly' is edge.letter's own pair. Guesses: a letter to the right department offering something they need is read and liked about as often as not; a poor one is mostly unread or held against him."]
+
 # ---- The people around him (lw/circle.py; ledger job 70; Gus, 27 December 2026, 08:38). All guesses but the size.
 circle.size:         [10, synthetic, gus-decisions, "How many people around 1927 Gus have minds of their own, at most. Gus, 27 December 2026: yes to 'give minds to the 10 people around him'."]
 circle.least:        [3, synthetic, character-engine, "The least dealings with him (circle.weighs) that put a person in the circle, so nobody he has passed one remark with starts to think about him. A guess."]

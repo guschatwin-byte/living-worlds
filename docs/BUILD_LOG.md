@@ -347,6 +347,7 @@ Added 6 December with the first job in the ledger (`docs/serving.md`).
 | 87 | His mind was shown the last hour of talk, five notable things and a 160-word note of his own, and nothing else of his days. On 9 January he walked between the Savoy and the BBC ten times in eighteen minutes; he put one question to one person three and four times a day; and his note carried a mistake about the BBC for nine days that a man had corrected on his first morning. Found by the independent review of 30 December, not by the builder | A mind that acts over days is shown its own days: what it has done today, a line for each day before, and what it has asked each person and been told (`lw/own.py`). Before a trial is called a trial, count from the log how often he puts the same thing to the same person and how often he goes back to a place with nothing new. |
 | 88 | A step the referee turned away was logged twice, once with its reason and once without (`_attempt` over `_apply`), so 185 refusals were counted where far fewer were tried, and many steps (work before the hour, a bed where he was not standing) were turned away with no reason at all | One refusal, one line, always with a plain reason he could act on (`Engine._why_not`); a test tries each silent kind. |
 | 89 | Whoever wrote a person's words was told who they were and what had been said, and was forbidden events, places and any name but a workmate's. So nobody he met could tell him anything, and on 5 January the cook who takes people on at the dining rooms said hiring was "for the governor": nothing had told the author who hires. Of twenty thoughts by the ten around him, eighteen were to do nothing, as their brief had told them most people do | Whoever speaks for a person is given that person's workplace as the world has it (who takes people on, who works there, what work is given), their patch, and what has already been said and kept; a reply may not contradict them, and what it newly says is kept and stays true (`lw/people.py`, `Engine.said_true`). A brief that says "mostly do nothing" gets nothing. |
+| 90 | The referee read nothing he said: asking for work was a roll on the place, the hour and how he looked, and a letter was one roll three ways, so four letters to the BBC came out unread, unread, not liked and liked whatever was in them. A man whose strength is talking was playing a fruit machine, and every review of the dice missed it because each roll was fair | Where the mind's own words are the act (an asking, a letter), judge the words against who receives them before the dice, and let that move the odds (`lw/words.py`). The dice keep the last word. |
 
 ---
 
@@ -1539,3 +1540,21 @@ hands the same back; the bars. **Not checked:** what a real author makes of the 
 Worlds environment): whether people now say useful, true-to-period things, and how often the ten act, are for the test
 days of job 77. Nothing yet checks a new fact against an older one in words: the author is told not to contradict, and
 is shown what stands.
+
+**30 December 2026, 11:53 to 11:58 (handed to the save).** Ledger job 73, Gus's finding 3: "Before the dice on a job ask or
+a letter, judge what he actually said against who he is asking, and let that move the odds." **Built:** `lw/words.py`.
+When he asks someone who takes people on for work, or writes to a place that does, the clock stops before any dice and a
+judge (the author's model, its own brief) is asked how those words would land with that person as the world has them, or
+with whoever opens the post there: well, fairly, poorly or badly, and why in that person's words. It is logged
+(`words_weighed`, invented, with its cost) and goes into the scales: `words.ask` multiplies his chance of work;
+`words.letter` sets how often a letter is liked or held against him (the rest are never read, as before). Whoever
+writes the answer is told how his words struck them; when he calls about a letter that was read he is told why it was
+taken as it was. The run decides whether words are weighed (`Engine.weighs_words`, from the author it is given), so a
+world driven by hand in a test asks and writes as before; a day played before this has no weighing on its tape and
+plays back without it. Two figures under `words.`, guesses. **Rule 10:** good words raise his chance, bad ones lower
+it, fair ones change nothing, and the dice still decide either way. **Checked:** three tests (`tests/test_words.py`):
+asking someone who cannot take him on is not judged; nothing is decided, sent or paid for until the judging is in; the
+answer's writer is told; the four grades move the odds in order and leave some letters unread; the stand-in weighs
+fairly, logs it, and the log plays back; the bars. **Not checked:** the real judge (the key is only in his Living Worlds
+environment): whether it is exact or merely kind is for the test days of job 77, where each judging and its reason are
+in the log to be read. Each asking of a keeper and each letter now costs one more call.
