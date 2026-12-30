@@ -9,7 +9,7 @@ import pytest
 
 from lw import feedback as fb
 from lw import live
-from lw.clock import DAY
+from lw.clock import DAY, tmin
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ENV = {**os.environ, "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t", "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@t"}
@@ -86,7 +86,8 @@ def test_gus_decides_and_the_log_keeps_both(played):
     if len(seen) > 2:                                                                    # unanswered: his own went through
         third = list(seen)[2]
         assert by_id[third]["result"]["by"] == "him" and calls[third]["intents"] == by_id[third]["sealed"]["intents"]
-    assert len(closed) <= 3 and len({c["area"] for c in closed}) == len(closed)          # three a day at most, spread
+    assert len(closed) <= 3                                                               # three a day at most
+    assert all(c.get("stake") for c in closed)                                           # each says what was at stake (job 75)
     with open(os.path.join(store, "live", "learnt.md"), encoding="utf-8") as f:           # and his mind is given it
         learnt = f.read()
     assert by_id[first]["ways"]["bolder"]["say"] in learnt and by_id[first]["ways"]["own"]["say"] in learnt
@@ -97,7 +98,8 @@ def test_gus_decides_and_the_log_keeps_both(played):
     assert mind.standing_part(os.path.join(store, "mind.md")).endswith(learnt.strip() + "\n")
     os.remove(os.path.join(store, "mind.md"))
     shown = _json(store, "board.json")
-    assert shown["score"][by_id[first]["area"]] == {"same": 0, "of": 1}
+    score = shown["score"][by_id[first]["area"]]
+    assert score["same"] == 0 and score["of"] >= 1
     tally = shown["tally"]                                # what the front of his dashboard is given: the day, and him now
     assert tally["kind"] == "tally" and tally["on"] is True and tally["areas"] == shown["score"]
     assert tally["day"]["played_on"] in ("2027-01-01", "2027-01-02") and tally["day"]["date"].endswith("January 1927")
@@ -118,21 +120,95 @@ def test_a_day_played_in_steps_is_one_day_and_plays_back_the_same(played):
     assert fb.differs(db, eng.t0, DAY, events, payments) is None
 
 
-def test_weigh_and_due_follow_the_pack():
+def test_a_call_is_made_on_what_is_at_stake_not_on_the_kind_of_step():
+    """Gus, 30 December 2026 (job 75): "Call me on stakes, not on the type of step." """
     from lw.build import build
     _db, world, _eng = build()
-    req = {"t": 10 * 60, "you": {}, "here": {}}
-    assert live.weigh(world, req, {"intents": [{"do": "move", "to": "x"}, {"do": "eat", "at": "x", "meal": "m"}]}) is None
-    assert live.weigh(world, req, {"intents": [{"do": "move", "to": "x"}, {"do": "ask_for_work", "to": "p", "say": "s"}]})["area"] == "work"
-    assert live.weigh(world, req, {"intents": [{"do": "idle", "until": 10 * 60 + 20}]}) is None
-    assert live.weigh(world, req, {"intents": [{"do": "idle", "until": 10 * 60 + 90}]})["area"] == "waiting"
-    assert live.weigh(world, {**req, "t": 2 * 60}, {"intents": [{"do": "idle", "until": 2 * 60 + 90}]}) is None   # a man resting at night
+    here = {"id": "h", "name": "Here", "type": "lodging_house", "bed": "9d a night", "meal": {"key": "m", "price": "8d"}}
+    you = {"purse": "5s", "people_you_know": [{"id": "old", "times_you_have_spoken_to_them": 4}], "letters": [{"to": "bbc"}],
+           "agreed": [{"at": "k", "next_turn": "Mon 3 Jan 1927 11:00 until 16:00"}]}
+    t = tmin(1927, 1, 3, 9, 0)
+    req = {"t": t, "you": you, "here": here, "nearby": [{"id": "inn", "bed": "4s a night"}]}
+
+    def stake(*intents, **more):
+        got = live.weigh(world, {**req, **more}, {"intents": list(intents)})
+        return got and got["area"]
+
+    assert stake({"do": "move", "to": "x"}, {"do": "eat", "at": "h", "meal": "m"}) is None           # eightpence of five shillings
+    assert stake({"do": "take_bed", "at": "h"}) is None                                               # ninepence: no call
+    assert stake({"do": "take_bed", "at": "inn"}) == "money"                                          # four of his five shillings
+    assert stake({"do": "bet", "at": "h", "stake": "3d", "on": "outsider"}) is None                   # a threepenny flutter
+    assert stake({"do": "bet", "at": "h", "stake": "1s", "on": "outsider"}) == "risk"                 # a fifth of what he has
+    assert stake({"do": "pawn", "at": "h", "what": "overcoat"}) == "money"
+    assert stake({"do": "ask_for_work", "to": "old", "say": "s"}) is None                             # the fifth knock at an old door
+    assert stake({"do": "ask_for_work", "to": "new", "say": "s"}) == "work"                           # a new one
+    assert stake({"do": "write_to", "at": "bbc", "say": "s"}) is None and stake({"do": "write_to", "at": "odhams", "say": "s"}) == "work"
+    assert stake({"do": "idle", "until": t + 90, "why": "waiting"}) is None                           # an hour and a half of waiting, nothing lost
+    assert stake({"do": "idle", "until": t + 200, "why": "waiting"}) == "work"                        # it would cost him his turn at eleven
+    assert stake({"do": "move", "to": "k"}, {"do": "work", "until": t + 420}) is None                 # going to the turn is no call
+    assert stake({"do": "go_beyond", "by": "g", "until": t + 120, "travel": "walk"}) is None
+    assert stake({"do": "go_beyond", "by": "g", "until": t + 1500, "travel": "walk"}) in ("wider", "work")   # a night away
+    assert stake({"do": "idle", "until": t + 5}, come_to_you=[{"id": "p"}]) == "people"               # someone has come up to him
     point = {"area": "work", "weight": 3}
     assert live.due(world, point, 600, [])
     assert not live.due(world, point, 600, [], left_to_him=("work",))
     assert not live.due(world, point, 600, [{"t": 590, "area": "money"}])                      # too soon after the last
-    assert not live.due(world, point, 900, [{"t": 300, "area": "work"}])                       # that area has had its call
+    assert live.due(world, point, 900, [{"t": 300, "area": "work"}])                           # a second new door the same day
     assert not live.due(world, point, 1300, [{"t": 300, "area": "a"}, {"t": 600, "area": "b"}, {"t": 900, "area": "c"}])
+
+
+def test_each_way_is_checked_as_possible_before_it_reaches_gus():
+    """Gus, 30 December 2026 (job 75): "Check each option is possible before it reaches me: the bet on day 14 and the
+    room on day 15 were both refused." """
+    from lw import edge, mind
+    from lw.arrival import arrive, beds_free
+    from lw.build import build
+    _db, world, eng = build()
+    gus = arrive(eng)
+    assert eng.run_until(DAY) == "waiting"
+    t = eng.t
+    pub = next(pid for pid in sorted(world.premises) if world.premises[pid].type == "pub")
+    gus.loc = pub
+    bet = [{"do": "bet", "at": pub, "stake": "1s", "on": "outsider"}]
+    can = edge.runner_about(eng, pub, t) and world.is_open(pub, t) and 12 * 60 <= t % DAY
+    why = live.possible(eng, gus, bet, t)
+    assert (why is None) == bool(can and int(world.c["edge.bet"]["from_hour"]) * 60 <= t % DAY < int(world.c["edge.bet"]["until_hour"]) * 60)
+    sunday = tmin(1927, 1, 2, 13, 0)
+    assert "taking bets" in live.possible(eng, gus, bet, sunday) or "open public house" in live.possible(eng, gus, bet, sunday)
+    hotel = next(pid for pid in sorted(world.premises) if world.premises[pid].type == "hotel")
+    assert "he must go there first" in live.possible(eng, gus, [{"do": "take_bed", "at": hotel}], t)
+    room = live.possible(eng, gus, [{"do": "move", "to": hotel}, {"do": "take_bed", "at": hotel}], t)
+    assert room and ("and he has" in room or "no bed free" in room or "no beds" in room)             # more than his five shillings
+    assert live.possible(eng, gus, [{"do": "work", "until": t + 60}], t).startswith("he has no turn agreed")
+    assert live.possible(eng, gus, [{"do": "idle", "until": t + 30, "why": "x"}, {"do": "move", "to": hotel}], t) is None
+    before = (eng._eseq, eng.balance(gus.id), gus.loc)
+    live.possible(eng, gus, [{"do": "move", "to": hotel}, {"do": "eat", "at": hotel, "meal": "price.cafe_meal"}], t)
+    assert before == (eng._eseq, eng.balance(gus.id), gus.loc)                                        # it changes nothing
+
+    # a way that cannot be done is asked for again once; if it still cannot be, no call is made and he goes his own way
+    class Stubborn(mind.StandInMind):
+        asked = 0
+
+        def ways(self, standing, request, reply):
+            type(self).asked += 1
+            out = super().ways(standing, request, reply)
+            out["bolder"] = {"say": "Take the best room in the house.", "thought": "Why not.",
+                             "intents": [{"do": "take_bed", "at": hotel}]}
+            return out
+
+    gus.loc = eng.pending[gus.id]["here"]["id"]
+    req = eng.pending[gus.id]
+    reply = {"thought": "ask", "intents": [{"do": "idle", "until": t + 20, "why": "thinking"}], "model": "m", "usage": {}, "cost_usd": 0.0}
+    req = {**req, "come_to_you": [{"id": "x", "name": "Someone", "said": "A word."}]}               # a turning point, by its stakes
+    desk = live.Desk(world, 1, now_t=t)
+    assert desk.settle(req, dict(reply), Stubborn(), "S", eng=eng) == reply and desk.opened is None
+    assert Stubborn.asked == 2 and desk.dropped and "bolder" in desk.dropped[0]["ways"]
+    desk = live.Desk(world, 1, now_t=t)
+    assert desk.settle(req, dict(reply), mind.StandInMind(), "S", eng=eng) is None and desk.opened["stake"]
+    # what he himself means to do cannot be done: nothing is put to Gus
+    desk = live.Desk(world, 1, now_t=t)
+    cannot = {**reply, "intents": [{"do": "take_bed", "at": hotel}]}
+    assert desk.settle(req, dict(cannot), mind.StandInMind(), "S", eng=eng) == cannot and desk.opened is None
 
 
 def test_his_dashboard_shows_the_call_and_keeps_his_answer_in_its_own_store():
@@ -207,7 +283,7 @@ def afresh(played, tmp_path_factory):
     store = str(tmp_path_factory.mktemp("fresh") / "store")
     shutil.copytree(played[0], store)
     said = {"set": _tool("fresh", store, "--date", "2027-01-03")}
-    for now in ("2027-01-02T00:40:00", "2027-01-02T09:20:00", "2027-01-02T18:40:00"):
+    for now in ("2027-01-02T00:40:00", "2027-01-02T09:20:00", "2027-01-02T18:40:00", "2027-01-02T21:40:00"):
         said[now] = _tool("step", "stand-in", store, "--now", now)
     return store, said
 
@@ -231,7 +307,7 @@ def test_he_arrives_again_in_a_world_made_new(afresh):
     cfg, now = _json(store, "on.json"), _json(store, "now.json")
     assert cfg["run"] == "live" and cfg["anchor"] == {"day": 1, "date": "2027-01-03"} and cfg["fresh"]["began"]
     assert now["day"] == {"n": 1, "date": "Friday 31 December 1926", "played_on": "2027-01-02"}     # the evening before day 1
-    assert _json(store, "call.json")["t"] <= -350                   # his first turning point, minutes after six on New Year's Eve
+    assert _json(store, "call.json")["t"] < 0                       # his first turning point, on New Year's Eve itself
     shown = _json(store, "board.json")
     assert all(c["id"].startswith("live-") for c in shown["calls"])   # a call is never taken for one of the rehearsal's
     old = [json.loads(x) for x in open(os.path.join(store, "rehearsal", "live", "calls.jsonl"), encoding="utf-8")]

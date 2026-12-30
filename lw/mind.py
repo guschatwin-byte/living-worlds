@@ -307,7 +307,7 @@ def run_with_mind(eng, until: int, mind, standing: str, author=None, desk=None) 
                 if reply is None:
                     reply = mind.decide(standing, req)
                 if desk and not reply.get("unreadable"):
-                    reply = desk.settle(req, reply, mind, standing)
+                    reply = desk.settle(req, reply, mind, standing, eng=eng)
                     if reply is None:                             # a call is open: the world waits for Gus here
                         waiting = True
                         break

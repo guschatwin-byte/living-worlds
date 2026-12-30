@@ -135,3 +135,17 @@ read like, whether the careful and bold ways are really different courses, and w
 unseen until the first live day. The two tasks working together. The page's start of the carrier inside claude.ai
 (his dashboard's other start, of his answers, has failed before: job 40). What a day costs: each call adds one call
 to his mind for the three ways, and one more when Gus answers in his own words.
+
+## 30 December 2026: possible ways, and calls on what is at stake (ledger job 75)
+
+Gus, after the independent review: "Check each option is possible before it reaches me: the bet on day 14 and the room on
+day 15 were both refused. Call me on stakes, not on the type of step."
+
+- **Possible.** `live.possible` follows each way's steps against the world as it stands before the call is opened. His
+  own way impossible: no call, he tries and learns why. Another way impossible: his mind is asked once more, told why;
+  still impossible: no call.
+- **Stakes.** `live.weigh` no longer goes by the kind of step. A call is made when the steps would spend a third of his
+  purse or more, bet a real share of it, pawn something, miss a turn he has been given, be the first asking of a person
+  or the first letter to a place, take him away for a night, or answer someone who has come up to him. Figures: the
+  pack's `live.stakes`, guesses. Each call carries its `stake` in a few words.
+- Three a day at most and two hours apart still hold. The spread over areas does not.

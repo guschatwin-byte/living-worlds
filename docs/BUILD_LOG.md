@@ -348,6 +348,7 @@ Added 6 December with the first job in the ledger (`docs/serving.md`).
 | 88 | A step the referee turned away was logged twice, once with its reason and once without (`_attempt` over `_apply`), so 185 refusals were counted where far fewer were tried, and many steps (work before the hour, a bed where he was not standing) were turned away with no reason at all | One refusal, one line, always with a plain reason he could act on (`Engine._why_not`); a test tries each silent kind. |
 | 89 | Whoever wrote a person's words was told who they were and what had been said, and was forbidden events, places and any name but a workmate's. So nobody he met could tell him anything, and on 5 January the cook who takes people on at the dining rooms said hiring was "for the governor": nothing had told the author who hires. Of twenty thoughts by the ten around him, eighteen were to do nothing, as their brief had told them most people do | Whoever speaks for a person is given that person's workplace as the world has it (who takes people on, who works there, what work is given), their patch, and what has already been said and kept; a reply may not contradict them, and what it newly says is kept and stays true (`lw/people.py`, `Engine.said_true`). A brief that says "mostly do nothing" gets nothing. |
 | 90 | The referee read nothing he said: asking for work was a roll on the place, the hour and how he looked, and a letter was one roll three ways, so four letters to the BBC came out unread, unread, not liked and liked whatever was in them. A man whose strength is talking was playing a fruit machine, and every review of the dice missed it because each roll was fair | Where the mind's own words are the act (an asking, a letter), judge the words against who receives them before the dice, and let that move the odds (`lw/words.py`). The dice keep the last word. |
+| 91 | A call was put to Gus on the kind of step (any asking, any letter, any bet, any bed), and the two other ways his mind set out were never tried against the world. So on 14 January Gus chose a bet where nobody was taking bets, and on the 15th a room that could not be had, and each was refused once chosen; and he was called on a shilling flutter and on the fifth knock at one door | Before a choice goes to Gus, check every way against the world as it stands (`live.possible`), and call him on what stands to be lost or gained (`live.stakes`), not on what kind of step it is. |
 
 ---
 
@@ -1573,3 +1574,22 @@ use) and wait for his one yes. **Rule 10:** no behaviour of the world added. **C
 tool, the note and the fresh start, changed to hold the new behaviour; the bars. **Not checked:** what his real mind
 writes for the new note, and whether the wider knowledge makes him reason rather than recite: job 77's test days, and
 only once the page has his yes.
+
+**30 December 2026, 12:06 to 12:22 (handed to the save).** Ledger job 75, Gus's finding 5: "Check each option is possible
+before it reaches me: the bet on day 14 and the room on day 15 were both refused. Call me on stakes, not on the type of
+step." **Built:** (1) `live.possible`: each way's steps are followed in order against the world as it stands (is he
+there, is it open, is anyone taking bets and at that hour, is a bed free, has he the money, has he a turn, is the person
+there), changing nothing and throwing no dice; what the dice would decide is not looked at. If what he himself means to
+do cannot be done, no call is made: he tries, and learns why. If one of the other two ways cannot be done, his mind is
+asked once more with the reason; if a way still cannot be done, no call is made (`Desk.dropped`). His mind's ask for the
+ways now says what "possible" means. (2) `live.weigh` reads what is at stake from what his mind is shown (`live.stakes`):
+a third or more of his purse spent, a bet that is a real share of it, something pawned, a turn he would miss, the first
+asking of a person or first letter to a place, a night away, someone come up to him. A meal, a cheap bed, a threepenny
+bet, the fifth asking at one door and an hour's wait are no longer calls. The area of a call no longer limits how many a
+day (`live.same_area_a_day`, 3): three new doors are three turning points. The old weights by step remain for a pack
+without `live.stakes`. **Rule 10:** no behaviour of the world added. **Checked:** two new tests and three changed
+(`tests/test_live.py`): each kind of stake and its small counterpart; a bet with nobody taking bets, a room beyond his
+purse and work with no turn are each found impossible with a plain reason; the check changes nothing; a way that cannot
+be done is asked for again once and then dropped; the bars. **Not checked:** his real mind's ways against the checker
+(the key is only in his Living Worlds environment), and how many calls a real day now brings: fewer is expected, and a
+day could bring none.

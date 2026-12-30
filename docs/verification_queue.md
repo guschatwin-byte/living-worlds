@@ -4,7 +4,7 @@ Generated from the world database by `tools/queue.py`. Do not edit by hand.
 
 Premises: 1448. Documented 1379, not yet checked 51, placeholder 18.
 
-Rule constants: 458. Documented 12, not yet checked 176, stand-in 201.
+Rule constants: 459. Documented 12, not yet checked 176, stand-in 202.
 
 ## Premises to check: did it exist at this address in January 1927?
 
@@ -353,7 +353,8 @@ Rule constants: 458. Documented 12, not yet checked 176, stand-in 201.
 - [ ] `live.learnt_kept`  (How many of the moments Gus settled differently from 1927 Gus's first thought his mind is given, the newest kept (live/learnt.md in his private store). A guess: enough to tell on how he chooses, short enough not to crowd his mind.)
 - [ ] `live.long_wait_minutes`  (Standing about for this long or longer in the daytime counts as a choice worth a call (area: waiting): Gus, 15 and 17 December, on 1927 Gus waiting at doors. A guess.)
 - [ ] `live.pictured_kept`  (How many of the rehearsal's settled moments go with him at the fresh start, told as things he was asked to picture. Gus, 30 December 2026: 'Clear every moment from the 18-day trial out of learnt.md, or reword them so they name nobody.' Nought: none goes with him.)
-- [ ] `live.same_area_a_day`  (How many calls of one area a day (so the three are spread over different kinds of choice). A guess.)
+- [ ] `live.same_area_a_day`  (How many calls of one area a day. It was 1, to spread the three over different kinds of step; since 30 December 2026 a call is made on what is at stake (live.stakes), and three new doors in a day are three turning points, so the area no longer limits it. A guess.)
+- [ ] `live.stakes`  (What makes a choice worth a call to Gus (lw/live.py weigh). Gus, 30 December 2026: 'Call me on stakes, not on the type of step.' A call is made when the steps would spend this share of his purse or more (and at least this sum), when a bet is this share of his purse, when something goes into pawn, when he would miss a turn he has been given by more than this many minutes, when he asks someone for work or writes to a place for the first time, when he would be a night away from the district, or when someone has come up to him. The figures are guesses; the principle is his.)
 - [ ] `live.wait_minutes`  (How long the world waits for Gus's answer before 1927 Gus's own sealed answer goes through, in minutes of Gus's own clock. Three hours is the builder's figure: Gus was asked on 20 December and left it to the builder. His to change.)
 - [ ] `live.weights`  (What kind of choice each step is (its area) and how much it weighs when deciding whether to ask Gus. The areas follow the twelve of Twin Lab 1927 as far as the world's steps can show them. All guesses.)
 - [ ] `meal.back_within`  (A workmate who went for a meal less than this many minutes ago is taken to be coming back; after that the one left eats at their post. A guess.)
