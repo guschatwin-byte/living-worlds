@@ -76,6 +76,9 @@ Gus, to a builder chat, after a fresh review of the trial he had asked for at 09
 - "He arrives on time on 31 December whatever happens, but do not call it the launch until those five pass three days
   running. If 1 to 4 cannot be done safely by then, do 1 only and tell me."
 
+**30 December, 15:46, his answer to the changed lines of his mind, shown him in full at 12:40: "Yes".** The four lines
+are out and "What you know of these times" is in (his private store, 15:47; job 74).
+
 What it changes: standing rules 2, 3 and 4 (decisions A, B and C are written into them); his decision of 6 December
 that only the referee's dice and the sources fill the world; his rule of 10 December on leaks. Checked against the
 logs and the code before anything was built: each of the six findings holds (the build log entry of 30 December says

@@ -4,8 +4,8 @@ One page, worst first. Whoever stops a job for you writes the question here with
 (in any chat), your words are written back here and into `docs/gus_feedback.md`. The same page is in the project
 as `claude/living-worlds-for-gus.md`.
 
-Last brought up to date: 30 December 2026, 12:05, by the rebuild chat (job 74: the changed lines of his mind wait for
-your one yes).
+Last brought up to date: 30 December 2026, 15:48, by the rebuild chat (job 74: your yes of 15:46 to the changed lines
+of his mind written back; nothing waits for your word).
 
 ## 1. Needs your word
 
@@ -15,9 +15,12 @@ on them and marks each one done there. This page stays the record, with what eac
 
 **In short** (the lines his dashboard shows him: one plain line for each thing that needs him, in the words of his story, no job numbers, no rules; kept up to date with what is below):
 
-- One yes wanted on the changed lines of the page that says who he is (four lines out, and what he knows of the times made wide and hazy), so they are in before he arrives on the 31st.
 
-### The changed lines of his mind (30 December, job 74)
+### The changed lines of his mind (30 December, job 74): answered
+
+**Gus, 30 December, 15:46, in the rebuild chat: "Yes".** The changed page went into his private store as `mind.md` at
+15:47, with a row for each change in `mind-notes.md`. Kept here as it was asked:
+
 
 You asked on 30 December, 11:35: cut four lines, replace the knowledge list with wide, hazy knowledge, and "show me the
 changed lines once, for one yes". The changed page is in your private store as `proposed/mind-2026-12-30.md`, with a

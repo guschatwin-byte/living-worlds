@@ -32,7 +32,7 @@ around him are shown reasons of their own to act. **His words count** (job 73, `
 for work, or writes in a letter, is judged against who receives it before the dice, and moves the odds.
 **His nightly note and his page** (job 74): the note asks where things stand, who matters and what is next, in place of "the
 line of work"; none of the trial's moments goes with him; what you say of one day goes beside his page as one moment, not
-into it. The four cuts and the wider, hazier knowledge are written out and wait for your one yes.
+into it. The four cuts and the wider, hazier knowledge went into his page on your yes of 30 December, 15:46.
 **Calls** (job 75): each way is checked against the world before it reaches you, and you are called on what is at
 stake (a third of his purse, a turn he would miss, a new door, a night away, someone come to him), not on the kind of step.
 **Things to find** (job 76, `finds.yaml`): ten true things at places he can walk to, each with its source, which the people

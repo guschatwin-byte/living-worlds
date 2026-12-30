@@ -1658,3 +1658,10 @@ begun with (job 66), instead of stopping. **Checked:** on a scratch copy of his 
 that had said NOTHING RUN played day 19 on to 15:07; a test holds both cases (pin, no pin); the bars. **Not checked:** the
 real hourly step, which is the next one after this is on main. Until then day 19 is not played; it is played on from
 where it stood, so nothing of the day is lost unless midnight comes first.
+
+**30 December 2026, 15:46 to 15:48 (handed to the save).** Ledger job 74 finished. Gus was shown the changed lines of
+`mind.md` in full at 12:40 and answered "Yes" at 15:46. The page was replaced in his private store at 15:47 (checked
+first that it had not changed since the proposal was made), with a row for each change in `mind-notes.md`; his words are
+in `docs/gus_feedback.md`, the question is marked answered on `docs/FOR_GUS.md` and done on his dashboard. The test days
+asked for at 15:13 had not yet run, so they run on the new page. **Not checked:** what his real mind makes of the wider
+knowledge: the test days.
