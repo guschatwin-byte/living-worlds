@@ -30,6 +30,9 @@ whoever writes their words is shown their workplace as the world has it, their p
 they can give him a name, a place, a fact (kept, and true from then on) or a small favour, through the referee; the ten
 around him are shown reasons of their own to act. **His words count** (job 73, `lw/words.py`): what he says in asking
 for work, or writes in a letter, is judged against who receives it before the dice, and moves the odds.
+**His nightly note and his page** (job 74): the note asks where things stand, who matters and what is next, in place of "the
+line of work"; none of the trial's moments goes with him; what you say of one day goes beside his page as one moment, not
+into it. The four cuts and the wider, hazier knowledge are written out and wait for your one yes.
 
 A working simulator kernel with **no AI in it**, which is your own build order:
 world first, minds later.

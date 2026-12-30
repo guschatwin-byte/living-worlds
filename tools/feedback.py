@@ -266,7 +266,7 @@ def cmd_draft(store: str, section: str, line: str, cases_arg: str, standing: str
 
 
 def cmd_apply(store: str, section: str | None, line: str | None, cases_arg: str, approved: str, standing: str,
-              despite: str, replaces: str = "", draft: str = "") -> int:
+              despite: str, replaces: str = "", draft: str = "", who_he_is: bool = False) -> int:
     if not approved.strip():
         print("refused: a line goes into mind.md only on Gus's yes to its exact words (11 December: \"show me the "
               "exact words before I decide\"). Give his yes, with when, in --approved.")
@@ -284,6 +284,15 @@ def cmd_apply(store: str, section: str | None, line: str | None, cases_arg: str,
             print("give the section and the line, or --draft and its number")
             return 2
         ids = [x.strip() for x in cases_arg.split(",") if x.strip()]
+    if not who_he_is:
+        # Gus, 30 December 2026, decision C: "My remarks on a single day no longer go into mind.md as standing rules.
+        # They go in as examples of one moment." A line drawn from what he said of a day is such a remark, unless what
+        # he said was plainly about who he is at all times; whoever applies it must say so (--who-he-is).
+        print("refused: what Gus says of a single day no longer goes into mind.md as a standing line (his decision C of "
+              "30 December 2026). Put it beside his mind as one moment: `moment STORE CASE`. Only where his words are "
+              "plainly about who he is at all times, not about that day, does a line still go in on his yes: say so "
+              "with --who-he-is.")
+        return 2
     code, said, _text, new, problems = _vet(store, section, line, ids, replaces, despite)
     if code:
         print(said)
@@ -308,6 +317,35 @@ def cmd_apply(store: str, section: str | None, line: str | None, cases_arg: str,
     write_record(store)
     print(f"{aid} is in mind.md under '{section}'. The next day run uses it; a day already run is not changed.\n"
           "Next: python tools/feedback.py check STORE, and test 1 (python tools/mind_check.py) for his hindsight.")
+    return 0
+
+
+MOMENTS_TOP = ("# Moments from one day or another, and what you say you would have done\n\n"
+               "Each of these is one moment, looked back on. They are not rules. They show how you really decide: let "
+               "them tell on how you choose, where a moment is like one of them, and not otherwise.\n")
+
+
+def cmd_moment(store: str, case_id: str) -> int:
+    """What Gus said of one moment of one day, put beside his mind as an example of that moment (his decision C of
+    30 December 2026). It goes into examples.md, which the mind is given after mind.md (lw/mind.py), in his words."""
+    case = next((c for c in read_jsonl(fdir(store, "cases.jsonl")) if c["id"] == case_id), None)
+    if case is None:
+        print(f"no case {case_id}")
+        return 1
+    path = os.path.join(store, "examples.md")
+    text = open(path, encoding="utf-8").read() if os.path.exists(path) else MOMENTS_TOP
+    if f"[{case_id}]" in text:
+        print(f"{case_id} is already there")
+        return 1
+    m = moment_of(store, case["day"], case["moment"]) if case.get("moment") is not None else None
+    scene = ""
+    if m:
+        scene = " ".join(str(m.get(k, "")) for k in ("situation", "thought") if m.get(k)).strip()
+    line = (f"- [{case_id}] One moment" + (f": {scene}" if scene else "") + f" Looking back, you said: \"{case['words'].strip()}\""
+            + (f" What you would have done: {case['instead'].strip()}" if case.get("instead") else ""))
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(text.rstrip("\n") + "\n" + line + "\n")
+    print(f"{case_id} is beside his mind as one moment (examples.md). The next day run uses it.")
     return 0
 
 
@@ -531,8 +569,8 @@ def cmd_save(store: str, message: str, push: bool) -> int:
             raise RuntimeError(f"git {' '.join(args)}: {r.stderr.strip()}")
         return r.stdout.strip()
 
-    git("add", "feedback", "mind.md", "mind-notes.md")
-    if not git("status", "--porcelain", "--", "feedback", "mind.md", "mind-notes.md"):
+    git("add", "feedback", "mind.md", "mind-notes.md", *(["examples.md"] if os.path.exists(os.path.join(store, "examples.md")) else []))
+    if not git("status", "--porcelain", "--", "feedback", "mind.md", "mind-notes.md", "examples.md"):
         print("nothing to save")
         return 0
     git("commit", "-q", "-m", f"Feedback: {message}")
@@ -560,6 +598,9 @@ def main() -> int:
         p.add_argument("--replaces", default="", help="a bullet of mind.md, word for word, that this line rewords in place")
         if name == "apply":
             p.add_argument("--approved", default=""); p.add_argument("--draft", default="")
+            p.add_argument("--who-he-is", action="store_true",
+                           help="his words are about who he is at all times, not a remark on one day (decision C, 30 December)")
+    p = sub.add_parser("moment"); p.add_argument("store"); p.add_argument("case")
     p = sub.add_parser("strike"); p.add_argument("store"); p.add_argument("id"); p.add_argument("--approved", default="")
     p = sub.add_parser("check"); p.add_argument("store"); p.add_argument("--model"); p.add_argument("--judge-model")
     p.add_argument("--max-usd", type=float, default=2.0, help="stop asking once this much is spent (the builder's figure)")
@@ -574,7 +615,9 @@ def main() -> int:
     if a.cmd == "draft":
         return cmd_draft(a.store, a.section, a.line, a.cases, a.standing, a.despite, a.replaces)
     if a.cmd == "apply":
-        return cmd_apply(a.store, a.section, a.line, a.cases, a.approved, a.standing, a.despite, a.replaces, a.draft)
+        return cmd_apply(a.store, a.section, a.line, a.cases, a.approved, a.standing, a.despite, a.replaces, a.draft, a.who_he_is)
+    if a.cmd == "moment":
+        return cmd_moment(a.store, a.case)
     if a.cmd == "strike":
         return cmd_strike(a.store, a.id, a.approved)
     if a.cmd == "check":

@@ -27,7 +27,7 @@ def test_his_note_is_kept_in_the_log_shown_at_every_choice_after_and_handed_back
     assert out["stopped"] is None and gus.aims is None
     got = aims.bring_up_to_date(eng, world, store, gus, eng.t0, DAY, StandInDiarist(), "STAND-IN")
     eng.flush()
-    assert got and gus.aims["text"].startswith("THE LONG GAME") and gus.aims["t"] == DAY - 1
+    assert got and gus.aims["text"].startswith("WHERE THINGS STAND") and gus.aims["t"] == DAY - 1
     events = _events(store, DAY)
     last = events[-1]
     assert last["kind"] == "aim" and last["actor"] == GUS and json.loads(last["data"])["text"] == gus.aims["text"]

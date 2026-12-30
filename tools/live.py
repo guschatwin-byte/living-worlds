@@ -229,8 +229,13 @@ def begin_afresh(store: str, cfg: dict, ref: str, days: list[int], now: dt.datet
                 if b:
                     people[b.name] = what_they_do(world, b)
     calls = _lines(_path(store, "calls.jsonl"))
-    text = live.pictured(calls, int(world.number("live.learnt_kept")), {p.name: p.type for p in world.premises.values()
-                                                                                       if p.type not in ("gateway", "beyond")}, people)
+    # Gus, 30 December 2026 (job 74): "Clear every moment from the 18-day trial out of learnt.md, or reword them so
+    # they name nobody." Reworded, they still named the BBC, Odhams, Drury Lane and the kitchen, and would have walked
+    # him back into the trial's ruts; so none goes with him (the pack's `live.pictured_kept` is nought). They are kept,
+    # with the rest of the rehearsal, under rehearsal/.
+    kept = int(world.number("live.pictured_kept", 0))
+    text = live.pictured(calls, kept, {p.name: p.type for p in world.premises.values()
+                                       if p.type not in ("gateway", "beyond")}, people) if kept else ""
 
     aside = os.path.join(store, "rehearsal")
     os.makedirs(os.path.join(aside, "live"), exist_ok=True)

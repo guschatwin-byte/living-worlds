@@ -187,9 +187,19 @@ def test_the_morning_loop_keeps_his_words_puts_a_line_in_only_on_his_yes_and_che
     assert _tool("draft", store, "How you decide", line + " Again.", "--cases", "F3")[0] == 2
     code, said = _tool("apply", store, "--draft", "D1")
     assert code == 2 and "exact words" in said
+    # Gus, 30 December 2026, decision C: what he says of one day no longer becomes a standing line of mind.md
     code, said = _tool("apply", store, "--draft", "D1", "--approved", "Gus, 13 Dec 09:14: yes")
+    assert code == 2 and "decision C" in said and line not in (store / "mind.md").read_text(), said
+    # it goes beside his mind as one moment, in his words, once
+    code, said = _tool("moment", store, "F2")
+    assert code == 0 and "one moment" in said, said
+    beside = (store / "examples.md").read_text()
+    assert "They are not rules" in beside and "[F2] One moment" in beside
+    assert _tool("moment", store, "F2")[0] == 1 and _tool("moment", store, "F999")[0] == 1
+    # where his words are plainly about who he is at all times, the line still goes in on his yes
+    code, said = _tool("apply", store, "--draft", "D1", "--approved", "Gus, 13 Dec 09:14: yes", "--who-he-is")
     assert code == 0, said
-    assert _tool("apply", store, "--draft", "D1", "--approved", "Gus: yes")[0] == 1
+    assert _tool("apply", store, "--draft", "D1", "--approved", "Gus: yes", "--who-he-is")[0] == 1
     assert "D1" not in (store / "feedback" / "feedback.md").read_text().split("## Waiting for his yes")[1].split("##")[0]
     assert f"- {line}" in (store / "mind.md").read_text()
     notes = (store / "mind-notes.md").read_text()
@@ -210,7 +220,7 @@ def test_the_morning_loop_keeps_his_words_puts_a_line_in_only_on_his_yes_and_che
 
     reworded = "You find out what's going on first, without saying so."
     code, said = _tool("apply", store, "How you decide", reworded, "--cases", "F1", "--replaces", "You get context first.",
-                       "--approved", "Gus: yes")
+                       "--approved", "Gus: yes", "--who-he-is")
     assert code == 0, said
     assert f"- {reworded}" in (store / "mind.md").read_text() and "context" not in (store / "mind.md").read_text()
     assert _tool("strike", store, "A2", "--approved", "Gus: put it back")[0] == 0

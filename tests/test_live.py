@@ -239,11 +239,16 @@ def test_he_arrives_again_in_a_world_made_new(afresh):
     assert _tool("fresh", store, "--date", "2027-02-01", ok=False).startswith("NOTHING SET")
 
 
-def test_what_gus_taught_him_goes_with_him_without_the_worlds_names(afresh):
+def test_none_of_the_rehearsals_moments_goes_with_him_and_they_are_kept_aside(afresh):
+    """Gus, 30 December 2026 (job 74): "Clear every moment from the 18-day trial out of learnt.md, or reword them so
+    they name nobody." None goes with him; the rehearsal keeps them."""
     store, _said = afresh
-    with open(os.path.join(store, "live", "learnt.md"), encoding="utf-8") as f:
-        learnt = f.read()
-    assert learnt.startswith("# Moments you were asked to picture") and "Ask who is in charge and say I will start now" in learnt
+    assert not os.path.exists(os.path.join(store, "live", "pictured.md"))
+    path = os.path.join(store, "live", "learnt.md")
+    learnt = open(path, encoding="utf-8").read() if os.path.exists(path) else ""
+    assert "asked to picture" not in learnt and "Ask who is in charge and say I will start now" not in learnt
+    with open(os.path.join(store, "rehearsal", "live", "learnt.md"), encoding="utf-8") as f:
+        assert "Ask who is in charge and say I will start now" in f.read()            # kept, with the rest of the rehearsal
     call = {"situation": "You are in the Lamb and Flag. Harry says to ask at Savoy Hill.", "result": {"by": "gus", "same": False, "pick": "bolder"},
             "ways": {"own": {"say": "Go home."}, "bolder": {"say": "Ask Mr Bates, then Harry Bates, for the Lamb and Flag's key."}}}
     text = live.pictured([call], 5, {"Lamb and Flag": "pub"}, {"Harry Bates": "barman at Lamb and Flag", "Ann Hill": "typist at the BBC"})

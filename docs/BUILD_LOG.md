@@ -1558,3 +1558,18 @@ answer's writer is told; the four grades move the odds in order and leave some l
 fairly, logs it, and the log plays back; the bars. **Not checked:** the real judge (the key is only in his Living Worlds
 environment): whether it is exact or merely kind is for the test days of job 77, where each judging and its reason are
 in the log to be read. Each asking of a keeper and each letter now costs one more call.
+
+**30 December 2026, 11:58 to 12:05 (handed to the save; the mind file itself waits for Gus).** Ledger job 74, Gus's
+finding 4. **Built, in this repo:** the nightly note's ask (`lw/aims.py`) no longer has him write "the line of work, the
+kind of people, the kind of place": it asks where things stand from what he has been told and seen (over what he
+supposed), who matters by name and what each has given him, and what is next, each naming a person or a place. None of
+the rehearsal's settled moments goes with him at the fresh start (`live.pictured_kept`, nought): reworded without names
+they still spoke of the BBC, Odhams, Drury Lane and the kitchen; they stay with the rehearsal. Gus's decision C in the
+feedback tool: a line drawn from what he said of one day is refused for `mind.md`; `moment` puts it beside his mind as
+one moment, in his words (`examples.md`); a line still goes in on his yes where whoever applies it says his words are
+about who he is at all times (`--who-he-is`). **Not built here, by his rule that the page is his:** the four cuts and
+the new "What you know of these times" are written out in his private store (`proposed/mind-2026-12-30.md`, not in
+use) and wait for his one yes. **Rule 10:** no behaviour of the world added. **Checked:** the tests of the feedback
+tool, the note and the fresh start, changed to hold the new behaviour; the bars. **Not checked:** what his real mind
+writes for the new note, and whether the wider knowledge makes him reason rather than recite: job 77's test days, and
+only once the page has his yes.

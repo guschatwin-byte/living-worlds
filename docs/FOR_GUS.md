@@ -4,8 +4,8 @@ One page, worst first. Whoever stops a job for you writes the question here with
 (in any chat), your words are written back here and into `docs/gus_feedback.md`. The same page is in the project
 as `claude/living-worlds-for-gus.md`.
 
-Last brought up to date: 27 December 2026, 08:54, by the chat that mended the nightly task (job 68: your yes of 08:19
-written back; section 1 holds only what needs your word; what you have answered is kept in section 6).
+Last brought up to date: 30 December 2026, 12:05, by the rebuild chat (job 74: the changed lines of his mind wait for
+your one yes).
 
 ## 1. Needs your word
 
@@ -14,6 +14,23 @@ question on your dashboard, to tap or say; "Send my answers to Claude" sends the
 on them and marks each one done there. This page stays the record, with what each was checked against.
 
 **In short** (the lines his dashboard shows him: one plain line for each thing that needs him, in the words of his story, no job numbers, no rules; kept up to date with what is below):
+
+- One yes wanted on the changed lines of the page that says who he is (four lines out, and what he knows of the times made wide and hazy), so they are in before he arrives on the 31st.
+
+### The changed lines of his mind (30 December, job 74)
+
+You asked on 30 December, 11:35: cut four lines, replace the knowledge list with wide, hazy knowledge, and "show me the
+changed lines once, for one yes". The changed page is in your private store as `proposed/mind-2026-12-30.md`, with a
+list of what changes; it is not in use. The four lines go ("Your approach to work is to get involved in something like
+TV or film ...", the BBC line, the kitchen line, "not even as a guess"), and "What you remember of the late 1920s"
+becomes "What you know of these times": nine short headings of gist (money, war, politics, sound and pictures,
+machines, medicine, culture, belief, business), then how sure he is of each kind of thing, and "take their word over
+your memory" where someone here tells him how a thing stands. Options: **yes** (it replaces the page as it stands);
+**yes, with changes** (say which lines); **no** (the old page stays, and he arrives with it). *Checked against:* your
+words of 30 December; your rule of 8 December that the page is yours and nothing goes in without your yes to its exact
+words; your rule of 10 December on leaks, which you replaced on 30 December ("hazy gist is allowed; exact dates, scores
+and winners still are not"); rule 4 (the page says what a man of 2026 would carry in his head, nothing of what he will
+find here).
 
 ## 2. Choices of mine, for you to overrule
 

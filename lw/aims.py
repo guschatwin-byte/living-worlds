@@ -15,6 +15,12 @@ the long game, what he has learnt, and what to do next. The note is his and nobo
 - every choice he makes from then on is shown it, first among what he knows of himself (`your_plan` in
   `lw/brainslot.py`). What he does about it is his; whether it comes off is the referee's.
 
+30 December 2026 (ledger job 74; Gus, after the independent review: "Change the nightly note so it stops asking for
+'the line of work'"): the ask used to have him write THE LONG GAME ("the line of work, the kind of people, the kind of
+place"), which had him copy the same line about wireless and film from night to night, with a mistake about the BBC
+that a man had corrected on his first morning. It now asks where things stand from what he has been told and seen, who
+matters and what each has given him, and what is next, each naming a person or a place.
+
 If the mind cannot be reached when the note is due, the day is still saved and he keeps the note he had.
 Nothing here throws dice or reads a clock.
 """
@@ -22,19 +28,23 @@ from __future__ import annotations
 
 from .clock import DAY, fmt
 
-ASK = ("It is the end of {date}. Before your diary, you bring the note you keep for yourself up to date: your plan, "
-       "which you read over each morning and carry in your head all day.\n"
+ASK = ("It is the end of {date}. Before your diary, you bring the note you keep for yourself up to date: the note "
+       "you read over each morning and carry in your head all day.\n"
        "You are out of your own time, and nobody here knows what you know about where the world is going. A bed and a "
-       "meal are only the floor. The note says how you mean to make the most of this life.\n"
+       "meal are only the floor. The note says how you mean to make the most of this life, from what has actually "
+       "happened to you here.\n"
        "Write it in your own words, in under {words} words, in three short parts:\n"
-       "THE LONG GAME: what you know is coming that matters here, and where you want to be standing when it comes: "
-       "the line of work, the kind of people, the kind of place.\n"
-       "WHAT I'VE LEARNT: what your days here have shown you about how to get there: who takes people on, who knows "
-       "whom, what a door needs.\n"
-       "NEXT: the two or three things to do tomorrow that move it on, beyond earning your keep.\n"
+       "WHERE THINGS STAND: what is open to you tonight that was not open this morning, and what has closed. Go by "
+       "what people have told you and what you have seen, over anything you supposed before you came: where the two "
+       "differ, you were wrong, so say what you now know.\n"
+       "WHO: the two or three people who matter most to you here just now, by name, what each has told or given "
+       "you, and what each could still do for you or you for them.\n"
+       "NEXT: the two or three things to do tomorrow, each naming a person or a place and why now; nothing you "
+       "have already tried and been refused, unless something has changed.\n"
        "Keep to what you really know and to what has happened to you, and name only people and places from your own "
-       "days. Below is your note as it stood this morning, then your day as you lived it. Write the note and nothing "
-       "else.\n\n")
+       "days. Do not carry a line over from the old note because it was there: keep it only if it is still true and "
+       "still useful. Below is your note as it stood this morning, then your day as you lived it. Write the note "
+       "and nothing else.\n\n")
 
 
 def in_words(a, t: int) -> dict:

@@ -207,7 +207,7 @@ class StandInDiarist:
 
     def ask(self, standing: str, content: str) -> dict:
         """The note of his plan, for tests and dry runs: one plain line, the same every time."""
-        return {"entry": "THE LONG GAME: find my feet, then get in where things are going.\nNEXT: ask for work.",
+        return {"entry": "WHERE THINGS STAND: nothing open yet.\nWHO: nobody yet.\nNEXT: ask for work.",
                 "usage": {}, "cost_usd": 0.0}
 
 
