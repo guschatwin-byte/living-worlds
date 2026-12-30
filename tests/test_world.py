@@ -1082,7 +1082,9 @@ def test_a_house_licensed_for_men_takes_only_men_and_nobody_with_family_under_it
                 and (a.sex != takes[a.home] or a.household["kind"] != "lodger")]
     # those who changed places are housed in the district still: as many live here as before, and as many are married
     assert sum(1 for a in eng.residents if world.premises[a.home].type != "gateway") == 1210
-    assert sum(1 for a in eng.residents if a.sex == "m" and a.household["status"] == "married") == 1883
+    # (1,883 until 30 December 2026, job 76: Television Ltd became a place with six invented people, two of them married men, and
+    # making six more people moved the dice for some of those made after them. Nobody was moved out of the district: 1,210 still.)
+    assert sum(1 for a in eng.residents if a.sex == "m" and a.household["status"] == "married") == 1887
 
 
 # ---- who is serving, and meals in working hours (docs/serving.md, 6 December 2026) ----

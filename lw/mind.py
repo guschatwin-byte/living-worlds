@@ -62,7 +62,7 @@ LEARNT = os.path.join("live", "learnt.md")       # job 60: the moments of his ow
                                                  # his first thought (tools/live.py writes it; lw/live.py `learnt`)
 
 
-def standing_part(path: str | None = None) -> str:
+def standing_part(path: str | None = None, learnt: bool = True) -> str:
     """The whole of mind.md, then, if they are there beside it, the whole of examples.md (job 44) and of
     live/learnt.md (job 60: Gus, 20 December 2026, "over time my answer and the 1927 gus would get more alike"), and
     nothing else."""
@@ -71,7 +71,7 @@ def standing_part(path: str | None = None) -> str:
         raise ValueError(f"only mind.md is given to the mind (Gus, 8 December 2026), not {os.path.basename(path)}")
     with open(path, encoding="utf-8") as f:
         text = f.read()
-    for beside in (EXAMPLES, LEARNT):
+    for beside in ((EXAMPLES, LEARNT) if learnt else (EXAMPLES,)):   # a test day leaves out moments of days it is not part of
         ex = os.path.join(os.path.dirname(path), beside)
         if os.path.exists(ex):
             with open(ex, encoding="utf-8") as f:

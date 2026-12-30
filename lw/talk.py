@@ -51,6 +51,10 @@ AUTHOR_BRIEF = (
     "small happening. Keep it ordinary and in period, and of their own world: nothing they could not know, nothing of "
     "the future. People in the public eye, anyone history remembers, may be named, and they may say of them only what "
     "is given to you under 'genuine'; they put no words in such a person's mouth and report no deed of theirs.\n"
+    "'genuine', where given, holds true things about their place of work, their patch or their trade, as the records "
+    "have them. They know these as they know anything else. Where the talk gives a reason (he asks about the place, "
+    "the trade, what is new, who is worth knowing, or he would plainly want to hear it), they tell him one, in their "
+    "own words and without changing its facts or adding to them; otherwise they keep to what he asked.\n"
     "Their words do not take a man on for work, and promise no bed, pay or meeting: unless you are given "
     "'what_happens', they offer him no work, no trial and no hour to come back, though they say plainly who does the "
     "taking on, when that person is in, and what is wanted. Where 'what_happens' is given, the world has decided it: the "
@@ -64,7 +68,8 @@ AUTHOR_BRIEF = (
     "\"gives\": {\"name\": \"<id from people_you_know, if the reply names that person to him as someone to see>\", "
     "\"place\": \"<id from your_patch, if the reply sends him to that place>\", "
     "\"favour\": \"a_word\" (they will put in a word for him with the person named) or \"something_to_eat\" (a cup "
-    "of tea and a bite, there and then), only if the reply offers it}}. Leave out any part of 'gives' that does not "
+    "of tea and a bite, there and then), only if the reply offers it}, "
+    "\"genuine_told\": [the id of each item of 'genuine' that the reply told him]}. Leave out any part that does not "
     "apply. Use only ids you are given."
 )
 
@@ -133,7 +138,7 @@ def request(eng, a, b, said: str, t: int) -> dict:
                      "you think well of him", "you think the world of him"]),
                  "times_he_has_spoken_to_you_today": sum(1 for x in eng.talks.get(pair, []) if x["by"] == a.id and x["t"] // 1440 == t // 1440)}
         from .finds import genuine_for
-        if (genuine := genuine_for(eng, b, t)):
+        if (genuine := genuine_for(eng, b, t, a)):
             knows["genuine"] = genuine
     return as_seen({"t": t, "speaker": a.id, "listener": b.id, "listener_is": who(eng, b, t), **knows,
                     "before": before, "said_to_them": said[:600], **({"their_own_mind": own} if own else {})})
@@ -211,7 +216,8 @@ class ClaudeAuthor:
                     "unreadable": text[:300], "stop_reason": stop}
         return {"reply": reply, "model": self.model, "usage": usage, "cost_usd": cost(usage, self.prices),
                 **({"true_now": out["true_now"]} if isinstance(out.get("true_now"), list) and out["true_now"] else {}),
-                **({"gives": out["gives"]} if isinstance(out.get("gives"), dict) and out["gives"] else {})}
+                **({"gives": out["gives"]} if isinstance(out.get("gives"), dict) and out["gives"] else {}),
+                **({"genuine_told": out["genuine_told"]} if isinstance(out.get("genuine_told"), list) and out["genuine_told"] else {})}
 
     weighs = True
 

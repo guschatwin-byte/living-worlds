@@ -35,6 +35,9 @@ line of work"; none of the trial's moments goes with him; what you say of one da
 into it. The four cuts and the wider, hazier knowledge are written out and wait for your one yes.
 **Calls** (job 75): each way is checked against the world before it reaches you, and you are called on what is at
 stake (a third of his purse, a turn he would miss, a new door, a night away, someone come to him), not on the kind of step.
+**Things to find** (job 76, `finds.yaml`): ten true things at places he can walk to, each with its source, which the people
+there can tell him: Television Ltd at Motograph House (now a place), the BBC's charter and its first running commentary, the
+Savoy bands on the wireless, Rose Marie, Sunny, the first church service broadcast, Odhams, Stanford's, the Coliseum.
 
 A working simulator kernel with **no AI in it**, which is your own build order:
 world first, minds later.

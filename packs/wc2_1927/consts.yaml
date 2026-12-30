@@ -486,6 +486,9 @@ people.bite_relief:     [20, synthetic, character-engine, "How much a cup of tea
 words.ask:     [{well: 1.8, fairly: 1.0, poorly: 0.6, badly: 0.3}, synthetic, character-engine, "What his chance of work is multiplied by, by how what he said landed with the one he asked. Guesses: good words nearly double a chance, bad ones cut it to a third; fair words change nothing; the dice still decide."]
 words.letter:  [{well: [0.55, 0.05], fairly: [0.2, 0.2], poorly: [0.08, 0.3], badly: [0.03, 0.45]}, synthetic, character-engine, "For a letter, by how it would land with whoever opens the post: the chance it is liked, and the chance it counts against him; the rest are never read. 'fairly' is edge.letter's own pair. Guesses: a letter to the right department offering something they need is read and liked about as often as not; a poor one is mostly unread or held against him."]
 
+# ---- Things to find (lw/finds.py; packs/wc2_1927/finds.yaml; ledger job 76)
+finds.shown:   [4, synthetic, character-engine, "How many of the true things a person could tell of whoever writes their words is shown at once. A guess: enough that the nearest is among them, few enough that nobody recites a guide book."]
+
 # ---- The people around him (lw/circle.py; ledger job 70; Gus, 27 December 2026, 08:38). All guesses but the size.
 circle.size:         [10, synthetic, gus-decisions, "How many people around 1927 Gus have minds of their own, at most. Gus, 27 December 2026: yes to 'give minds to the 10 people around him'."]
 circle.least:        [3, synthetic, character-engine, "The least dealings with him (circle.weighs) that put a person in the circle, so nobody he has passed one remark with starts to think about him. A guess."]

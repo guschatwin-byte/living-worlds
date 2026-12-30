@@ -95,6 +95,8 @@ def _genuine_in(world, eng, kind: str, actor: str, place, d: dict) -> list[tuple
         found.append((b.name, genuine_person(world, b)))
     elif kind == "arrive" and place in world.premises:
         found.append((world.premises[place].name, genuine_place(world, place)))
+    elif kind == "found":                                   # a true thing he was told, with what says so (lw/finds.py)
+        found.append((d.get("title", "A true thing he was told"), "genuine: " + _source_title(world, d.get("source", ""))))
     elif kind == "bought_paper" and d.get("printed"):       # the day's real news and football (lw/spine.py)
         found.append(("The news and the football in his paper", "genuine news: " + "; ".join(
             sorted({_source_title(world, _const_source(world, k)) for k in d.get("from", ())}))))

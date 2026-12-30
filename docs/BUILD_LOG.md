@@ -254,6 +254,16 @@ Added 6 December with the first job in the ledger (`docs/serving.md`).
 
 ---
 
+### 15. Things to find (added 30 December 2026, job 76)
+
+After the streets are read and the people made, go through the reading once more for what a man from the future would
+cross London for: an invention being made, a first of its kind, a firm or a show he would know the name of, a thing
+that happened there. Make each a place if it is not one. Write what is true of it in the pack's `finds.yaml`, one
+graded line with its source, in words someone working there might use, with any figure of history in it named under
+`figures` (never made a person in the world). Check each against a second page where one can be had, and say in the
+note which page says what. The people at the place, on its patch and of its trade can then tell of it (`lw/finds.py`).
+Ten were written for WC2 in about a quarter of an hour once the places were known; the reading had already found them.
+
 ## Part 2. The traps: what went wrong on WC2 and the rule it left
 
 | # | What happened | How it was found | The rule now |
@@ -349,6 +359,7 @@ Added 6 December with the first job in the ledger (`docs/serving.md`).
 | 89 | Whoever wrote a person's words was told who they were and what had been said, and was forbidden events, places and any name but a workmate's. So nobody he met could tell him anything, and on 5 January the cook who takes people on at the dining rooms said hiring was "for the governor": nothing had told the author who hires. Of twenty thoughts by the ten around him, eighteen were to do nothing, as their brief had told them most people do | Whoever speaks for a person is given that person's workplace as the world has it (who takes people on, who works there, what work is given), their patch, and what has already been said and kept; a reply may not contradict them, and what it newly says is kept and stays true (`lw/people.py`, `Engine.said_true`). A brief that says "mostly do nothing" gets nothing. |
 | 90 | The referee read nothing he said: asking for work was a roll on the place, the hour and how he looked, and a letter was one roll three ways, so four letters to the BBC came out unread, unread, not liked and liked whatever was in them. A man whose strength is talking was playing a fruit machine, and every review of the dice missed it because each roll was fair | Where the mind's own words are the act (an asking, a letter), judge the words against who receives them before the dice, and let that move the odds (`lw/words.py`). The dice keep the last word. |
 | 91 | A call was put to Gus on the kind of step (any asking, any letter, any bet, any bed), and the two other ways his mind set out were never tried against the world. So on 14 January Gus chose a bet where nobody was taking bets, and on the 15th a room that could not be had, and each was refused once chosen; and he was called on a shilling flutter and on the fifth knock at one door | Before a choice goes to Gus, check every way against the world as it stands (`live.possible`), and call him on what stands to be lost or gained (`live.stakes`), not on what kind of step it is. |
+| 92 | Television Ltd was read from the 1927 directory at Motograph House on 3 December and written into the street reading, and for four weeks was not a place: only kinds of place that feed, lodge or employ had been made premises, so the one door in the district behind which his own century was being invented did not exist. Nothing true could be found out by asking, because the people of a place knew nothing of it | When a street is read, anything in it that a man from the future would cross London for is made a place, and what is true of a place is written beside it with its source (`finds.yaml`), so the people there can tell of it. A world is checked for what there is to find, not only for where to eat and sleep. |
 
 ---
 
@@ -1593,3 +1604,29 @@ purse and work with no turn are each found impossible with a plain reason; the c
 be done is asked for again once and then dropped; the bars. **Not checked:** his real mind's ways against the checker
 (the key is only in his Living Worlds environment), and how many calls a real day now brings: fewer is expected, and a
 day could bring none.
+
+**30 December 2026, 12:22 to 12:35 (handed to the save).** Ledger job 76, Gus's finding 6: "Make ten true places or events in
+the district reachable, with what says they are real. Start with Television Ltd at Motograph House." **Sources:** the
+1927 street directory already read (p.648, Motograph House: Phillips Film Co. Ltd; Television Ltd), and eight pages read
+on 30 December as search extracts (the Seven Dials plaque page on Baird at Motograph House, with the Spectator of 31 July
+1926 and Nature of 5 February 1927 behind it; Wikipedia on the Savoy bands, Sunny, Odhams Press and the Coliseum; Papers
+Past for Rose Marie; St Martin-in-the-Fields on the first broadcast service; Historic England on Stanford's), each in
+`sources.yaml`. **Built:** `finds.yaml`, ten graded lines (documented, or approximate where they repeat the pack's own
+news lines): Television Ltd; the BBC's charter; the first running commentary (told in its season, 8 to 22 January); the
+Savoy bands on the wireless; Rose Marie at Drury Lane; Sunny at the Hippodrome; the first church service on the wireless
+at St Martin's; Odhams, John Bull and the bomb of 1918; Stanford's; the Coliseum's revolving stage. Television Ltd is a
+new place (an office, six invented people, door placed by hand at the corner of West street and said so). `lw/finds.py`:
+whoever writes the words of someone who works at the place, has it on their patch, or is of a trade that talks of it, is
+shown the find as `genuine`; the reply says which it told him; the referee logs each once (`found`, with its source), he
+knows the place and the fact from then on, and Gus's list of what was genuine carries it with what says so. A figure of
+history named in a find is not a person in the world and is given no words or deeds: the brief says so and a test holds
+that none is an agent. **Rule 10:** a find is something to know; what comes of it is his and the dice's. **Checked:** three
+tests (`tests/test_finds.py`): ten finds, each at a place with people in it, each with a grade and a source that opens;
+the clerk at Television Ltd is shown it, a reply that tells it logs it with its source, he is not told it twice, Gus's
+list marks it; a publican on its patch and a BBC engineer know of it and a publican far off does not; the commentary is
+told only in its season; the bars. **Not checked:** the real author telling one (the key is only in his Living Worlds
+environment); the eight pages were read as search extracts, once, not in full; the door of Motograph House is a hand
+estimate; the figures the status page quotes from the measure scripts were not run again after six people were added
+(trap 35): queued. Adding them moved the dice for some people made after them (married men in the district: 1,883 to
+1,887, of whom two are the new clerks), so those figures will have shifted a little. **Playbook:** a new step for a district, after the streets are read: list what a man from the future
+would cross London for, make each a place, and write what is true of it with its source.

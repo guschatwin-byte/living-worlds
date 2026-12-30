@@ -82,6 +82,8 @@ def line(world, eng, t: int, kind: str, actor: str, place: str | None, d: dict, 
     if kind == "refused":
         return (f"{fmt(t)}  could not {str(d.get('intent', 'do that')).replace('_', ' ')}"
                 + (f" ({d['why']})" if d.get("why") else "") + at)
+    if kind == "found":                                       # a true thing he was told (lw/finds.py, job 76)
+        return f"{fmt(t)}  {d.get('by')} told him of {d.get('title')}: {d.get('true')}"
     if kind == "was_given":                                   # what someone told or gave him (lw/people.py, job 72)
         bits = []
         if d.get("name"):

@@ -52,6 +52,11 @@ def load_pack(folder: str | Path, store: Store) -> dict:
         for key, spec in (yaml.safe_load((folder / "spine.yaml").read_text()) or {}).items():
             store.set_const(key, spec[0], spec[1], spec[2], note=spec[3] if len(spec) > 3 else "")
 
+    # Things to find: true places and events, each with what says it is real (lw/finds.py, job 76). Graded lines, as above.
+    if (folder / "finds.yaml").exists():
+        for key, spec in (yaml.safe_load((folder / "finds.yaml").read_text()) or {}).items():
+            store.set_const(key, spec[0], spec[1], spec[2], note=spec[3] if len(spec) > 3 else "")
+
     # How tall each house was and which floor each place was on: a rule of thumb, written by tools/buildings.py.
     buildings = {}
     if (folder / "buildings.csv").exists():

@@ -119,7 +119,7 @@ def build_request(eng, a, t: int) -> dict:
 
 
 def _request(eng, a, t: int) -> dict:
-    from . import aims, circle, edge, own, person, spine
+    from . import aims, circle, edge, finds, own, person, spine
     w = eng.world
     here = w.premises[a.loc]
     knows = getattr(eng, "knows", {}).get(a.id, set())
@@ -190,6 +190,7 @@ def _request(eng, a, t: int) -> dict:
             **({"bets": bets} if (bets := edge.bet_words(eng, a, t)) else {}),
             **({"did_not_come_off": failed} if (failed := _not_done(eng, a, t)) else {}),
             **({"places_you_know": known} if (known := edge.known_words(eng, a, t)) else {}),
+            **({"what_you_have_found_out": got} if his and (got := finds.his(eng, a)) else {}),
             **({"bed": ("paid for until " + fmt(a.bed_until)) if a.bed_until > t else "none for tonight"}
                if a.bed_until is not None else {}),
         },

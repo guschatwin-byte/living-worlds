@@ -1166,6 +1166,10 @@ class Engine:
         if out.get("reply"):
             self.talks.setdefault(tuple(sorted((a.id, b.id))), []).append({"t": t, "by": b.id, "name": b.name, "words": out["reply"], "at": a.loc})
             extra = {}
+            found = []
+            if out.get("genuine_told"):                  # true things he was told (lw/finds.py, job 76): kept, with their source
+                from .finds import told as finds_told
+                found = finds_told(self, b, a, out["genuine_told"], t)
             if "people.patch_minutes" in self.world.c and (out.get("true_now") or out.get("gives")):
                 from . import people                     # what they have told and given him: kept, and through the referee (job 72)
                 extra = {**({"true_now": out["true_now"]} if out.get("true_now") else {}),
@@ -1174,9 +1178,13 @@ class Engine:
                 given = people.give(self, b, a, out.get("gives"), t)
                 if kept or given:
                     extra["stands"] = {**({"true": kept} if kept else {}), **given}
+            if out.get("genuine_told"):
+                extra["genuine_told"] = out["genuine_told"]
             self.note(t, "replied", b, {"to": a.id, "words": out["reply"], "invented": True, **extra, **meta})
             if extra.get("stands"):
                 self.note(t, "was_given", a, {"by": b.name, "by_id": b.id, **extra["stands"]})
+            for row in found:
+                self.note(t, "found", a, row)
         else:
             self.note(t, "no_reply", b, {"to": a.id, "unreadable": out.get("unreadable", "")[:300], **meta})
 

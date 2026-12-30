@@ -140,7 +140,7 @@ class ReplayAuthor:
         out = {"model": d.get("by"), "usage": d.get("usage"), "cost_usd": d.get("cost_usd", 0.0)}
         if r["kind"] == "replied":
             out["reply"] = d["words"]
-            for k in ("true_now", "gives"):              # what they told and gave him (lw/people.py): handed back as written
+            for k in ("true_now", "gives", "genuine_told"):   # what they told and gave him (lw/people.py, lw/finds.py): as written
                 if d.get(k):
                     out[k] = d[k]
         else:

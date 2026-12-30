@@ -2,9 +2,9 @@
 
 Generated from the world database by `tools/queue.py`. Do not edit by hand.
 
-Premises: 1448. Documented 1379, not yet checked 51, placeholder 18.
+Premises: 1449. Documented 1380, not yet checked 51, placeholder 18.
 
-Rule constants: 459. Documented 12, not yet checked 176, stand-in 202.
+Rule constants: 470. Documented 20, not yet checked 176, stand-in 203.
 
 ## Premises to check: did it exist at this address in January 1927?
 
@@ -297,6 +297,7 @@ Rule constants: 459. Documented 12, not yet checked 176, stand-in 202.
 - [ ] `edge.stationer`  (Job 28. Where he can buy something to write in, and what: the district's stationers, read from the 1927 directory, sell a notebook and a pencil, at price.notebook and price.pencil. Which things are sold is the builder's choice. Wrong side: pennies he may want for a bed or a meal. Right side: his diary has a book of its own.)
 - [ ] `edges.constable_stops`  (Gus, 8 December, the edges, his yes to option A: until there are police, the referee refuses anything a constable would stop, logs it, and the diary says he thought better of it. An intent of his whose name holds one of these words is refused so. The words are the builder's list.)
 - [ ] `edges.drunk_pints`  (Pints still telling on him (they wear off by the hour, body.drink.wears_off_per_hour) at which another drink is refused for him, as one a constable would have him up for drunk and disorderly after (Gus, 8 December). A guess. Only an outside mind is held to it: the routine people never drink so much.)
+- [ ] `finds.shown`  (How many of the true things a person could tell of whoever writes their words is shown at once. A guess: enough that the nearest is among them, few enough that nobody recites a guide book.)
 - [ ] `help.chance`  (The chance that a person of low, middling or high neighbourliness stands a meal to someone they know who cannot pay for one and asks. A guess.)
 - [ ] `help.lender_keeps_meals`  (Nobody lends who would be left with less than the price of this many plain meals. A guess.)
 - [ ] `help.meals`  (What is lent: the price of this many plain meals. It is owed, and paid back when money next comes in. A guess.)
@@ -460,7 +461,7 @@ Rule constants: 459. Documented 12, not yet checked 176, stand-in 202.
 - [x] 192 of 220 pubs found on the pages read so far, 159 of them at high zoom. Sign and number agree for 189.
 - [ ] 28 pubs are on streets not yet read, or not yet found on their street.
 - [ ] 33 pubs and 31 other premises were read at low zoom only. Re-read each at high zoom; nothing is raised to 'documented' on a low-zoom reading.
-- [x] 43 other premises found by name at high zoom and raised from 'not yet checked' to 'documented'.
+- [x] 44 other premises found by name at high zoom and raised from 'not yet checked' to 'documented'.
 - [x] Duncannon, 3 Duncannon street, Strand WC2: licensee corrected from the printed page to H & F Frost (the transcription has H & P Frost).
 - [x] Globe Tavern, 37 Bow street WC2: licensee corrected from the printed page to Benjamin Foley (the transcription has Benjamin Roley).
 - [x] Griffin Tavern, 31 Villiers street, Strand WC2: licensee corrected from the printed page to Knowland Brothers (the transcription has Kuowland Brothers).
@@ -562,7 +563,7 @@ Gus's decision of 1 December 2026: a pub located within the current map goes in,
 
 ## Where things stand: doors still placed from memory
 
-19 premises could not be placed from the map. In the check of 1 December 2026 (`docs/position_check.md`) such doors were 16 to 162 metres out. Each needs its street read in the printed directory, or a period map.
+20 premises could not be placed from the map. In the check of 1 December 2026 (`docs/position_check.md`) such doors were 16 to 162 metres out. Each needs its street read in the printed directory, or a period map.
 
 - [ ] Dining rooms, Bedfordbury (placeholder) (cafe), Bedfordbury
 - [ ] Dining rooms, Kingsway (placeholder) (cafe), Kingsway
@@ -574,6 +575,7 @@ Gus's decision of 1 December 2026: a pub located within the current map goes in,
 - [ ] Charing Cross Hospital (hospital), Agar Street
 - [ ] Bruce House (London County Council lodging house) (lodging house), Kemble Street
 - [ ] Bush House (office), Aldwych
+- [ ] Television Ltd, Motograph House (office), Upper St Martin's Lane
 - [ ] Horse & Groom (pub), 25 Whetstone park WC2
 - [ ] White Horse (pub), 2 Twining street, Portugal street WC2
 - [ ] Rooms over shops, Drury Lane (placeholder) (rooms), Drury Lane
