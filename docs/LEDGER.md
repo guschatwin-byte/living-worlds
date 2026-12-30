@@ -330,3 +330,4 @@ Newest last. One line each: London time, who, what.
 - 2026-12-27 10:11, a project chat (27 December, the model question): job 69: the first exam sat (marks in docs/live.md); the tool mended for running by hand (trap 30).
 - 2026-12-28 02:25, the judge: 7 saves read; 8 slips; report reports/judge/2026-12-28.md
 - 2026-12-29 02:21, the judge: 1 save read; 0 slips; report reports/judge/2026-12-29.md
+- 2026-12-30 02:21, the judge: 1 save read; 0 slips; report reports/judge/2026-12-30.md
