@@ -197,7 +197,7 @@ def advertised_today(eng, a, pid: str, t: int) -> bool:
 
 
 # ---------------------------------------------------------------- a letter
-def write_to(eng, a, place: str, said: str, t: int) -> bool:
+def write_to(eng, a, place: str, said: str, t: int, landed: tuple[str, str] | None = None) -> bool:
     w, cfg = eng.world, eng.world.c["edge.letter"]
     if ("hire." + w.premises[place].type) not in w.c:
         eng.note(t, "refused", a, {"intent": "write_to", "why": "nobody there takes people on"})
@@ -212,19 +212,30 @@ def write_to(eng, a, place: str, said: str, t: int) -> bool:
     if eng.balance(a.id) < cost:
         eng.note(t, "could_not_pay", a, {"wanted": "paper and a stamp", "price": cost})
         return False
+    from . import words as _words
+    if landed is None and _words.weighed(eng, a):          # job 73: the letter is judged before the dice; `send` follows
+        eng.pending["weigh:" + a.id] = _words.request(eng, a, None, said, t, "write_to", place)
+        eng._begin(a, t, "idle", a.loc, t + int(cfg["minutes"]), why="writing a letter")
+        return True
     eng.transfer(t, a.id, "pool:beyond", cost, "paper and an envelope" + ("" if by_hand else " and a stamp"))
     r = eng._rng(a, salt=4702)
     x = r.random()
-    outcome = "liked" if x < cfg["liked"] else "not_liked" if x < cfg["liked"] + cfg["not_liked"] else "unread"
+    liked, not_liked = float(cfg["liked"]), float(cfg["not_liked"])
+    if landed:                                             # read at all is the dice's; how it is taken leans on his words
+        liked, not_liked = _words.letter_odds(eng.world, liked, not_liked, landed[0])
+    outcome = "liked" if x < liked else "not_liked" if x < liked + not_liked else "unread"
     days = r.randint(int(cfg["days"][0]), int(cfg["days"][1])) + (0 if by_hand else 1)
     ready = (_day(t) + days) * DAY + int(cfg["read_by_hour"]) * 60
     while weekday(ready) == SUNDAY:
         ready += DAY
-    a.letters.append({"to": place, "t": t, "ready": ready, "outcome": outcome, "told": False, "by_hand": by_hand})
+    a.letters.append({"to": place, "t": t, "ready": ready, "outcome": outcome, "told": False, "by_hand": by_hand,
+                      **({"why": landed[1]} if landed and landed[1] else {})})
     _learn(a, place)
     eng.note(t, "wrote_letter", a, {"to": place, "words": said[:600], "by_hand": by_hand, "cost": cost,
-                                    "outcome": outcome, "ready": ready})
-    eng._begin(a, t, "idle", a.loc, t + int(cfg["minutes"]), why="writing a letter")
+                                    "outcome": outcome, "ready": ready,
+                                    **({"landed": landed[0], "why": landed[1]} if landed else {})})
+    if landed is None:                                     # judged first, he is already at his writing
+        eng._begin(a, t, "idle", a.loc, t + int(cfg["minutes"]), why="writing a letter")
     return True
 
 
@@ -247,7 +258,7 @@ def letter_at_the_door(eng, a, pid: str, t: int) -> tuple[float, str | None]:
             "not_liked": ("it was read and not liked", float(cfg["not_liked_factor"]), "his letter was not liked"),
             "unread": ("nobody remembers it", 1.0, "nobody remembers his letter")}
     for x in read:                                       # he learns of them all; the last that anyone read is the one that counts
-        x["told"] = said[x["outcome"]][0]
+        x["told"] = said[x["outcome"]][0] + (f" ({x['why']})" if x.get("why") and x["outcome"] != "unread" else "")
     counts = [x for x in read if x["outcome"] != "unread"] or read
     return said[counts[-1]["outcome"]][1:]
 

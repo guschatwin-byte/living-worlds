@@ -346,6 +346,7 @@ Added 6 December with the first job in the ledger (`docs/serving.md`).
 | 86 | The live step took "no whole save could be read" to mean "he has not arrived yet". One failed fetch of the saves on a day in January would have begun him again from Charing Cross, played a whole day with the real mind, and written over days Gus had read. | Read in the code while building the fresh start (job 62, 27 December); it had never happened. | The absence of a thing is not proof that it was never there. The step now compares the last day in the store with the last whole save and plays nothing if they differ. Where a missing file starts something afresh, make the fresh start its own order, never the way an error looks. |
 | 87 | His mind was shown the last hour of talk, five notable things and a 160-word note of his own, and nothing else of his days. On 9 January he walked between the Savoy and the BBC ten times in eighteen minutes; he put one question to one person three and four times a day; and his note carried a mistake about the BBC for nine days that a man had corrected on his first morning. Found by the independent review of 30 December, not by the builder | A mind that acts over days is shown its own days: what it has done today, a line for each day before, and what it has asked each person and been told (`lw/own.py`). Before a trial is called a trial, count from the log how often he puts the same thing to the same person and how often he goes back to a place with nothing new. |
 | 88 | A step the referee turned away was logged twice, once with its reason and once without (`_attempt` over `_apply`), so 185 refusals were counted where far fewer were tried, and many steps (work before the hour, a bed where he was not standing) were turned away with no reason at all | One refusal, one line, always with a plain reason he could act on (`Engine._why_not`); a test tries each silent kind. |
+| 89 | Whoever wrote a person's words was told who they were and what had been said, and was forbidden events, places and any name but a workmate's. So nobody he met could tell him anything, and on 5 January the cook who takes people on at the dining rooms said hiring was "for the governor": nothing had told the author who hires. Of twenty thoughts by the ten around him, eighteen were to do nothing, as their brief had told them most people do | Whoever speaks for a person is given that person's workplace as the world has it (who takes people on, who works there, what work is given), their patch, and what has already been said and kept; a reply may not contradict them, and what it newly says is kept and stays true (`lw/people.py`, `Engine.said_true`). A brief that says "mostly do nothing" gets nothing. |
 
 ---
 
@@ -1515,3 +1516,26 @@ back at as well as a no. **Checked:** three new tests (`tests/test_own.py`); two
 **Not checked:** his real mind with the new request (the key is only in his Living Worlds environment): whether he stops
 repeating himself is for the two test days of job 77. A day of the rehearsal picked up on this code begins with no
 record of the days before it.
+
+**30 December 2026, 11:50 to 11:58 (handed to the save).** Ledger job 72, Gus's finding 2: "Each knows their own workplace
+and patch, and can give a name, a fact or a small favour. What they say is written into the world and stays true. What
+they say must agree with the world." **Built:** `lw/people.py`. Whoever writes a person's words is now shown their
+workplace as the world has it (name, address, who takes people on there and whether that is them, workmates, the casual
+work given and its pay, open or shut), their patch (the pack's places within `people.patch_minutes` of where they work),
+whom they know, how they stand with him, and `already_true`: everything said and kept about them or their workplace. A
+reply may carry `true_now` (up to three new facts, kept in `Engine.said_true`, logged as invented, never rewritten) and
+`gives`: a name (he knows of them from then on, and who told him), a place on their patch (he knows of it), or a small
+favour (a word put in, or a cup of tea and a bite), which the referee grants by seeded dice on how neighbourly they are and
+what they think of him. The author's brief is rewritten to match (standing rule 2 as changed by Gus's decision A): they
+answer what a person in their place would know; they never contradict the world; a figure of history may be named and
+nothing invented is said or done by one. The ten around him: a new brief with the reasons people act for, and each is shown
+facts of their own situation that might bring him to mind (`circle.reasons`: they take people on and are short; he works
+for them; they know someone who takes people on; they think well or ill of him) and how long since they last did anything
+about him. Seven figures under `people.`, all guesses. **Rule 10:** right: a name, a fact, a bite, a word put in; wrong:
+a favour the dice refuse, a word not listened to, someone who has had enough of him. **Checked:** four new tests
+(`tests/test_people.py`): the cook is told he is the one who takes people on; a fact told is kept and shown to whoever
+speaks for that place next; a name and a place given are his; an id that is not theirs to give is not given; a replay
+hands the same back; the bars. **Not checked:** what a real author makes of the new brief (the key is only in his Living
+Worlds environment): whether people now say useful, true-to-period things, and how often the ten act, are for the test
+days of job 77. Nothing yet checks a new fact against an older one in words: the author is told not to contradict, and
+is shown what stands.

@@ -122,6 +122,41 @@ def ways(eng, b, gus, t: int) -> list[dict]:
     return out
 
 
+def reasons(eng, b, gus, t: int) -> dict:
+    """What might bring him to this person's mind today, as the world has it (job 72; Gus, 30 December 2026: "The ten
+    around him should sometimes act; they did nothing in 18 of 20 thoughts"). Each is a plain fact of their own
+    situation, never a wish of his: whether they act on it is theirs."""
+    from .account import what_they_do
+    from .hiring import config, short_handed
+    w = eng.world
+    if "people.patch_minutes" not in w.c:
+        return {}
+    why = []
+    if can_offer(eng, b, gus):
+        why.append("you take people on at your place" + (", and it is short of one of its own people this morning"
+                                                         if short_handed(eng, b.employer, t) else ""))
+    if any(rec["boss"] == b.id for rec in gus.taken_on.values()):
+        why.append("he works for you: you may have a word to say about his work, good or bad")
+    for x in people(eng, b, gus):
+        cfg = config(w, x.employer) if x.employer else None
+        if cfg and x.job in cfg["by"] and x.employer != b.employer and x.employer not in gus.taken_on:
+            why.append(f"you know {x.name}, {what_they_do(w, x)}, who takes people on there")
+            break
+    thinks = eng.regard(b.id, gus.id)
+    if thinks >= 60:
+        why.append("you have come to think well of him")
+    elif thinks <= 40:
+        why.append("he has tried your patience")
+    if any(d["to"] == b.id for d in gus.owes):
+        why.append("he owes you money")
+    days = sorted({x["t"] // DAY for x in eng.talks.get(tuple(sorted((b.id, gus.id))), ())})
+    acted = getattr(eng, "circle_acted", {}).get(b.id)
+    since = (t // DAY - acted // DAY) if acted is not None else None
+    return {"days_you_have_spoken_with_him": len(days),
+            "days_since_you_did_anything_about_him": since if since is not None else "you never have",
+            **({"reasons_you_might_have": why} if why else {})}
+
+
 def people(eng, b, gus) -> list:
     """Whom they know and could speak to: those they work beside first, then the rest of their acquaintance."""
     beside = [s for s in eng._staff.get(b.employer, ()) if s is not b] if b.employer else []
@@ -168,6 +203,10 @@ def settle(eng, key: str, out: dict) -> None:
     if moved:
         _regard(eng, b.id, gus.id, moved)
     b.errand = None if why_not or do == "nothing" else errand
+    if b.errand is not None:
+        if not hasattr(eng, "circle_acted"):
+            eng.circle_acted = {}
+        eng.circle_acted[b.id] = t
     eng.note(t, "circle_thought", b, {
         "to": gus.id, "view": view, "feeling": feeling, "today": {**errand, **({"dropped": why_not} if why_not else {})},
         "raw": {k: out.get(k) for k in ("view", "feeling", "today")}, "invented": True, "by": out.get("model"),

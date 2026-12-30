@@ -82,6 +82,9 @@ class Engine:
         self._ledger: list[tuple] = []
         self.pending: dict[str, dict] = {}        # decisions awaited from external minds ('author:<id>': a reply to them)
         self.talks: dict[tuple, list] = {}        # what has passed between two people, in order, never rewritten (lw/talk.py)
+        self.said_true: list[dict] = []           # what people have said of the world that is kept and stays true (lw/people.py, job 72)
+        self.circle_acted: dict[str, int] = {}    # when each of the people around him last did anything about him (lw/circle.py)
+        self.weighs_words = False                 # whether what he says is judged before the dice (lw/words.py, job 73): set by the run
         self.timeline: dict[str, list] | None = defaultdict(list) if record_timeline else None
         self.daily: list[dict] = []
         self._day_counts: dict[str, int] = defaultdict(int)
@@ -534,6 +537,13 @@ class Engine:
             b, said = self.agents.get(intent.get("to")), str(intent.get("say", "")).strip()
             if not self._can_talk(a, b, said):
                 return False
+            from . import words
+            if words.weighed(self, a) and words.dice_wait_on(self, a, b, a.loc, t):
+                # Job 73: what he says is judged against who he is asking before the dice are thrown. The clock
+                # stops for the judging as it does for a reply; `submit_weigh` then carries the asking through.
+                self.pending["weigh:" + a.id] = words.request(self, a, b, said, t, "ask_for_work")
+                self._begin(a, t, "idle", a.loc, t + int(w.number("talk.minutes")), why="talking", to=b.id)
+                return True
             out, what_happens, turn = ask(self, a, b, a.loc, t)
             self.note(t, "asked_for_work", a, out)
             self._talk(a, b, said, t, what_happens=what_happens)
@@ -821,7 +831,8 @@ class Engine:
         return not (b is None or b is a or b.loc != a.loc or b.act.get("kind") in ("sleep", "walk", "away") or not said
                     or self.world.premises[a.loc].type in ("gateway", "beyond"))
 
-    def _talk(self, a: Agent, b: Agent, said: str, t: int, what_happens: str | None = None) -> None:
+    def _talk(self, a: Agent, b: Agent, said: str, t: int, what_happens: str | None = None,
+              landed: str | None = None, begun: bool = False) -> None:
         """He says something to someone here; the author is asked for their reply (lw/talk.py). `what_happens` is the
         referee's ruling the reply must fit, where there is one (asking for work, lw/hiring.py)."""
         from .talk import no_words, request as talk_request
@@ -829,6 +840,8 @@ class Engine:
         req = talk_request(self, a, b, said, t)
         if what_happens:
             req["what_happens"] = what_happens
+        if landed:
+            req["how_his_words_landed"] = landed
         self.talks.setdefault(pair, []).append({"t": t, "by": a.id, "name": a.name, "words": said[:600], "at": a.loc})
         self.note(t, "said", a, {"to": b.id, "words": said[:600]})
         knows = getattr(self, "knows", None)
@@ -839,7 +852,8 @@ class Engine:
             self.note(t, "no_words", b, {"to": a.id, "why": "standing rule 2"})
         else:
             self.pending["author:" + a.id] = req
-        self._begin(a, t, "idle", a.loc, t + int(self.world.number("talk.minutes")), why="talking", to=b.id)
+        if not begun:
+            self._begin(a, t, "idle", a.loc, t + int(self.world.number("talk.minutes")), why="talking", to=b.id)
 
     def regard(self, a_id: str, b_id: str) -> float:
         """What a thinks of b, 0 to 100: it starts middling, rises when b keeps their word and falls when they do not."""
@@ -1138,6 +1152,12 @@ class Engine:
             return "it could not be done there and then"
         return "it could not be done there and then"
 
+    def submit_weigh(self, key: str, out: dict) -> None:
+        """Hand in how his words landed (lw/words.py, job 73). Logged once; then the referee throws its dice with that
+        in the scales, and the asking or the letter goes on as it always did."""
+        from . import words
+        words.settle(self, self.pending.pop(key), out)
+
     def submit_reply(self, key: str, out: dict) -> None:
         """Hand in the author's words for someone spoken to (lw/talk.py). Logged once, marked invented, never rewritten."""
         req = self.pending.pop(key)
@@ -1145,7 +1165,18 @@ class Engine:
         meta = {"by": out.get("model"), "usage": out.get("usage"), "cost_usd": out.get("cost_usd", 0.0)}
         if out.get("reply"):
             self.talks.setdefault(tuple(sorted((a.id, b.id))), []).append({"t": t, "by": b.id, "name": b.name, "words": out["reply"], "at": a.loc})
-            self.note(t, "replied", b, {"to": a.id, "words": out["reply"], "invented": True, **meta})
+            extra = {}
+            if "people.patch_minutes" in self.world.c and (out.get("true_now") or out.get("gives")):
+                from . import people                     # what they have told and given him: kept, and through the referee (job 72)
+                extra = {**({"true_now": out["true_now"]} if out.get("true_now") else {}),
+                         **({"gives": out["gives"]} if out.get("gives") else {})}
+                kept = people.keep_true(self, b, a, out.get("true_now"), t)
+                given = people.give(self, b, a, out.get("gives"), t)
+                if kept or given:
+                    extra["stands"] = {**({"true": kept} if kept else {}), **given}
+            self.note(t, "replied", b, {"to": a.id, "words": out["reply"], "invented": True, **extra, **meta})
+            if extra.get("stands"):
+                self.note(t, "was_given", a, {"by": b.name, "by_id": b.id, **extra["stands"]})
         else:
             self.note(t, "no_reply", b, {"to": a.id, "unreadable": out.get("unreadable", "")[:300], **meta})
 

@@ -471,6 +471,15 @@ live.weights:      [{ask_for_work: [work, 3], seek_work: [work, 2], write_to: [w
 live.same_area_a_day: [1, synthetic, character-engine, "How many calls of one area a day (so the three are spread over different kinds of choice). A guess."]
 live.learnt_kept:  [20, synthetic, character-engine, "How many of the moments Gus settled differently from 1927 Gus's first thought his mind is given, the newest kept (live/learnt.md in his private store). A guess: enough to tell on how he chooses, short enough not to crowd his mind."]
 
+# ---- What the people he speaks to know and can give (lw/people.py; ledger job 72; Gus, 30 December 2026, decision A). All guesses.
+people.patch_minutes:   [4, synthetic, character-engine, "How many minutes' walk from where a person works (or lives) the places they know by name lie. A guess: the streets a shop assistant or a barman passes every day."]
+people.patch_shown:     [14, synthetic, character-engine, "How many of the places on their patch whoever writes their words is shown, the nearest first. A guess."]
+people.mates_shown:     [8, synthetic, character-engine, "How many of those they work beside are named to whoever writes their words. A guess."]
+people.true_shown:      [14, synthetic, character-engine, "How many of the things already said and kept about a person or their workplace are shown when they next speak, the latest first. A guess."]
+people.facts_a_reply:   [3, synthetic, character-engine, "The most new things one reply may fix as true. A guess: enough for a name, an hour and a habit of the house; few enough that nobody recites a history."]
+people.favour_chance:   [0.5, synthetic, character-engine, "The chance that a small favour offered in words (a word put in, a cup of tea and a bite) is really done, for someone middling neighbourly who thinks middlingly of him. A guess."]
+people.bite_relief:     [20, synthetic, character-engine, "How much a cup of tea and a bite given him takes off his hunger, out of 100. A guess: under half a meal."]
+
 # ---- The people around him (lw/circle.py; ledger job 70; Gus, 27 December 2026, 08:38). All guesses but the size.
 circle.size:         [10, synthetic, gus-decisions, "How many people around 1927 Gus have minds of their own, at most. Gus, 27 December 2026: yes to 'give minds to the 10 people around him'."]
 circle.least:        [3, synthetic, character-engine, "The least dealings with him (circle.weighs) that put a person in the circle, so nobody he has passed one remark with starts to think about him. A guess."]

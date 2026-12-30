@@ -72,7 +72,7 @@ def logged_replies(events: list[dict], gus: str = GUS) -> list[dict]:
     order: each was one call to the author."""
     out = []
     for e in sorted(events, key=lambda e: e["seq"]):
-        if e["kind"] in ("replied", "no_reply", "circle_thought"):
+        if e["kind"] in ("replied", "no_reply", "circle_thought", "words_weighed"):
             d = _data(e)
             if d.get("to") == gus:
                 out.append({"t": e["t"], "by": e["actor"], "kind": e["kind"], "data": d})
@@ -116,18 +116,33 @@ class ReplayAuthor:
 
     def __init__(self, replies: list[dict]):
         self.left = list(replies)
+        self.weighs = any(r["kind"] == "words_weighed" for r in self.left)    # a day played before words were weighed has none
+
+    def weigh(self, req: dict) -> dict:
+        """How his words landed that day (lw/words.py), handed back."""
+        if not self.left:
+            raise Diverged(f"at {fmt(req['t'])} the replay was asked how his words landed; the day does not hold it")
+        r = self.left.pop(0)
+        d = r["data"]
+        if r["kind"] != "words_weighed" or r["t"] != req["t"] or d.get("for") != req["for"]:
+            raise Diverged(f"the replay was asked how his words landed at {fmt(req['t'])}; the day has a {r['kind']} at {fmt(r['t'])}")
+        return {"lands": d.get("lands"), "why": d.get("why", ""), "model": d.get("by"), "usage": d.get("usage", {}),
+                "cost_usd": d.get("cost_usd", 0.0)}
 
     def write(self, req: dict) -> dict:
         if not self.left:
             raise Diverged(f"at {fmt(req['t'])} the replay was asked for words the day did not hold")
         r = self.left.pop(0)
-        if r["kind"] == "circle_thought" or r["t"] != req["t"] or r["by"] != req["listener"]:
+        if r["kind"] in ("circle_thought", "words_weighed") or r["t"] != req["t"] or r["by"] != req["listener"]:
             raise Diverged(f"the replay was asked for {req['listener']}'s words at {fmt(req['t'])}; "
                            f"the day has {r['by']}'s at {fmt(r['t'])}")
         d = r["data"]
         out = {"model": d.get("by"), "usage": d.get("usage"), "cost_usd": d.get("cost_usd", 0.0)}
         if r["kind"] == "replied":
             out["reply"] = d["words"]
+            for k in ("true_now", "gives"):              # what they told and gave him (lw/people.py): handed back as written
+                if d.get(k):
+                    out[k] = d[k]
         else:
             out["reply"], out["unreadable"] = None, d.get("unreadable", "")
         return out

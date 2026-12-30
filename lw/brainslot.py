@@ -239,5 +239,6 @@ def _circle_request(eng, b, gus, t: int) -> dict:
                 **({"what_you_made_of_him_last": b.view["text"]} if b.view else {})},
         "what_has_passed_between_you": [{"when": fmt(x["t"]), "who": "you" if x["by"] == b.id else "he", "said": x["words"]} for x in lines],
         "people_you_know": [{"id": x.id, "name": x.name, "does": what_they_do(w, x)} for x in circle.people(eng, b, gus)],
+        **circle.reasons(eng, b, gus, t),
         "ways": circle.ways(eng, b, gus, t),
     }

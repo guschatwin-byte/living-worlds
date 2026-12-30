@@ -25,7 +25,10 @@ current state in plain English. The numbers below come from
 (ledger jobs 71 to 76), each saved before the next. Built so far: **what he remembers** (job 71, `lw/own.py`): at every
 choice his mind is shown what he has done today, a line for each earlier day, and what he has asked each person and been
 told, across days; a refusal is logged once, with a plain reason. None of it has yet been played with his real mind: the
-two test days of job 77 are the check.
+two test days of job 77 are the check. **What the people he speaks to know and can give** (job 72, `lw/people.py`):
+whoever writes their words is shown their workplace as the world has it, their patch and what has already been said;
+they can give him a name, a place, a fact (kept, and true from then on) or a small favour, through the referee; the ten
+around him are shown reasons of their own to act.
 
 A working simulator kernel with **no AI in it**, which is your own build order:
 world first, minds later.

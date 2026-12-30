@@ -196,7 +196,7 @@ def _terms(w, rec: dict) -> str:
     return f"{rec['task']} as {rec['role']}, on his week's wage"
 
 
-def ask(eng, a, b, pid: str, t: int) -> tuple[dict, str, list | None]:
+def ask(eng, a, b, pid: str, t: int, words: tuple[float, str] | None = None) -> tuple[dict, str, list | None]:
     """The referee's answer to his asking `b` for work here. Returns what is logged, what the author is told, and the
     turn to start now (if any)."""
     w = eng.world
@@ -240,7 +240,7 @@ def ask(eng, a, b, pid: str, t: int) -> tuple[dict, str, list | None]:
                 if knows is not None:
                     knows.setdefault(a.id, set()).add(k.id)
                     knows.setdefault(k.id, set()).add(a.id)
-                out2, said2, turn2 = ask(eng, a, k, pid, t)
+                out2, said2, turn2 = ask(eng, a, k, pid, t, words)
                 out2.update(fetched_by=b.name, fetched_by_id=b.id, of=k.name, of_id=k.id)
                 return out2, (f"{b.name} goes and fetches {k.name}, the {(k.job or '').replace('_', ' ')}, who comes out "
                               f"to him. Write a few words from {b.name} handing him over, then {k.name}'s answer. "
@@ -260,6 +260,9 @@ def ask(eng, a, b, pid: str, t: int) -> tuple[dict, str, list | None]:
                      f"{(k.job or '').replace('_', ' ')}, who is {where}. They may tell him so. They offer him no "
                      "work, no trial and no time to come back themselves."), None
     p, why = chance(eng, a, b, pid, cfg, t)
+    if words and words[0] != 1.0:                       # job 73: what he actually said, against who he is asking
+        p = min(0.95, p * words[0])
+        why.append(words[1])
     asked[b.id] = asked.get(b.id, 0) + 1
     r = eng._rng(a, salt=3511).random()
     out.update(chance=round(p, 3), leaning=why)

@@ -53,3 +53,12 @@ A day saved before this has the hour added when it is next picked up; a day begu
 
 They think of nobody but him, and once a day only. They cannot introduce him in person, bring a friend, refuse to serve
 him, or fall out with each other over him. Nothing they decide touches their own work, home or friends.
+
+## 30 December 2026: they should sometimes act (ledger job 72)
+
+Gus, after the independent review: "The ten around him should sometimes act; they did nothing in 18 of 20 thoughts."
+Their brief told them that most people do nothing about someone like him, and they obeyed. The brief (`CIRCLE_BRIEF`
+in `lw/talk.py`) now gives the reasons people act on those they know, and each of them is shown facts of their own
+situation that might bring him to mind (`reasons` in `lw/circle.py`) and how many days it is since they last did
+anything about him. What they do still goes through the referee. Whether they now act about as often as people would
+is not known until it has run with the real author.

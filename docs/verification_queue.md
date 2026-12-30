@@ -4,7 +4,7 @@ Generated from the world database by `tools/queue.py`. Do not edit by hand.
 
 Premises: 1448. Documented 1379, not yet checked 51, placeholder 18.
 
-Rule constants: 448. Documented 12, not yet checked 176, stand-in 191.
+Rule constants: 455. Documented 12, not yet checked 176, stand-in 198.
 
 ## Premises to check: did it exist at this address in January 1927?
 
@@ -377,6 +377,13 @@ Rule constants: 448. Documented 12, not yet checked 176, stand-in 191.
 - [ ] `night.audience`  (The evening's crowd (lw/afterdark.py): on which days (Monday is 0; the theatres are shut on Sunday), the minute of the day tonight's audience is drawn, the share of the district's visitors who come (more on Friday and Saturday), when they arrive and come out, what share go on afterwards and to which kinds of place (the rest go straight home), how long they stay there, and how many of the nearest such places they choose among. Every figure is a guess. The real audiences were many times larger than the visitors the world holds.)
 - [ ] `outing.decide_hours_before`  (A person makes up their mind about an occasion the first time they are free to think of it in the six hours before it.)
 - [ ] `outing.rest_before_work_hours`  (Nobody goes out for an occasion who would have under four hours between leaving it and their next shift.)
+- [ ] `people.bite_relief`  (How much a cup of tea and a bite given him takes off his hunger, out of 100. A guess: under half a meal.)
+- [ ] `people.facts_a_reply`  (The most new things one reply may fix as true. A guess: enough for a name, an hour and a habit of the house; few enough that nobody recites a history.)
+- [ ] `people.favour_chance`  (The chance that a small favour offered in words (a word put in, a cup of tea and a bite) is really done, for someone middling neighbourly who thinks middlingly of him. A guess.)
+- [ ] `people.mates_shown`  (How many of those they work beside are named to whoever writes their words. A guess.)
+- [ ] `people.patch_minutes`  (How many minutes' walk from where a person works (or lives) the places they know by name lie. A guess: the streets a shop assistant or a barman passes every day.)
+- [ ] `people.patch_shown`  (How many of the places on their patch whoever writes their words is shown, the nearest first. A guess.)
+- [ ] `people.true_shown`  (How many of the things already said and kept about a person or their workplace are shown when they next speak, the latest first. A guess.)
 - [ ] `pop.unemployed_residents`  (Men without regular work living in the district. To be replaced by census figures.)
 - [ ] `promise.accept`  (The chance that a friend of middling sociability and middling regard agrees to an arrangement they are free for. A guess.)
 - [ ] `promise.arrange_chance`  (The chance that someone of middling sociability, leaving a pub where a friend is drinking, fixes another evening with them. A guess.)

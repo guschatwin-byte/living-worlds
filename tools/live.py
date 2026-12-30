@@ -353,6 +353,13 @@ class _TapeAuthor(live.ThenAuthor):
             self.diverged = str(e)
             raise
 
+    def weigh(self, req):
+        try:
+            return super().weigh(req)
+        except Diverged as e:
+            self.diverged = str(e)
+            raise
+
     def think(self, req):
         try:
             return super().think(req)
@@ -366,7 +373,7 @@ def _spent(store_db, t0: int, t1: int) -> dict:
     calls, spent = 0, 0.0
     usage = {"in": 0, "out": 0, "cache_read": 0, "cache_write": 0}
     for (data,) in store_db.execute("SELECT data FROM event WHERE t >= ? AND t < ? AND kind IN "
-                                    "('mind_choice', 'replied', 'no_reply', 'circle_thought')", (t0, t1)):
+                                    "('mind_choice', 'replied', 'no_reply', 'circle_thought', 'words_weighed')", (t0, t1)):
         d = json.loads(data)
         calls += 1
         spent += (d.get("cost_usd") or 0.0) + ((d.get("call") or {}).get("cost_usd") or 0.0)

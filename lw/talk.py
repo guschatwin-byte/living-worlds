@@ -32,36 +32,60 @@ from .character import MONTH_NAMES, in_words as character_words
 from .clock import fmt
 
 AUTHOR_BRIEF = (
-    "You write what one person in London says, in a single moment, on a day between 31 December 1926 and the end of "
-    "January 1927. You are given who they are (as the simulation made them: everything beyond a name, trade and "
-    "address read from the 1927 directory is invented), what has passed between them and the man speaking to them, "
-    "and what he has just said. Write only their reply, in their voice and the speech of their time, class and trade: "
-    "a sentence to a few sentences. They know nothing of the future and nothing they could not know. Do not make up "
-    "events, places or people beyond the reply itself. They make no promise in words: if he asks to meet, they may "
-    "say they would like to, or they will see; whether they come is decided elsewhere. Nor do their words take a man on "
-    "for work: unless you are given 'what_happens', they offer him no work, no trial, no meal for work and no hour to "
-    "come back, though they may say who takes people on there. Where 'what_happens' is given, the world has decided "
-    "it: their reply must fit it exactly, giving any hour and pay it names, and add nothing to it. Where "
-    "'their_own_mind' is given, it is what they privately make of him: speak from it, as people do, without announcing "
-    "it. They may name someone from their 'people_you_know', as given there and no further, if they would; they name "
-    "nobody else.\n"
-    "Answer with JSON only: {\"reply\": \"...\"}."
+    "You write what one person in London says, in a single moment, on a day in the winter of 1926 to 1927. You are given "
+    "who they are, their place of work as the world has it ('your_workplace'), the streets they know ('your_patch'), "
+    "whom they know ('people_you_know'), what has passed between them and the man speaking to them ('before'), and what "
+    "he has just said. Write their reply, in their voice and the speech of their time, class and trade: a sentence to a "
+    "few sentences.\n"
+    "They are a real person in their own world, not a wall. They know their own workplace: who takes people on, who "
+    "works there, what the work is, when it is busy, what the governor is like, the small truths of the trade. They "
+    "know their patch: who keeps which shop, where a thing is to be had, who is short of a hand, what goes on in the "
+    "street. They know the talk of the day. If he asks something a person in their place would know, they answer it, "
+    "with something he can use: a name, a place, an hour, a plain fact. If he is civil and they are the sort, they may "
+    "do him a small favour. If they do not know, they say who would. They do not repeat what they have told him before "
+    "(it is under 'before'): they add to it, or tell him shortly that they have said so already.\n"
+    "What is true already stays true. Never contradict 'your_workplace', 'your_patch' or 'already_true': if "
+    "'you_take_people_on_here' is true they are the one who takes people on and never send him to a governor; if it is "
+    "false they name whoever 'who_takes_people_on_here' names. Beyond those, you may make up what such a person would "
+    "plausibly know in London in 1927: the detail of their own trade and street, a habit of the house, a regular, a "
+    "small happening. Keep it ordinary and in period, and of their own world: nothing they could not know, nothing of "
+    "the future. People in the public eye, anyone history remembers, may be named, and they may say of them only what "
+    "is given to you under 'genuine'; they put no words in such a person's mouth and report no deed of theirs.\n"
+    "Their words do not take a man on for work, and promise no bed, pay or meeting: unless you are given "
+    "'what_happens', they offer him no work, no trial and no hour to come back, though they say plainly who does the "
+    "taking on, when that person is in, and what is wanted. Where 'what_happens' is given, the world has decided it: the "
+    "reply must fit it exactly, giving any hour and pay it names. Where 'their_own_mind' is given, it is what they "
+    "privately make of him: speak from it without announcing it. Where 'how_his_words_landed' is given, that is how "
+    "what he just said struck them: let it colour the reply.\n"
+    "Answer with JSON only: {\"reply\": \"...\", "
+    "\"true_now\": [up to three plain statements, each under 25 words, of anything the reply has newly said about "
+    "their workplace, their street or a person, written as a fact: these are kept and stay true; an empty list if it "
+    "said nothing new], "
+    "\"gives\": {\"name\": \"<id from people_you_know, if the reply names that person to him as someone to see>\", "
+    "\"place\": \"<id from your_patch, if the reply sends him to that place>\", "
+    "\"favour\": \"a_word\" (they will put in a word for him with the person named) or \"something_to_eat\" (a cup "
+    "of tea and a bite, there and then), only if the reply offers it}}. Leave out any part of 'gives' that does not "
+    "apply. Use only ids you are given."
 )
 
 
 CIRCLE_BRIEF = (
-    "You are one person in London, early in the morning of a day between 31 December 1926 and the spring of 1927. You are "
-    "given who you are (as the simulation made you: everything beyond a name, trade and address read from the 1927 "
-    "directory is invented), what has happened to you lately, whom you know, and what has passed between you and a man you "
-    "have had some dealings with. He is a small part of your life. You have your work, your people and your own worries.\n"
-    "Say what you make of him now, and what, if anything, you mean to do about him today. On most days most people do "
-    "nothing about someone like him, and then you say nothing. But people do act: they take to a man or against him, see "
-    "what he might do for them, put in a word, pass on what they know, warn him, want a favour, hold a grudge, keep out of "
-    "his way. Act from your own character and your own interest, never to help his story along. Nothing you do is big: it "
-    "is what an ordinary person would do on an ordinary day.\n"
-    "You know nothing of the future and nothing you are not shown. Make up no event, place or person. Choose one of the "
-    "'ways', with only the ids you are given. Words you mean to say to him are in the speech of your time, class and "
-    "trade, one to three sentences, and promise him no work, bed, pay or meeting.\n"
+    "You are one person in London, early in the morning of a day in the winter of 1926 to 1927. You are given who you "
+    "are, what has happened to you lately, whom you know, and what has passed between you and a man you have had "
+    "dealings with. You have your work, your people and your own worries, and he is one of the people in your life now.\n"
+    "Say what you make of him, and what you mean to do about him today. People act on those they know, for their own "
+    "reasons: they are short of a hand and think of him; they want something fetched, carried, written or found out; "
+    "they have heard of something that would suit him, or of something he ought to know; they are curious about him; "
+    "they like him and would see him fed; he has tired them out and they mean to say so; they would warn a friend off "
+    "him, or put in a word. Act from your own character and your own interest. A day on which you do nothing about "
+    "him is common, and if you truly have no reason you choose 'nothing'. But if you have seen him several times and "
+    "have done nothing yet, something has usually come to mind by now: look at 'days_since_you_did_anything_about_him' "
+    "and 'reasons_you_might_have' and choose the way a person like you really would.\n"
+    "What you say to him may tell him something he does not know: a name from 'people_you_know', a place you know, a "
+    "plain fact of your own trade or street. Keep it ordinary, in period and true to what you are shown. You know "
+    "nothing of the future. Choose one of the 'ways', with only the ids you are given. Words you mean to say to him are "
+    "in the speech of your time, class and trade, one to three sentences. They promise him no bed, pay or meeting, and "
+    "no work unless the way you choose is 'offer_him_work'.\n"
     "Answer with JSON only: {\"view\": \"one or two sentences, in your own voice, on what you make of him\", \"feeling\": "
     "\"warmer\" | \"same\" | \"cooler\", \"today\": {\"do\": \"...\", and what that way asks for}}."
 )
@@ -96,8 +120,22 @@ def request(eng, a, b, said: str, t: int) -> dict:
               for x in eng.talks.get(pair, [])[-12:]]
     from .circle import own_mind
     own = own_mind(eng, b, a) if a.mind == "external" else {}
-    from .brainslot import as_seen                 # the author sees no "(placeholder)" either (job 25)
-    return as_seen({"t": t, "speaker": a.id, "listener": b.id, "listener_is": who(eng, b, t),
+    from .brainslot import _word, as_seen          # the author sees no "(placeholder)" either (job 25)
+    knows = {}
+    if "people.patch_minutes" in w.c:              # what they know and can give (lw/people.py, job 72)
+        from . import people
+        place = people.workplace(eng, b, t)
+        knows = {**({"your_workplace": place} if place else {}), "your_patch": people.patch(eng, b),
+                 "people_you_know": people.acquaintance(eng, b, a),
+                 **({"already_true": true} if (true := people.already_true(eng, b)) else {}),
+                 "how_you_stand_with_him": _word(eng.regard(b.id, a.id), [
+                     "you have taken against him", "you do not think much of him", "you have nothing against him",
+                     "you think well of him", "you think the world of him"]),
+                 "times_he_has_spoken_to_you_today": sum(1 for x in eng.talks.get(pair, []) if x["by"] == a.id and x["t"] // 1440 == t // 1440)}
+        from .finds import genuine_for
+        if (genuine := genuine_for(eng, b, t)):
+            knows["genuine"] = genuine
+    return as_seen({"t": t, "speaker": a.id, "listener": b.id, "listener_is": who(eng, b, t), **knows,
                     "before": before, "said_to_them": said[:600], **({"their_own_mind": own} if own else {})})
 
 
@@ -108,6 +146,13 @@ class StandInAuthor:
 
     def write(self, req: dict) -> dict:
         return {"reply": "You again." if req["before"] else "Evening.", "model": self.model,
+                "usage": {"in": 0, "out": 0, "cache_read": 0, "cache_write": 0}, "cost_usd": 0.0}
+
+    weighs = True
+
+    def weigh(self, req: dict) -> dict:
+        """How his words land (lw/words.py): the stand-in finds them fair, which changes nothing."""
+        return {"lands": "fairly", "why": "", "model": self.model,
                 "usage": {"in": 0, "out": 0, "cache_read": 0, "cache_write": 0}, "cost_usd": 0.0}
 
     def think(self, req: dict) -> dict:
@@ -154,7 +199,9 @@ class ClaudeAuthor:
     def write(self, req: dict) -> dict:
         from .mind import cost
         text, stop, usage = self._call(AUTHOR_BRIEF, {
-            k: req[k] for k in ("listener_is", "before", "said_to_them", "what_happens", "their_own_mind") if k in req})
+            k: req[k] for k in ("listener_is", "your_workplace", "your_patch", "people_you_know", "already_true", "genuine",
+                                "how_you_stand_with_him", "times_he_has_spoken_to_you_today", "before", "said_to_them",
+                                "how_his_words_landed", "what_happens", "their_own_mind") if k in req})
         try:
             s, e = text.find("{"), text.rfind("}")
             out = json.loads(text[s:e + 1])
@@ -162,7 +209,19 @@ class ClaudeAuthor:
         except (ValueError, KeyError, TypeError, json.JSONDecodeError):
             return {"reply": None, "model": self.model, "usage": usage, "cost_usd": cost(usage, self.prices),
                     "unreadable": text[:300], "stop_reason": stop}
-        return {"reply": reply, "model": self.model, "usage": usage, "cost_usd": cost(usage, self.prices)}
+        return {"reply": reply, "model": self.model, "usage": usage, "cost_usd": cost(usage, self.prices),
+                **({"true_now": out["true_now"]} if isinstance(out.get("true_now"), list) and out["true_now"] else {}),
+                **({"gives": out["gives"]} if isinstance(out.get("gives"), dict) and out["gives"] else {})}
+
+    weighs = True
+
+    def weigh(self, req: dict) -> dict:
+        """How what he said or wrote lands with whoever it is meant for (lw/words.py, job 73). An answer that cannot be
+        read is 'fairly': the world does not stop for it, and the dice are thrown as they would have been."""
+        from .mind import cost
+        from .words import BRIEF, read
+        text, _stop, usage = self._call(BRIEF, {k: v for k, v in req.items() if k not in ("t", "speaker", "listener", "place")})
+        return {**read(text), "model": self.model, "usage": usage, "cost_usd": cost(usage, self.prices)}
 
     def think(self, req: dict) -> dict:
         """What one of the people around him makes of him today (lw/circle.py). A reply that cannot be read is a day on

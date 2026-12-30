@@ -252,6 +252,7 @@ def run_with_mind(eng, until: int, mind, standing: str, author=None, desk=None) 
     once the desk has his answer or the wait has run out. What the desk settled is logged with the choice, as `call`."""
     calls, spent, usage = 0, 0.0, {"in": 0, "out": 0, "cache_read": 0, "cache_write": 0}
     stopped, waiting = None, False
+    eng.weighs_words = bool(getattr(author, "weighs", False))     # is there someone to judge what he says (lw/words.py)
     while True:
         status = eng.run_until(until)
         if getattr(eng, "asks_gus", None):       # the edges (job 12): the run stops and asks Gus
@@ -275,6 +276,18 @@ def run_with_mind(eng, until: int, mind, standing: str, author=None, desk=None) 
                 for k in usage:
                     usage[k] += out["usage"].get(k, 0)
                 eng.submit_reply(aid, out)
+                continue
+            if aid.startswith("weigh:"):             # how what he said or wrote lands, before the dice (lw/words.py, job 73)
+                try:
+                    out = author.weigh(req)
+                except MindUnavailable as e:
+                    stopped = str(e)
+                    break
+                calls += 1
+                spent += out.get("cost_usd", 0.0)
+                for k in usage:
+                    usage[k] += (out.get("usage") or {}).get(k, 0)
+                eng.submit_weigh(aid, out)
                 continue
             if aid.startswith("circle:"):            # someone around him thinks of him, as themselves (lw/circle.py, job 70)
                 from .circle import settle

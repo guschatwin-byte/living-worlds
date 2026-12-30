@@ -82,6 +82,19 @@ def line(world, eng, t: int, kind: str, actor: str, place: str | None, d: dict, 
     if kind == "refused":
         return (f"{fmt(t)}  could not {str(d.get('intent', 'do that')).replace('_', ' ')}"
                 + (f" ({d['why']})" if d.get("why") else "") + at)
+    if kind == "was_given":                                   # what someone told or gave him (lw/people.py, job 72)
+        bits = []
+        if d.get("name"):
+            bits.append(f"named {d['name']['name']} ({d['name']['is']}) as someone to see")
+        if d.get("place"):
+            bits.append(f"sent him to {d['place']['name'].removesuffix(PLACEHOLDER)}")
+        f = d.get("favour")
+        if f:
+            what = "put in a word for him" + (f" with {f['with']}" if f.get("with") else "") if f["what"] == "a_word" else "gave him a cup of tea and a bite"
+            bits.append(what if f.get("granted") else ("would not, in the end, " + ("put in a word" if f["what"] == "a_word" else "spare him a bite")))
+        for text in d.get("true", ()):
+            bits.append(f"told him: {text}")
+        return f"{fmt(t)}  {d.get('by')} " + "; ".join(bits) if bits else None
     if kind == "turned_down":
         return f"{fmt(t)}  {d.get('with')} would not meet ({d.get('why')})"
     if kind in NOTABLE or kind in SEEN_IN_A_DAY:

@@ -240,6 +240,16 @@ class ThenAuthor:
             return self.replay.write(req)
         return self.real.write(req)
 
+    @property
+    def weighs(self) -> bool:
+        """Whether his words are weighed (lw/words.py): as the day was begun while the tape lasts, then as the real author does."""
+        return self.replay.weighs if self.replay.left else bool(getattr(self.real, "weighs", False))
+
+    def weigh(self, req: dict) -> dict:
+        if self.replay.left:
+            return self.replay.weigh(req)
+        return self.real.weigh(req)
+
     def think(self, req: dict) -> dict:
         """The same for the people around him (lw/circle.py). With choices of his still on the tape and no thought there,
         the day was begun before there was a circle: it is played on as it was begun."""
@@ -254,7 +264,7 @@ def tape_of(store, t0: int, t1: int, gus: str = GUS) -> list[dict]:
     out = []
     for seq, t, kind, actor, place, data in store.db.execute(
             "SELECT seq, t, kind, actor, place, data FROM event WHERE t >= ? AND t < ? AND kind IN "
-            "('mind_choice', 'replied', 'no_reply', 'circle_thought') ORDER BY seq", (t0, t1)):
+            "('mind_choice', 'replied', 'no_reply', 'circle_thought', 'words_weighed') ORDER BY seq", (t0, t1)):
         d = json.loads(data)
         if kind == "mind_choice" and (actor != gus or d.get("unreadable")):
             continue
