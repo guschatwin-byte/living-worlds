@@ -360,6 +360,7 @@ Ten were written for WC2 in about a quarter of an hour once the places were know
 | 90 | The referee read nothing he said: asking for work was a roll on the place, the hour and how he looked, and a letter was one roll three ways, so four letters to the BBC came out unread, unread, not liked and liked whatever was in them. A man whose strength is talking was playing a fruit machine, and every review of the dice missed it because each roll was fair | Where the mind's own words are the act (an asking, a letter), judge the words against who receives them before the dice, and let that move the odds (`lw/words.py`). The dice keep the last word. |
 | 91 | A call was put to Gus on the kind of step (any asking, any letter, any bet, any bed), and the two other ways his mind set out were never tried against the world. So on 14 January Gus chose a bet where nobody was taking bets, and on the 15th a room that could not be had, and each was refused once chosen; and he was called on a shilling flutter and on the fifth knock at one door | Before a choice goes to Gus, check every way against the world as it stands (`live.possible`), and call him on what stands to be lost or gained (`live.stakes`), not on what kind of step it is. |
 | 92 | Television Ltd was read from the 1927 directory at Motograph House on 3 December and written into the street reading, and for four weeks was not a place: only kinds of place that feed, lodge or employ had been made premises, so the one door in the district behind which his own century was being invented did not exist. Nothing true could be found out by asking, because the people of a place knew nothing of it | When a street is read, anything in it that a man from the future would cross London for is made a place, and what is true of a place is written beside it with its source (`finds.yaml`), so the people there can tell of it. A world is checked for what there is to find, not only for where to eat and sleep. |
+| 93 | Adding a place to the pack (Television Ltd, job 76) stopped the day that was being played: a running day cannot take a new map, the step said so and played nothing, and the rehearsal's last day stood still from 14:09 to the next save. The builder's own page said a changed map is refused, and the builder added a place on a day that was live | Before a save that adds, removes or re-kinds a place, look whether a day is being played. A day with its pin is now played on with the code and pack it was begun with (`tools/live.py`, job 80), so the map can change under a live day; a day with no pin still cannot be carried over. |
 
 ---
 
@@ -1648,3 +1649,12 @@ its numbers and words, removes the request and writes no day; two stand-in days 
 itself, is counted as doing so). **Not checked:** a run with the real mind: that is the test itself, and is asked for
 once this is on main. The word-overlap count will miss a question put again in different words and may catch two
 different questions in like words: the lines it counts are listed so they can be read.
+
+**30 December 2026, 15:16 to 15:18 (handed to the save).** Ledger job 80, a fault made by job 76 and found by the chat that
+made it: the 15:07 step played nothing. `checkpoint.load` refuses a saved day when the pack's places have changed, and
+Television Ltd had become a place at 14:39, so day 19 of the rehearsal stood at 14:09. **Mended:** where the map has
+changed and the day has its pin, `play` hands the day to the step's existing way of running the code and pack the day was
+begun with (job 66), instead of stopping. **Checked:** on a scratch copy of his store with the stand-in mind, the step
+that had said NOTHING RUN played day 19 on to 15:07; a test holds both cases (pin, no pin); the bars. **Not checked:** the
+real hourly step, which is the next one after this is on main. Until then day 19 is not played; it is played on from
+where it stood, so nothing of the day is lost unless midnight comes first.

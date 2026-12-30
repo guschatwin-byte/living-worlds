@@ -339,3 +339,34 @@ def test_nothing_is_played_if_the_saves_do_not_match_the_days(played, tmp_path):
     shutil.copytree(played[0], store)
     subprocess.run(["git", "-C", store, "branch", "-D", "saves"], check=True, capture_output=True, env=ENV)
     assert "NOTHING PLAYED" in _tool("step", "stand-in", store, "--now", "2027-01-02T10:20:00", ok=False)
+
+
+def test_a_day_begun_on_an_older_map_is_played_on_with_the_code_it_was_begun_with(tmp_path, monkeypatch):
+    """Ledger job 80: when Television Ltd became a place on 30 December 2026, the rehearsal's last day stopped at 14:09:
+    a running day cannot take a new map, and the step said so and played nothing. A day that has its pin is now handed
+    to the code and pack it was begun with, as it is when the code changes (job 66); one with no pin is still left."""
+    import datetime as dt
+    import importlib.util
+    from lw import checkpoint
+    spec = importlib.util.spec_from_file_location("live_tool_80", os.path.join(REPO, "tools", "live.py"))
+    tool = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(tool)
+    store = str(tmp_path / "store")
+    os.makedirs(os.path.join(store, "live", "day-19"))
+
+    def changed(_folder, *a, **k):
+        raise checkpoint.MapChanged("the pack's places differ from the saved day's; new: office-somewhere")
+
+    monkeypatch.setattr(tool, "_saves", lambda _store, _local: ("saves", [18]))
+    monkeypatch.setattr(tool, "closed_days", lambda _store: [18])
+    monkeypatch.setattr(tool, "_unpack", lambda *a, **k: None)
+    monkeypatch.setattr(tool.checkpoint, "load", changed)
+    now = dt.datetime(2026, 12, 30, 15, 7, tzinfo=tool.LONDON)
+    cfg = {"on": True, "anchor": {"day": 10, "date": "2026-12-21"}}
+    got = tool.play("stand-in", store, now, cfg, False, 3)
+    assert got["day"] == 19 and "NOTHING RUN" in got["error"] and "diverged" not in got         # no pin: nothing to fall back on
+    with open(os.path.join(store, "live", "day-19", "pin.json"), "w") as f:
+        json.dump({"made_with": "an-older-fingerprint", "commit": "0123456789abcdef", "at": "2026-12-30T00:09:00Z"}, f)
+    got = tool.play("stand-in", store, now, cfg, False, 3)
+    assert "error" not in got and "the map has changed" in got["diverged"]
+    assert got["pin"]["commit"] == "0123456789abcdef" and got["made"] != got["pin"]["made_with"]   # so the step runs the day's own code

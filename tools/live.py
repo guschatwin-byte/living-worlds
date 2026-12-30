@@ -406,6 +406,14 @@ def play(model: str, store: str, now: dt.datetime, cfg: dict, local: bool, keep:
             try:
                 db, world, eng = checkpoint.load(work)
             except checkpoint.MapChanged as e:
+                # A place has been added to the pack since this day was begun (Television Ltd, 30 December 2026, job 76:
+                # the rehearsal's last day stopped at 14:09). A running day cannot take a new map, but it can be played on
+                # with the code and pack it was begun with, as it is when the code changes (job 66): the step does that
+                # for a day that has its pin. Only a day with no pin is left unplayed.
+                pin = _read(os.path.join(_path(store, f"day-{days[-1] + 1:02d}"), "pin.json"))
+                if pin and pin.get("commit"):
+                    return {"day": days[-1] + 1, "diverged": f"the map has changed since the day was begun ({str(e)[:160]})",
+                            "pin": pin, "made": checkpoint._code_and_pack()}
                 return {"day": days[-1] + 1, "error": f"NOTHING RUN: {e}"}
             gus, start, day = eng.agents[GUS], eng.t, days[-1] + 1
         else:
