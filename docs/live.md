@@ -87,9 +87,10 @@ under `rehearsal/` in the store, its last whole saves on the branch `rehearsal-s
 R01, R02 and so on, so that no day, call or remark of the new run is taken for an old one (a new call is named
 `live-d01-1`). The front of his dashboard then says he arrives at six. From six that evening, Gus's time, he arrives at
 Charing Cross in a world made new, and New Year's Eve is lived as Gus's own goes. If the rehearsal's last day could not be
-closed by six, it is set aside as it stands. **What goes with him:** `mind.md`, and the moments Gus settled, told as things
-he was asked to picture before he came, with the names of places and people taken out (`live/pictured.md`), since he has
-met none of them; how alike the two are goes on counting from the rehearsal. His first live diary is there on the morning of
+closed by six, it is set aside as it stands. **What goes with him:** `mind.md` and nothing of the rehearsal. (As built on 27 December the
+moments Gus settled went too, told as things he was asked to picture, with names taken out, `live/pictured.md`. Since job
+74, 30 December, none goes: `live.pictured_kept` is 0, the first of the two ways Gus's words offered.) How alike the two
+are goes on counting from the rehearsal. His first live diary is there on the morning of
 2 January. **A guard with it:** if the whole saves cannot be read, or do not match the days in the store, a step now plays
 nothing and says so; before, it would have begun him again from his arrival and written over days Gus has read.
 

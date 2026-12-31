@@ -28,9 +28,9 @@ that is not; where something he must decide is uncertain, say so in a few words.
    **Invented is allowed, on three conditions (Gus's decision A of 30 December 2026, in place of "nothing is staged"
    and "the engine never invents"):** "invented is allowed if it is plausible for 1927, is marked as invented, and
    stays fixed once said." So a person he speaks to may give him a name, a fact about their own workplace or patch, or
-   a small favour that no source holds, and an opening or a happening may be put in his way: each is logged as invented
-   (graded `synthetic`), is kept (`Engine.said_true`), and is handed to whoever speaks of the same thing afterwards, so
-   that it stays true and agrees with what the world already holds. **Real public figures still get no invented words or
+   a small favour that no source holds: each is logged as invented (graded `synthetic`), is kept (`Engine.said_true`),
+   and is shown again to the one who said it and to those who work where they do, so that it stays true and agrees with
+   what the world already holds. (Handing it to whoever else speaks of the same thing is not built: job 82.) **Real public figures still get no invented words or
    actions.** "They may be named, and true, sourced facts said about them by others. Where a real figure is the point
    of a place, invented staff front it." Where the sources name nobody, invented people still fill in.
 
@@ -88,7 +88,7 @@ that is not; where something he must decide is uncertain, say so in a few words.
    work, unless Gus has asked for one side only; if it cannot be built yet, tell Gus
    and queue it. Both sides come from the same rules and seeded dice (rule 3), with
    their figures in the pack and graded (rule 5). Balance means what the sources
-   support, not an even split, and nothing is staged to even things up (rule 2).
+   support, not an even split, and nothing is staged to even things up.
    The build-log entry says how this was checked (not the report to Gus: his ruling of 13 December).
 11. **Read the ledger first.** Gus's yes of 6 December 2026. Before anything else, read `docs/LEDGER.md`. If a
    job there is in hand and it is not yours, stop and change nothing. Otherwise take the next waiting job in

@@ -4,8 +4,8 @@ One page, worst first. Whoever stops a job for you writes the question here with
 (in any chat), your words are written back here and into `docs/gus_feedback.md`. The same page is in the project
 as `claude/living-worlds-for-gus.md`.
 
-Last brought up to date: 31 December 2026, 00:19, by the rebuild chat (job 81: your budget of $100 a month is set in
-your store, Opus 5.6 first; two things about money wait for you, the first also on your dashboard).
+Last brought up to date: 31 December 2026, 18:36, by the rebuild chat (job 83: what the judge found in the saves of
+30 and 31 December, mended on this page; two things about money still wait for you).
 
 ## 1. Needs your word
 
@@ -15,20 +15,21 @@ on them and marks each one done there. This page stays the record, with what eac
 
 **In short** (the lines his dashboard shows him: one plain line for each thing that needs him, in the words of his story, no job numbers, no rules; kept up to date with what is below):
 
-- The account that pays for his mind refused it on the evening of the 30th and will not pay again until the month turns, at midnight on New Year's Eve: he arrives a few minutes after that, six hours late, unless about $10 is added for the 31st.
+- The account that pays for his mind refused it on the evening of the 30th and will not pay again until the month turns, at midnight on New Year's Eve: he arrives a few minutes after that, six hours late, unless about $10 is added for the 31st first.
 - Only about $20 of December's spending was the simulator's, by its own records: your Console will show whether something else spent the rest, or the limit that was reached is lower than $100.
 
 ### Money (30 December, job 81): two things only you can see or do
 
-**1. He cannot arrive at six on the 31st as things stand.** At 18:20 on 30 December the API answered "You have reached
-your specified API usage limits. You will regain access on 2027-01-01 at 00:00 UTC", and every step since has been
-refused. Your word of 30 December was "He arrives on time on 31 December whatever happens"; your word of 23:27 was that
-the budget is $100 a month. They cannot both hold for the 31st. *If you do nothing:* the steps of that evening are
-refused and change nothing; the step a few minutes after midnight plays his New Year's Eve from his arrival at Charing
-Cross, late but whole (a test holds this), and his dashboard says why he waits. *If you want him on time:* raise the
-month's limit in the Claude Console by about $10 for the 31st alone: his evening should cost under $2 (the builder's
-estimate from the test days), the rehearsal's unfinished last day will also be played on until six, and whatever else
-uses the account may take some.
+**1. He did not arrive at six on the 31st; he arrives when the account pays again.** At 18:20 on 30 December the API
+answered "You have reached your specified API usage limits. You will regain access on 2027-01-01 at 00:00 UTC", and
+every step since has been refused. At 18:09 on the 31st the fresh start was made (the rehearsal set aside, the world made
+new), his mind was refused on its first call, and your dashboard says he waits. Your word of 30 December was "He arrives
+on time on 31 December whatever happens"; your word of 23:27 was that the budget is $100 a month. They could not both
+hold for the 31st. *If you do nothing:* the step a few minutes after midnight plays his New Year's Eve from his arrival
+at Charing Cross, late but whole (a test holds this, and it was played on a copy of your store). *If you want him
+sooner:* raise the month's limit in the Claude Console by about $10 for the 31st alone; the next hourly step then plays
+him from his arrival. His evening should cost under $2 (the builder's estimate from the test days); the rest is room
+for whatever else uses the account.
 *Checked against:* your words of 30 December, 11:35 and 23:27; rule 6 of the ledger (anything only you decide).
 
 **2. Where December's money went.** His store accounts for about $20 of spending in December: his eighteen days about
@@ -38,38 +39,23 @@ the rest of the $100, or the limit that was reached is lower than $100 (a limit 
 one). The Console's cost page shows spending by key and by model, and its limits page shows each limit. It matters for
 January: the simulator now keeps itself inside $100 a month, but it can only count what it spends itself.
 
-**Which model plays him: taken as answered.** Asked on your dashboard on the evening of 30 December, with the test days'
-figures. Your words of 23:27 ("Well I need it to fit into the $100 budget each month") are taken as yes to Opus 5.6 on
-condition that it fits: from his arrival Opus 5.6 plays him while a day has not used its share of the month, and Sonnet
-5.5 plays out a day that has. One word from you puts it back (`python tools/budget.py set`). *Checked against:*
-`docs/live.md` (which model plays him is yours to choose); your words of 23:27.
-
-
-### The changed lines of his mind (30 December, job 74): answered
-
-**Gus, 30 December, 15:46, in the rebuild chat: "Yes".** The changed page went into his private store as `mind.md` at
-15:47, with a row for each change in `mind-notes.md`. Kept here as it was asked:
-
-
-You asked on 30 December, 11:35: cut four lines, replace the knowledge list with wide, hazy knowledge, and "show me the
-changed lines once, for one yes". The changed page is in your private store as `proposed/mind-2026-12-30.md`, with a
-list of what changes; it is not in use. The four lines go ("Your approach to work is to get involved in something like
-TV or film ...", the BBC line, the kitchen line, "not even as a guess"), and "What you remember of the late 1920s"
-becomes "What you know of these times": nine short headings of gist (money, war, politics, sound and pictures,
-machines, medicine, culture, belief, business), then how sure he is of each kind of thing, and "take their word over
-your memory" where someone here tells him how a thing stands. Options: **yes** (it replaces the page as it stands);
-**yes, with changes** (say which lines); **no** (the old page stays, and he arrives with it). *Checked against:* your
-words of 30 December; your rule of 8 December that the page is yours and nothing goes in without your yes to its exact
-words; your rule of 10 December on leaks, which you replaced on 30 December ("hazy gist is allowed; exact dates, scores
-and winners still are not"); rule 4 (the page says what a man of 2026 would carry in his head, nothing of what he will
-find here).
-
 ## 2. Choices of mine, for you to overrule
+
+- **Which model plays him (31 December, job 81).** Your words of 30 December, 23:27 ("Well I need it to fit into the $100
+  budget each month") were taken as yes to Opus 5.6 on condition that it fits. From his arrival Opus 5.6 plays him while
+  a day has not used its share of the month, and Sonnet 5.5 plays out a day that has: a day that runs dear is not
+  stopped. A tenth of the month is kept for test days. One word from you puts any of it back.
+- **None of the rehearsal's moments goes with him (30 December, job 74).** Your words offered two ways: "clear every
+  moment from the 18-day trial out of learnt.md or reword them so they name nobody". I took the first: he arrives with
+  his page and nothing of the rehearsal. The moments are kept in your private store, so the second way is still open.
+- **Jobs 80, 81 and 83 went ahead of the jobs that were waiting.** Job 80 because the rehearsal's day had stopped and it
+  was my change that stopped it; job 81 because he was due the next evening and the account had just refused; job 83
+  because two saves were red on GitHub's run of the bars and a page here held wording of his private page.
 
 - **The fresh start, the exam and the minds (27 December, jobs 62, 69 and 70).** He arrives at six on the evening of 31
   December, your time, so New Year's Eve is lived as yours goes and 1 January is his first whole day; the rehearsal's last
-  day is 30 December. What you taught him in the rehearsal goes with him as moments he was asked to picture, with no names, so he
-  does not know people he has not met. The rehearsal's diaries are kept in your private store and are not on the
+  day is 30 December. (This said that what you taught him in the rehearsal would go with him as moments he was asked to picture; since
+  30 December none goes: see the line above.) The rehearsal's diaries are kept in your private store and are not on the
   dashboard, by your word of this morning on earlier pages. The people around him think of him once a day; who they are is
   whoever he has most to do with, not chosen by hand; someone coming up to him can be one of your three calls a day. Jobs
   62, 69 and 70 went ahead of the other waiting jobs because you asked for them now. *Checked against:* your words of 20
@@ -262,6 +248,16 @@ no tool in a chat can add one to a task already made, so only Gus can, on his ow
 
 ## 5. Your latest answers, written back
 
+- **30 December, 23:27.** "Well I need it to fit into the $100 budget each month": your budget is in your store and the
+  simulator keeps inside it (job 81). Taken also as yes to Opus 5.6 if it fits (section 2). In your words in
+  `docs/gus_feedback.md`. Marked done on your dashboard.
+- **30 December, 17:08.** "B": four more test days on the model then in use, and the same two days on Opus 5.6. The Opus
+  days ran at 18:20 and were cut off in the second when the account refused. The four further days have not been run:
+  the account refuses until the month turns, and his live days now answer the same questions.
+- **30 December, 15:46.** "Yes" to the changed lines of his mind: the changed page went into your private store as
+  `mind.md` at 15:47, with a row for each change in `mind-notes.md` (job 74; its words are there, not here: trap 55).
+- **30 December, 11:35.** Your six findings and decisions A, B and C: in your words in `docs/gus_feedback.md` and in
+  standing rules 2, 3 and 4; built as jobs 71 to 77.
 - **27 December, 08:38.** "Yes, do that all now": the fresh start, the exam of the newest models against your own answers,
   and minds for the ten people around him. In your words in `docs/gus_feedback.md`; built as jobs 62, 69 and 70.
 - **27 December, 08:19.** "Yes" to his earlier diary pages going too: only the latest day's diary is on your page now

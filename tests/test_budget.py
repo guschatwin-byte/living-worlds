@@ -26,6 +26,14 @@ def _load(name):
 budget = _load("budget")
 
 
+@pytest.fixture(autouse=True)
+def _a_git_name(monkeypatch):
+    """The step under test commits in a scratch store as the process itself, and GitHub's machine has no git name set
+    (the judge, 31 December 2026: both saves of job 81 were red there and green here)."""
+    for k in ("GIT_AUTHOR_NAME", "GIT_AUTHOR_EMAIL", "GIT_COMMITTER_NAME", "GIT_COMMITTER_EMAIL"):
+        monkeypatch.setenv(k, "t")
+
+
 def _store(tmp_path, cfg=None):
     store = str(tmp_path / "store")
     subprocess.run(["git", "init", "-q", "-b", "main", store], check=True, env=ENV)
