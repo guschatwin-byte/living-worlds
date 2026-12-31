@@ -4,8 +4,8 @@ One page, worst first. Whoever stops a job for you writes the question here with
 (in any chat), your words are written back here and into `docs/gus_feedback.md`. The same page is in the project
 as `claude/living-worlds-for-gus.md`.
 
-Last brought up to date: 30 December 2026, 23:39, by the rebuild chat (job 81: your budget of $100 a month; two things
-about money wait for you).
+Last brought up to date: 31 December 2026, 00:19, by the rebuild chat (job 81: your budget of $100 a month is set in
+your store, Opus 5.6 first; two things about money wait for you, the first also on your dashboard).
 
 ## 1. Needs your word
 
@@ -15,7 +15,7 @@ on them and marks each one done there. This page stays the record, with what eac
 
 **In short** (the lines his dashboard shows him: one plain line for each thing that needs him, in the words of his story, no job numbers, no rules; kept up to date with what is below):
 
-- The account that pays for his mind refused it on the evening of the 30th and will not pay again until the month turns, at midnight on New Year's Eve: he arrives a few minutes after that, six hours late, unless a few dollars are added for the 31st.
+- The account that pays for his mind refused it on the evening of the 30th and will not pay again until the month turns, at midnight on New Year's Eve: he arrives a few minutes after that, six hours late, unless about $10 is added for the 31st.
 - Only about $20 of December's spending was the simulator's, by its own records: your Console will show whether something else spent the rest, or the limit that was reached is lower than $100.
 
 ### Money (30 December, job 81): two things only you can see or do
@@ -26,8 +26,9 @@ refused. Your word of 30 December was "He arrives on time on 31 December whateve
 the budget is $100 a month. They cannot both hold for the 31st. *If you do nothing:* the steps of that evening are
 refused and change nothing; the step a few minutes after midnight plays his New Year's Eve from his arrival at Charing
 Cross, late but whole (a test holds this), and his dashboard says why he waits. *If you want him on time:* raise the
-month's limit in the Claude Console by a few dollars for the 31st alone; his evening should cost under $2 (the
-builder's estimate from the test days).
+month's limit in the Claude Console by about $10 for the 31st alone: his evening should cost under $2 (the builder's
+estimate from the test days), the rehearsal's unfinished last day will also be played on until six, and whatever else
+uses the account may take some.
 *Checked against:* your words of 30 December, 11:35 and 23:27; rule 6 of the ledger (anything only you decide).
 
 **2. Where December's money went.** His store accounts for about $20 of spending in December: his eighteen days about

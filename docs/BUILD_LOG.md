@@ -1685,3 +1685,14 @@ them the evening that is coming: a mind refused at his arrival leaves the store 
 refused plays his New Year's Eve from Charing Cross; the bars. **Not checked:** a real step with the budget set; that a
 day on Opus 5.6 keeps inside its share; the Sonnet 5.5 test days Gus chose at 17:08, which cannot run until the account
 pays again. Job 77 is set saved: its two test days ran and were reported at 16:18.
+
+**31 December 2026, 00:16 to 00:19 (handed to the save).** Job 81, after its save (`0efc9b1`, 00:15). His budget was set
+in his store at 00:17: $100 a month, Opus 5.6 first, Sonnet 5.5 for the rest of a day that has used its share. Then the
+evening that is coming was played on a scratch copy of his real store, with no key and then the stand-in: the 01:07
+step (the rehearsal's day on its own older code, handed the model his budget chose), the fresh start at 18:07, and the
+late arrival at 00:07 on 1 January, which played his New Year's Eve from Charing Cross to his first call at 21:07.
+**Found:** played late, his dashboard's date read "Saturday 1 January 1927" while it was still nine in the evening of
+the 31st in the world: the date was taken from Gus's clock, not the world's. **Mended:** the date is the world's; the
+day it is played on is still Gus's. The test of the refused arrival now holds it. **Not checked:** the same evening with
+his real mind, which is tonight; a scratch copy with no GitHub behind it reads its whole saves locally, as the real run
+does only after its push.

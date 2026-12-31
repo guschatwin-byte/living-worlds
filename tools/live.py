@@ -373,6 +373,15 @@ class _TapeAuthor(live.ThenAuthor):
             raise
 
 
+def _day_shown(day: int, t: int, now_t: int, midnight: dt.datetime) -> dict:
+    """The day his dashboard names: the world's own date at the minute he has reached, and the day of Gus's it is played
+    on. New Year's Eve, the evening he arrives, is the night before day 1; if that evening is played late (his mind
+    refused until the month turned: 31 December 2026), it is still New Year's Eve in the world, played on the 1st."""
+    eve = t < 0
+    return {"n": day, "date": _long_date(t if eve else (day - 1) * DAY),
+            "played_on": (midnight.date() - dt.timedelta(days=1 if eve and now_t < 0 else 0)).isoformat()}
+
+
 HELD_UP = "stopped: the account that pays for his mind has refused, so he waits"      # on his dashboard, in place of what he is doing
 HELD_UP_MONTH = "stopped: this month's money for his mind is spent, so he waits for the first of the month"
 
@@ -469,13 +478,10 @@ def play(model: str, store: str, now: dt.datetime, cfg: dict, local: bool, keep:
                 f.write(json.dumps(e, ensure_ascii=False) + "\n")
         if not pin or pin.get("made_with") != made:
             _write(os.path.join(folder, "pin.json"), {"made_with": made, "commit": git(REPO, "rev-parse", "HEAD"), "at": _iso(now)})
-        eve = run["t"] < 0 and now_t < 0              # New Year's Eve, the evening he arrives: day 1 begins the night before
         him = him_now(world, eng, gus, run["t"], bool(run["waiting"]))
         if run["stopped"] and "refused the call" in str(run["stopped"]):    # what needs Gus: he sees why the world stands still
             him = {**him, "place": "", "doing": HELD_UP}
-        _write(_path(store, "now.json"), {"day": {"n": day, "date": _long_date(run["t"] if eve else (day - 1) * DAY),
-                                                  "played_on": (midnight.date() - dt.timedelta(days=1 if eve else 0)).isoformat()},
-                                          "him": him})
+        _write(_path(store, "now.json"), {"day": _day_shown(day, run["t"], now_t, midnight), "him": him})
         said = []
         if desk.closed:
             with open(_path(store, "calls.jsonl"), "a", encoding="utf-8") as f:

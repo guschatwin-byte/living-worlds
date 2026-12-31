@@ -157,3 +157,7 @@ def test_a_mind_that_is_refused_does_not_spoil_his_arrival(tmp_path, monkeypatch
     with open(os.path.join(store, "live", "now.json")) as f:
         seen = json.load(f)
     assert seen["day"]["n"] == 1 and seen["him"]["doing"] != live_tool.HELD_UP
+    midnight = dt.datetime(2027, 1, 1, tzinfo=live_tool.LONDON)
+    assert live_tool._day_shown(1, -173, 7, midnight) == {"n": 1, "date": "Friday 31 December 1926", "played_on": "2027-01-01"}
+    assert live_tool._day_shown(1, -173, -300, midnight)["played_on"] == "2026-12-31"              # on time: the evening before
+    assert live_tool._day_shown(1, 20, 20, midnight) == seen["day"] == {"n": 1, "date": "Saturday 1 January 1927", "played_on": "2027-01-01"}
