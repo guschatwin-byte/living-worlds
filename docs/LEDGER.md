@@ -365,3 +365,4 @@ Newest last. One line each: London time, who, what.
 - 2026-12-30 23:39, the rebuild chat of 30 December (Gus's six findings): took job 81.
 - 2026-12-30 23:40, the rebuild chat of 30 December (Gus's six findings): job 81 is now saved. tools/budget.py: his budget and the two models in his store, every spend written to live/spend.jsonl, each step paced by the month; test days and exams from a tenth kept back; his dashboard says why when his mind is refused. Not checked: a real step with the budget set.
 - 2026-12-31 00:19, the rebuild chat of 30 December (Gus's six findings): job 81, after its save: his budget set in his store (Opus 5.6 first, $100 a month); the coming evening played on a scratch copy of his store; the date on his dashboard for an evening played late mended.
+- 2026-12-31 02:27, the judge: 13 saves read; 10 slips; report reports/judge/2026-12-31.md
