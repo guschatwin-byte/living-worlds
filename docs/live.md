@@ -157,3 +157,43 @@ that many days in a world made new, with his real mind and no calls to Gus, and 
 five numbers Gus set on 30 December, how each is counted, and the diaries' words. Nothing is written to his days.
 `python tools/trial.py count STORE` gives the same five for the live days in his store and how many days running all
 five have passed. It is not called the launch until that is three.
+
+**The results** (in his store, `trials/`): on 30 December the model in use, Sonnet 5.5, ran two days at 16:18 ($1.88)
+and passed all five on neither; Opus 5.6 ran the same days at 18:20 ($4.13), passed all five on its first, and was cut
+off part-way through its second when the API account reached its month's limit. One day each: thin. The four further
+days on Sonnet 5.5 that Gus chose at 17:08 have not been run: the account refuses until the month turns.
+
+## 30 December 2026: his budget for a month (ledger job 81)
+
+Gus, 30 December, 23:27: "Well I need it to fit into the $100 budget each month". Until then nothing counted what was
+spent; the account's own limit was the only stop, and it stopped everything the evening before he was due.
+
+- **His store says what he may spend and who plays him** (`live/on.json`, under `budget`):
+  `python tools/budget.py set STORE --usd 100 --first claude-opus-5-6 --then claude-sonnet-5-5 --push`. Both models
+  must have a price in the pack. With no budget set, the model the step was started with plays him, as before.
+- **Everything spent is written down as it is spent** (`live/spend.jsonl`, one line a step: when, on what, how much,
+  which model): a day's steps from what its tape gained, its diary and note when it closes, test days and exams when
+  they run. A fresh start leaves the record where it is.
+- **Each step asks which model may play him** (`tools/budget.py` `plan`; the pack's `live.budget`, guesses). A tenth of
+  the month is kept back for test days and exams and as room for a day that runs over. Each day's share is what is left
+  of the rest, divided by the days left in the month. The first model plays him while the day has not used its share;
+  the cheaper one plays out a day that has, so he is never stopped for a dear day; a dear day makes the later shares
+  smaller. Once the month has spent all but a fiftieth nothing is played, and his dashboard says so. A month is the
+  API's: it turns at midnight UTC.
+- **Test days and exams are paid from the part kept back**, never spend more than is left of it, and wait in his store
+  if less than fifty cents is left. A test day with no model named is played by the model that plays him.
+- **When his mind is refused** (the account's limit, no credit) his dashboard says "stopped: the account that pays for
+  his mind has refused, so he waits" in place of what he is doing. The step changes nothing else, and the first step
+  that is not refused plays on from where he stood: at the fresh start, from his arrival.
+- `python tools/budget.py show STORE` says where the month stands.
+
+**Not counted:** a reply of his mind that could not be read (paid for, left off the tape); the diary of a day closed by
+a step that ran the day's own older code. Both are cents. **Not seen:** anything else spent on the same account. On
+30 December the store accounted for about $20 of a month the account called spent (`docs/FOR_GUS.md`).
+
+**Checked:** six tests (`tests/test_budget.py`): the shares and the change of model, the month's end and the new month,
+the kept-back part, that only a priced model can be set, the step choosing the model and writing down each step's
+spending once, and a refused mind at his arrival leaving the store clean until the step that plays his evening late;
+the bars. **Not checked:** a real step with a budget set, which is the first one after this is on main and his store
+has its budget; whether a day on Opus 5.6 keeps inside its share (its first test day cost about $2.60 against a share
+of $2.90, and his days grow dearer as he has more to remember).

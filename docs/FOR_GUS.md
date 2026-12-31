@@ -4,8 +4,8 @@ One page, worst first. Whoever stops a job for you writes the question here with
 (in any chat), your words are written back here and into `docs/gus_feedback.md`. The same page is in the project
 as `claude/living-worlds-for-gus.md`.
 
-Last brought up to date: 30 December 2026, 15:48, by the rebuild chat (job 74: your yes of 15:46 to the changed lines
-of his mind written back; nothing waits for your word).
+Last brought up to date: 30 December 2026, 23:39, by the rebuild chat (job 81: your budget of $100 a month; two things
+about money wait for you).
 
 ## 1. Needs your word
 
@@ -14,6 +14,34 @@ question on your dashboard, to tap or say; "Send my answers to Claude" sends the
 on them and marks each one done there. This page stays the record, with what each was checked against.
 
 **In short** (the lines his dashboard shows him: one plain line for each thing that needs him, in the words of his story, no job numbers, no rules; kept up to date with what is below):
+
+- The account that pays for his mind refused it on the evening of the 30th and will not pay again until the month turns, at midnight on New Year's Eve: he arrives a few minutes after that, six hours late, unless a few dollars are added for the 31st.
+- Only about $20 of December's spending was the simulator's, by its own records: your Console will show whether something else spent the rest, or the limit that was reached is lower than $100.
+
+### Money (30 December, job 81): two things only you can see or do
+
+**1. He cannot arrive at six on the 31st as things stand.** At 18:20 on 30 December the API answered "You have reached
+your specified API usage limits. You will regain access on 2027-01-01 at 00:00 UTC", and every step since has been
+refused. Your word of 30 December was "He arrives on time on 31 December whatever happens"; your word of 23:27 was that
+the budget is $100 a month. They cannot both hold for the 31st. *If you do nothing:* the steps of that evening are
+refused and change nothing; the step a few minutes after midnight plays his New Year's Eve from his arrival at Charing
+Cross, late but whole (a test holds this), and his dashboard says why he waits. *If you want him on time:* raise the
+month's limit in the Claude Console by a few dollars for the 31st alone; his evening should cost under $2 (the
+builder's estimate from the test days).
+*Checked against:* your words of 30 December, 11:35 and 23:27; rule 6 of the ledger (anything only you decide).
+
+**2. Where December's money went.** His store accounts for about $20 of spending in December: his eighteen days about
+$11, the test days of the 30th $6.01, the exam of the 27th $1.33, the checks of your feedback and the first runs the
+rest. The pack's prices match the published ones (read 30 December). So either something else on the same account spent
+the rest of the $100, or the limit that was reached is lower than $100 (a limit on the workspace the key sits in, for
+one). The Console's cost page shows spending by key and by model, and its limits page shows each limit. It matters for
+January: the simulator now keeps itself inside $100 a month, but it can only count what it spends itself.
+
+**Which model plays him: taken as answered.** Asked on your dashboard on the evening of 30 December, with the test days'
+figures. Your words of 23:27 ("Well I need it to fit into the $100 budget each month") are taken as yes to Opus 5.6 on
+condition that it fits: from his arrival Opus 5.6 plays him while a day has not used its share of the month, and Sonnet
+5.5 plays out a day that has. One word from you puts it back (`python tools/budget.py set`). *Checked against:*
+`docs/live.md` (which model plays him is yours to choose); your words of 23:27.
 
 
 ### The changed lines of his mind (30 December, job 74): answered

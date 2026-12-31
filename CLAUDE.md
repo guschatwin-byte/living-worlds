@@ -146,6 +146,10 @@ that is not; where something he must decide is uncertain, say so in a few words.
   far still plays back the same from its tape. While live calls are on, nothing else runs a day: do not run
   `tools/nightly.py` against his store. The fresh start of 1 January 2027 (job 62) and the exam that puts his settled
   moments to other models (`tools/exam.py`, job 69) are in the same tool; `docs/live.md` says how.
+- His budget (job 81, `docs/live.md`): Gus's budget for a month and the two models that may play him are in his store
+  (`live/on.json`), every step writes what it spent to `live/spend.jsonl`, and `tools/budget.py` paces the month. Before
+  asking for test days or an exam, run `python tools/budget.py show STORE` and tell Gus what it will cost from the
+  figures of the last run, not from a guess (trap 94).
 - The people around him (job 70, `docs/circle.md`): up to ten of those he deals with most think of him once a day, as
   themselves, and may do one thing about it, through the referee (`lw/circle.py`, figures in the pack under `circle.`).
   They are asked with the author's model and brief beside it (`lw/talk.py`), from a request `lw/brainslot.py` builds.

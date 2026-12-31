@@ -79,6 +79,16 @@ Gus, to a builder chat, after a fresh review of the trial he had asked for at 09
 **30 December, 15:46, his answer to the changed lines of his mind, shown him in full at 12:40: "Yes".** The four lines
 are out and "What you know of these times" is in (his private store, 15:47; job 74).
 
+**30 December, 17:08, shown the first two test days and offered A (four more test days on the model in use) or B (A, and
+the same two days on Opus 5.6 to compare): "B".**
+
+**30 December, 23:27, told that Opus 5.6 passed all five numbers on its first test day, that a month on it would cost
+roughly $80 to $100 against about $30, and asked whether to switch the hourly run to it: "Well I need it to fit into the
+$100 budget each month".** Taken as: $100 a month is fixed, and the simulator lives inside it whichever model plays him;
+and as his yes to Opus 5.6 on condition that it fits (the builder's reading of his words, told to him in the reply, with
+how to put it back). What it changes: his budget and the two models are kept in his store, and every hourly step paces
+the month by them (job 81, `tools/budget.py`).
+
 What it changes: standing rules 2, 3 and 4 (decisions A, B and C are written into them); his decision of 6 December
 that only the referee's dice and the sources fill the world; his rule of 10 December on leaks. Checked against the
 logs and the code before anything was built: each of the six findings holds (the build log entry of 30 December says

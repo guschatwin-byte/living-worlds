@@ -242,7 +242,7 @@ def begin_afresh(store: str, cfg: dict, ref: str, days: list[int], now: dt.datet
     if os.path.isdir(os.path.join(store, "days")):
         git(store, "mv", "days", os.path.join("rehearsal", "days"))
     for name in sorted(os.listdir(_path(store))):
-        if name != "on.json":
+        if name not in ("on.json", "spend.jsonl"):   # what the month has spent is not the rehearsal's alone (job 81)
             git(store, "mv", os.path.join("live", name), os.path.join("rehearsal", "live", name))
     _load("feedback").rehearsal_over(store)          # what Gus said of those days stays, marked as the rehearsal's
     date = dt.date.fromisoformat(cfg["fresh"]["date"])
@@ -373,6 +373,10 @@ class _TapeAuthor(live.ThenAuthor):
             raise
 
 
+HELD_UP = "stopped: the account that pays for his mind has refused, so he waits"      # on his dashboard, in place of what he is doing
+HELD_UP_MONTH = "stopped: this month's money for his mind is spent, so he waits for the first of the month"
+
+
 def _spent(store_db, t0: int, t1: int) -> dict:
     """What the day's minds cost, from the log (a day played in steps is not paid for twice: the tape is free)."""
     calls, spent = 0, 0.0
@@ -466,9 +470,12 @@ def play(model: str, store: str, now: dt.datetime, cfg: dict, local: bool, keep:
         if not pin or pin.get("made_with") != made:
             _write(os.path.join(folder, "pin.json"), {"made_with": made, "commit": git(REPO, "rev-parse", "HEAD"), "at": _iso(now)})
         eve = run["t"] < 0 and now_t < 0              # New Year's Eve, the evening he arrives: day 1 begins the night before
+        him = him_now(world, eng, gus, run["t"], bool(run["waiting"]))
+        if run["stopped"] and "refused the call" in str(run["stopped"]):    # what needs Gus: he sees why the world stands still
+            him = {**him, "place": "", "doing": HELD_UP}
         _write(_path(store, "now.json"), {"day": {"n": day, "date": _long_date(run["t"] if eve else (day - 1) * DAY),
                                                   "played_on": (midnight.date() - dt.timedelta(days=1 if eve else 0)).isoformat()},
-                                          "him": him_now(world, eng, gus, run["t"], bool(run["waiting"]))})
+                                          "him": him})
         said = []
         if desk.closed:
             with open(_path(store, "calls.jsonl"), "a", encoding="utf-8") as f:
@@ -493,10 +500,12 @@ def play(model: str, store: str, now: dt.datetime, cfg: dict, local: bool, keep:
             return {"day": day, "said": "; ".join(said + [f"day {day} played to {fmt(target)[-5:]}"])}
 
         # midnight: the day is closed as the nightly run closes one
-        closed = night.close_day(model, db, world, eng, gus, start, end, work, _spent(db.db, start, end), standing)
+        taped, whole = _spent(db.db, start, end), {}
+        closed = night.close_day(model, db, world, eng, gus, start, end, work, taped, standing, whole)
         nightly.write_history(store, work, day)
         kept = _replace_saves(store, ref, work, day, keep)
-        return {"day": day, "closed_day": True, "said": "; ".join(said + [closed.replace(work, "the day"),
+        return {"day": day, "closed_day": True, "closing_usd": max(0.0, whole.get("usd", 0.0) - taped["cost_usd"]),
+                "said": "; ".join(said + [closed.replace(work, "the day"),
                 f"the store has day {day}'s history, and whole saves of days {', '.join(map(str, kept))}"])}
     finally:
         shutil.rmtree(work, ignore_errors=True)
@@ -522,6 +531,18 @@ def _pinned(pin: dict, store: str, argv: list[str]) -> int:
     return subprocess.run([sys.executable, os.path.join(tree, "tools", "live.py"), *argv, "--pinned"]).returncode
 
 
+def _taped_usd(store: str) -> float:
+    """What the tapes of the days in hand hold as spent: his choices, the calls sealed with them, and the words of others."""
+    total = 0.0
+    live_dir = _path(store)
+    for name in sorted(os.listdir(live_dir)) if os.path.isdir(live_dir) else ():
+        if name.startswith("day-"):
+            for e in _lines(os.path.join(live_dir, name, "tape.jsonl")):
+                d = e.get("data") or {}
+                total += (d.get("cost_usd") or 0.0) + ((d.get("call") or {}).get("cost_usd") or 0.0)
+    return total
+
+
 def step(model: str, store: str, now: dt.datetime, push: bool, keep: int, pinned: bool, argv: list[str]) -> tuple[int, str]:
     cfg = _read(_path(store, "on.json"))
     if not cfg or not cfg.get("on"):
@@ -529,6 +550,26 @@ def step(model: str, store: str, now: dt.datetime, push: bool, keep: int, pinned
     if git(store, "status", "--porcelain"):
         return 1, f"NOTHING PLAYED: the store {store} has changes not saved"
     said, code, saves, local = [], 0, False, False
+    # His budget (job 81; Gus, 30 December 2026: "I need it to fit into the $100 budget each month"): which model plays
+    # him this hour is settled by what the month and the day have spent. A step run with a day's own older code
+    # (`pinned`) was handed its model by the step that started it, which also writes down what it spent.
+    budget = _load("budget")
+    if not pinned and (cfg.get("budget") or {}).get("usd_a_month"):
+        chosen = budget.plan(cfg, store, now, model)
+        if not chosen["model"]:
+            seen = _read(_path(store, "now.json"))
+            if seen and (seen.get("him") or {}).get("doing") != HELD_UP_MONTH:
+                _write(_path(store, "now.json"), {**seen, "him": {**seen["him"], "place": "", "doing": HELD_UP_MONTH}})
+                git(store, "add", "live")
+                git(store, "commit", "-q", "-m", "Live: NOTHING PLAYED: " + chosen["why"][:160])
+                if push:
+                    _push(store, False)
+            return 1, "NOTHING PLAYED: " + chosen["why"]
+        if chosen["why"]:
+            said.append(chosen["why"])
+        model = chosen["model"]
+        if argv[:1] == ["step"] and len(argv) > 1:
+            argv = [argv[0], model, *argv[2:]]
     for _ in range(4):                               # a day that has ended is closed, and the next one begun
         if not pinned and cfg.get("fresh"):
             ref, days = _saves(store, local)
@@ -541,12 +582,21 @@ def step(model: str, store: str, now: dt.datetime, push: bool, keep: int, pinned
                 said.append(begin_afresh(store, cfg, ref, days, now, push))
                 cfg = _read(_path(store, "on.json"))
                 saves, local = False, True
+        before = _taped_usd(store)
         got = play(model, store, now, cfg, local, keep)
         if got.get("diverged"):
             pin = got.get("pin")
             if pin and pin.get("made_with") != got.get("made") and not pinned:
-                return _pinned(pin, store, argv), f"the code has changed since day {got['day']} was begun; played with the code it was begun with"
+                done = _pinned(pin, store, argv)     # it saves the store itself; what it spent is written down after it
+                if budget.add(store, now, "day", f"day {got['day']}", _taped_usd(store) - before, model):
+                    git(store, "add", "live")
+                    git(store, "commit", "-q", "-m", f"Live: what day {got['day']}'s step spent")
+                    if push:
+                        _push(store, False)
+                return done, f"the code has changed since day {got['day']} was begun; played with the code it was begun with"
             return 1, f"NOTHING PLAYED: day {got['day']} did not play back from its tape as it was ({got['diverged']}). For the builder."
+        if not pinned:
+            budget.add(store, now, "day", f"day {got['day']}", _taped_usd(store) - before + got.get("closing_usd", 0.0), model)
         if got.get("said"):
             said.append(got["said"])
         if got.get("error"):

@@ -4,7 +4,7 @@ Generated from the world database by `tools/queue.py`. Do not edit by hand.
 
 Premises: 1449. Documented 1380, not yet checked 51, placeholder 18.
 
-Rule constants: 470. Documented 20, not yet checked 176, stand-in 203.
+Rule constants: 471. Documented 20, not yet checked 176, stand-in 204.
 
 ## Premises to check: did it exist at this address in January 1927?
 
@@ -347,6 +347,7 @@ Rule constants: 470. Documented 20, not yet checked 176, stand-in 203.
 - [ ] `household.single_with_parents`  (The share of single people living beyond the district who live with their parents, by age; the rest are in lodgings. A guess.)
 - [ ] `leaning.devout`  (The same shares for devoutness, for those who go to church and those who do not. A guess.)
 - [ ] `leaning.shares`  (The share of people who are low, middling and high in each leaning. The same for men and women, young and old, and every trade: a guess with nothing behind it yet.)
+- [ ] `live.budget`  (How his month's budget is paced (tools/budget.py). Gus, 30 December 2026: 'I need it to fit into the $100 budget each month'; the budget itself and the models are his, in his store. kept_back: the share of the month kept for test days and exams, and as room for a day that runs over. Each day's share is what is left of the rest, divided by the days left; the model that plays him gives way to the cheaper one for the rest of a day that has used its share. stop_short: nothing is played once the month has spent all but this share, so the API never refuses in the middle of a step. least_for_a_test: a test or exam waits if less than this many dollars of the kept-back part is left. All three are guesses.)
 - [ ] `live.call_weight`  (How much a choice must weigh to be put to Gus (see live.weights). A guess.)
 - [ ] `live.calls_a_day`  (The most calls put to Gus in one day of the world. Gus, 20 December 2026: 'three taps a day' (chosen for Twin Lab 1927 that afternoon, kept for the live calls that took its place).)
 - [ ] `live.day_hours`  (The hours of the world's day in which a long wait counts as one (before and after, a man resting is not a turning point). A guess.)

@@ -42,6 +42,15 @@ Savoy bands on the wireless, Rose Marie, Sunny, the first church service broadca
 your store asks, and the five numbers you set, counted from the log. He arrives at six on the 31st whatever they say;
 it is not called the launch until all five pass three days running.
 
+**The first test days** (30 December; his store, `trials/`): the model in use, Sonnet 5.5, passed all five numbers on
+neither of two days; Opus 5.6 passed all five on its first and was cut off in its second when the API account reached
+its month's limit. One day each, so thin. It is not the launch.
+
+**Your budget** (job 81, `tools/budget.py`; your words of 30 December, 23:27): $100 a month. Every step writes down what
+it spent, and the month is paced: Opus 5.6 plays him while a day has not used its share, Sonnet 5.5 plays out a day that
+has, and a tenth is kept for test days. The account refused his mind from 18:20 on 30 December until the month turns,
+so as things stand he arrives a few minutes after midnight on 1 January, not at six on the 31st (`docs/FOR_GUS.md`).
+
 A working simulator kernel with **no AI in it**, which is your own build order:
 world first, minds later.
 

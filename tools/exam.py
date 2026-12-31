@@ -196,7 +196,22 @@ def errand(store: str, world=None) -> str | None:
         _db, world, _eng = build()
     with open(path, encoding="utf-8") as f:
         request = json.load(f)
-    result = {**sit(store, request, world), "sat": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
+    # His budget (job 81): an exam is paid from the part of the month kept back for tests, and waits if it is used up.
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("lw_tool_budget", os.path.join(os.path.dirname(os.path.abspath(__file__)), "budget.py"))
+    budget = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(budget)
+    cfg, now = {}, dt.datetime.now(dt.timezone.utc)
+    if os.path.exists(os.path.join(store, "live", "on.json")):
+        with open(os.path.join(store, "live", "on.json"), encoding="utf-8") as f:
+            cfg = json.load(f)
+    room = budget.room_for_tests(cfg, store, now)
+    if room is not None:
+        if room < budget.pace().get("least_for_a_test", 0.5):
+            return f"exam {request['id']} waits: this month's money for tests is used up (${room:.2f} left of it)"
+        request = {**request, "most": min(float(request.get("most", 5.0)), room)}
+    result = {**sit(store, request, world), "sat": now.strftime("%Y-%m-%dT%H:%M:%SZ")}
+    budget.add(store, now, "exam", f"exam {request['id']}", result["spent"])
     os.makedirs(os.path.join(store, "exams"), exist_ok=True)
     base = os.path.join(store, "exams", request["id"])
     with open(base + ".json", "w", encoding="utf-8") as f:

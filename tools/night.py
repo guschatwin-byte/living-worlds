@@ -63,9 +63,11 @@ def one_night(model: str, folder: str) -> tuple[int, str]:
     return 0, close_day(model, store, world, eng, gus, start, end, folder, run, standing)
 
 
-def close_day(model: str, store, world, eng, gus, start: int, end: int, folder: str, run: dict, standing: str) -> str:
+def close_day(model: str, store, world, eng, gus, start: int, end: int, folder: str, run: dict, standing: str,
+              cost: dict | None = None) -> str:
     """The end of a day that has been run: his note of his plan, the whole save, his diary and the plain account.
-    Shared by the nightly run and the live run (tools/live.py, job 60). Returns what was saved, in words."""
+    Shared by the nightly run and the live run (tools/live.py, job 60). Returns what was saved, in words; if `cost` is
+    given, the day's whole cost in dollars, its closing included, is left in it under "usd" (his budget: job 81)."""
     writer = diarist_for(world, model)
     try:                                         # the note he keeps of his plan (lw/aims.py), before the day is saved,
         noted = aims.bring_up_to_date(eng, world, store, gus, start, end, writer, standing)   # so the save carries it
@@ -82,6 +84,8 @@ def close_day(model: str, store, world, eng, gus, start: int, end: int, folder: 
     except mind.MindUnavailable as e:            # tools/diary.py writes it later from the saved day
         diary = f"; NO DIARY ({e}): run tools/diary.py {model} {folder} {end // DAY}"
     write_account(store, world, eng, gus, start, end, base + ".txt", run)
+    if cost is not None:
+        cost["usd"] = run["cost_usd"]
     return f"saved {base}: {run['calls']} calls, ${run['cost_usd']:.4f}{diary}{plan}"
 
 

@@ -324,6 +324,14 @@ def in_words(r: dict) -> str:
     return "\n".join(out) + "\n"
 
 
+def _budget():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("lw_tool_budget", os.path.join(os.path.dirname(os.path.abspath(__file__)), "budget.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
 def errand(store: str, model: str, push: bool = False) -> str | None:
     """Run the test days his store asks for, if it asks. Returns what was done, or None. Leaves the last push to the caller.
 
@@ -338,6 +346,18 @@ def errand(store: str, model: str, push: bool = False) -> str | None:
     tries = int(request.get("tries", 0))
     if tries >= 2:
         return None                                    # begun twice and never finished: left for the builder (it stays in the store)
+    # His budget (job 81): test days are paid from the part of the month kept back for them, and wait if it is used up.
+    budget, cfg, now = _budget(), {}, dt.datetime.now(dt.timezone.utc)
+    if os.path.exists(os.path.join(store, "live", "on.json")):
+        with open(os.path.join(store, "live", "on.json"), encoding="utf-8") as f:
+            cfg = json.load(f)
+    room = budget.room_for_tests(cfg, store, now)
+    most = float(request.get("most", 8.0))
+    if room is not None:
+        if room < budget.pace().get("least_for_a_test", 0.5):
+            return f"test days {request['id']} wait: this month's money for tests is used up (${room:.2f} left of it)"
+        most = min(most, room)
+    model = request.get("model") or (cfg.get("budget") or {}).get("first") or model
     request["tries"] = tries + 1
     with open(path, "w", encoding="utf-8") as f:
         json.dump(request, f)
@@ -349,8 +369,8 @@ def errand(store: str, model: str, push: bool = False) -> str | None:
         except RuntimeError:
             git(store, "pull", "-q", "--rebase", "origin", "main")
             git(store, "push", "-q", "origin", "HEAD:main")
-    result = run(request.get("model") or model, store, int(request.get("days", 2)), float(request.get("most", 8.0)),
-                 minutes=float(request.get("minutes", 50.0)))
+    result = run(model, store, int(request.get("days", 2)), most, minutes=float(request.get("minutes", 50.0)))
+    budget.add(store, now, "test", f"test days {request['id']}", result["spent"], model)
     result["ran"] = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     result["code"] = git(REPO, "rev-parse", "--short", "HEAD")
     os.makedirs(os.path.join(store, "trials"), exist_ok=True)
