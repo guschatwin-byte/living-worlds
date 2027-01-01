@@ -195,6 +195,6 @@ a step that ran the day's own older code. Both are cents. **Not seen:** anything
 **Checked:** six tests (`tests/test_budget.py`): the shares and the change of model, the month's end and the new month,
 the kept-back part, that only a priced model can be set, the step choosing the model and writing down each step's
 spending once, and a refused mind at his arrival leaving the store clean until the step that plays his evening late;
-the bars. **Not checked:** a real step with a budget set, which is the first one after this is on main and his store
-has its budget; whether a day on Opus 5.6 keeps inside its share (its first test day cost about $2.60 against a share
+the bars. **Checked since (1 January, 00:09):** the first real step with the budget set played his first evening with
+Opus 5.6 and wrote one line of what it spent ($0.26 against a day's share of $2.90). **Not checked:** whether a day on Opus 5.6 keeps inside its share (its first test day cost about $2.60 against a share
 of $2.90, and his days grow dearer as he has more to remember).

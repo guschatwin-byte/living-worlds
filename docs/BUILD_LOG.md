@@ -1713,3 +1713,14 @@ the same thing, and the judge's eight of 28 December: they touch `lw/` and the p
 as it stood. **Left as it is:** slip 7 (job 79 holds it). **Checked:** `tests/test_budget.py` with no git name set in
 the environment, as on GitHub; the bars; GitHub's own result for this save is read after it, and written to the ledger.
 **Not checked:** nothing of the world is changed, so nothing was played.
+
+**1 January 2027, 00:35 to 00:37 (handed to the save).** He arrived. The account paid again with the first step of
+January: at 00:07 to 00:09 that step played his New Year's Eve from his arrival at Charing Cross to his bed (four
+choices, no call to Gus), with Opus 5.6 as his budget chose, and wrote one line of what it spent ($0.26). That is the
+real step with a budget set that job 81 had not checked. The date his dashboard names was the world's own. **Done
+here, pages only:** the question of raising December's limit, never answered, is written back as settled and marked
+done on his dashboard; the "In short" lines and the status page say he has arrived; his dashboard page was built from
+the new world (no days yet; the rehearsal's diaries are off it, by his word of 27 December) and published over his
+artifact. GitHub's own bars were green on job 83's save (`c814fed`, read at 20:00 on 31 December): the line owed to the
+ledger is in this save. **Not checked:** a day closed under the budget (the diary's cost at the close), which is
+tonight's; whether a whole day on Opus 5.6 keeps inside its share.

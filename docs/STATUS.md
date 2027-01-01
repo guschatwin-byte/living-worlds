@@ -49,8 +49,9 @@ its month's limit. One day each, so thin. It is not the launch.
 **Your budget** (job 81, `tools/budget.py`; your words of 30 December, 23:27): $100 a month. Every step writes down what
 it spent, and the month is paced: Opus 5.6 plays him while a day has not used its share, Sonnet 5.5 plays out a day that
 has, and a tenth is kept for test days. The account refused his mind from 18:20 on 30 December until the month turns,
-and still refused at six on the 31st: the fresh start was made at 18:09, his mind was refused, and he waits. He arrives
-a few minutes after midnight on 1 January unless December's limit is raised first (`docs/FOR_GUS.md`).
+and still refused at six on the 31st: the fresh start was made at 18:09 and his mind was refused. **He arrived with the
+first step of January:** at 00:07 on 1 January his New Year's Eve was played from Charing Cross to his bed, six hours
+late and whole, by Opus 5.6, for $0.26, written down as spent.
 
 A working simulator kernel with **no AI in it**, which is your own build order:
 world first, minds later.

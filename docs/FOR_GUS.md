@@ -4,8 +4,8 @@ One page, worst first. Whoever stops a job for you writes the question here with
 (in any chat), your words are written back here and into `docs/gus_feedback.md`. The same page is in the project
 as `claude/living-worlds-for-gus.md`.
 
-Last brought up to date: 31 December 2026, 18:36, by the rebuild chat (job 83: what the judge found in the saves of
-30 and 31 December, mended on this page; two things about money still wait for you).
+Last brought up to date: 1 January 2027, 00:37, by the rebuild chat (he arrived with the first step of January; one
+thing about money still waits for you).
 
 ## 1. Needs your word
 
@@ -15,29 +15,18 @@ on them and marks each one done there. This page stays the record, with what eac
 
 **In short** (the lines his dashboard shows him: one plain line for each thing that needs him, in the words of his story, no job numbers, no rules; kept up to date with what is below):
 
-- The account that pays for his mind refused it on the evening of the 30th and will not pay again until the month turns, at midnight on New Year's Eve: he arrives a few minutes after that, six hours late, unless about $10 is added for the 31st first.
-- Only about $20 of December's spending was the simulator's, by its own records: your Console will show whether something else spent the rest, or the limit that was reached is lower than $100.
+- Only about $20 of December's spending was the simulator's, by its own records, yet the account stopped paying on the 30th: your Console will show whether something else spent the rest, or the limit that was reached is lower than $100. If it is lower, he will be stopped again part-way through January.
 
-### Money (30 December, job 81): two things only you can see or do
+### Money (30 December, job 81): one thing only you can see
 
-**1. He did not arrive at six on the 31st; he arrives when the account pays again.** At 18:20 on 30 December the API
-answered "You have reached your specified API usage limits. You will regain access on 2027-01-01 at 00:00 UTC", and
-every step since has been refused. At 18:09 on the 31st the fresh start was made (the rehearsal set aside, the world made
-new), his mind was refused on its first call, and your dashboard says he waits. Your word of 30 December was "He arrives
-on time on 31 December whatever happens"; your word of 23:27 was that the budget is $100 a month. They could not both
-hold for the 31st. *If you do nothing:* the step a few minutes after midnight plays his New Year's Eve from his arrival
-at Charing Cross, late but whole (a test holds this, and it was played on a copy of your store). *If you want him
-sooner:* raise the month's limit in the Claude Console by about $10 for the 31st alone; the next hourly step then plays
-him from his arrival. His evening should cost under $2 (the builder's estimate from the test days); the rest is room
-for whatever else uses the account.
-*Checked against:* your words of 30 December, 11:35 and 23:27; rule 6 of the ledger (anything only you decide).
-
-**2. Where December's money went.** His store accounts for about $20 of spending in December: his eighteen days about
+**Where December's money went.** His store accounts for about $20 of spending in December: his eighteen days about
 $11, the test days of the 30th $6.01, the exam of the 27th $1.33, the checks of your feedback and the first runs the
 rest. The pack's prices match the published ones (read 30 December). So either something else on the same account spent
 the rest of the $100, or the limit that was reached is lower than $100 (a limit on the workspace the key sits in, for
 one). The Console's cost page shows spending by key and by model, and its limits page shows each limit. It matters for
-January: the simulator now keeps itself inside $100 a month, but it can only count what it spends itself.
+January: the simulator now keeps itself inside $100 a month, but it can only count what it spends itself. The account
+paid again with the first step of January, so the limit that was reached turns with the month; whether it is $100 or
+less is still only yours to see.
 
 ## 2. Choices of mine, for you to overrule
 
@@ -248,6 +237,10 @@ no tool in a chat can add one to a task already made, so only Gus can, on his ow
 
 ## 5. Your latest answers, written back
 
+- **31 December: whether to raise December's limit so that he arrived at six.** Asked on your dashboard at 00:18 and not
+  answered, so it went the way you were told it would if nothing was done: the account refused every step of the
+  evening, the fresh start was made at 18:09, and the first step of January (00:07 to 00:09) played his New Year's Eve
+  from his arrival at Charing Cross to his bed, six hours late and whole. Marked done on your dashboard.
 - **30 December, 23:27.** "Well I need it to fit into the $100 budget each month": your budget is in your store and the
   simulator keeps inside it (job 81). Taken also as yes to Opus 5.6 if it fits (section 2). In your words in
   `docs/gus_feedback.md`. Marked done on your dashboard.
