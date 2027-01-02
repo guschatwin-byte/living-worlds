@@ -446,7 +446,11 @@ def play(model: str, store: str, now: dt.datetime, cfg: dict, local: bool, keep:
         folder = _path(store, f"day-{day:02d}")
         made = checkpoint._code_and_pack()
         pin = _read(os.path.join(folder, "pin.json"))
-        tape = _lines(os.path.join(folder, "tape.jsonl"))
+        # The day's tape is what was logged after the day's save. A choice he made at the stroke of midnight belongs to
+        # the day before: it was logged there, the save carries it, and it is never asked again (ledger job 84: day 2
+        # stopped at 00:09 on 2 January 2027 with such a choice on its tape). One already on a tape is left off.
+        saved_to = db.db.execute("SELECT COALESCE(MAX(seq), 0) FROM event").fetchone()[0] if days else 0
+        tape = [e for e in _lines(os.path.join(folder, "tape.jsonl")) if e["seq"] > saved_to]
         choices = [{"seq": e["seq"], "t": e["t"], "place": e["place"], "data": e["data"]} for e in tape if e["kind"] == "mind_choice"]
         replies = [{"t": e["t"], "by": e["actor"], "kind": e["kind"], "data": e["data"]} for e in tape if e["kind"] != "mind_choice"]
 
@@ -475,7 +479,8 @@ def play(model: str, store: str, now: dt.datetime, cfg: dict, local: bool, keep:
         os.makedirs(folder, exist_ok=True)
         with open(os.path.join(folder, "tape.jsonl"), "w", encoding="utf-8") as f:
             for e in live.tape_of(db, start, end):
-                f.write(json.dumps(e, ensure_ascii=False) + "\n")
+                if e["seq"] > saved_to:
+                    f.write(json.dumps(e, ensure_ascii=False) + "\n")
         if not pin or pin.get("made_with") != made:
             _write(os.path.join(folder, "pin.json"), {"made_with": made, "commit": git(REPO, "rev-parse", "HEAD"), "at": _iso(now)})
         him = him_now(world, eng, gus, run["t"], bool(run["waiting"]))

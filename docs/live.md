@@ -61,7 +61,9 @@ answered late, or a step was missed), a turning point goes through without a cal
   (standing rule 6; a test holds it). If the code or pack has changed since the day began and the tape no longer
   plays back, the step runs from a copy of the commit the day began with, so a fix reaches the next day. The copy is put beside
   his store, as the repo is, because that code finds his mind next to itself; a copy in the temporary folder found
-  nothing, and the run stopped at 20:09 on 23 December (job 66).
+  nothing, and the run stopped at 20:09 on 23 December (job 66). A day's tape is what was logged after its save: a choice made at the stroke of
+  midnight belongs to the day before, whose save carries it (job 84: day 2 stopped at 00:09 on 2 January 2027
+  when such a choice was on its tape too).
 
 ## The two scheduled tasks
 

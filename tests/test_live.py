@@ -370,3 +370,25 @@ def test_a_day_begun_on_an_older_map_is_played_on_with_the_code_it_was_begun_wit
     got = tool.play("stand-in", store, now, cfg, False, 3)
     assert "error" not in got and "the map has changed" in got["diverged"]
     assert got["pin"]["commit"] == "0123456789abcdef" and got["made"] != got["pin"]["made_with"]   # so the step runs the day's own code
+
+
+def test_a_choice_made_at_the_stroke_of_midnight_stays_with_the_day_it_was_made_in(played, tmp_path):
+    """Ledger job 84: day 2 of his live run stopped at 00:09 on 2 January 2027. He had made a choice at exactly midnight,
+    at the end of day 1; the save of day 1 carried it, but day 2's tape, taken from midnight on, took it too, and no
+    later step would play a tape with a choice it was never asked for. A day's tape is what was logged after its save:
+    such a choice already on a tape is left off, the day plays on, and the tape is written again without it."""
+    import shutil
+    store = str(tmp_path / "store")
+    shutil.copytree(played[0], store)
+    day1 = [json.loads(x) for x in open(os.path.join(store, "live", "day-01", "tape.jsonl"), encoding="utf-8") if x.strip()]
+    stray = {**[e for e in day1 if e["kind"] == "mind_choice"][-1], "t": DAY}     # logged in day 1, timed at midnight
+    path = os.path.join(store, "live", "day-02", "tape.jsonl")
+    with open(path, encoding="utf-8") as f:
+        kept = f.read()
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(json.dumps(stray, ensure_ascii=False) + "\n" + kept)
+    subprocess.run(["git", "-C", store, "commit", "-q", "-am", "a stray choice"], check=True, env=ENV)
+    out = _tool("step", "stand-in", store, "--now", "2027-01-02T01:20:00")
+    assert "NOTHING PLAYED" not in out and "day 2 played to 01:20" in out, out
+    with open(path, encoding="utf-8") as f:
+        assert all(json.loads(x)["seq"] != stray["seq"] for x in f if x.strip())
